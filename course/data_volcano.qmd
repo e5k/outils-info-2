@@ -1,0 +1,61 @@
+---
+title: "Catalogue de volcans du Global Volcanism Program"
+lang: fr
+format:
+  html:
+    toc: true
+    number-sections: false
+---
+
+## Pourquoi étudier ce catalogue ?
+
+La semaine 2 utilise le catalogue du [Global Volcanism Program](https://volcano.si.edu) (GVP) du *Smithsonian Institution* [@Simkin2010]. Le GVP rassemble et organise des informations sur les volcans et leurs éruptions afin de documenter le volcanisme à l’échelle mondiale.
+
+Le fichier utilisé ici conserve uniquement les volcans dont l’année numérique de la dernière éruption connue est supérieure ou égale à l'an 0. Nous allons explorer des questions simples avec `pandas` : où se trouvent les volcans répertoriés, quels types d’édifices sont décrits, quelles altitudes atteignent leurs sommets etc ?
+
+## Question scientifique centrale
+
+Pendant cette séance, nous utiliserons `pandas` pour décrire la répartition des volcans. Cette question conduit à distinguer plusieurs dimensions :
+
+-   la localisation du volcan, décrite par le pays, la région et les coordonnées ;
+-   la morphologie de l’édifice, décrite par son type principal et l’altitude de son sommet ;
+-   le contexte géologique, décrit par le type de roche dominant et le cadre tectonique ;
+-   le niveau de preuve disponible pour l’activité volcanique ;
+-   l’année de la dernière éruption connue, codée par un entier supérieur ou égal à 0 dans ce fichier.
+
+## Nature des informations volcaniques
+
+Les catégories du catalogue résument des observations scientifiques hétérogènes. Elles ne doivent pas être interprétées comme des mesures équivalentes.
+
+-   `Primary Volcano Type` décrit la morphologie principale : stratovolcan, volcan bouclier, caldeira, champ volcanique ou autre forme ([rappel](https://e5k.github.io/Volcano/slides/class8.html)).
+-   `Activity Evidence` précise la nature des indices disponibles, par exemple une éruption observée, une éruption datée ou des indices jugés crédibles ou incertains.
+-   `Dominant Rock Type` résume la composition dominante rapportée ; ce n’est pas une analyse chimique individuelle.
+-   `Tectonic Setting` situe le volcan dans un contexte comme une zone de subduction, un rift ou un domaine intraplaque ([rappel](https://e5k.github.io/Volcano/slides/class2.html)).
+-   `Elevation (m)` indique l’altitude du sommet par rapport au niveau marin. Elle ne mesure pas nécessairement la hauteur totale de l’édifice depuis sa base.
+
+Le nombre de volcans recensés dans une région dépend à la fois du volcanisme naturel, de l’histoire des observations et des critères d’inclusion du catalogue. Le filtre temporel exclut notamment les volcans dont la dernière éruption connue est antérieure à notre ère ou inconnue.
+
+## Structure des données
+
+@tbl-gvp-colonnes résume les colonnes du fichier `GVP_Volcanoes.csv`.
+
+| Colonne | Type importé | Signification |
+|:-----------------------|:-----------------------|:-----------------------|
+| `Volcano Number` | entier | Identifiant numérique attribué par le GVP. |
+| `Volcano Name` | texte | Nom principal du volcan ou du champ volcanique. |
+| `Country` | texte | Pays ou ensemble de pays associé au volcan. |
+| `Volcanic Region Group` | texte / catégorie | Grand groupe régional utilisé dans cette version du GVP. |
+| `Volcanic Region` | texte / catégorie | Région volcanique plus détaillée. |
+| `Volcano Landform` | texte / catégorie | Forme générale de l’édifice ou du système volcanique. |
+| `Primary Volcano Type` | texte / catégorie | Morphologie principale de l’édifice ou du complexe volcanique. |
+| `Activity Evidence` | texte / catégorie | Nature des preuves utilisées pour caractériser l’activité. |
+| `Last Known Eruption` | entier | Année de la dernière éruption connue ; les valeurs conservées sont supérieures ou égales à 0. |
+| `Latitude` | nombre décimal | Latitude du volcan en degrés décimaux. |
+| `Longitude` | nombre décimal | Longitude du volcan en degrés décimaux. |
+| `Elevation (m)` | entier | Altitude du sommet en mètres par rapport au niveau marin. |
+| `Dominant Rock Type` | texte / catégorie | Type de roche dominant rapporté dans la base. |
+| `Tectonic Setting` | texte / catégorie | Contexte tectonique principal. |
+
+: Description des colonnes du catalogue de volcans du Global Volcanism Program. {#tbl-gvp-colonnes}
+
+Le fichier contient 678 volcans (*= lignes*) et 14 variables (=colonnes). Le CSV possède également une première colonne technique issue de l’index lors de l’export. Les valeurs manquantes se trouvent dans `Dominant Rock Type` et `Tectonic Setting`. `Last Known Eruption` ne contient ici ni valeur BCE ni `Unknown`, conséquence directe du filtre appliqué avant le cours.

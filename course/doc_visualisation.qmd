@@ -1,0 +1,354 @@
+---
+title: "Documentation Matplotlib et Seaborn simplifiée"
+lang: fr
+format:
+  html:
+    toc: true
+    number-sections: false
+    code-annotations: below
+execute:
+  eval: false
+jupyter: python3
+---
+
+Matplotlib construit la figure et contrôle ses éléments ; Seaborn simplifie les graphiques statistiques à partir d’un tableau `pandas`. Dans le cours, les deux sont utilisés ensemble :
+
+```python
+import matplotlib.pyplot as plt
+import seaborn as sns
+```
+
+Chaque entrée ci-dessous donne l’objectif, les arguments courants et un exemple minimal. Les liens « Documentation officielle » ouvrent la référence complète.
+
+## Matplotlib
+
+### `plt.subplots()` {#matplotlib-subplots}
+
+[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html)
+
+**Objectif** : créer une figure (`fig`) et un ou plusieurs axes (`ax`).
+
+**Arguments principaux** : `nrows`, `ncols`, `figsize`, `sharex`, `sharey`.
+
+**Exemple** :
+
+```{python}
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))  # <1>
+```
+
+1. Créer deux panneaux côte à côte dans une figure de 10 × 4 pouces.
+
+**À retenir** : la figure est le contenant ; chaque axe est une zone de tracé.
+
+### `ax.plot()` {#matplotlib-plot}
+
+[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html)
+
+**Objectif** : tracer une ligne reliant des coordonnées.
+
+**Arguments principaux** : `x`, `y`, `color`, `linestyle`, `label`.
+
+**Exemple** :
+
+```{python}
+ax.plot(aire, prediction, color="tab:red", label="Modèle")  # <1>
+```
+
+1. Tracer les prédictions dans l’ordre de `aire`.
+
+**À retenir** : trier `x` avant de tracer une courbe évite les zigzags artificiels.
+
+### `ax.scatter()` {#matplotlib-scatter}
+
+[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.scatter.html)
+
+**Objectif** : représenter une observation par point à partir de deux vecteurs numériques.
+
+**Arguments principaux** : `x`, `y`, `c`, `s`, `alpha`, `label`.
+
+**Exemple** :
+
+```{python}
+ax.scatter(df["SiO2"], df["K2O"], alpha=0.4)  # <1>
+```
+
+1. Tracer directement les deux séries sans passer leur nom à Seaborn.
+
+**À retenir** : préférez `sns.scatterplot()` lorsque les couleurs, symboles ou tailles viennent de colonnes du tableau.
+
+### `ax.axhline()` {#matplotlib-axhline}
+
+[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.axhline.html)
+
+**Objectif** : ajouter une ligne horizontale de référence.
+
+**Arguments principaux** : `y`, `color`, `linestyle`.
+
+**Exemple** :
+
+```{python}
+ax.axhline(0, color="black", linestyle="--")  # <1>
+```
+
+1. Matérialiser la valeur attendue pour un résidu nul.
+
+**À retenir** : une ligne de référence aide l’interprétation, mais ne remplace pas les données.
+
+### `ax.errorbar()` {#matplotlib-errorbar}
+
+[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.errorbar.html)
+
+**Objectif** : représenter une estimation accompagnée d’une incertitude verticale ou horizontale.
+
+**Arguments principaux** :
+
+- `x`, `y` : positions des estimations ;
+- `yerr` ou `xerr` : longueurs des barres d’erreur ;
+- `fmt` : symbole des estimations ;
+- `capsize` : largeur des extrémités des barres.
+
+**Exemple** :
+
+```{python}
+ax.errorbar(  # <1>
+    x=resume.index,
+    y=resume["moyenne"],
+    yerr=resume["marge95"],
+    fmt="o",
+    capsize=5,
+)
+```
+
+1. Montrer chaque moyenne avec la marge de son intervalle à 95 %.
+
+**À retenir** : précisez toujours ce que les barres représentent — écart-type, erreur-type ou intervalle de confiance. Ces quantités ne sont pas interchangeables.
+
+### Axes et titres {#matplotlib-labels}
+
+[Documentation officielle](https://matplotlib.org/stable/api/axes_api.html#axis-labels-title-and-legend)
+
+**Objectif** : rendre la figure compréhensible hors du notebook.
+
+**Arguments principaux** : texte, unités, `label` pour la légende.
+
+**Exemple** :
+
+```{python}
+ax.set_xlabel("Aire (mi²)")                 # <1>
+ax.set_ylabel("Magnitude")                  # <2>
+ax.set_title("Aire et réseau hydrographique")  # <3>
+ax.legend(title="Groupe")                   # <4>
+```
+
+1. Nommer la variable et son unité sur l’axe horizontal.
+2. Nommer la variable réponse.
+3. Donner au graphique un message descriptif.
+4. Afficher et titrer la légende.
+
+**À retenir** : une figure scientifique doit identifier variables, unités, groupes et contexte.
+
+### Échelles logarithmiques {#matplotlib-logscale}
+
+[Documentation officielle](https://matplotlib.org/stable/gallery/scales/log_demo.html)
+
+**Objectif** : afficher un axe sur une échelle logarithmique.
+
+**Arguments principaux** : `"log"`.
+
+**Exemple** :
+
+```{python}
+ax.set_xscale("log")  # <1>
+```
+
+1. Espacer régulièrement les rapports plutôt que les différences.
+
+**À retenir** : pour un histogramme en log, calculez aussi des bornes de classes logarithmiques ; changer seulement l’axe produit des classes visuellement inégales.
+
+## Seaborn
+
+### `sns.histplot()` {#seaborn-histplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.histplot.html)
+
+**Objectif** : représenter la distribution d’une variable numérique.
+
+**Arguments principaux** : `data`, `x`, `bins`, `binwidth`, `hue`, `ax`.
+
+**Exemple** :
+
+```{python}
+sns.histplot(data=df, x="SiO2", bins=20, ax=ax)  # <1>
+```
+
+1. Répartir les valeurs de SiO₂ dans 20 classes.
+
+**À retenir** : vérifiez si la conclusion dépend fortement du choix des classes.
+
+### `sns.countplot()` {#seaborn-countplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.countplot.html)
+
+**Objectif** : compter les observations de chaque catégorie.
+
+**Arguments principaux** : `data`, `x` ou `y`, `order`, `hue`, `ax`.
+
+**Exemple** :
+
+```{python}
+sns.countplot(data=df, y="eruption", order=ordre, ax=ax)  # <1>
+```
+
+1. Montrer les effectifs dans un ordre choisi explicitement.
+
+**À retenir** : utilisez `countplot` pour les observations brutes ; utilisez `barplot` lorsque la hauteur est une statistique.
+
+### `sns.barplot()` {#seaborn-barplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.barplot.html)
+
+**Objectif** : représenter une statistique résumée par catégorie.
+
+**Arguments principaux** : `data`, `x`, `y`, `estimator`, `errorbar`, `hue`, `ax`.
+
+**Exemple** :
+
+```{python}
+sns.barplot(data=df, x="eruption", y="SiO2", errorbar="sd", ax=ax)  # <1>
+```
+
+1. Tracer la moyenne de SiO₂ et un écart-type par éruption.
+
+**À retenir** : un barplot masque la distribution ; accompagnez-le d’effectifs ou préférez boxplot/stripplot.
+
+### `sns.boxplot()` {#seaborn-boxplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.boxplot.html)
+
+**Objectif** : comparer médiane, quartiles et valeurs éloignées entre groupes.
+
+**Arguments principaux** : `data`, `x`, `y`, `order`, `hue`, `ax`.
+
+**Exemple** :
+
+```{python}
+sns.boxplot(data=df, x="eruption", y="SiO2", ax=ax)  # <1>
+```
+
+1. Comparer les distributions sans supposer qu’elles sont symétriques.
+
+**À retenir** : la boîte ne montre pas directement l’effectif ni toutes les observations.
+
+### `sns.stripplot()` {#seaborn-stripplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.stripplot.html)
+
+**Objectif** : montrer les observations individuelles réparties selon une catégorie.
+
+**Arguments principaux** : `data`, `x`, `y`, `hue`, `jitter`, `alpha`, `size`, `ax`.
+
+**Exemple** :
+
+```{python}
+sns.stripplot(data=df, x="eruption", y="SiO2", alpha=0.3, ax=ax)  # <1>
+```
+
+1. Superposer les analyses individuelles à un résumé de groupe.
+
+**À retenir** : la transparence et une petite taille réduisent le chevauchement sans supprimer les observations.
+
+### `sns.scatterplot()` {#seaborn-scatterplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.scatterplot.html)
+
+**Objectif** : représenter la relation entre deux variables numériques et, si nécessaire, encoder d’autres dimensions.
+
+**Arguments principaux** : `data`, `x`, `y`, `hue`, `style`, `size`, `alpha`, `ax`.
+
+**Exemple** :
+
+```{python}
+sns.scatterplot(  # <1>
+    data=df, x="SiO2", y="K2O",
+    hue="eruption", style="epoch", alpha=0.6, ax=ax,
+)
+```
+
+1. Encoder deux variables supplémentaires par couleur et symbole.
+
+**À retenir** : chaque encodage doit répondre à une question ; trop de dimensions rendent la figure illisible.
+
+### `sns.regplot()` {#seaborn-regplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.regplot.html)
+
+**Objectif** : montrer les observations et une tendance de régression.
+
+**Arguments principaux** : `data`, `x`, `y`, `order`, `ci`, `scatter_kws`, `line_kws`, `ax`.
+
+**Exemple** :
+
+```{python}
+sns.regplot(data=df, x="log_aire", y="log_magnitude", ax=ax)  # <1>
+```
+
+1. Ajuster visuellement une droite sur les variables déjà transformées.
+
+**À retenir** : cette figure explore une tendance ; elle ne vérifie ni causalité, ni indépendance, ni adéquation des résidus.
+
+### `sns.relplot()` {#seaborn-relplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.relplot.html)
+
+**Objectif** : construire des nuages ou lignes séparés en facettes.
+
+**Arguments principaux** : `data`, `x`, `y`, `hue`, `col`, `row`, `col_wrap`, `kind`.
+
+**Exemple** :
+
+```{python}
+grille = sns.relplot(  # <1>
+    data=df, x="SiO2", y="K2O",
+    col="eruption", col_wrap=3, kind="scatter",
+)
+```
+
+1. Répéter le même repère pour chaque éruption.
+
+**À retenir** : conservez des axes partagés lorsque l’objectif est de comparer les groupes.
+
+### `sns.heatmap()` {#seaborn-heatmap}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.heatmap.html)
+
+**Objectif** : représenter une matrice numérique par des couleurs.
+
+**Arguments principaux** : `data`, `annot`, `fmt`, `cmap`, `center`, `vmin`, `vmax`.
+
+**Exemple** :
+
+```{python}
+sns.heatmap(correlations, annot=True, vmin=-1, vmax=1, center=0)  # <1>
+```
+
+1. Conserver une échelle symétrique commune à toutes les corrélations.
+
+**À retenir** : une heatmap aide à repérer ; les coefficients et effectifs restent nécessaires pour conclure.
+
+### `sns.pairplot()` {#seaborn-pairplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.pairplot.html)
+
+**Objectif** : explorer plusieurs distributions et relations deux à deux.
+
+**Arguments principaux** : `data`, `vars`, `hue`, `corner`, `diag_kind`.
+
+**Exemple** :
+
+```{python}
+sns.pairplot(df, vars=["SiO2", "K2O", "MgO"], hue="eruption", corner=True)  # <1>
+```
+
+1. Limiter volontairement le nombre de variables pour garder la figure lisible.
+
+**À retenir** : pairplot sert à choisir une question bivariée ; ce n’est pas la figure finale d’une conclusion.

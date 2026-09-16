@@ -1,0 +1,244 @@
+---
+title: "Comprendre la structure d’un catalogue scientifique"
+draft: true
+---
+
+```{python}
+#| echo: false
+#| eval: true
+
+from pywebexercises.exercises import longmcq, torf
+```
+
+## Introduction
+
+Cette séance poursuit notre introduction à `pandas` commencée pendant le [premier cours](semaine_02.qmd). Nous allons appliquer les mêmes opérations à un catalogue scientifique réel : les tsunamis déclenchés par des glissements de terrain, associé à une synthèse récente publiée dans *Natural Hazards* [@Dohmen2025; @Dohmen2025b]. Ces événements sont rares à l’échelle globale, mais ils peuvent produire des hauteurs d’eau très importantes, notamment dans les fjords, les lacs et les réservoirs.
+
+Avant de compter, filtrer ou représenter des données, il faut comprendre ce que contient le tableau. Une ligne, une observation scientifique et un phénomène naturel ne sont pas nécessairement la même chose. Cette distinction détermine le sens de tous les résultats qui suivront.
+
+### Question fil rouge
+
+> Que représente exactement une observation dans le catalogue, et comment cette structure détermine-t-elle ce que nous pouvons compter ?
+
+La [page de présentation des données](data_tsunami.qmd) décrit la source et les variables. Cette semaine se concentre sur quatre questions :
+
+1. le bon fichier a-t-il été chargé ?
+2. quelles variables répondent à notre question ?
+3. une ligne représente-t-elle un glissement ou un tsunami ?
+4. quelles catégories sont effectivement documentées ?
+
+### Fonctions mobilisées
+
+Nous réutiliserons [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv), [`head()`](doc_pandas.qmd#pandas-head), [`shape`](doc_pandas.qmd#pandas-shape) et le filtrage booléen. Deux opérations nouvelles seront introduites : [`nunique()`](doc_pandas.qmd#pandas-nunique) pour compter les identifiants distincts et [`value_counts()`](doc_pandas.qmd#pandas-value-counts) pour compter les catégories.
+
+## Exercise
+
+### 1. Charger et inspecter le catalogue
+
+Avant toute analyse, il faut vérifier que le bon fichier a été chargé et examiner sa structure. Ici, une ligne représente un **glissement de terrain documenté** ; plusieurs lignes peuvent donc être associées au même tsunami.
+
+```{python}
+#| lst-label: lst-w3-charger
+#| lst-cap: "Charger le catalogue des glissements ayant déclenché un tsunami."
+
+import pandas as pd                                      # <1>
+
+df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
+```
+
+1. Importe la bibliothèque `pandas` sous l’abréviation conventionnelle `pd`.
+2. Lit le fichier CSV et stocke le tableau dans le `DataFrame` `df`.
+
+::: question
+### Contrôler le tableau
+
+À l’aide des méthodes rencontrées en [semaine 2](semaine_02.qmd#sec-inspecter), affichez les cinq premières lignes, la taille du tableau, les noms des colonnes et les informations sur leurs types et valeurs disponibles.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w3-inspecter
+#| lst-cap: "Inspecter la structure du catalogue."
+
+df.head()              # <1>
+df.shape               # <2>
+df.columns.tolist()    # <3>
+df.info()              # <4>
+```
+
+1. Affiche les cinq premières lignes afin de vérifier visuellement le contenu.
+2. Renvoie le nombre de lignes et de colonnes.
+3. Transforme les noms de colonnes en une liste lisible.
+4. Résume les types et le nombre de valeurs disponibles dans chaque colonne.
+
+Le catalogue contient de nombreuses variables, mais elles ne sont pas toutes complètes. Sa taille indique le nombre d’enregistrements, pas encore le nombre de phénomènes indépendants.
+:::
+
+::: question
+### Examiner une variable incomplète
+
+Combien de valeurs non manquantes contient la colonne `landslide_distance_m` ?
+:::
+
+::: answer
+```{python}
+df[["landslide_distance_m"]].info()  # <1>
+```
+
+1. Conserve cette colonne sous forme de tableau et affiche son nombre de valeurs non manquantes.
+:::
+
+### 2. Sélectionner les variables utiles
+
+Le catalogue contient davantage de colonnes que nécessaire pour notre première exploration. En sélectionner quelques-unes ne crée pas de nouvelles données : cela matérialise les variables jugées pertinentes pour la question.
+
+::: question
+### Construire un sous-tableau lisible
+
+À partir de la liste `colonnes`, créez un nouveau `DataFrame` nommé `dfs`, puis affichez ses dix premières lignes.
+
+```{python}
+colonnes = [  # <1>
+    "event_label", "landslide_id", "tsunami_id", "event_year",
+    "country", "water_body", "landslide_cause", "landslide_type",
+    "landslide_volume_m3", "max_water_height_m", "status_clean",
+]
+```
+
+1. Définit explicitement les variables jugées utiles pour la question scientifique.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w3-selection
+#| lst-cap: "Sélectionner les variables utiles à la première exploration."
+
+dfs = df[colonnes]  # <1>
+dfs.head(10)        # <2>
+```
+
+1. Crée un sous-tableau contenant uniquement les colonnes choisies.
+2. Contrôle les dix premières observations du résultat.
+:::
+
+### 3. Identifier l’unité d’analyse
+
+Le catalogue contient une ligne par glissement, mais **plusieurs glissements peuvent être associés au même tsunami**. Une fréquence calculée par ligne, par glissement ou par tsunami répond donc à trois questions différentes.
+
+[`nunique()`](doc_pandas.qmd#pandas-nunique) compte le nombre de valeurs distinctes d’une colonne, alors que `len()` compte les lignes.
+
+::: question
+### Compter les objets distincts
+
+Comparez le nombre de lignes, de `landslide_id` distincts et de `tsunami_id` distincts. Expliquez pourquoi ces trois nombres ne sont pas identiques.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w3-unites
+#| lst-cap: "Distinguer les lignes, les glissements et les tsunamis."
+
+print("Lignes du catalogue :", len(df))                       # <1>
+print("Glissements uniques :", df["landslide_id"].nunique())  # <2>
+print("Tsunamis uniques :", df["tsunami_id"].nunique())       # <3>
+```
+
+1. Compte les enregistrements du tableau.
+2. Compte les identifiants distincts de glissements.
+3. Compte les identifiants distincts de tsunamis.
+
+La différence entre les nombres de glissements et de tsunamis révèle les événements associés à plusieurs mouvements de masse. Elle détermine quelles lignes peuvent être considérées comme indépendantes pour une question donnée.
+:::
+
+::: question
+### Identifier les tsunamis à plusieurs glissements
+
+Filtrez les lignes pour lesquelles `is_multiple_landslide_tsunami` vaut `True`, puis comptez les `tsunami_id` distincts. Pourquoi faut-il compter les identifiants plutôt que les lignes ?
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w3-multiples
+#| lst-cap: "Compter les tsunamis associés à plusieurs glissements."
+
+multiples = df[df["is_multiple_landslide_tsunami"]]  # <1>
+multiples["tsunami_id"].nunique()                    # <2>
+```
+
+1. Conserve les lignes signalant un tsunami associé à plusieurs glissements.
+2. Compte les tsunamis distincts plutôt que leurs lignes répétées.
+
+Chaque tsunami multiple apparaît sur plusieurs lignes. Compter ces lignes compterait certains événements plusieurs fois.
+:::
+
+::: {.callout-note title="Conséquence scientifique"}
+Les propriétés d’un tsunami multiple ne doivent pas être attribuées arbitrairement à un seul glissement. Le choix de l’unité d’analyse doit suivre la question : mécanisme du glissement, caractéristiques du tsunami ou événement historique.
+:::
+
+### 4. Examiner les catégories documentées
+
+[`value_counts()`](doc_pandas.qmd#pandas-value-counts) compte les occurrences de chaque catégorie. L’argument `dropna=False` conserve les valeurs manquantes dans le comptage.
+
+```{python}
+#| lst-label: lst-w3-statuts
+#| lst-cap: "Compter les statuts présents dans le catalogue."
+
+df[["status_clean"]].value_counts(dropna=False).reset_index(name="n")  # <1>
+```
+
+1. Compte tous les statuts, conserve les valeurs manquantes et nomme la colonne d’effectif `n`.
+
+::: question
+### Quels types de glissements sont représentés ?
+
+À partir de `landslide_type`, comptez le nombre de types distincts, affichez leur effectif en conservant les valeurs manquantes et identifiez le type le plus documenté.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w3-types
+#| lst-cap: "Examiner les types de glissements documentés."
+
+print("Types distincts :", df["landslide_type"].nunique())  # <1>
+df[["landslide_type"]].value_counts(dropna=False).reset_index(name="n")  # <2>
+```
+
+1. Compte le nombre de catégories renseignées distinctes.
+2. Calcule l’effectif de chaque catégorie, y compris celui des valeurs manquantes.
+
+Ces effectifs décrivent le **catalogue**. Ils ne représentent pas nécessairement les fréquences naturelles : certains événements sont plus faciles à observer, à mesurer ou à publier que d’autres.
+:::
+
+### Investigation finale
+
+::: question
+Choisissez `country`, `water_body` ou `landslide_cause`. Formulez d’abord une question qui précise si vous comptez des lignes, des glissements ou des tsunamis. Produisez ensuite le comptage correspondant et rédigez deux phrases : une observation et une limite d’interprétation.
+:::
+
+::: answer
+Il n’existe pas une réponse unique. La correction doit vérifier que l’unité annoncée correspond au code et que la conclusion distingue la composition du catalogue de la fréquence naturelle du phénomène.
+:::
+
+## Conclusion
+
+### Synthèse scientifique
+
+1. La taille d’un tableau ne donne pas automatiquement le nombre de phénomènes indépendants.
+2. Une sélection de colonnes explicite les variables mobilisées par la question.
+3. `len()` compte des lignes ; `nunique()` compte des identifiants distincts ; `value_counts()` décrit des catégories.
+4. Les fréquences observées décrivent d’abord la couverture du catalogue.
+
+### Conclusion de la question fil rouge
+
+Une ligne représente ici un glissement documenté, alors qu’un tsunami peut être relié à plusieurs lignes. Toute analyse doit donc annoncer son unité avant de compter. La semaine suivante utilisera cette structure pour construire deux tables cohérentes et évaluer quelles variables sont suffisamment renseignées.
+
+### Aide-mémoire
+
+| Besoin scientifique | Code simple |
+|---|---|
+| charger un fichier | [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) |
+| compter les lignes | `len(df)` |
+| compter les valeurs distinctes | [`s.nunique()`](doc_pandas.qmd#pandas-nunique) |
+| compter les catégories | [`s.value_counts()`](doc_pandas.qmd#pandas-value-counts) |
+| conserver une condition | `df[df["condition"]]` |
+| sélectionner des colonnes | `df[["colonne_1", "colonne_2"]]` |

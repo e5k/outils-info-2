@@ -1,0 +1,290 @@
+---
+title: "Estimer et tester une différence"
+---
+
+## Introduction
+
+La [semaine 7](semaine_07.qmd) a estimé une différence de 0,77 unité logarithmique entre les moyennes provinciales de $\log_{10}(Ba/Nb)$. Cette valeur décrit exactement les provinces disponibles. Elle ne sera toutefois pas identique si un autre ensemble de provinces est observé.
+
+L’inférence statistique relie cette différence d’échantillon à une différence de population. Nous quantifierons d’abord la précision de l’estimation, puis demanderons si les données restent compatibles avec des moyennes de population égales. Le code demeure simple ; l’essentiel est de distinguer **variabilité des provinces**, **incertitude sur la différence**, **test d’une valeur hypothétique** et **intervalle des amplitudes plausibles**.
+
+### Question fil rouge
+
+> Avec quelle précision la différence moyenne de $\log_{10}(Ba/Nb)$ est-elle estimée, et les données sont-elles compatibles avec l’égalité des moyennes de population ?
+
+### Progression de la séance
+
+1. reconstruire exactement les deux échantillons ;
+2. calculer l’erreur-type de leur différence ;
+3. formuler $H_0$ et $H_1$ ;
+4. appliquer et interpréter le test de Welch ;
+5. construire l’intervalle de confiance de la différence.
+
+### Fonction nouvelle
+
+[`stats.ttest_ind()`](doc_numpy_scipy.qmd#scipy-ttest-ind) calcule le test de Welch. La méthode `confidence_interval()` appliquée au résultat fournit l’intervalle de confiance correspondant.
+
+## Exercise
+
+### 1. Reconstruire l’estimation
+
+Une analyse reproductible doit retrouver le même échantillon et la même différence que la semaine précédente.
+
+```{python}
+#| lst-label: lst-w8-preparation
+#| lst-cap: "Reconstruire les deux échantillons et leur différence moyenne."
+
+import pandas as pd        # <1>
+import numpy as np         # <1>
+from scipy import stats    # <1>
+
+df = pd.read_csv("data/georoc_provinces.csv")  # <2>
+contextes = ["Marge convergente", "Île océanique"]
+
+comparaison = (                                  # <3>
+    df[df["contexte"].isin(contextes)]
+    .dropna(subset=["Ba_Nb"])
+    .copy()
+)
+comparaison["log_Ba_Nb"] = np.log10(comparaison["Ba_Nb"])  # <4>
+
+marges = comparaison.loc[  # <5>
+    comparaison["contexte"] == "Marge convergente", "log_Ba_Nb"
+]
+iles = comparaison.loc[    # <5>
+    comparaison["contexte"] == "Île océanique", "log_Ba_Nb"
+]
+
+diff = marges.mean() - iles.mean()  # <6>
+print(f"Différence observée : {diff:.3f}")
+```
+
+1. Importe les outils nécessaires, dont les fonctions statistiques de SciPy.
+2. Charge les mêmes données que la semaine 7.
+3. Reproduit les critères de sélection annoncés.
+4. Calcule la même variable logarithmique.
+5. Extrait les deux échantillons indépendants.
+6. Retrouve la différence descriptive avant d’estimer son incertitude.
+
+### 2. Estimer l’incertitude de la différence
+
+Si nous répétions un protocole comparable avec d’autres provinces, les deux moyennes d’échantillon pourraient varier. L’erreur-type de chacune est définie dans @eq-w8-se-moyennes.
+
+$$
+SE(\bar{x}_{MC})=\frac{s_{MC}}{\sqrt{n_{MC}}}
+\qquad\text{et}\qquad
+SE(\bar{x}_{IO})=\frac{s_{IO}}{\sqrt{n_{IO}}}.
+$$ {#eq-w8-se-moyennes}
+
+Dans @eq-w8-se-moyennes, $SE(\bar{x})$ est l’erreur-type d’une moyenne ; $s_{MC}$ et $s_{IO}$ sont les écarts-types entre provinces ; $n_{MC}$ et $n_{IO}$ sont les effectifs des deux échantillons.
+
+La différence $\widehat{\Delta}=\bar{x}_{MC}-\bar{x}_{IO}$ varie parce que ses deux composantes peuvent changer. Pour des groupes considérés comme indépendants, son erreur-type est donnée par @eq-w8-se-difference.
+
+$$
+SE_{\widehat{\Delta}}=
+\sqrt{\frac{s_{MC}^2}{n_{MC}}+\frac{s_{IO}^2}{n_{IO}}}.
+$$ {#eq-w8-se-difference}
+
+Dans @eq-w8-se-difference, $SE_{\widehat{\Delta}}$ est l’erreur-type de la différence ; $s^2$ représente la variance entre provinces et $n$ l’effectif de chaque groupe. Cette quantité mesure la précision de la **différence estimée**, pas la variabilité des concentrations individuelles.
+
+::: question
+### Calculer l’erreur-type
+
+Utilisez `var()`, `len()` et `np.sqrt()` pour calculer @eq-w8-se-difference. Interprétez le résultat comme une variation entre répétitions conceptuelles de l’échantillonnage.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w8-erreur-type
+#| lst-cap: "Calculer l’erreur-type de la différence de moyennes."
+
+erreur_type = np.sqrt(                  # <1>
+    marges.var() / len(marges)          # <2>
+    + iles.var() / len(iles)            # <2>
+)
+
+print(f"Erreur-type de la différence : {erreur_type:.3f}")
+```
+
+1. Prend la racine carrée de la variance de la différence.
+2. Additionne les variances estimées des deux moyennes indépendantes.
+
+Si le même protocole était répété avec les mêmes effectifs, les différences estimées varieraient autour de la vraie différence avec un écart-type d’environ 0,056 unité logarithmique.
+:::
+
+::: question
+### Raisonner sans recalculer
+
+Comment évoluerait l’erreur-type si les effectifs étaient multipliés par quatre ? Et si les écarts-types doublaient sans changement des effectifs ?
+:::
+
+::: answer
+Multiplier les effectifs par quatre divise approximativement l’erreur-type par deux. Doubler les écarts-types double l’erreur-type.
+:::
+
+::: {.callout-warning title="Hypothèses critiques"}
+La formule traite chaque province comme une unité indépendante. L’agrégation réduit la pseudoréplication des analyses d’une même région, mais ne supprime pas toute parenté spatiale ou géologique. GEOROC est en outre une compilation de données publiées, pas un échantillon aléatoire de toutes les provinces terrestres.
+:::
+
+### 3. Formuler les hypothèses
+
+Un test d’hypothèse confronte une affirmation précise à la variabilité attendue de l’estimation. Ici, nous distinguons :
+
+> les populations ont la **même moyenne** et la différence observée provient de la variabilité d’échantillonnage ;
+
+de :
+
+> les moyennes des populations **diffèrent** et la différence observée est trop grande pour être expliquée par cette variabilité sous l’égalité des moyennes.
+
+L’hypothèse nulle et l’hypothèse alternative sont définies dans @eq-w8-h0 et @eq-w8-h1.
+
+$$
+H_0:\mu_{MC}=\mu_{IO}.
+$$ {#eq-w8-h0}
+
+Dans @eq-w8-h0, $H_0$ affirme que les moyennes de population de $\log_{10}(Ba/Nb)$ sont égales.
+
+$$
+H_1:\mu_{MC}\ne\mu_{IO}.
+$$ {#eq-w8-h1}
+
+Dans @eq-w8-h1, $H_1$ affirme que ces deux moyennes diffèrent, sans imposer de direction : le test est bilatéral.
+
+::: question
+### Traduire les hypothèses
+
+Reformulez $H_0$ et $H_1$ en une phrase géochimique sans utiliser de symbole mathématique. Sur quelle valeur hypothétique de $\Delta$ le test porte-t-il ?
+:::
+
+::: answer
+$H_0$ affirme que les populations de provinces de marge convergente et d’île océanique ont le même $\log_{10}(Ba/Nb)$ moyen ; $H_1$ affirme que leurs moyennes diffèrent. Sous $H_0$, $\Delta=0$.
+:::
+
+### 4. Appliquer le test de Welch
+
+Le test de Welch [@Welch1947] est adapté à deux groupes indépendants sans supposer que leurs variances sont égales. Il standardise la différence observée par son erreur-type (@eq-w8-t-welch).
+
+$$
+t=\frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}.
+$$ {#eq-w8-t-welch}
+
+Dans @eq-w8-t-welch, $t$ est la statistique de test, $\widehat{\Delta}$ la différence observée et $SE_{\widehat{\Delta}}$ son erreur-type. Sous $H_0$, la différence attendue est zéro : $t$ indique donc combien d’erreurs-types séparent l’observation de cette valeur.
+
+```{python}
+#| lst-label: lst-w8-welch
+#| lst-cap: "Calculer le test bilatéral de Welch."
+
+welch = stats.ttest_ind(marges, iles, equal_var=False)  # <1>
+
+print(f"Valeur t : {welch.statistic:.2f}")              # <2>
+print(f"Valeur p : {welch.pvalue:.2e}")                 # <2>
+```
+
+1. Compare les moyennes sans supposer des variances de population égales.
+2. Extrait la distance standardisée à zéro et sa compatibilité avec $H_0$.
+
+La valeur $t\approx13.85$ signifie que la différence observée se trouve à environ 13,85 erreurs-types de zéro. Son signe positif indique que la moyenne des marges convergentes est la plus élevée.
+
+La **valeur $p$** est la probabilité, si $H_0$ et les hypothèses du test sont vraies, d’obtenir une statistique $|t|$ au moins aussi grande que celle calculée avec nos échantillons. Ici, $p\approx1.1\times10^{-17}$ : les données sont très peu compatibles avec l’égalité des moyennes.
+
+::: {.callout-note title="Ce que le test établit"}
+Sous les hypothèses annoncées, les moyennes de population de $\log_{10}(Ba/Nb)$ diffèrent. Le test ne dit ni que toutes les provinces diffèrent, ni que le contexte est la cause unique de la composition, ni quelle amplitude de différence reste compatible avec les données.
+:::
+
+::: {.callout-note collapse="true" title="Comment Welch ajuste les degrés de liberté"}
+Lorsque les effectifs et les variances diffèrent, Welch utilise l’approximation de Welch–Satterthwaite (@eq-w8-degres-liberte).
+
+$$
+\nu=
+\frac{\left(s_1^2/n_1+s_2^2/n_2\right)^2}
+{\frac{(s_1^2/n_1)^2}{n_1-1}+\frac{(s_2^2/n_2)^2}{n_2-1}}.
+$$ {#eq-w8-degres-liberte}
+
+Dans @eq-w8-degres-liberte, $\nu$ est le nombre de degrés de liberté approximatif ; $s_1^2$ et $s_2^2$ sont les variances et $n_1$ et $n_2$ les effectifs des deux groupes.
+:::
+
+### 5. Construire l’intervalle de confiance
+
+Le test compare $\Delta$ à une valeur précise : zéro. Il indique que cette valeur est incompatible avec les données, mais ne donne pas directement les amplitudes plausibles de la différence. L’intervalle de confiance à 95 % est défini dans @eq-w8-ic.
+
+$$
+IC_{95\%}=\widehat{\Delta}\pm t^*SE_{\widehat{\Delta}}.
+$$ {#eq-w8-ic}
+
+Dans @eq-w8-ic, $IC_{95\%}$ est l’intervalle de confiance de la différence ; $\widehat{\Delta}$ est l’estimation ; $SE_{\widehat{\Delta}}$ son erreur-type ; $t^*$ est la valeur critique de la loi $t$ pour les degrés de liberté du test.
+
+::: question
+### Calculer et interpréter l’intervalle
+
+Utilisez `welch.confidence_interval()` pour calculer les deux bornes. Traduisez-les ensuite en facteurs sur l’échelle originale avec `10 ** borne`.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w8-intervalle
+#| lst-cap: "Calculer l’intervalle à 95 % de la différence moyenne."
+
+intervalle = welch.confidence_interval(confidence_level=0.95)  # <1>
+
+print(f"Différence : {diff:.2f}")
+print(f"IC à 95 % : [{intervalle.low:.2f}; {intervalle.high:.2f}]")  # <2>
+print(f"Facteurs compatibles : [{10 ** intervalle.low:.1f}; {10 ** intervalle.high:.1f}]")  # <3>
+```
+
+1. Calcule les bornes de l’intervalle associé au test de Welch.
+2. Affiche les amplitudes compatibles sur l’échelle logarithmique.
+3. Retransforme séparément les deux bornes en facteurs multiplicatifs.
+
+L’intervalle est entièrement positif. Les différences compatibles avec les données correspondent à un rapport moyen $Ba/Nb$ environ 4,6 à 7,7 fois plus élevé dans les marges convergentes.
+:::
+
+Si la procédure complète était répétée un grand nombre de fois, 95 % des intervalles ainsi construits contiendraient la vraie différence. Cela ne signifie pas que 95 % des provinces se trouvent entre les deux bornes : l’intervalle porte sur la **différence des moyennes**.
+
+::: question
+### Relier test et intervalle
+
+Pourquoi un intervalle à 95 % qui ne contient pas zéro est-il cohérent avec une valeur $p<0.05$ ? Quelle information l’intervalle ajoute-t-il ?
+:::
+
+::: answer
+Pour un test bilatéral au niveau 5 %, exclure zéro de l’intervalle à 95 % revient à rejeter l’égalité des moyennes. L’intervalle ajoute la direction, l’amplitude et la précision des différences compatibles avec les données.
+:::
+
+::: {.callout-note collapse="true" title="Extension : standardiser la taille de la différence"}
+Cohen $d$ exprime la différence en unités d’écart-type groupé [@Cohen1988] (@eq-w8-cohen).
+
+$$
+d=\frac{\bar{x}_{MC}-\bar{x}_{IO}}{s_p}.
+$$ {#eq-w8-cohen}
+
+Dans @eq-w8-cohen, $d$ est la taille d’effet standardisée et $s_p$ l’écart-type groupé. Ce résumé facilite une comparaison entre variables, mais la différence logarithmique et son facteur restent plus directement interprétables géochimiquement. Lorsque les dispersions diffèrent fortement, l’utilisation d’un écart-type commun devient discutable.
+:::
+
+### Investigation finale
+
+::: question
+Rédigez cinq phrases contenant : la population et la variable ; la différence observée ; son erreur-type ; le résultat de Welch ; l’intervalle et une limite pour l’attribution d’un contexte à une province individuelle.
+:::
+
+::: answer
+Les provinces de marge convergente et d’île océanique de la compilation GEOROC ont été comparées pour leur valeur médiane de $\log_{10}(Ba/Nb)$. La moyenne des marges convergentes est supérieure d’environ 0,77 unité logarithmique. L’erreur-type de cette différence est d’environ 0,056. Le test de Welch indique que les données sont très peu compatibles avec l’égalité des moyennes, et l’intervalle à 95 %, $[0.66;0.89]$, situe l’amplitude plausible de la différence. Le chevauchement observé empêche néanmoins de déduire sans ambiguïté le contexte de toute province à partir de $Ba/Nb$ seul.
+:::
+
+## Conclusion
+
+### Synthèse scientifique
+
+1. L’écart-type décrit les provinces ; l’erreur-type décrit la précision d’une estimation.
+2. Welch teste si les données sont compatibles avec $\Delta=0$ sans supposer des variances égales.
+3. La valeur $t$ est une distance standardisée à zéro ; la valeur $p$ mesure la compatibilité avec $H_0$.
+4. L’intervalle de confiance donne les amplitudes de différence compatibles avec les données.
+5. Aucun de ces résultats ne supprime les limites de représentativité de GEOROC.
+
+### Aide-mémoire
+
+| Besoin scientifique | Code simple |
+|---|---|
+| calculer l’erreur-type | [`np.sqrt()`](doc_numpy_scipy.qmd#numpy-sqrt) |
+| appliquer Welch | [`stats.ttest_ind(x, y, equal_var=False)`](doc_numpy_scipy.qmd#scipy-ttest-ind) |
+| obtenir l’intervalle | `test.confidence_interval()` |
+| traduire une différence logarithmique | `10 ** difference` |

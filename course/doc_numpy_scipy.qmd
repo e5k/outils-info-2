@@ -1,0 +1,262 @@
+---
+title: "Documentation NumPy et SciPy simplifiée"
+lang: fr
+format:
+  html:
+    toc: true
+    number-sections: false
+    code-annotations: below
+execute:
+  eval: false
+jupyter: python3
+---
+
+NumPy fournit les tableaux et calculs numériques ; SciPy ajoute des méthodes scientifiques et statistiques. Dans le cours :
+
+```python
+import numpy as np
+from scipy import stats
+```
+
+## NumPy
+
+### `np.log10()` {#numpy-log10}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.log10.html)
+
+**Objectif** : calculer le logarithme décimal de valeurs positives.
+
+**Arguments principaux** : un nombre, une série ou un tableau.
+
+**Exemple** :
+
+```{python}
+df["log_aire"] = np.log10(df["aire"])  # <1>
+```
+
+1. Transformer les rapports multiplicatifs en différences additives.
+
+**À retenir** : zéro et les valeurs négatives ne sont pas définis sur cette échelle ; ne les supprimez pas sans justification scientifique.
+
+### `np.linspace()` {#numpy-linspace}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.linspace.html)
+
+**Objectif** : créer des valeurs régulièrement espacées dans un intervalle.
+
+**Arguments principaux** : `start`, `stop`, `num`.
+
+**Exemple** :
+
+```{python}
+grille = np.linspace(aire.min(), aire.max(), 200)  # <1>
+```
+
+1. Créer une grille lisse limitée au domaine observé.
+
+**À retenir** : une grille sert à tracer le modèle ; elle ne crée pas de nouvelles observations.
+
+### `np.column_stack()` {#numpy-column-stack}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.column_stack.html)
+
+**Objectif** : assembler plusieurs vecteurs en colonnes d’une matrice.
+
+**Arguments principaux** : une séquence de vecteurs de même longueur.
+
+**Exemple** :
+
+```{python}
+X = np.column_stack([np.ones(len(df)), df["log_aire"], df["log_relief"]])  # <1>
+```
+
+1. Construire l’intercept et les deux prédicteurs d’une régression multiple.
+
+**À retenir** : chaque ligne de `X` doit correspondre à la même observation que la ligne de `y`.
+
+### `np.linalg.lstsq()` {#numpy-lstsq}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html)
+
+**Objectif** : estimer les coefficients minimisant les résidus carrés de $X\beta\approx y$.
+
+**Arguments principaux** : `a=X`, `b=y`, `rcond=None`.
+
+**Exemple** :
+
+```{python}
+coefficients = np.linalg.lstsq(X, y, rcond=None)[0]  # <1>
+```
+
+1. Conserver le premier résultat, qui contient les coefficients.
+
+**À retenir** : cette fonction estime le modèle, mais ne fournit pas à elle seule intervalles, tests ou diagnostics.
+
+### `np.polyfit()` {#numpy-polyfit}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html)
+
+**Objectif** : ajuster un polynôme par moindres carrés.
+
+**Arguments principaux** : `x`, `y`, `deg`.
+
+**Exemple** :
+
+```{python}
+coefficients = np.polyfit(aire, magnitude, deg=2)  # <1>
+```
+
+1. Estimer les coefficients de $\beta_2x^2+\beta_1x+\beta_0$.
+
+**À retenir** : un degré plus élevé améliore presque toujours l’ajustement interne et augmente le risque de surajustement.
+
+### `np.polyval()` {#numpy-polyval}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.polyval.html)
+
+**Objectif** : évaluer un polynôme déjà ajusté.
+
+**Arguments principaux** : coefficients, valeurs de `x`.
+
+**Exemple** :
+
+```{python}
+prediction = np.polyval(coefficients, aire_test)  # <1>
+```
+
+1. Produire des prédictions sans réestimer les coefficients.
+
+**À retenir** : utilisez les coefficients d’apprentissage pour prédire le test.
+
+### `np.mean()` {#numpy-mean}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.mean.html)
+
+**Objectif** : calculer une moyenne arithmétique.
+
+**Arguments principaux** : tableau, éventuellement `axis`.
+
+**Exemple** :
+
+```{python}
+rmse = np.sqrt(np.mean((observe - predit) ** 2))  # <1>
+```
+
+1. Calculer la racine de l’erreur quadratique moyenne.
+
+**À retenir** : la RMSE dépend de l’échelle de la variable et pénalise fortement les grands écarts.
+
+### `np.sqrt()` {#numpy-sqrt}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.sqrt.html)
+
+**Objectif** : calculer la racine carrée de nombres non négatifs.
+
+**Arguments principaux** : un nombre, une série ou un tableau.
+
+**Exemple** :
+
+```{python}
+erreur_type = np.sqrt(variance_a / n_a + variance_b / n_b)  # <1>
+```
+
+1. Calculer l’erreur-type d’une différence de moyennes indépendantes.
+
+**À retenir** : vérifiez le sens scientifique de la quantité placée sous la racine ; une formule correcte syntaxiquement peut combiner des grandeurs incompatibles.
+
+## SciPy — `stats`
+
+### `stats.pearsonr()` {#scipy-pearsonr}
+
+[Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html)
+
+**Objectif** : calculer la corrélation linéaire de Pearson et tester une corrélation nulle.
+
+**Arguments principaux** : deux vecteurs de même longueur.
+
+**Exemple** :
+
+```{python}
+resultat = stats.pearsonr(df["aire"], df["magnitude"])  # <1>
+```
+
+1. Accéder ensuite à `resultat.statistic` et `resultat.pvalue`.
+
+**À retenir** : Pearson résume une relation linéaire ; une petite valeur $p$ ne prouve ni causalité ni importance scientifique.
+
+### `stats.spearmanr()` {#scipy-spearmanr}
+
+[Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html)
+
+**Objectif** : calculer une corrélation monotone fondée sur les rangs.
+
+**Arguments principaux** : deux vecteurs de même longueur ; `nan_policy` si nécessaire.
+
+**Exemple** :
+
+```{python}
+resultat = stats.spearmanr(df["aire"], df["magnitude"])  # <1>
+```
+
+1. Comparer l’ordre relatif des observations plutôt que leurs distances brutes.
+
+**À retenir** : Spearman tolère une courbure monotone, mais reste sensible aux regroupements et à la non-indépendance.
+
+### `stats.linregress()` {#scipy-linregress}
+
+[Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html)
+
+**Objectif** : ajuster une régression linéaire simple.
+
+**Arguments principaux** : `x`, `y`.
+
+**Exemple** :
+
+```{python}
+modele = stats.linregress(df["log_aire"], df["log_magnitude"])  # <1>
+```
+
+1. Obtenir `slope`, `intercept`, `rvalue`, `pvalue` et `stderr`.
+
+**À retenir** : examinez aussi la figure et les résidus ; $R^2 = rvalue**2$ pour une régression simple avec intercept.
+
+### `stats.ttest_ind()` {#scipy-ttest-ind}
+
+[Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html)
+
+**Objectif** : comparer les moyennes de deux groupes indépendants.
+
+**Arguments principaux** : les deux groupes ; `equal_var=False` pour le test de Welch.
+
+**Exemple** :
+
+```{python}
+test = stats.ttest_ind(groupe_a, groupe_b, equal_var=False)  # <1>
+intervalle = test.confidence_interval()                      # <2>
+```
+
+1. Utiliser Welch lorsque les variances ou effectifs peuvent différer.
+2. Estimer l’intervalle de confiance de la différence `groupe_a - groupe_b`.
+
+**À retenir** : formulez les groupes et l’hypothèse avant de voir la valeur $p$ ; rapportez aussi la différence dans les unités originales et les distributions.
+
+### `stats.t.ppf()` {#scipy-t-ppf}
+
+[Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html)
+
+**Objectif** : obtenir un quantile de la loi $t$ de Student.
+
+**Arguments principaux** :
+
+- `q` : probabilité cumulée, par exemple `0.975` ;
+- `df` : degrés de liberté.
+
+**Exemple** :
+
+```{python}
+valeur_critique = stats.t.ppf(0.975, df=n - 1)  # <1>
+```
+
+1. Obtenir la valeur critique bilatérale d’un intervalle à 95 %.
+
+**À retenir** : la valeur critique appartient à une formule d’incertitude ; elle ne remplace ni l’estimation ni son erreur-type.

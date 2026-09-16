@@ -1,0 +1,41 @@
+license: "CC BY-NC-SA 4.0"
+format: 
+  clean-revealjs:
+    background: '#fafafa'
+    chalkboard: true
+    highlight-style: atom-one
+    callout-appearance: simple
+    transition: fade
+    transition-speed: fast
+    fontawesome: true
+    pdf: true
+    include-after-body: assets/after-body.html
+    include-in-header:
+      - text: <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    verticator:
+      themetag: 'h1'
+      color: ''
+      inversecolor: ''
+      skipuncounted: false
+      clickable: true
+      position: 'auto'
+      offset: '3vmin'
+      autogenerate: true
+      tooltip: 'title'
+      scale: .75
+    mermaid:
+      theme: 'default'
+revealjs-plugins:
+  - animate
+  - verticator
+filters: 
+  - animate
+author:
+  - name: Sébastien Biass
+    id: sb
+    orcid: 0000-0002-1919-9473
+    email: sebastien.biasse@unige.ch
+    affiliation: Group of physical volcanology and geological risk - 1st floor, office 103
+bibliography: ../OI2.bib
+csl: ../bulletin-of-volcanology.csl
+output-dir: ../_site/slides

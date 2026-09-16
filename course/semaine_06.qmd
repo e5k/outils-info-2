@@ -1,0 +1,283 @@
+---
+title: "Décrire une distribution"
+---
+
+```{python}
+#| echo: false
+#| eval: true
+
+from pywebexercises.exercises import longmcq, mcq, torf
+```
+
+## Introduction
+
+La [semaine 5](semaine_05.qmd) a montré qu’une même variable peut raconter des histoires différentes selon la représentation choisie. L’histogramme des volumes révèle une distribution fortement asymétrique : quelques glissements très volumineux étirent l’échelle, tandis que la majorité des observations couvre plusieurs ordres de grandeur.
+
+Nous voulons maintenant traduire cette structure visuelle en quelques nombres interprétables. La difficulté n’est pas de calculer le plus de statistiques possible, mais de choisir celles qui décrivent honnêtement l’échantillon.
+
+### Question fil rouge
+
+> Comment résumer une distribution sans masquer sa structure, ses valeurs inhabituelles et les limites de l’échantillon ?
+
+Une distribution possède trois propriétés complémentaires :
+
+- la **position** : où se trouvent les valeurs centrales ?
+- la **dispersion** : à quel point les observations sont-elles étalées ?
+- l’**asymétrie** : les deux côtés de la distribution ont-ils une forme comparable ?
+
+Deux distributions peuvent partager le même centre et avoir des dispersions différentes. Une seule statistique ne décrit donc pas toute leur structure.
+
+```{python}
+#| lst-label: lst-w6-preparation
+#| lst-cap: "Reconstruire l’échantillon des volumes positifs documentés."
+
+import pandas as pd               # <1>
+import matplotlib.pyplot as plt  # <1>
+import seaborn as sns             # <1>
+
+df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
+df = df[df["is_valid_entry"]].copy()                       # <3>
+
+volume = df["landslide_volume_m3"].dropna()  # <4>
+volume = volume[volume > 0]                  # <4>
+```
+
+1. Importe les bibliothèques nécessaires.
+2. Charge le catalogue.
+3. Conserve uniquement les entrées valides.
+4. Reconstruit l’échantillon de volumes positifs documentés.
+
+### Fonctions nouvelles
+
+Nous utiliserons [`mean()`](doc_pandas.qmd#pandas-mean), [`median()`](doc_pandas.qmd#pandas-median), [`std()`](doc_pandas.qmd#pandas-std) et [`quantile()`](doc_pandas.qmd#pandas-quantile), puis nous relierons les quartiles à [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot).
+
+## Exercise
+
+### 1. Mesurer la position : moyenne et médiane
+
+La **moyenne** est définie par @eq-w6-moyenne.
+
+$$
+\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
+$$ {#eq-w6-moyenne}
+
+Dans @eq-w6-moyenne, $x_i$ est le volume de l’observation $i$, $n$ est le nombre de volumes analysés et $\bar{x}$ est leur moyenne.
+
+La **médiane** partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes ; la médiane dépend principalement de leur ordre.
+
+```{python}
+#| lst-label: lst-w6-position
+#| lst-cap: "Comparer la moyenne et la médiane des volumes documentés."
+
+moyenne = volume.mean()    # <1>
+mediane = volume.median()  # <2>
+
+print(f"Moyenne : {moyenne:.2e} m³")  # <3>
+print(f"Médiane : {mediane:.2e} m³")  # <3>
+```
+
+1. Calcule le centre en tenant compte de la distance de chaque valeur.
+2. Calcule le centre à partir de l’ordre des valeurs.
+3. Affiche les résultats en notation scientifique avec leur unité.
+
+::: question
+### Choisir une valeur typique
+
+1. Calculez `moyenne / mediane`.
+2. Replacez les deux valeurs sur l’histogramme logarithmique avec `ax.axvline()`.
+3. Quelle statistique décrit le mieux le volume typique de la majorité des glissements documentés ?
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w6-centres-figure
+#| lst-cap: "Replacer la moyenne et la médiane sur la distribution."
+
+print("Rapport moyenne/médiane :", round(moyenne / mediane, 1))  # <1>
+
+fig, ax = plt.subplots()                                       # <2>
+sns.histplot(x=volume, bins=30, log_scale=True, ax=ax)        # <3>
+ax.axvline(moyenne, color="tab:red", linestyle="--", label="Moyenne")  # <4>
+ax.axvline(mediane, color="tab:blue", label="Médiane")      # <4>
+ax.set_xlabel("Volume (m³, échelle logarithmique)")
+ax.set_ylabel("Nombre de glissements")
+ax.legend(frameon=False)                                      # <5>
+```
+
+1. Quantifie l’écart relatif entre les deux mesures de position.
+2. Crée la figure.
+3. Replace les observations sur leur échelle logarithmique.
+4. Superpose les deux centres à la distribution.
+5. Identifie les lignes dans une légende.
+
+La médiane décrit mieux la position de la majorité des observations. La longue queue de volumes élevés déplace fortement la moyenne.
+:::
+
+::: {.callout-note title="Interprétation scientifique"}
+L’écart entre moyenne et médiane n’est pas un défaut à corriger : il confirme l’asymétrie du catalogue et montre pourquoi le choix du résumé modifie la notion de « volume typique ».
+:::
+
+### 2. Mesurer la dispersion
+
+L’**étendue** dépend uniquement des valeurs minimale et maximale (@eq-w6-etendue).
+
+$$
+R=x_{\max}-x_{\min}.
+$$ {#eq-w6-etendue}
+
+Dans @eq-w6-etendue, $x_{\min}$ et $x_{\max}$ sont les plus petit et plus grand volumes observés ; $R$ est leur étendue.
+
+L’**écart-type empirique** mesure les distances à la moyenne (@eq-w6-ecart-type).
+
+$$
+s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
+$$ {#eq-w6-ecart-type}
+
+Dans @eq-w6-ecart-type, $x_i$ est l’observation $i$, $\bar{x}$ la moyenne, $n$ l’effectif et $s$ l’écart-type. Contrairement à la variance, $s$ conserve l’unité de la variable, ici le m³.
+
+::: question
+### Calculer les résumés classiques
+
+Calculez le minimum, le maximum, l’étendue et l’écart-type des volumes. Quelle mesure dépend seulement de deux observations ? Pourquoi ces résumés sont-ils sensibles à la longue queue de la distribution ?
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w6-dispersion
+#| lst-cap: "Calculer l’étendue et l’écart-type des volumes."
+
+minimum = volume.min()                 # <1>
+maximum = volume.max()                 # <1>
+etendue = maximum - minimum            # <2>
+ecart_type = volume.std()              # <3>
+
+print("Minimum :", minimum)
+print("Maximum :", maximum)
+print("Étendue :", etendue)
+print("Écart-type :", ecart_type)
+```
+
+1. Repère les deux extrêmes observés.
+2. Calcule la distance entre ces extrêmes.
+3. Mesure l’écart typique des observations autour de leur moyenne.
+
+L’étendue ne dépend que du minimum et du maximum. L’écart-type utilise toutes les observations, mais les grands écarts à la moyenne sont élevés au carré : les volumes extrêmes pèsent donc fortement dans son calcul.
+:::
+
+### 3. Utiliser les quartiles et l’IQR
+
+Un **percentile** est une valeur sous laquelle se trouve une proportion donnée de l’échantillon. $Q_1$, $Q_2$ et $Q_3$ sont respectivement les 25e, 50e et 75e percentiles. L’intervalle interquartile mesure l’étendue de la moitié centrale (@eq-w6-iqr).
+
+$$
+IQR=Q_3-Q_1.
+$$ {#eq-w6-iqr}
+
+Dans @eq-w6-iqr, $Q_1$ est le premier quartile, $Q_3$ le troisième quartile et $IQR$ leur différence.
+
+```{python}
+#| lst-label: lst-w6-quartiles
+#| lst-cap: "Calculer les quartiles et l’IQR des volumes."
+
+quartiles = volume.quantile([0.25, 0.50, 0.75])  # <1>
+q1 = quartiles.loc[0.25]                         # <2>
+q2 = quartiles.loc[0.50]                         # <2>
+q3 = quartiles.loc[0.75]                         # <2>
+iqr = q3 - q1                                    # <3>
+
+print(quartiles)
+print("IQR :", iqr)
+```
+
+1. Calcule simultanément les trois quartiles.
+2. Extrait chaque valeur par son indice de quantile.
+3. Calcule la largeur de la moitié centrale de la distribution.
+
+La médiane et l’IQR décrivent la position et la dispersion centrale sans dépendre directement des observations les plus extrêmes. Ils sont particulièrement utiles pour cette distribution asymétrique.
+
+::: question
+### Transférer le calcul aux hauteurs d’eau
+
+Construisez une série `hauteur` à partir de `max_water_height_m`, sans valeur manquante et avec des valeurs strictement positives. Calculez sa moyenne, sa médiane, son écart-type et son IQR. Les deux mesures de position racontent-elles la même histoire ?
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w6-hauteurs
+#| lst-cap: "Décrire la position et la dispersion des hauteurs positives."
+
+hauteur = df["max_water_height_m"].dropna()  # <1>
+hauteur = hauteur[hauteur > 0]               # <1>
+
+resume_hauteur = pd.Series({                  # <2>
+    "n": len(hauteur),
+    "moyenne": hauteur.mean(),
+    "mediane": hauteur.median(),
+    "ecart_type": hauteur.std(),
+    "IQR": hauteur.quantile(0.75) - hauteur.quantile(0.25),
+})
+resume_hauteur                                # <3>
+```
+
+1. Construit l’échantillon des hauteurs positives documentées.
+2. Réunit position, dispersion et effectif dans une même série nommée.
+3. Affiche ce résumé.
+:::
+
+### 4. Lire un boxplot
+
+Un boxplot traduit les quartiles en une figure compacte : la ligne centrale représente la médiane, les bords de la boîte $Q_1$ et $Q_3$, et sa longueur l’IQR. Les moustaches atteignent généralement les dernières observations situées à moins de $1.5\times IQR$ de la boîte.
+
+![Composantes d’un boxplot pour des distributions asymétrique et symétrique.](img/fig-boxplot.png){#fig-w6-boxplot width="80%"}
+
+```{python}
+#| lst-label: lst-w6-boxplot
+#| lst-cap: "Relier le boxplot aux quartiles des volumes."
+
+fig, ax = plt.subplots()                                      # <1>
+sns.boxplot(x=volume, ax=ax)                                 # <2>
+ax.set_xscale("log")                                        # <3>
+ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <4>
+```
+
+1. Crée l’axe.
+2. Traduit les quartiles et observations éloignées en boxplot.
+3. Adapte l’échelle aux ordres de grandeur des volumes.
+4. Nomme la variable et son unité.
+
+::: {.callout-warning title="Une observation inhabituelle n’est pas nécessairement une erreur"}
+Dans un catalogue de risques naturels, les événements rares peuvent être scientifiquement essentiels. Le boxplot signale une observation éloignée du centre ; il ne décide pas si elle est fausse, incomparable ou importante.
+:::
+
+### Investigation finale
+
+::: question
+Choisissez `landslide_distance_m`, `max_water_height_m` ou `fatalities`. Construisez un échantillon justifié, représentez sa distribution et calculez un résumé de position et un résumé de dispersion. Votre conclusion doit expliquer pourquoi ces deux statistiques conviennent à la forme observée.
+:::
+
+::: answer
+La correction doit évaluer la cohérence entre l’échantillon, la figure et les statistiques choisies. Une moyenne et un écart-type ne sont pas automatiquement faux pour une distribution asymétrique, mais leur sensibilité aux extrêmes doit être reconnue.
+:::
+
+## Conclusion
+
+### Synthèse scientifique
+
+1. Position, dispersion et asymétrie sont des propriétés différentes.
+2. La moyenne et l’écart-type utilisent les distances entre valeurs et sont sensibles aux extrêmes.
+3. La médiane est le 50e percentile ; l’IQR contient la moitié centrale des observations.
+4. Un boxplot visualise ces quantiles, mais n’identifie pas automatiquement les erreurs.
+
+### Conclusion de la question fil rouge
+
+Les volumes documentés sont fortement asymétriques. La médiane et l’IQR décrivent mieux le centre et la dispersion de la majorité des cas que la moyenne et l’écart-type seuls. Une description scientifique solide associe néanmoins plusieurs résumés à la distribution complète plutôt que de chercher un unique « bon » nombre.
+
+### Aide-mémoire
+
+| Besoin scientifique | Code simple |
+|---|---|
+| calculer la moyenne | [`s.mean()`](doc_pandas.qmd#pandas-mean) |
+| calculer la médiane | [`s.median()`](doc_pandas.qmd#pandas-median) |
+| calculer l’écart-type | [`s.std()`](doc_pandas.qmd#pandas-std) |
+| calculer les quartiles | [`s.quantile([0.25, 0.50, 0.75])`](doc_pandas.qmd#pandas-quantile) |
+| calculer l’IQR | `s.quantile(0.75) - s.quantile(0.25)` |
+| représenter un boxplot | [`sns.boxplot(x=s)`](doc_visualisation.qmd#seaborn-boxplot) |

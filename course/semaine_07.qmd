@@ -1,0 +1,228 @@
+---
+title: "Comparer deux populations géochimiques"
+---
+
+## Introduction
+
+La composition des basaltes dépend à la fois de leur source mantellique, du degré de fusion, de la cristallisation et des matériaux ajoutés au magma. Dans une zone de subduction, les fluides libérés par la plaque plongeante enrichissent généralement le manteau sus-jacent en éléments mobiles, dont Ba. Nb est comparativement moins mobile. Le rapport $Ba/Nb$ peut ainsi contribuer à distinguer les magmas des marges convergentes de ceux des îles océaniques [@PearcePeate1995].
+
+La base GEOROC contient des milliers d’analyses réparties très inégalement entre les régions. Afin qu’une province très étudiée ne pèse pas des centaines de fois plus qu’une autre, le fichier pédagogique contient **une ligne par province géologique**. Chaque valeur est la médiane d’au moins cinq analyses de roches volcaniques entières de composition basaltique. La préparation et les limites du fichier sont détaillées dans la [page d’introduction du bloc](data_geochimie.qmd).
+
+Cette semaine reste descriptive. Nous voulons d’abord voir les distributions et mesurer leur décalage avant de demander, en semaine 8, avec quelle précision cette différence permet de raisonner au-delà des provinces observées.
+
+### Question fil rouge
+
+> De combien les valeurs moyennes de $\log_{10}(Ba/Nb)$ diffèrent-elles entre les provinces de marge convergente et d’île océanique, et cette différence suffit-elle à séparer toutes les provinces ?
+
+### Progression de la séance
+
+1. représenter les deux distributions ;
+2. distinguer échantillon et population ;
+3. définir la différence ciblée ;
+4. calculer et interpréter la différence observée ;
+5. confronter le décalage des centres au chevauchement des provinces.
+
+### Fonctions mobilisées
+
+La préparation réutilise [`isin()`](doc_pandas.qmd#pandas-isin), [`dropna()`](doc_pandas.qmd#pandas-dropna) et [`np.log10()`](doc_numpy_scipy.qmd#numpy-log10). La comparaison mobilise [`groupby()`](doc_pandas.qmd#pandas-groupby), [`agg()`](doc_pandas.qmd#pandas-agg), [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot) et [`sns.stripplot()`](doc_visualisation.qmd#seaborn-stripplot).
+
+## Exercise
+
+### 1. Préparer la comparaison
+
+Nous comparons `Marge convergente` et `Île océanique`. Le logarithme transforme des rapports multiplicatifs en distances additives : une différence de 1 sur l’échelle logarithmique correspond à un facteur 10 sur l’échelle originale.
+
+```{python}
+#| lst-label: lst-w7-preparation
+#| lst-cap: "Charger les provinces et préparer log₁₀(Ba/Nb)."
+
+import pandas as pd               # <1>
+import numpy as np                # <1>
+import matplotlib.pyplot as plt  # <1>
+import seaborn as sns             # <1>
+
+df = pd.read_csv("data/georoc_provinces.csv")  # <2>
+
+contextes = ["Marge convergente", "Île océanique"]
+comparaison = (                                  # <3>
+    df[df["contexte"].isin(contextes)]          # <4>
+    .dropna(subset=["Ba_Nb"])
+    .copy()
+)
+comparaison["log_Ba_Nb"] = np.log10(comparaison["Ba_Nb"])  # <5>
+```
+
+1. Importe les outils de tableaux, calcul et visualisation.
+2. Charge le fichier contenant une province par ligne.
+3. Construit un échantillon indépendant pour la comparaison.
+4. Conserve les deux contextes ciblés et les rapports disponibles.
+5. Transforme le rapport multiplicatif en variable logarithmique additive.
+
+::: question
+### Vérifier l’échantillon analysé
+
+Comptez les provinces de chaque contexte et vérifiez que `Ba_Nb` est strictement positif. Pourquoi une ligne représente-t-elle une unité plus pertinente qu’une analyse individuelle pour cette comparaison globale ?
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w7-effectifs
+#| lst-cap: "Documenter les effectifs de la comparaison."
+
+print(comparaison["contexte"].value_counts())       # <1>
+print("Rapport minimal :", comparaison["Ba_Nb"].min())  # <2>
+```
+
+1. Documente l’effectif réellement utilisé dans chaque contexte.
+2. Vérifie que toutes les valeurs sont compatibles avec le logarithme.
+
+L’agrégation par province empêche une région contenant des milliers d’analyses de dominer mécaniquement une région moins étudiée. Elle masque toutefois la variabilité entre roches au sein des provinces.
+:::
+
+### 2. Construire la première preuve graphique
+
+La figure doit montrer à la fois le centre, la dispersion et les provinces individuelles. Un boxplot seul résume la distribution ; le `stripplot` rend le chevauchement directement visible.
+
+::: question
+### Comparer les deux distributions
+
+Représentez `log_Ba_Nb` pour les deux contextes avec un boxplot et les observations individuelles. Décrivez le sens du décalage, l’étendue de chaque groupe et leur chevauchement.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w7-distributions
+#| lst-cap: "Comparer les distributions provinciales de log₁₀(Ba/Nb)."
+
+fig, ax = plt.subplots(figsize=(7, 5))  # <1>
+sns.boxplot(
+    data=comparaison, x="contexte", y="log_Ba_Nb",
+    order=contextes, color="lightsteelblue", ax=ax,
+)                                             # <2>
+sns.stripplot(
+    data=comparaison, x="contexte", y="log_Ba_Nb",
+    order=contextes, color="black", alpha=0.30, ax=ax,
+)                                             # <3>
+ax.set_xlabel("Contexte géodynamique")
+ax.set_ylabel("log₁₀(Ba/Nb)")
+ax.set_title("Rapport Ba/Nb médian des provinces basaltiques")  # <4>
+```
+
+1. Crée le support graphique.
+2. Résume le centre et la dispersion de chaque contexte.
+3. Superpose chaque province afin de rendre le chevauchement visible.
+4. Rend explicites le contexte, la variable et le message de la figure.
+
+Les provinces de marge convergente possèdent généralement un rapport $Ba/Nb$ plus élevé. Le chevauchement est faible mais non nul : le rapport d’une province inconnue ne garantit pas à lui seul son contexte.
+:::
+
+::: {.callout-note title="Conséquence géologique"}
+Une différence entre les centres peut caractériser deux contextes à l’échelle globale sans constituer une règle universelle d’attribution. Comparer deux populations et classer une nouvelle province sont deux problèmes différents.
+:::
+
+### 3. Distinguer population et échantillon
+
+Une **population statistique** est l’ensemble des observations auxquelles nous souhaitons généraliser une conclusion. Un **échantillon** est le sous-ensemble effectivement observé. Ici, les échantillons contiennent les provinces présentes dans GEOROC et satisfaisant nos critères ; les populations visées sont les ensembles plus larges de provinces basaltiques appartenant à ces contextes.
+
+La moyenne de population des marges convergentes est notée $\mu_{MC}$ et celle des îles océaniques $\mu_{IO}$. La quantité inconnue ciblée est leur différence (@eq-w7-difference-populations).
+
+$$
+\Delta=\mu_{MC}-\mu_{IO}.
+$$ {#eq-w7-difference-populations}
+
+Dans @eq-w7-difference-populations, $\Delta$ est la différence entre les moyennes de population ; $\mu_{MC}$ et $\mu_{IO}$ sont les moyennes inconnues de $\log_{10}(Ba/Nb)$ dans les deux contextes.
+
+Nous estimons cette quantité avec les moyennes des échantillons (@eq-w7-difference-observee).
+
+$$
+\widehat{\Delta}=\bar{x}_{MC}-\bar{x}_{IO}.
+$$ {#eq-w7-difference-observee}
+
+Dans @eq-w7-difference-observee, $\widehat{\Delta}$ est la différence observée ; $\bar{x}_{MC}$ et $\bar{x}_{IO}$ sont les moyennes calculées dans les provinces disponibles.
+
+::: {.callout-warning title="Portée de la population"}
+Les provinces de GEOROC ne constituent pas un tirage aléatoire de la Terre. Toute généralisation au-delà de la compilation reste conditionnelle à sa couverture, aux publications disponibles et à l’indépendance approximative des provinces.
+:::
+
+### 4. Mesurer la différence observée
+
+::: question
+### Calculer les centres et leur différence
+
+Calculez l’effectif, la moyenne et l’écart-type par contexte. Extrayez ensuite les deux séries et calculez `Marge convergente − Île océanique`.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w7-difference
+#| lst-cap: "Estimer la différence moyenne de log₁₀(Ba/Nb)."
+
+resume = comparaison.groupby("contexte")["log_Ba_Nb"].agg(["count", "mean", "std"])  # <1>
+
+marges = comparaison.loc[  # <2>
+    comparaison["contexte"] == "Marge convergente", "log_Ba_Nb"
+]
+iles = comparaison.loc[    # <2>
+    comparaison["contexte"] == "Île océanique", "log_Ba_Nb"
+]
+
+diff = marges.mean() - iles.mean()  # <3>
+
+print(resume)
+print(f"\nDifférence observée : {diff:.2f} unité logarithmique")
+print(f"Facteur sur l’échelle originale : {10 ** diff:.1f}")  # <4>
+```
+
+1. Résume séparément les deux distributions.
+2. Extrait les séries nécessaires à la comparaison.
+3. Calcule la différence dans le sens annoncé.
+4. Retransforme la différence logarithmique en facteur multiplicatif.
+
+La différence est d’environ 0,77 unité logarithmique. Sur l’échelle originale, le rapport moyen géométrique $Ba/Nb$ est donc environ $10^{0.77}\approx5.9$ fois plus élevé dans les marges convergentes.
+:::
+
+::: question
+### Lire correctement l’estimation
+
+Pourquoi ces formulations ne sont-elles pas équivalentes ?
+
+1. « Les moyennes des deux échantillons diffèrent de 0,77. »
+2. « Toute province de marge convergente possède un rapport $Ba/Nb$ 5,9 fois supérieur à toute province d’île océanique. »
+:::
+
+::: answer
+La première compare les centres des échantillons. La seconde applique une différence moyenne à chaque province et ignore la dispersion et le chevauchement montrés par @lst-w7-distributions.
+:::
+
+### Investigation finale
+
+::: question
+Répétez uniquement la partie **descriptive** de l’analyse avec $Nb/Yb$ : préparez $\log_{10}(Nb/Yb)$, représentez les distributions, calculez la différence moyenne et traduisez-la en facteur. La direction est-elle identique à celle de $Ba/Nb$ ?
+:::
+
+::: answer
+La différence `Marge convergente − Île océanique` est négative pour $\log_{10}(Nb/Yb)$ : les îles océaniques possèdent généralement un rapport $Nb/Yb$ plus élevé. Les deux rapports séparent donc les contextes dans des directions complémentaires.
+:::
+
+## Conclusion
+
+### Synthèse scientifique
+
+1. Une différence de moyenne décrit un décalage entre centres, pas chaque observation.
+2. La figure reste indispensable pour voir dispersion et chevauchement.
+3. L’estimand $\Delta$ appartient aux populations ; $\widehat{\Delta}$ est calculé dans les échantillons.
+4. Une différence logarithmique peut être traduite en facteur sur l’échelle originale.
+
+### Conclusion de la question fil rouge
+
+Les centres des distributions provinciales de $\log_{10}(Ba/Nb)$ sont nettement séparés, avec une différence observée d’environ 0,77 unité logarithmique. Cette séparation est géochimiquement importante, mais le chevauchement empêche une attribution infaillible du contexte de chaque province. La semaine 8 demandera avec quelle précision la différence de population est estimée.
+
+### Aide-mémoire
+
+| Besoin scientifique | Code simple |
+|---|---|
+| sélectionner des groupes | [`s.isin(contextes)`](doc_pandas.qmd#pandas-isin) |
+| transformer un rapport | [`np.log10(s)`](doc_numpy_scipy.qmd#numpy-log10) |
+| résumer par groupe | [`df.groupby("groupe")["x"].agg([...])`](doc_pandas.qmd#pandas-agg) |
+| calculer une différence | `groupe_1.mean() - groupe_2.mean()` |
+| revenir à un facteur | `10 ** difference_log` |

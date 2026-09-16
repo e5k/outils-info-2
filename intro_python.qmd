@@ -1,0 +1,219 @@
+---
+title: "Installer et configurer Python"
+---
+
+L'objectif est de vous guider pas à pas pour installer et configurer Python sur votre ordinateur personnel. La configuration d'un environnement de travail propre vous évitera des heures de frustration.
+
+## Configurer Python et VS Code
+
+### Pourquoi utiliser un "environnement virtuel" (Conda) ?
+
+Chaque ordinateur vient avec Python installé sur son système d'exploitation. On ne veut néanmoins pas l'utiliser: si l'installation d'une bibliothèque venait à créer un conflit, on pourrait affecter tout le système de notre ordinateur. C'est pour cette raison que nous utilisons des **environnements virtuels**. Chaque environnement constitue une installation de Python unique dans un "atelier" fermé nous permettant d'experimenter aussi librement que l'on désire. Cela présente plusieurs avantages:
+
+-   On peut avoir plusieurs installations de Python avec des librairies différentes faites pour accomplir de différentes tâches;
+-   Si un problème se créee dans un environnement, on le supprime et on en reconstruit un nouveau en quelques secondes, sans jamais toucher aux données, fichiers ou système.
+
+On utilise ici un gestionnaire d'environnements qui s'appelle `miniconda`, et qu'on installe ci-dessous.
+
+### Étape 1 : Installation de Miniconda
+
+Nous allons utiliser **Miniconda**, un gestionnaire d'environnements standard dans le domaine des géosciences et data science.
+
+1.  Téléchargez [Miniconda](https://www.anaconda.com/download/success).
+2.  Lancez l'installateur et sélectionnez l'option **« Just me »** (Pour moi uniquement).
+3.  Cochez la case **« Register Miniconda as my default Python »** (ou "Enregistrer Miniconda comme Python par défaut", selon la langue de votre installateur).
+
+::: callout-important
+## Important pour Windows
+
+Si une option vous demande d'ajouter Miniconda aux variables d'environnement ("Add to PATH"), laissez cette case **décochée**. Nous utiliserons l'invite de commande dédiée pour éviter les conflits système.
+:::
+
+### Étape 2 : Initialisation du terminal
+
+Une fois l'installation terminée, il faut dire à votre ordinateur comment utiliser `conda`. La procédure diffère légèrement selon votre système d'exploitation.
+
+#### Sous Windows
+
+-   Recherchez et ouvrez l'**Anaconda Prompt** (dans le menu Démarrer).
+
+-   Tapez la commande suivante et appuyez sur la touche Entrée :
+
+    ``` bash
+    conda init powershell
+    ```
+
+-   Fermez complètement l'Anaconda Prompt, puis rouvrez-le pour que les modifications prennent effet.
+
+#### Sous macOS / Linux
+
+-   Ouvrez votre application **Terminal**.
+
+-   Tapez la commande suivante et appuyez sur la touche Entrée :
+
+    ``` bash
+    conda init
+    ```
+
+-   Fermez complètement le Terminal, puis rouvrez-le.
+
+### Étape 3 : Création de l'environnement de travail
+
+Nous allons maintenant créer notre "atelier" dédié à ce cours, que nous nommerons `outils-info`. Nous utiliserons Python 3.10, qui est la version la plus stable et la mieux prise en charge par l'ensemble des bibliothèques scientifiques actuelles.
+
+Dans votre terminal (Anaconda Prompt ou Terminal), exécutez les commandes suivantes une par une :
+
+1.  **Créer l'environnement** :
+
+    ``` bash
+    conda create -n outils-info python=3.10 -y
+    ```
+
+2.  **Activer l'environnement** :
+
+    ``` bash
+    conda activate outils-info
+    ```
+
+::: callout-warning
+## Terms of services
+
+Si une erreur de type `Terms of Service have not been accepted` apparaît, entrez les commandes suivantes:
+
+``` bash
+conda tos view
+```
+
+``` bash
+conda tos accept
+```
+:::
+
+::: callout-tip
+## Indicateur de réussite
+
+Vous devriez voir `(outils-info)` apparaître au début de votre ligne de commande, ce qui confirme que vous êtes bien dans votre atelier isolé.
+:::
+
+### Étape 4 : Installation des bibliothèques scientifiques
+
+Maintenant que nous sommes dans l'environnement, nous allons installer les outils que nous utiliserons tout au long du semestre. Nous utilisons le canal `conda-forge` - qui spécifie que nous installerons les librairies depuis une communauté spécifique.
+
+Exécutez cette commande (cela peut prendre quelques minutes selon votre connexion) :
+
+``` bash
+conda install -c conda-forge pandas matplotlib numpy seaborn scikit-learn jupyter jupyterlab ipykernel -y
+```
+
+### Étape 5 : Configuration de Visual Studio Code (VS Code) pour les Notebooks
+
+Visual Studio Code (VS Code) est l'éditeur de code que nous recommandons pour ce cours, notamment pour son support des Notebooks Jupyter (`.ipynb`).
+
+1.  **Crééez un dossier pour le cours**
+    -   Sur votre ordinateur, créez un nouveau dossier pour ce cours
+    -   Dans ce dossier, créez un sous-dossier nommé `data`. Nous y ajouterons les données au fur et à mesure des semaines
+2.  **Téléchargez et installez** [Visual Studio Code](https://code.visualstudio.com/) si ce n'est pas déjà fait.
+3.  Ouvrez VS Code.
+4.  Allez dans l'onglet **Extensions** (icône en forme de carrés sur la barre latérale gauche; `A` dans @fig-vscode ou raccourci `Ctrl+Shift+X` / `Cmd+Shift+X`).
+5.  Recherchez et installez les trois extensions suivantes (publiées par Microsoft) :
+    -   **Python**
+    -   **Jupyter**
+    -   **Data Wrangler**
+6.  **Ajouter votre dossier du cours**
+    -   Ouvrez le dossier du cours créé en 1) dans VS Code (`File` \> `Open Folder`). Il devrait maintenant apparaître dans le navigateur de fichier (premier icône sur la barre latérale gauche; `B` dans @fig-vscode ou raccourci `Ctrl+Shift+E` / `Cmd+Shift+E`).
+    -   Sauvez votre "Workspace" VS Code (`File` \> `Save workspace as`)
+
+::: {#tip-cmd .callout-tip}
+## Palette de commande
+
+Utiliser la **palette de commande** vous fera gagner un temps fou! Pour l'ouvrir, tapez:
+
+-   `Ctrl+Shift+P` sur Windows/Linux
+-   `Cmd+Shift+P` sur macOS
+:::
+
+![Fenêtre Jupyter Notebook dans VS Code](img/vscode.png){#fig-vscode}
+
+### Étape 6 : Premier test avec un Notebook Jupyter
+
+Vérifions que tout fonctionne correctement en créant notre premier notebook.
+
+1.  Dans VS Code, ouvrez la palette de commande (@tip-cmd) et tapez "jupyter". Sélectionnez l'entrée la plus proche de `Créer un Jupyter Notebook`
+
+2.  Un bloc vide (une "cellule") apparaît. Copiez-collez le code suivant dans cette cellule :
+
+    ``` python
+    import pandas as pd
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    print("Python et Jupyter sont correctement configurés.")
+
+    # Petit test de visualisation (données fictives de rapports géochimiques)
+    contextes = ['MORB', 'OIB', 'Arc']
+    ba_nb_ratio = [20, 30, 500]
+
+    plt.bar(contextes, ba_nb_ratio, color=['blue', 'orange', 'red'])
+    plt.ylabel('Rapport Ba/Nb')
+    plt.title('Test de visualisation - Outils Info Géosciences')
+    plt.grid(axis='y', linestyle='--', alpha=0.7)
+    plt.show()
+    ```
+
+3.  **Exécutez la cellule** en cliquant sur la petite flèche "Play" (▶) située à gauche de la cellule (`C` dans @fig-vscode), ou en utilisant le raccourci clavier `Shift + Entrée`.
+
+4.  Si besoin, choisissez l'environment **`outils-info`** (il devrait indiquer quelque chose comme `Python 3.10.x ('outils-info': conda)`), soit:
+
+    -   Si il est automatiquement demandé
+    -   Ou en le choisissant manuellement (`ENV` dans @fig-vscode)
+
+5.  Si le message de félicitations s'affiche sous la cellule et qu'un graphique à barres apparaît, **vous êtes prêt pour le cours !**
+
+```{=html}
+<!-- 6. **Lier VS Code à votre environnement Conda** :
+   - Ouvrez la palette de commande (`Ctrl+Shift+P` sur Windows/Linux, `Cmd+Shift+P` sur macOS).
+   - Tapez `Python: Select Interpreter` et sélectionnez cette option.
+   - Dans la liste qui apparaît, choisissez l'interpréteur qui contient **`outils-info`** (il devrait indiquer quelque chose comme `Python 3.10.x ('outils-info': conda)`).
+ -->
+```
+
+## Commandes utiles à retenir
+
+### Raccourcis et commandes VS Code / Jupyter
+
+-   **Ouvrir la palette de commande** (pour accéder à toutes les fonctions de VS Code, comme changer l'interpréteur) : `Ctrl + Shift + P` (Windows/Linux) ou `Cmd + Shift + P` (macOS).
+-   **Exécuter la cellule actuelle** et passer à la suivante : `Shift + Entrée`
+-   **Exécuter la cellule actuelle** et rester dessus : `Ctrl + Entrée` (Windows/Linux) ou `Cmd + Entrée` (macOS).
+-   **Insérer une nouvelle cellule** (en mode commande, c'est-à-dire quand la bordure de la cellule est bleue et que vous n'êtes pas en train de taper du texte) :
+    -   Appuyez sur `B` pour insérer une cellule **Below** (en dessous).
+    -   Appuyez sur `A` pour insérer une cellule **Above** (au-dessus).
+-   **Changer le type de cellule** (en mode commande) :
+    -   Appuyez sur `Y` pour passer en mode **Code** (Yellow/Python).
+    -   Appuyez sur `M` pour passer en mode **Markdown** (pour écrire du texte formaté, des titres, etc.).
+-   **Sélectionner le Kernel (l'interpréteur)** : Cliquez sur le nom de l'environnement (ex: `Python 3.10.x ('outils-info')`) en haut à droite de la fenêtre du notebook pour vous assurer que vous utilisez bien le bon environnement Conda.
+
+### Gestion des environnements Conda (à taper dans le Terminal / Anaconda Prompt)
+
+-   **Activer l'environnement** (à faire à chaque fois que vous ouvrez un nouveau terminal pour travailler sur ce cours) :
+
+    ``` bash
+    conda activate outils-info
+    ```
+
+-   **Désactiver l'environnement** (pour revenir au système de base) :
+
+    ``` bash
+    conda deactivate
+    ```
+
+-   **Lister tous vos environnements** (pour voir ceux que vous avez créés sur votre machine) :
+
+    ``` bash
+    conda env list
+    ```
+
+-   **Lister les bibliothèques installées** dans l'environnement actif :
+
+    ``` bash
+    conda list
+    ```

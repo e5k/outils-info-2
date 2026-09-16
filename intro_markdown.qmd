@@ -1,0 +1,242 @@
+---
+title: "Markdown pour Jupyter"
+lang: fr
+format:
+  html:
+    toc: true
+    code-fold: false
+    code-line-numbers: true
+---
+
+Ce guide présente les commandes Markdown les plus utiles pour structurer clairement un notebook Jupyter. Vous pouvez aussi consulter directement le [tableau de référence rapide](#tableau-reference-rapide).
+
+---
+
+## Titres et sections
+
+Utilisez `#` pour créer des titres et des niveaux de section.
+
+```markdown
+# Titre de niveau 1
+## Titre de niveau 2
+### Titre de niveau 3
+#### Titre de niveau 4
+```
+
+**Résultat :**
+
+# Titre de niveau 1
+
+## Titre de niveau 2
+
+### Titre de niveau 3
+
+#### Titre de niveau 4
+
+---
+
+## Mise en forme du texte
+
+| Style | Syntaxe Markdown | Résultat |
+|--------|------------------|----------|
+| *Italique* | `*texte*` ou `_texte_` | *texte* |
+| **Gras** | `**texte**` ou `__texte__` | **texte** |
+| ***Gras et italique*** | `***texte***` | ***texte*** |
+| `Code dans le texte` | `` `code` `` | `code` |
+| ~~Texte barré~~ | `~~texte~~` | ~~texte~~ |
+
+---
+
+## Liens et images
+
+**Lien :**
+
+```markdown
+[Page d’accueil du cours](index.qmd)
+```
+
+**Image :**
+
+```markdown
+![Logo de Python](https://www.python.org/static/community_logos/python-logo.png)
+```
+
+Le texte placé entre crochets décrit le lien ou l’image. Pour une image, ce texte alternatif reste important lorsque l’image ne peut pas être vue.
+
+---
+
+## Listes
+
+**Liste non ordonnée :**
+
+```markdown
+- Élément 1
+- Élément 2
+  - Sous-élément 2.1
+```
+
+**Résultat :**
+
+- Élément 1
+- Élément 2
+  - Sous-élément 2.1
+
+**Liste ordonnée :**
+
+```markdown
+1. Première étape
+2. Deuxième étape
+   1. Sous-étape
+```
+
+**Résultat :**
+
+1. Première étape
+2. Deuxième étape
+   1. Sous-étape
+
+---
+
+## Citations en bloc
+
+```markdown
+> Ceci est une citation.
+```
+
+**Résultat :**
+
+> Ceci est une citation.
+
+---
+
+## Blocs de code
+
+Pour afficher plusieurs lignes de code avec une coloration syntaxique :
+
+````markdown
+```python
+def saluer(nom):
+    print(f"Bonjour, {nom} !")
+```
+````
+
+**Résultat :**
+
+```python
+def saluer(nom):
+    print(f"Bonjour, {nom} !")
+```
+
+Dans cet exemple, le code est seulement affiché. Dans un fichier Quarto, une cellule écrite avec ```` ```{python} ```` peut également être exécutée.
+
+---
+
+## Équations mathématiques avec LaTeX
+
+Jupyter et Quarto acceptent la syntaxe [LaTeX](https://pages.uoregon.edu/torrence/391/labs/LaTeX-cheat-sheet.pdf) pour écrire des expressions mathématiques.
+
+**Équation dans une ligne :**
+
+```markdown
+L’énergie est donnée par $E = mc^2$.
+```
+
+**Résultat :**
+
+L’énergie est donnée par $E = mc^2$.
+
+**Équation centrée sur une ligne séparée :**
+
+```markdown
+$$
+\int_a^b f(x)\,dx = F(b) - F(a)
+$$
+```
+
+**Résultat :**
+
+$$
+\int_a^b f(x)\,dx = F(b) - F(a)
+$$
+
+---
+
+## Indices et exposants avec LaTeX
+
+Utilisez le **mode mathématique LaTeX** pour écrire proprement les indices et les exposants.
+
+```markdown
+- Indice : $H_2O$
+- Exposant : $x^2$
+- Combinaison : $x_i^2$
+```
+
+**Résultat :**
+
+- Indice : $H_2O$
+- Exposant : $x^2$
+- Combinaison : $x_i^2$
+
+---
+
+## Tableaux
+
+```markdown
+| Nom   | Âge | Pays   |
+|-------|-----|--------|
+| Alice | 25  | Suisse |
+| Bob   | 30  | France |
+```
+
+**Résultat :**
+
+| Nom   | Âge | Pays   |
+|-------|-----|--------|
+| Alice | 25  | Suisse |
+| Bob   | 30  | France |
+
+---
+
+## Ligne horizontale
+
+```markdown
+---
+```
+
+**Résultat :**
+
+---
+
+## Listes de tâches
+
+```markdown
+- [x] Écrire le résumé
+- [ ] Ajouter les images
+- [ ] Relire le notebook
+```
+
+**Résultat :**
+
+- [x] Écrire le résumé
+- [ ] Ajouter les images
+- [ ] Relire le notebook
+
+---
+
+## Tableau de référence rapide {#tableau-reference-rapide}
+
+| Élément | Syntaxe Markdown | Exemple |
+|---------|------------------|---------|
+| Titre | `#`, `##`, `###` | `## Titre` |
+| Gras | `**texte**` | **texte** |
+| Italique | `*texte*` | *texte* |
+| Code dans le texte | `` `code` `` | `print()` |
+| Bloc de code | ```` ```python ... ``` ```` | code sur plusieurs lignes |
+| Liste | `-` ou `1.` | liste à puces ou numérotée |
+| Lien | `[titre](adresse)` | [Page d’accueil du cours](index.qmd) |
+| Image | `![description](adresse)` | image avec texte alternatif |
+| Mathématiques | `$...$` ou `$$...$$` | formule dans le texte ou séparée |
+| Indice ou exposant | `$H_2O$`, `$x^2$` | $H_2O$, $x^2$ |
+| Tableau | `| colonne | colonne |` | tableau mis en forme |
+| Citation en bloc | `>` | citation mise en retrait |
+| Ligne horizontale | `---` | séparation entre deux sections |

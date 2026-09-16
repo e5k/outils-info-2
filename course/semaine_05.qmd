@@ -1,0 +1,285 @@
+---
+title: "Introduction aux figures"
+---
+
+```{python}
+#| echo: false
+#| eval: true
+
+from pywebexercises.exercises import longmcq
+```
+
+## Introduction
+
+Après avoir appris à interroger un catalogue et à construire un échantillon, nous allons maintenant rendre sa structure visible. Une figure scientifique n’est pas une décoration : le choix de l’échelle, du résumé et des observations représentées influence directement la conclusion.
+
+> Une bonne figure vaut mille mots.
+
+Cette semaine suit le processus proposé par [Data to Viz](https://www.data-to-viz.com) : partir de la question et du type de données avant de choisir une fonction graphique. La visualisation doit nous aider à **poser**, **examiner** et **résoudre** une question scientifique.
+
+### Question fil rouge
+
+> Comment transformer une variable du catalogue en une visualisation qui transmet un message scientifique clair ?
+
+Nous poursuivons avec les volumes de glissement préparés en [semaine 4](semaine_04.qmd). Nous chercherons à comprendre leur distribution sans cacher les valeurs extrêmes.
+
+### Matplotlib et Seaborn
+
+[Matplotlib](https://matplotlib.org) fournit la structure de la figure. Une **Figure** est le canevas complet ; un ou plusieurs **Axes** sont les zones où les données sont tracées (@fig-w5-anatomie).
+
+![Une Figure contient un ou plusieurs Axes.](img/fig-anatomy-1.png){#fig-w5-anatomie width="80%"}
+
+[Seaborn](https://seaborn.pydata.org/tutorial/introduction.html) utilise cette structure, mais accepte directement un `DataFrame` et les noms de ses colonnes. Les deux bibliothèques sont complémentaires : Seaborn représente les données, puis Matplotlib contrôle les axes, unités et annotations.
+
+```{python}
+#| lst-label: lst-w5-preparation
+#| lst-cap: "Importer les bibliothèques et reconstruire l’échantillon de volumes."
+
+import pandas as pd               # <1>
+import matplotlib.pyplot as plt  # <1>
+import seaborn as sns             # <1>
+
+df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
+df = df[df["is_valid_entry"]].copy()                       # <3>
+
+volume = df["landslide_volume_m3"].dropna()  # <4>
+volume = volume[volume > 0]                  # <4>
+```
+
+1. Importe les bibliothèques de tableaux et de visualisation.
+2. Charge le catalogue.
+3. Conserve les entrées valides.
+4. Reconstruit exactement l’échantillon de volumes défini en semaine 4.
+
+La construction minimale d’une figure est `fig, ax = plt.subplots()`. Par convention, `fig` contrôle la figure entière et `ax` le panneau dans lequel les données sont tracées.
+
+### Fonctions nouvelles
+
+Nous utiliserons [`sns.histplot()`](doc_visualisation.qmd#seaborn-histplot) et [`sns.ecdfplot()`](doc_visualisation.qmd#seaborn-ecdfplot). [`plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) permettra ensuite de comparer deux représentations.
+
+## Exercise
+
+### 1. Partir du rôle scientifique des variables
+
+Une fonction graphique ne doit pas être choisie avant les variables. Le point de départ est toujours :
+
+1. quelle est la question scientifique ?
+2. quelles variables permettent d’y répondre ?
+3. quel est leur rôle scientifique ?
+4. quelle structure la figure doit-elle rendre visible ?
+
+| Rôle | Exemples | Figure de départ |
+|---|---|---|
+| identifiant | `tsunami_id` | aucune distribution quantitative |
+| numérique | `landslide_volume_m3` | histogramme, ECDF ou boxplot |
+| catégoriel | `landslide_cause` | diagramme en barres |
+| coordonnée | latitude et longitude | carte ou nuage spatial |
+| temporel | `event_year` | série ou distribution temporelle |
+
+::: question
+### Le type informatique suffit-il ?
+
+Affichez le type de `tsunami_id`, `landslide_volume_m3`, `landslide_cause`, `landslide_latitude` et `event_year`. Pourquoi `tsunami_id`, bien que numérique, ne doit-il pas être représenté par un histogramme ?
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w5-types
+#| lst-cap: "Comparer le type informatique et le rôle scientifique des variables."
+
+variables = [  # <1>
+    "tsunami_id", "landslide_volume_m3", "landslide_cause",
+    "landslide_latitude", "event_year",
+]
+df[variables].dtypes  # <2>
+```
+
+1. Sélectionne des variables ayant des rôles scientifiques différents.
+2. Affiche leur type informatique pour le comparer à leur signification.
+
+`tsunami_id` est stocké comme un nombre, mais il sert uniquement à distinguer les tsunamis. L’écart entre deux identifiants ne mesure aucune quantité scientifique.
+:::
+
+::: question
+### Choisir une figure avant de coder
+
+Associez chaque question à une représentation et justifiez votre choix :
+
+1. combien de glissements sont associés à chaque cause ?
+2. comment les volumes sont-ils distribués ?
+3. quelle proportion des volumes est inférieure à une valeur donnée ?
+4. où se situent la médiane et les quartiles ?
+:::
+
+::: answer
+1. diagramme en barres ;
+2. histogramme ;
+3. ECDF ;
+4. boxplot.
+
+Plusieurs figures acceptent une variable numérique mais ne répondent pas à la même question.
+:::
+
+### 2. Représenter une distribution
+
+Un histogramme compte combien d’observations tombent dans chaque intervalle, ou *bin*. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend du découpage choisi.
+
+```{python}
+#| eval: false
+#| lst-label: lst-w5-histogramme
+#| lst-cap: "Construire un histogramme des volumes avec Seaborn."
+
+fig, ax = plt.subplots()                              # <1>
+sns.histplot(x=volume, bins=20, ax=ax)               # <2>
+ax.set_xlabel("Volume du glissement (m³)")           # <3>
+ax.set_ylabel("Nombre de glissements")               # <4>
+ax.set_title("Distribution des volumes documentés") # <5>
+```
+
+1. Crée une figure et un axe.
+2. Répartit les volumes dans 20 classes de largeur régulière.
+3. Indique la variable et son unité.
+4. Indique ce qui est compté.
+5. Résume le message de la figure.
+
+::: question
+### Le nombre de classes change-t-il le message ?
+
+Exécutez @lst-w5-histogramme avec 10, 30 puis 100 classes. Quelles structures sont stables ? Lesquelles dépendent du choix de `bins` ?
+:::
+
+::: answer
+Le nombre de classes modifie le niveau de détail et peut créer ou masquer de petits pics. L’asymétrie extrême et la présence de quelques volumes très élevés restent cependant visibles.
+:::
+
+### 3. Changer d’échelle, pas de données
+
+Sur l’échelle linéaire, quelques volumes immenses étirent l’axe et compriment la majorité des observations. Une échelle logarithmique compare les ordres de grandeur. Avec `log_scale=True`, Seaborn construit aussi des classes régulières dans l’espace logarithmique ; il ne suffit pas de tracer des classes linéaires puis de transformer seulement l’axe.
+
+::: question
+### Construire un histogramme logarithmique
+
+Adaptez @lst-w5-histogramme avec `log_scale=True`. Décrivez ce qui devient visible et ce qui n’a pas changé dans l’échantillon.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w5-histogramme-log
+#| lst-cap: "Représenter les volumes avec des classes logarithmiques."
+
+fig, ax = plt.subplots()                                      # <1>
+sns.histplot(x=volume, bins=20, log_scale=True, ax=ax)       # <2>
+ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <3>
+ax.set_ylabel("Nombre de glissements")                      # <3>
+ax.set_title("Volumes documentés sur plusieurs ordres de grandeur")  # <4>
+```
+
+1. Crée la figure et son axe.
+2. Construit vingt classes régulières sur l’échelle logarithmique.
+3. Nomme les axes et indique l’unité.
+4. Formule le message principal dans le titre.
+
+La transformation sépare les volumes couvrant plusieurs ordres de grandeur. Elle ne corrige ni les valeurs manquantes ni les biais de documentation.
+:::
+
+::: {.callout-note title="Conséquence scientifique"}
+L’échelle logarithmique révèle la structure de la majorité des volumes, mais réduit visuellement la distance aux événements extrêmes. Les deux échelles soutiennent donc des lectures complémentaires.
+:::
+
+### 4. Lire une distribution cumulée
+
+Une fonction de répartition empirique, ou **ECDF**, conserve chaque observation et indique directement la proportion de l’échantillon inférieure ou égale à une valeur donnée. Contrairement à l’histogramme, elle ne dépend pas du choix de classes.
+
+```{python}
+#| lst-label: lst-w5-ecdf
+#| lst-cap: "Représenter la proportion cumulée des volumes documentés."
+
+fig, ax = plt.subplots()                                      # <1>
+sns.ecdfplot(x=volume, ax=ax)                                # <2>
+ax.set_xscale("log")                                        # <3>
+ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <4>
+ax.set_ylabel("Proportion cumulée")                         # <4>
+```
+
+1. Crée un axe unique.
+2. Trace la proportion cumulée sans regrouper les observations en classes.
+3. Passe l’axe des volumes en échelle logarithmique.
+4. Rend explicites la variable, son unité et la quantité cumulée.
+
+::: question
+### Interpréter l’ECDF
+
+Que signifie une proportion cumulée de `0.75` ?
+
+```{python}
+#| echo: false
+longmcq({
+    "75 % des observations sont exactement égales à cette valeur": 0,
+    "75 % des observations sont inférieures ou égales à cette valeur": 1,
+    "La valeur appartient aux 75 plus grands événements": 0,
+    "75 % des données sont manquantes": 0,
+})
+```
+:::
+
+### 5. Réunir deux vues avec des subplots
+
+Une figure peut contenir plusieurs axes complémentaires. Dans `plt.subplots(1, 2)`, `1` indique une ligne et `2` deux colonnes. `axes[0]` désigne le panneau gauche et `axes[1]` le panneau droit.
+
+::: question
+### Construire une figure autonome
+
+Créez deux panneaux montrant l’histogramme linéaire et l’histogramme logarithmique des mêmes volumes. Ajoutez un titre et les unités à chaque panneau, puis rédigez une légende expliquant ce que leur comparaison apporte.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w5-subplots
+#| lst-cap: "Comparer les échelles linéaire et logarithmique dans une même figure."
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))  # <1>
+
+sns.histplot(x=volume, bins=30, ax=axes[0])      # <2>
+axes[0].set_title("Échelle linéaire")
+axes[0].set_xlabel("Volume (m³)")
+axes[0].set_ylabel("Nombre de glissements")
+
+sns.histplot(x=volume, bins=30, log_scale=True, ax=axes[1])  # <3>
+axes[1].set_title("Échelle logarithmique")
+axes[1].set_xlabel("Volume (m³, échelle log)")
+axes[1].set_ylabel("Nombre de glissements")
+
+fig.tight_layout()  # <4>
+```
+
+1. Crée une figure composée d’une ligne et de deux axes.
+2. Place la représentation linéaire dans le panneau gauche.
+3. Place la représentation logarithmique dans le panneau droit.
+4. Ajuste automatiquement les espacements entre panneaux.
+
+Le panneau linéaire montre l’influence des plus grands événements sur l’étendue. Le panneau logarithmique rend visible la distribution de la majorité des volumes.
+:::
+
+## Conclusion
+
+### Synthèse scientifique
+
+1. Le rôle scientifique d’une variable doit être identifié avant de choisir une figure.
+2. Un histogramme dépend du découpage en classes.
+3. Une échelle logarithmique révèle plusieurs ordres de grandeur sans modifier les observations.
+4. Une ECDF indique une proportion cumulée sans choisir de classes.
+5. Des subplots permettent de comparer des lectures complémentaires.
+
+### Conclusion de la question fil rouge
+
+Les volumes documentés forment une distribution fortement asymétrique couvrant plusieurs ordres de grandeur. Une figure honnête doit rendre cette structure visible et annoncer l’échelle utilisée. La semaine 6 traduira cette forme visuelle en statistiques de position et de dispersion.
+
+### Aide-mémoire
+
+| Besoin scientifique | Code simple |
+|---|---|
+| créer un axe | [`fig, ax = plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) |
+| créer deux axes | `fig, axes = plt.subplots(1, 2)` |
+| tracer un histogramme | [`sns.histplot(x=s, ax=ax)`](doc_visualisation.qmd#seaborn-histplot) |
+| utiliser des classes logarithmiques | `sns.histplot(x=s, log_scale=True)` |
+| tracer une ECDF | [`sns.ecdfplot(x=s, ax=ax)`](doc_visualisation.qmd#seaborn-ecdfplot) |

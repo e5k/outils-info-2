@@ -1,0 +1,294 @@
+---
+title: "Construire un échantillon analysable"
+---
+
+```{python}
+#| echo: false
+#| eval: true
+
+from pywebexercises.exercises import longmcq
+```
+
+## Introduction
+
+La [semaine 3](semaine_03.qmd) a montré qu’une ligne du catalogue représente un glissement, et non nécessairement un tsunami indépendant. Nous savons désormais ce que nous comptons. Il reste à déterminer **quelles observations et quelles variables peuvent réellement répondre à une question quantitative**.
+
+Construire un échantillon ne consiste pas à supprimer silencieusement les données gênantes. Il faut annoncer l’unité retenue, les critères d’exclusion et la quantité de données encore disponible. Ces choix font partie du raisonnement scientifique, car ils définissent exactement la population décrite par les résultats.
+
+### Question fil rouge
+
+> Comment passer du catalogue complet à un échantillon dont l’unité, les exclusions et les limites sont explicites ?
+
+### Progression de la séance
+
+1. créer une table des glissements valides ;
+2. créer une table contenant un tsunami par ligne ;
+3. décrire les catégories représentées ;
+4. mesurer la complétude des variables ;
+5. construire la série de volumes utilisée pendant les semaines 5 et 6.
+
+### Fonctions nouvelles
+
+Nous utiliserons [`copy()`](doc_pandas.qmd#pandas-copy), [`drop_duplicates()`](doc_pandas.qmd#pandas-drop-duplicates), [`notna()`](doc_pandas.qmd#pandas-notna), [`dropna()`](doc_pandas.qmd#pandas-dropna) et [`groupby()`](doc_pandas.qmd#pandas-groupby).
+
+## Exercise
+
+### 1. Construire deux tables cohérentes
+
+Nous chargeons le même catalogue que la semaine précédente. La colonne booléenne `is_valid_entry` identifie les entrées retenues après le contrôle de la source.
+
+```{python}
+#| lst-label: lst-w4-charger
+#| lst-cap: "Charger le catalogue et conserver les glissements valides."
+
+import pandas as pd  # <1>
+
+df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
+ls = df[df["is_valid_entry"]].copy()                       # <3>
+
+print("Lignes initiales :", len(df))          # <4>
+print("Glissements valides :", len(ls))       # <4>
+```
+
+1. Importe `pandas`.
+2. Charge le catalogue complet.
+3. Conserve les entrées valides dans une copie indépendante nommée `ls`.
+4. Compare les effectifs avant et après cette sélection.
+
+::: {.callout-warning title="Pourquoi utiliser copy() ?"}
+Lorsque l’on prévoit de modifier un sous-ensemble, [`.copy()`](doc_pandas.qmd#pandas-copy) crée un tableau indépendant et évite de modifier involontairement les données d’origine.
+:::
+
+Pour les questions portant sur les tsunamis, nous voulons une seule ligne par `tsunami_id`. [`drop_duplicates()`](doc_pandas.qmd#pandas-drop-duplicates) garde une ligne pour chaque identifiant distinct.
+
+::: question
+### Construire la table des tsunamis
+
+Triez `ls` par `tsunami_id` et `landslide_id`, puis gardez une seule ligne par `tsunami_id`. Nommez le résultat `tsunami` et comparez le nombre de lignes des deux tables.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w4-tsunamis
+#| lst-cap: "Créer une table contenant un tsunami valide par ligne."
+
+tsunami = (                                           # <1>
+    ls.sort_values(["tsunami_id", "landslide_id"])  # <2>
+    .drop_duplicates(subset="tsunami_id")            # <3>
+    .copy()                                           # <4>
+)
+
+print("Glissements valides :", len(ls))
+print("Tsunamis valides uniques :", len(tsunami))
+```
+
+1. Construit progressivement la table `tsunami`.
+2. Rend explicite la ligne qui sera conservée pour chaque tsunami.
+3. Ne garde qu’une ligne par identifiant de tsunami.
+4. Crée un tableau indépendant.
+:::
+
+::: {.callout-warning title="Quelles variables conserver ?"}
+La table `tsunami` convient uniquement aux variables identiques dans toutes les lignes associées à un tsunami. Les propriétés propres aux glissements — cause, matériau ou volume — doivent être analysées dans `ls`, car sélectionner un seul glissement serait arbitraire.
+:::
+
+### 2. Décrire les catégories représentées
+
+Le type de plan d’eau décrit le contexte du tsunami : nous le comptons donc dans `tsunami`. La cause décrit le glissement : nous la comptons dans `ls`.
+
+```{python}
+#| lst-label: lst-w4-plans-eau
+#| lst-cap: "Compter les plans d’eau et calculer leur proportion."
+
+eau = tsunami[["water_body"]].value_counts(dropna=False).reset_index(name="n")  # <1>
+eau["pourcentage"] = (100 * eau["n"] / eau["n"].sum()).round(1)                 # <2>
+eau                                                                               # <3>
+```
+
+1. Compte chaque type de plan d’eau, y compris les valeurs manquantes.
+2. Convertit les effectifs en pourcentages du total.
+3. Affiche le tableau construit.
+
+::: question
+### Quelles causes dominent dans le catalogue ?
+
+Reproduisez la logique de @lst-w4-plans-eau pour `landslide_cause` dans la table `ls`. Créez un tableau `causes` contenant les effectifs et les pourcentages, puis expliquez pourquoi ces pourcentages ne sont pas nécessairement des fréquences naturelles.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w4-causes
+#| lst-cap: "Compter les causes des glissements valides."
+
+causes = ls[["landslide_cause"]].value_counts(dropna=False).reset_index(name="n")  # <1>
+causes["pourcentage"] = (100 * causes["n"] / causes["n"].sum()).round(1)            # <2>
+causes                                                                                # <3>
+```
+
+1. Compte les causes dans la table des glissements, qui est la bonne unité d’analyse.
+2. Calcule leur proportion parmi les glissements retenus.
+3. Affiche le résultat.
+
+Les proportions décrivent les glissements **documentés et retenus**. Elles reflètent aussi les possibilités d’observation, les sources disponibles et les choix de compilation.
+:::
+
+### 3. Évaluer la disponibilité des données
+
+Avant de conduire une analyse quantitative, il faut mesurer quelles variables sont suffisamment renseignées. [`notna()`](doc_pandas.qmd#pandas-notna) renvoie `True` lorsqu’une valeur est présente. Comme `True` vaut 1 et `False` vaut 0, la moyenne de cette série donne la fraction de données disponibles.
+
+```{python}
+#| lst-label: lst-w4-completude-simple
+#| lst-cap: "Calculer la proportion de hauteurs d’eau disponibles."
+
+ls["max_water_height_m"].notna().mean() * 100  # <1>
+```
+
+1. Transforme présence/absence en `True`/`False`, puis leur moyenne en pourcentage disponible.
+
+::: question
+### Comparer la complétude des variables quantitatives
+
+Calculez le pourcentage de valeurs disponibles pour les colonnes de `variables`, puis classez-les de la moins complète à la plus complète.
+
+```{python}
+variables = [  # <1>
+    "landslide_height_m", "landslide_distance_m", "landslide_width_m",
+    "landslide_volume_m3", "trigger_magnitude", "max_water_height_m",
+    "max_inundation_distance_m", "fatalities",
+]
+```
+
+1. Regroupe les variables quantitatives dont la complétude doit être comparée.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w4-completude
+#| lst-cap: "Classer les variables selon leur pourcentage de valeurs disponibles."
+
+completude = (ls[variables].notna().mean() * 100).sort_values()  # <1>
+completude.round(1)                                              # <2>
+```
+
+1. Calcule les pourcentages disponibles et les classe par ordre croissant.
+2. Affiche les résultats avec une décimale.
+
+Une variable peu renseignée réduit l’échantillon utilisable. Une bonne complétude ne garantit toutefois ni la qualité des mesures ni leur représentativité.
+:::
+
+### 4. Demander si les données manquantes sont structurées
+
+Les valeurs manquantes ne sont pas nécessairement distribuées au hasard. Certains mécanismes peuvent être plus difficiles à observer ou à mesurer. Nous examinons donc la disponibilité du volume séparément pour chaque cause.
+
+```{python}
+#| lst-label: lst-w4-volume-cause
+#| lst-cap: "Comparer la disponibilité du volume selon la cause du glissement."
+
+volume_disponible = ls["landslide_volume_m3"].notna()  # <1>
+
+volume_par_cause = (                                      # <2>
+    volume_disponible.groupby(ls["landslide_cause"])     # <3>
+    .mean()
+    .mul(100)
+    .sort_values()                                        # <4>
+)
+
+volume_par_cause.round(1)
+```
+
+1. Code la disponibilité du volume par une série booléenne.
+2. Construit le résumé par enchaînement d’opérations.
+3. Regroupe les indicateurs de disponibilité selon la cause.
+4. Convertit les moyennes en pourcentages et les classe.
+
+::: question
+### Relier complétude et effectif
+
+Pourquoi faut-il connaître l’effectif total de chaque cause avant de comparer ces pourcentages ? Ajoutez ce comptage au résultat.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w4-effectifs-completude
+#| lst-cap: "Relier la complétude du volume à l’effectif des groupes."
+
+effectif_par_cause = ls.groupby("landslide_cause").size()  # <1>
+
+pd.DataFrame({                                              # <2>
+    "n_glissements": effectif_par_cause,
+    "volume_disponible_pct": volume_par_cause,
+}).sort_values("volume_disponible_pct")
+```
+
+1. Compte tous les glissements de chaque cause.
+2. Réunit effectif et complétude dans un même tableau comparable.
+
+Un pourcentage calculé sur quelques glissements est très sensible à une seule observation. Effectif et complétude doivent être interprétés ensemble.
+:::
+
+::: {.callout-note title="Conséquence scientifique"}
+Si le volume est mieux renseigné pour certaines causes, l’échantillon des volumes peut modifier la composition du catalogue. Comparer ensuite les causes sans documenter cette sélection risquerait de confondre différences naturelles et différences de documentation.
+:::
+
+### 5. Construire l’échantillon des semaines suivantes
+
+Nous étudierons la distribution des volumes. Une valeur absente ne peut pas être représentée, et une valeur nulle ou négative est incompatible avec l’échelle logarithmique utilisée en semaine 5.
+
+::: question
+### Préparer une série de volumes analysables
+
+À partir de `ls`, sélectionnez `landslide_volume_m3`, retirez les valeurs absentes, conservez uniquement les volumes strictement positifs et affichez le nombre de valeurs retenues et exclues.
+:::
+
+::: answer
+```{python}
+#| lst-label: lst-w4-echantillon-volume
+#| lst-cap: "Construire la série de volumes analysée pendant les semaines 5 et 6."
+
+volume = ls["landslide_volume_m3"].dropna()  # <1>
+volume = volume[volume > 0]                  # <2>
+
+print("Volumes analysables :", len(volume))       # <3>
+print("Lignes exclues :", len(ls) - len(volume))  # <3>
+```
+
+1. Retire les volumes absents.
+2. Conserve les valeurs compatibles avec une quantité physique positive et une échelle logarithmique.
+3. Documente le nombre d’observations retenues et exclues.
+
+L’échantillon représente uniquement les glissements valides dont le volume est renseigné et strictement positif. Cette définition devra accompagner toutes les figures et statistiques suivantes.
+:::
+
+### Investigation finale
+
+::: question
+Choisissez une autre variable quantitative du catalogue. Construisez son échantillon analysable, annoncez chaque exclusion et calculez la proportion des glissements valides finalement conservée. Votre décision sur les valeurs admissibles doit être justifiée par l’unité et la signification de la variable.
+:::
+
+::: answer
+La correction doit vérifier que les critères ne sont pas choisis après observation du résultat, que le dénominateur est explicite et que la conclusion porte uniquement sur l’échantillon construit.
+:::
+
+## Conclusion
+
+### Synthèse scientifique
+
+1. Une table doit correspondre à l’unité de la question.
+2. Les critères d’exclusion définissent l’échantillon analysé.
+3. La complétude mesure la disponibilité, pas la qualité des données.
+4. Des valeurs manquantes structurées par groupe peuvent biaiser une comparaison.
+
+### Conclusion de la question fil rouge
+
+Le catalogue complet a été transformé en tables cohérentes de glissements et de tsunamis. L’échantillon de volumes exclut les entrées invalides, les valeurs absentes et les valeurs non positives. Les prochaines analyses décriront cet échantillon précis, et non tous les glissements susceptibles de générer un tsunami.
+
+### Aide-mémoire
+
+| Besoin scientifique | Code simple |
+|---|---|
+| créer une copie indépendante | [`df.copy()`](doc_pandas.qmd#pandas-copy) |
+| garder une ligne par identifiant | [`df.drop_duplicates(subset="id")`](doc_pandas.qmd#pandas-drop-duplicates) |
+| repérer les valeurs disponibles | [`s.notna()`](doc_pandas.qmd#pandas-notna) |
+| retirer les valeurs manquantes | [`s.dropna()`](doc_pandas.qmd#pandas-dropna) |
+| calculer par groupe | [`df.groupby("groupe")`](doc_pandas.qmd#pandas-groupby) |
+| calculer un pourcentage | `100 * n / n.sum()` |
