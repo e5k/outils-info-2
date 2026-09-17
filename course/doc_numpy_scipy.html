@@ -127,20 +127,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   });
 </script>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -153,6 +139,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -616,7 +616,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : calculer le logarithme décimal de valeurs positives.</p>
 <p><strong>Arguments principaux</strong> : un nombre, une série ou un tableau.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="353ff987" class="cell" data-execution_count="1">
+<div id="234d887c" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>df[<span class="st">"log_aire"</span>] <span class="op">=</span> np.log10(df[<span class="st">"aire"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -635,7 +635,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : créer des valeurs régulièrement espacées dans un intervalle.</p>
 <p><strong>Arguments principaux</strong> : <code>start</code>, <code>stop</code>, <code>num</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="e41f84a9" class="cell" data-execution_count="2">
+<div id="d924ddc0" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>grille <span class="op">=</span> np.linspace(aire.<span class="bu">min</span>(), aire.<span class="bu">max</span>(), <span class="dv">200</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -654,7 +654,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : assembler plusieurs vecteurs en colonnes d’une matrice.</p>
 <p><strong>Arguments principaux</strong> : une séquence de vecteurs de même longueur.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="d8e43f79" class="cell" data-execution_count="3">
+<div id="b35f2e08" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>X <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(df)), df[<span class="st">"log_aire"</span>], df[<span class="st">"log_relief"</span>]])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -673,7 +673,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : estimer les coefficients minimisant les résidus carrés de <span class="math inline">\(X\beta\approx y\)</span>.</p>
 <p><strong>Arguments principaux</strong> : <code>a=X</code>, <code>b=y</code>, <code>rcond=None</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="7ccf6711" class="cell" data-execution_count="4">
+<div id="13899a6f" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>coefficients <span class="op">=</span> np.linalg.lstsq(X, y, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -692,7 +692,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : ajuster un polynôme par moindres carrés.</p>
 <p><strong>Arguments principaux</strong> : <code>x</code>, <code>y</code>, <code>deg</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="4150c1dc" class="cell" data-execution_count="5">
+<div id="07757b24" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>coefficients <span class="op">=</span> np.polyfit(aire, magnitude, deg<span class="op">=</span><span class="dv">2</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -711,7 +711,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : évaluer un polynôme déjà ajusté.</p>
 <p><strong>Arguments principaux</strong> : coefficients, valeurs de <code>x</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="251b3aa4" class="cell" data-execution_count="6">
+<div id="10b4ee66" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>prediction <span class="op">=</span> np.polyval(coefficients, aire_test)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -730,7 +730,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : calculer une moyenne arithmétique.</p>
 <p><strong>Arguments principaux</strong> : tableau, éventuellement <code>axis</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="26e53878" class="cell" data-execution_count="7">
+<div id="aab20930" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>rmse <span class="op">=</span> np.sqrt(np.mean((observe <span class="op">-</span> predit) <span class="op">**</span> <span class="dv">2</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -749,7 +749,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : calculer la racine carrée de nombres non négatifs.</p>
 <p><strong>Arguments principaux</strong> : un nombre, une série ou un tableau.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="ec1f5f1c" class="cell" data-execution_count="8">
+<div id="feec7b72" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>erreur_type <span class="op">=</span> np.sqrt(variance_a <span class="op">/</span> n_a <span class="op">+</span> variance_b <span class="op">/</span> n_b)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -771,7 +771,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : calculer la corrélation linéaire de Pearson et tester une corrélation nulle.</p>
 <p><strong>Arguments principaux</strong> : deux vecteurs de même longueur.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="02bae060" class="cell" data-execution_count="9">
+<div id="ad49f31a" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1"></a>resultat <span class="op">=</span> stats.pearsonr(df[<span class="st">"aire"</span>], df[<span class="st">"magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -790,7 +790,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : calculer une corrélation monotone fondée sur les rangs.</p>
 <p><strong>Arguments principaux</strong> : deux vecteurs de même longueur ; <code>nan_policy</code> si nécessaire.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="a48faf3d" class="cell" data-execution_count="10">
+<div id="098e858d" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1"></a>resultat <span class="op">=</span> stats.spearmanr(df[<span class="st">"aire"</span>], df[<span class="st">"magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -809,7 +809,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : ajuster une régression linéaire simple.</p>
 <p><strong>Arguments principaux</strong> : <code>x</code>, <code>y</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="bda4f76a" class="cell" data-execution_count="11">
+<div id="7a3b8b2d" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-12-1" class="code-annotation-target"><a href="#annotated-cell-12-1"></a>modele <span class="op">=</span> stats.linregress(df[<span class="st">"log_aire"</span>], df[<span class="st">"log_magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -828,7 +828,7 @@ window.Quarto = {
 <p><strong>Objectif</strong> : comparer les moyennes de deux groupes indépendants.</p>
 <p><strong>Arguments principaux</strong> : les deux groupes ; <code>equal_var=False</code> pour le test de Welch.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="19d18f80" class="cell" data-execution_count="12">
+<div id="4487f8a8" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-13"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-13-1" class="code-annotation-target"><a href="#annotated-cell-13-1"></a>test <span class="op">=</span> stats.ttest_ind(groupe_a, groupe_b, equal_var<span class="op">=</span><span class="va">False</span>)</span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-13-2" class="code-annotation-target"><a href="#annotated-cell-13-2"></a>intervalle <span class="op">=</span> test.confidence_interval()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
@@ -856,7 +856,7 @@ window.Quarto = {
 <li><code>df</code> : degrés de liberté.</li>
 </ul>
 <p><strong>Exemple</strong> :</p>
-<div id="ebad15b0" class="cell" data-execution_count="13">
+<div id="05d4d20a" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-14-1" class="code-annotation-target"><a href="#annotated-cell-14-1"></a>valeur_critique <span class="op">=</span> stats.t.ppf(<span class="fl">0.975</span>, df<span class="op">=</span>n <span class="op">-</span> <span class="dv">1</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">

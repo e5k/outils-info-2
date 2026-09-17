@@ -128,20 +128,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -154,6 +140,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -622,7 +622,7 @@ window.Quarto = {
 <li>l’<strong>asymétrie</strong> : les deux côtés de la distribution ont-ils une forme comparable ?</li>
 </ul>
 <p>Deux distributions peuvent partager le même centre et avoir des dispersions différentes. Une seule statistique ne décrit donc pas toute leur structure.</p>
-<div id="1bc42870" class="cell" data-execution_count="2">
+<div id="20e94074" class="cell" data-execution_count="2">
 <div id="lst-w6-preparation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -678,7 +678,7 @@ Listing&nbsp;1: Reconstruire l’échantillon des volumes positifs documentés.
 \tag{1}\]</span></span></p>
 <p>Dans <a href="#eq-w6-moyenne" class="quarto-xref">Équation&nbsp;1</a>, <span class="math inline">\(x_i\)</span> est le volume de l’observation <span class="math inline">\(i\)</span>, <span class="math inline">\(n\)</span> est le nombre de volumes analysés et <span class="math inline">\(\bar{x}\)</span> est leur moyenne.</p>
 <p>La <strong>médiane</strong> partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes ; la médiane dépend principalement de leur ordre.</p>
-<div id="408fb5d6" class="cell" data-execution_count="3">
+<div id="a78d0a21" class="cell" data-execution_count="3">
 <div id="lst-w6-position" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-position-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -743,7 +743,7 @@ Médiane : 3.00e+06 m³</code></pre>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="fda444f3" class="cell" data-execution_count="4">
+<div id="c87b1e45" class="cell" data-execution_count="4">
 <div id="lst-w6-centres-figure" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-centres-figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -852,7 +852,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="68c01a40" class="cell" data-execution_count="5">
+<div id="cf9cda4a" class="cell" data-execution_count="5">
 <div id="lst-w6-dispersion" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -906,7 +906,7 @@ Maximum : 3200000000000.0
 IQR=Q_3-Q_1.
 \tag{4}\]</span></span></p>
 <p>Dans <a href="#eq-w6-iqr" class="quarto-xref">Équation&nbsp;4</a>, <span class="math inline">\(Q_1\)</span> est le premier quartile, <span class="math inline">\(Q_3\)</span> le troisième quartile et <span class="math inline">\(IQR\)</span> leur différence.</p>
-<div id="254d72c4" class="cell" data-execution_count="6">
+<div id="d54029a8" class="cell" data-execution_count="6">
 <div id="lst-w6-quartiles" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-quartiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -974,7 +974,7 @@ IQR : 14545000.0</code></pre>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="ff3697ba" class="cell" data-execution_count="7">
+<div id="246c7398" class="cell" data-execution_count="7">
 <div id="lst-w6-hauteurs" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-hauteurs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1037,7 +1037,7 @@ Figure&nbsp;1: Composantes d’un boxplot pour des distributions asymétrique et
 </figcaption>
 </figure>
 </div>
-<div id="08506900" class="cell" data-execution_count="8">
+<div id="5c49989a" class="cell" data-execution_count="8">
 <div id="lst-w6-boxplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

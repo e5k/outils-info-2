@@ -127,20 +127,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   });
 </script>
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -153,6 +139,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -592,7 +592,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : créer une figure (<code>fig</code>) et un ou plusieurs axes (<code>ax</code>).</p>
 <p><strong>Arguments principaux</strong> : <code>nrows</code>, <code>ncols</code>, <code>figsize</code>, <code>sharex</code>, <code>sharey</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="f3bc8829" class="cell" data-execution_count="1">
+<div id="98f881a8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -611,7 +611,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : tracer une ligne reliant des coordonnées.</p>
 <p><strong>Arguments principaux</strong> : <code>x</code>, <code>y</code>, <code>color</code>, <code>linestyle</code>, <code>label</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="379aabf2" class="cell" data-execution_count="2">
+<div id="dced8c37" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>ax.plot(aire, prediction, color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"Modèle"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -630,7 +630,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : représenter une observation par point à partir de deux vecteurs numériques.</p>
 <p><strong>Arguments principaux</strong> : <code>x</code>, <code>y</code>, <code>c</code>, <code>s</code>, <code>alpha</code>, <code>label</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="24bdd9da" class="cell" data-execution_count="3">
+<div id="ffe23033" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>ax.scatter(df[<span class="st">"SiO2"</span>], df[<span class="st">"K2O"</span>], alpha<span class="op">=</span><span class="fl">0.4</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -649,7 +649,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : ajouter une ligne horizontale de référence.</p>
 <p><strong>Arguments principaux</strong> : <code>y</code>, <code>color</code>, <code>linestyle</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="13f84491" class="cell" data-execution_count="4">
+<div id="23c96753" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -674,7 +674,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <li><code>capsize</code> : largeur des extrémités des barres.</li>
 </ul>
 <p><strong>Exemple</strong> :</p>
-<div id="3b077ea6" class="cell" data-execution_count="5">
+<div id="cb165fe5" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>ax.errorbar(</span>
 <span id="annotated-cell-6-2"><a href="#annotated-cell-6-2"></a>    x<span class="op">=</span>resume.index,</span>
 <span id="annotated-cell-6-3"><a href="#annotated-cell-6-3"></a>    y<span class="op">=</span>resume[<span class="st">"moyenne"</span>],</span>
@@ -699,7 +699,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : rendre la figure compréhensible hors du notebook.</p>
 <p><strong>Arguments principaux</strong> : texte, unités, <code>label</code> pour la légende.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="9434c799" class="cell" data-execution_count="6">
+<div id="3943dc1b" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>ax.set_xlabel(<span class="st">"Aire (mi²)"</span>)</span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-7-2" class="code-annotation-target"><a href="#annotated-cell-7-2"></a>ax.set_ylabel(<span class="st">"Magnitude"</span>)</span>
 <a class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-7-3" class="code-annotation-target"><a href="#annotated-cell-7-3"></a>ax.set_title(<span class="st">"Aire et réseau hydrographique"</span>)</span>
@@ -733,7 +733,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : afficher un axe sur une échelle logarithmique.</p>
 <p><strong>Arguments principaux</strong> : <code>"log"</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="12175db6" class="cell" data-execution_count="7">
+<div id="861458d4" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>ax.set_xscale(<span class="st">"log"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -755,7 +755,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : représenter la distribution d’une variable numérique.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>x</code>, <code>bins</code>, <code>binwidth</code>, <code>hue</code>, <code>ax</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="db02f85f" class="cell" data-execution_count="8">
+<div id="9551612e" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>sns.histplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"SiO2"</span>, bins<span class="op">=</span><span class="dv">20</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -774,7 +774,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : compter les observations de chaque catégorie.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>x</code> ou <code>y</code>, <code>order</code>, <code>hue</code>, <code>ax</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="a54770e0" class="cell" data-execution_count="9">
+<div id="d121479a" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1"></a>sns.countplot(data<span class="op">=</span>df, y<span class="op">=</span><span class="st">"eruption"</span>, order<span class="op">=</span>ordre, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -793,7 +793,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : représenter une statistique résumée par catégorie.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>x</code>, <code>y</code>, <code>estimator</code>, <code>errorbar</code>, <code>hue</code>, <code>ax</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="ca72dd81" class="cell" data-execution_count="10">
+<div id="d7fe7bc1" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1"></a>sns.barplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"eruption"</span>, y<span class="op">=</span><span class="st">"SiO2"</span>, errorbar<span class="op">=</span><span class="st">"sd"</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -812,7 +812,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : comparer médiane, quartiles et valeurs éloignées entre groupes.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>x</code>, <code>y</code>, <code>order</code>, <code>hue</code>, <code>ax</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="028cd6e0" class="cell" data-execution_count="11">
+<div id="9c7c1d6a" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-12-1" class="code-annotation-target"><a href="#annotated-cell-12-1"></a>sns.boxplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"eruption"</span>, y<span class="op">=</span><span class="st">"SiO2"</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -831,7 +831,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : montrer les observations individuelles réparties selon une catégorie.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>x</code>, <code>y</code>, <code>hue</code>, <code>jitter</code>, <code>alpha</code>, <code>size</code>, <code>ax</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="974848bf" class="cell" data-execution_count="12">
+<div id="ab0c9afd" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-13"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-13-1" class="code-annotation-target"><a href="#annotated-cell-13-1"></a>sns.stripplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"eruption"</span>, y<span class="op">=</span><span class="st">"SiO2"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -850,7 +850,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : représenter la relation entre deux variables numériques et, si nécessaire, encoder d’autres dimensions.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>x</code>, <code>y</code>, <code>hue</code>, <code>style</code>, <code>size</code>, <code>alpha</code>, <code>ax</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="f748a363" class="cell" data-execution_count="13">
+<div id="e845f3aa" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-14-1" class="code-annotation-target"><a href="#annotated-cell-14-1"></a>sns.scatterplot(</span>
 <span id="annotated-cell-14-2"><a href="#annotated-cell-14-2"></a>    data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"SiO2"</span>, y<span class="op">=</span><span class="st">"K2O"</span>,</span>
 <span id="annotated-cell-14-3"><a href="#annotated-cell-14-3"></a>    hue<span class="op">=</span><span class="st">"eruption"</span>, style<span class="op">=</span><span class="st">"epoch"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, ax<span class="op">=</span>ax,</span>
@@ -872,7 +872,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : montrer les observations et une tendance de régression.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>x</code>, <code>y</code>, <code>order</code>, <code>ci</code>, <code>scatter_kws</code>, <code>line_kws</code>, <code>ax</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="b91c0776" class="cell" data-execution_count="14">
+<div id="0ffaecc9" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-15"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-15-1" class="code-annotation-target"><a href="#annotated-cell-15-1"></a>sns.regplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"log_aire"</span>, y<span class="op">=</span><span class="st">"log_magnitude"</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -891,7 +891,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : construire des nuages ou lignes séparés en facettes.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>x</code>, <code>y</code>, <code>hue</code>, <code>col</code>, <code>row</code>, <code>col_wrap</code>, <code>kind</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="6c1b1a17" class="cell" data-execution_count="15">
+<div id="ff70ec91" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-16"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-16-1" class="code-annotation-target"><a href="#annotated-cell-16-1"></a>grille <span class="op">=</span> sns.relplot(</span>
 <span id="annotated-cell-16-2"><a href="#annotated-cell-16-2"></a>    data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"SiO2"</span>, y<span class="op">=</span><span class="st">"K2O"</span>,</span>
 <span id="annotated-cell-16-3"><a href="#annotated-cell-16-3"></a>    col<span class="op">=</span><span class="st">"eruption"</span>, col_wrap<span class="op">=</span><span class="dv">3</span>, kind<span class="op">=</span><span class="st">"scatter"</span>,</span>
@@ -913,7 +913,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : représenter une matrice numérique par des couleurs.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>annot</code>, <code>fmt</code>, <code>cmap</code>, <code>center</code>, <code>vmin</code>, <code>vmax</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="6acc2bf8" class="cell" data-execution_count="16">
+<div id="c23ef587" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-17"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-17" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-17-1" class="code-annotation-target"><a href="#annotated-cell-17-1"></a>sns.heatmap(correlations, annot<span class="op">=</span><span class="va">True</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>, center<span class="op">=</span><span class="dv">0</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">
@@ -932,7 +932,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p><strong>Objectif</strong> : explorer plusieurs distributions et relations deux à deux.</p>
 <p><strong>Arguments principaux</strong> : <code>data</code>, <code>vars</code>, <code>hue</code>, <code>corner</code>, <code>diag_kind</code>.</p>
 <p><strong>Exemple</strong> :</p>
-<div id="493671ee" class="cell" data-execution_count="17">
+<div id="119c398f" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-18"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-18-1" class="code-annotation-target"><a href="#annotated-cell-18-1"></a>sns.pairplot(df, <span class="bu">vars</span><span class="op">=</span>[<span class="st">"SiO2"</span>, <span class="st">"K2O"</span>, <span class="st">"MgO"</span>], hue<span class="op">=</span><span class="st">"eruption"</span>, corner<span class="op">=</span><span class="va">True</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-grid">

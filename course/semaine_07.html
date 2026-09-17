@@ -147,20 +147,6 @@ div.csl-indent {
 </script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -173,6 +159,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -657,7 +657,7 @@ window.Quarto = {
 <section id="préparer-la-comparaison" class="level3">
 <h3 class="anchored" data-anchor-id="préparer-la-comparaison">1. Préparer la comparaison</h3>
 <p>Nous comparons <code>Marge convergente</code> et <code>Île océanique</code>. Le logarithme transforme des rapports multiplicatifs en distances additives : une différence de 1 sur l’échelle logarithmique correspond à un facteur 10 sur l’échelle originale.</p>
-<div id="99f856c7" class="cell" data-execution_count="1">
+<div id="6e6064b2" class="cell" data-execution_count="1">
 <div id="lst-w7-preparation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w7-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -731,7 +731,7 @@ Listing&nbsp;1: Charger les provinces et préparer log₁₀(Ba/Nb).
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="271caa7b" class="cell" data-execution_count="2">
+<div id="57462fb5" class="cell" data-execution_count="2">
 <div id="lst-w7-effectifs" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w7-effectifs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -796,7 +796,7 @@ Rapport minimal : 3.01943</code></pre>
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="ce459803" class="cell" data-execution_count="3">
+<div id="6041005c" class="cell" data-execution_count="3">
 <div id="lst-w7-distributions" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w7-distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -921,7 +921,7 @@ Listing&nbsp;3: Comparer les distributions provinciales de log₁₀(Ba/Nb).
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="70f83aec" class="cell" data-execution_count="4">
+<div id="18f1eec2" class="cell" data-execution_count="4">
 <div id="lst-w7-difference" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w7-difference-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

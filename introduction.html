@@ -151,20 +151,6 @@ div.csl-indent {
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -177,6 +163,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -591,7 +591,7 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
 </header>
 
 
-<p><a href="../slides/slides_semaine_01.html" class="btn btn-download" target="_blank"><i class="fa-solid fa-display" aria-label="display"></i> Présentation HTML</a> <a href="../slides/slides_semaine_01.pdf" class="btn btn-download" target="_blank"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Présentation PDF</a></p>
+<p><a href="slides/slides_semaine_01.html" class="btn btn-download" target="_blank"><i class="fa-solid fa-display" aria-label="display"></i> Présentation HTML</a> <a href="slides/slides_semaine_01.pdf" class="btn btn-download" target="_blank"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Présentation PDF</a></p>
 <section id="le-déluge-de-données" class="level2">
 <h2 class="anchored" data-anchor-id="le-déluge-de-données">Le déluge de données</h2>
 <p>Nous vivons dans un âge dans lequel la croissance des données est exponentielle. Cette croissance ne vient pas seulement de nouveaux instruments, elle résulte aussi du développement des <strong>politiques de recherche ouverte</strong> :</p>
@@ -809,7 +809,7 @@ Figure&nbsp;1: Illustration du paradigme Données → Information → Connaissan
 <h2 class="anchored" data-anchor-id="quest-ce-quun-language">Qu’est-ce qu’un language?</h2>
 <p>Un langage de programmation comme Python peut, dans une certaine mesure être comparé à une langue pensée pour donner des instructions précise. Cela contraste avec une langue naturelle permettant aussi d’exprimer des idées ambiguës, implicites ou subjectives. Chaque language contient une grammaire, une syntaxe et un vocabulaire. Comme une nouvelle langue qu’on apprendrait, la capacité de donner des instructions précises va évoluer avec notre connaissance du vocabulaire.</p>
 <p><a href="#lst-data" class="quarto-xref">Listing&nbsp;1</a> charge la table de données des volcans contenue dans le catalogue du <a href="https://volcano.si.edu">Global Volcanism Program</a> du <em>Smithsonian Institution</em> <span class="citation" data-cites="Simkin2010">(<a href="#ref-Simkin2010" role="doc-biblioref">Simkin et al. 2010</a>)</span>. <a href="#tbl-gramm" class="quarto-xref">Table&nbsp;3</a> compare des types de commandes Python aux français. Les objets représentent les éléments dont nous parlons, les fonctions et les méthodes représentent les actions, et les arguments précisent comment ces actions doivent être réalisées.</p>
-<div id="8a950c2c" class="cell" data-execution_count="1">
+<div id="9384e33b" class="cell" data-execution_count="1">
 <div id="lst-data" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1052,7 +1052,7 @@ Table&nbsp;3: Comparaison entre la grammaire française et la syntaxe Python.
 <section id="construire-une-phrase-en-python" class="level3">
 <h3 class="anchored" data-anchor-id="construire-une-phrase-en-python">Construire une phrase en Python</h3>
 <p>Dans notre échantillon, nous pouvons sélectionner les volcans dont la dernière éruption connue date de 2000 ou après :</p>
-<div id="e5d3e3cd" class="cell" data-execution_count="2">
+<div id="7c4d1980" class="cell" data-execution_count="2">
 <div id="lst-volcans-recents" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-recents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1162,7 +1162,7 @@ Listing&nbsp;2: Sélectionner les volcans dont la dernière éruption connue dat
 <section id="le-verbe-et-ses-compléments" class="level3">
 <h3 class="anchored" data-anchor-id="le-verbe-et-ses-compléments">Le verbe et ses compléments</h3>
 <p>Un appel de fonction ressemble à un verbe appliqué à un objet :</p>
-<div id="80fd741c" class="cell" data-execution_count="3">
+<div id="88c55f69" class="cell" data-execution_count="3">
 <div id="lst-trier-volcans-altitude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-trier-volcans-altitude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
