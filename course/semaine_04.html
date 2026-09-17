@@ -612,7 +612,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <section id="construire-deux-tables-cohérentes" class="level3">
 <h3 class="anchored" data-anchor-id="construire-deux-tables-cohérentes">1. Construire deux tables cohérentes</h3>
 <p>Nous chargeons le même catalogue que la semaine précédente. La colonne booléenne <code>is_valid_entry</code> identifie les entrées retenues après le contrôle de la source.</p>
-<div id="141c6d48" class="cell" data-execution_count="2">
+<div id="6cf452f8" class="cell" data-execution_count="2">
 <div id="lst-w4-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w4-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -693,7 +693,7 @@ Glissements valides : 317</code></pre>
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="4b673c0f" class="cell" data-execution_count="3">
+<div id="3caa379f" class="cell" data-execution_count="3">
 <div id="lst-w4-tsunamis" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w4-tsunamis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -756,7 +756,7 @@ Tsunamis valides uniques : 297</code></pre>
 <section id="décrire-les-catégories-représentées" class="level3">
 <h3 class="anchored" data-anchor-id="décrire-les-catégories-représentées">2. Décrire les catégories représentées</h3>
 <p>Le type de plan d’eau décrit le contexte du tsunami : nous le comptons donc dans <code>tsunami</code>. La cause décrit le glissement : nous la comptons dans <code>ls</code>.</p>
-<div id="494ce24d" class="cell" data-execution_count="4">
+<div id="8abd8508" class="cell" data-execution_count="4">
 <div id="lst-w4-plans-eau" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w4-plans-eau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -848,7 +848,7 @@ Listing&nbsp;3: Compter les plans d’eau et calculer leur proportion.
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="86a2bffe" class="cell" data-execution_count="5">
+<div id="c6cd1a2b" class="cell" data-execution_count="5">
 <div id="lst-w4-causes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w4-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -941,7 +941,7 @@ Listing&nbsp;4: Compter les causes des glissements valides.
 <section id="évaluer-la-disponibilité-des-données" class="level3">
 <h3 class="anchored" data-anchor-id="évaluer-la-disponibilité-des-données">3. Évaluer la disponibilité des données</h3>
 <p>Avant de conduire une analyse quantitative, il faut mesurer quelles variables sont suffisamment renseignées. <a href="../course/doc_pandas.html#pandas-notna"><code>notna()</code></a> renvoie <code>True</code> lorsqu’une valeur est présente. Comme <code>True</code> vaut 1 et <code>False</code> vaut 0, la moyenne de cette série donne la fraction de données disponibles.</p>
-<div id="a8feffbb" class="cell" data-execution_count="6">
+<div id="31bab730" class="cell" data-execution_count="6">
 <div id="lst-w4-completude-simple" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w4-completude-simple-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -975,7 +975,7 @@ Listing&nbsp;5: Calculer la proportion de hauteurs d’eau disponibles.
 </div>
 <div class="callout-body-container callout-body">
 <p>Calculez le pourcentage de valeurs disponibles pour les colonnes de <code>variables</code>, puis classez-les de la moins complète à la plus complète.</p>
-<div id="39e96f66" class="cell" data-execution_count="7">
+<div id="7b2b6949" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1"></a>variables <span class="op">=</span> [</span>
 <span id="annotated-cell-10-2"><a href="#annotated-cell-10-2"></a>    <span class="st">"landslide_height_m"</span>, <span class="st">"landslide_distance_m"</span>, <span class="st">"landslide_width_m"</span>,</span>
 <span id="annotated-cell-10-3"><a href="#annotated-cell-10-3"></a>    <span class="st">"landslide_volume_m3"</span>, <span class="st">"trigger_magnitude"</span>, <span class="st">"max_water_height_m"</span>,</span>
@@ -1004,7 +1004,7 @@ Listing&nbsp;5: Calculer la proportion de hauteurs d’eau disponibles.
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="11daba09" class="cell" data-execution_count="8">
+<div id="9ab23ebd" class="cell" data-execution_count="8">
 <div id="lst-w4-completude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w4-completude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1048,7 +1048,7 @@ dtype: float64</code></pre>
 <section id="demander-si-les-données-manquantes-sont-structurées" class="level3">
 <h3 class="anchored" data-anchor-id="demander-si-les-données-manquantes-sont-structurées">4. Demander si les données manquantes sont structurées</h3>
 <p>Les valeurs manquantes ne sont pas nécessairement distribuées au hasard. Certains mécanismes peuvent être plus difficiles à observer ou à mesurer. Nous examinons donc la disponibilité du volume séparément pour chaque cause.</p>
-<div id="d8d2ccef" class="cell" data-execution_count="9">
+<div id="328eabba" class="cell" data-execution_count="9">
 <div id="lst-w4-volume-cause" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w4-volume-cause-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1124,7 +1124,7 @@ Name: landslide_volume_m3, dtype: float64</code></pre>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="57415403" class="cell" data-execution_count="10">
+<div id="dd07f13e" class="cell" data-execution_count="10">
 <div id="lst-w4-effectifs-completude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w4-effectifs-completude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1252,7 +1252,7 @@ Listing&nbsp;8: Relier la complétude du volume à l’effectif des groupes.
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="30010fac" class="cell" data-execution_count="11">
+<div id="2ad8b8ba" class="cell" data-execution_count="11">
 <div id="lst-w4-echantillon-volume" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w4-echantillon-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1702,7 +1702,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outil-info-2\/");
+        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outils-info-2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

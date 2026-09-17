@@ -131,20 +131,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -157,6 +143,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -642,7 +642,7 @@ window.Quarto = {
 <section id="passer-de-lassociation-à-une-pente" class="level3">
 <h3 class="anchored" data-anchor-id="passer-de-lassociation-à-une-pente">1. Passer de l’association à une pente</h3>
 <p>Nous reconstruisons exactement les paires de la semaine 10.</p>
-<div id="9240fccf" class="cell" data-execution_count="1">
+<div id="e939ffac" class="cell" data-execution_count="1">
 <div id="lst-w11-preparation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w11-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -730,7 +730,7 @@ Listing&nbsp;1: Préparer les paires MgO–log₁₀(Ni).
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="22659b16" class="cell" data-execution_count="2">
+<div id="e2907f1c" class="cell" data-execution_count="2">
 <div id="lst-w11-modele-global" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w11-modele-global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -775,7 +775,7 @@ Facteur de Ni par point de MgO : 1.51</code></pre>
 <section id="comparer-observations-et-modèle" class="level3">
 <h3 class="anchored" data-anchor-id="comparer-observations-et-modèle">2. Comparer observations et modèle</h3>
 <p>Une droite ne doit pas être interprétée sans les observations. <code>sns.regplot()</code> superpose la relation ajustée au nuage.</p>
-<div id="bedbfc52" class="cell" data-execution_count="3">
+<div id="8ea08fde" class="cell" data-execution_count="3">
 <div id="lst-w11-droite-figure" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w11-droite-figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -878,7 +878,7 @@ e_i=y_i-\widehat{y}_i.
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="3a3b4f26" class="cell" data-execution_count="4">
+<div id="71222b74" class="cell" data-execution_count="4">
 <div id="lst-w11-residus" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w11-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -963,7 +963,7 @@ R^2=1-\frac{\sum_{i=1}^{n}(y_i-\widehat{y}_i)^2}
 {\sum_{i=1}^{n}(y_i-\bar{y})^2}.
 \tag{3}\]</span></span></p>
 <p>Dans <a href="#eq-w11-r2" class="quarto-xref">Équation&nbsp;3</a>, le numérateur est la somme des carrés des résidus, le dénominateur la somme des carrés des écarts à la moyenne <span class="math inline">\(\bar{y}\)</span>, et <span class="math inline">\(R^2\)</span> la proportion de variance décrite par la droite dans l’échantillon. Pour une régression simple avec constante, <span class="math inline">\(R^2=r^2\)</span>.</p>
-<div id="e1d8807b" class="cell" data-execution_count="5">
+<div id="77be1587" class="cell" data-execution_count="5">
 <div id="lst-w11-r2" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w11-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1049,7 +1049,7 @@ Listing&nbsp;5: Calculer R² à partir de la corrélation du modèle.
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="adee2ac4" class="cell" data-execution_count="6">
+<div id="f43b297d" class="cell" data-execution_count="6">
 <div id="lst-w11-modeles-contextes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w11-modeles-contextes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1175,7 +1175,7 @@ Listing&nbsp;6: Estimer la relation MgO–log₁₀(Ni) dans chaque contexte.
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="313006d7" class="cell" data-execution_count="7">
+<div id="b064b7fc" class="cell" data-execution_count="7">
 <div id="lst-w11-sensibilite" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w11-sensibilite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1636,7 +1636,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outil-info-2\/");
+        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outils-info-2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

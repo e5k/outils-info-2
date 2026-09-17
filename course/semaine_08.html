@@ -147,20 +147,6 @@ div.csl-indent {
 </script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -173,6 +159,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -656,7 +656,7 @@ window.Quarto = {
 <section id="reconstruire-lestimation" class="level3">
 <h3 class="anchored" data-anchor-id="reconstruire-lestimation">1. Reconstruire l’estimation</h3>
 <p>Une analyse reproductible doit retrouver le même échantillon et la même différence que la semaine précédente.</p>
-<div id="857bed73" class="cell" data-execution_count="1">
+<div id="d9447551" class="cell" data-execution_count="1">
 <div id="lst-w8-preparation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w8-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -762,7 +762,7 @@ SE_{\widehat{\Delta}}=
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="6d4c152d" class="cell" data-execution_count="2">
+<div id="ecaeda71" class="cell" data-execution_count="2">
 <div id="lst-w8-erreur-type" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w8-erreur-type-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -897,7 +897,7 @@ H_1:\mu_{MC}\ne\mu_{IO}.
 t=\frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}.
 \tag{5}\]</span></span></p>
 <p>Dans <a href="#eq-w8-t-welch" class="quarto-xref">Équation&nbsp;5</a>, <span class="math inline">\(t\)</span> est la statistique de test, <span class="math inline">\(\widehat{\Delta}\)</span> la différence observée et <span class="math inline">\(SE_{\widehat{\Delta}}\)</span> son erreur-type. Sous <span class="math inline">\(H_0\)</span>, la différence attendue est zéro : <span class="math inline">\(t\)</span> indique donc combien d’erreurs-types séparent l’observation de cette valeur.</p>
-<div id="899bcd89" class="cell" data-execution_count="3">
+<div id="d7a71071" class="cell" data-execution_count="3">
 <div id="lst-w8-welch" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w8-welch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -998,7 +998,7 @@ IC_{95\%}=\widehat{\Delta}\pm t^*SE_{\widehat{\Delta}}.
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="8054f348" class="cell" data-execution_count="4">
+<div id="ed4b4cc6" class="cell" data-execution_count="4">
 <div id="lst-w8-intervalle" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w8-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1496,7 +1496,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outil-info-2\/");
+        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outils-info-2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

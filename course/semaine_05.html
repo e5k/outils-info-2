@@ -131,20 +131,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -157,6 +143,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -609,7 +609,7 @@ Figure&nbsp;1: Une Figure contient un ou plusieurs Axes.
 </figure>
 </div>
 <p><a href="https://seaborn.pydata.org/tutorial/introduction.html">Seaborn</a> utilise cette structure, mais accepte directement un <code>DataFrame</code> et les noms de ses colonnes. Les deux bibliothèques sont complémentaires : Seaborn représente les données, puis Matplotlib contrôle les axes, unités et annotations.</p>
-<div id="31f1752d" class="cell" data-execution_count="2">
+<div id="44369e84" class="cell" data-execution_count="2">
 <div id="lst-w5-preparation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -728,7 +728,7 @@ Listing&nbsp;1: Importer les bibliothèques et reconstruire l’échantillon de 
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="449ffdc5" class="cell" data-execution_count="3">
+<div id="39e7846b" class="cell" data-execution_count="3">
 <div id="lst-w5-types" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -813,7 +813,7 @@ dtype: object</code></pre>
 <section id="représenter-une-distribution" class="level3">
 <h3 class="anchored" data-anchor-id="représenter-une-distribution">2. Représenter une distribution</h3>
 <p>Un histogramme compte combien d’observations tombent dans chaque intervalle, ou <em>bin</em>. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend du découpage choisi.</p>
-<div id="a078f279" class="cell" data-execution_count="4">
+<div id="bbc500d4" class="cell" data-execution_count="4">
 <div id="lst-w5-histogramme" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-histogramme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -911,7 +911,7 @@ Listing&nbsp;3: Construire un histogramme des volumes avec Seaborn.
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="d2bb4e73" class="cell" data-execution_count="5">
+<div id="a4017648" class="cell" data-execution_count="5">
 <div id="lst-w5-histogramme-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-histogramme-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -978,7 +978,7 @@ Listing&nbsp;4: Représenter les volumes avec des classes logarithmiques.
 <section id="lire-une-distribution-cumulée" class="level3">
 <h3 class="anchored" data-anchor-id="lire-une-distribution-cumulée">4. Lire une distribution cumulée</h3>
 <p>Une fonction de répartition empirique, ou <strong>ECDF</strong>, conserve chaque observation et indique directement la proportion de l’échantillon inférieure ou égale à une valeur donnée. Contrairement à l’histogramme, elle ne dépend pas du choix de classes.</p>
-<div id="eea52af0" class="cell" data-execution_count="6">
+<div id="93bf04ec" class="cell" data-execution_count="6">
 <div id="lst-w5-ecdf" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-ecdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1035,9 +1035,9 @@ Listing&nbsp;5: Représenter la proportion cumulée des volumes documentés.
 </div>
 <div class="callout-body-container callout-body">
 <p>Que signifie une proportion cumulée de <code>0.75</code> ?</p>
-<div id="87a57504" class="cell" data-execution_count="7">
+<div id="6d759e44" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display" data-execution_count="6">
-<div class="webex-radiogroup" id="radio_ZMDRLQERIB"><label><input type="radio" autocomplete="off" name="radio_ZMDRLQERIB" value="0"> <span>75 % des observations sont exactement égales à cette valeur</span></label><label><input type="radio" autocomplete="off" name="radio_ZMDRLQERIB" value="answer"> <span>75 % des observations sont inférieures ou égales à cette valeur</span></label><label><input type="radio" autocomplete="off" name="radio_ZMDRLQERIB" value="0"> <span>La valeur appartient aux 75 plus grands événements</span></label><label><input type="radio" autocomplete="off" name="radio_ZMDRLQERIB" value="0"> <span>75 % des données sont manquantes</span></label></div>
+<div class="webex-radiogroup" id="radio_UNVHZFKNGN"><label><input type="radio" autocomplete="off" name="radio_UNVHZFKNGN" value="0"> <span>75 % des observations sont exactement égales à cette valeur</span></label><label><input type="radio" autocomplete="off" name="radio_UNVHZFKNGN" value="answer"> <span>75 % des observations sont inférieures ou égales à cette valeur</span></label><label><input type="radio" autocomplete="off" name="radio_UNVHZFKNGN" value="0"> <span>La valeur appartient aux 75 plus grands événements</span></label><label><input type="radio" autocomplete="off" name="radio_UNVHZFKNGN" value="0"> <span>75 % des données sont manquantes</span></label></div>
 </div>
 </div>
 </div>
@@ -1071,7 +1071,7 @@ Listing&nbsp;5: Représenter la proportion cumulée des volumes documentés.
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="72a20269" class="cell" data-execution_count="8">
+<div id="18f05d87" class="cell" data-execution_count="8">
 <div id="lst-w5-subplots" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-subplots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1501,7 +1501,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outil-info-2\/");
+        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outils-info-2\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
