@@ -13,7 +13,7 @@
   <meta name="generator" content="quarto-1.8.27">
 
   <meta name="author" content="Sébastien Biass">
-  <title>Outils informatiques pour les géosciences II</title>
+  <title>Semaine 1 — Données, Python et notebooks</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -213,6 +213,11 @@
     }
   </style>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <style>
+  .reveal .slides section div.callout {
+    font-size: 0.9em;
+  }
+  </style>
 </head>
 <body class="quarto-light">
 <script src="mathjax-config.js"></script>
@@ -220,8 +225,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Outils informatiques pour les géosciences II</h1>
-  <p class="subtitle">Semaine 1 — Données, Python et notebooks</p>
+  <h1 class="title">Semaine 1 — Données, Python et notebooks</h1>
+  <p class="subtitle">Outils informatiques appliqués aux géosciences II</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -239,10 +244,31 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 
   <p class="date">18 septembre 2026</p>
 </section>
+<section id="httpse5k.github.iooutils-info-2" class="title-slide slide level1 center">
+<h1>https://e5k.github.io/outils-info-2/</h1>
+
+</section>
+
 <section>
 <section id="pourquoi-programmer" class="title-slide slide level1 center" data-background-color="#2F4647">
 <h1>Pourquoi programmer ?</h1>
-
+<aside class="notes">
+<p>Poser la question</p>
+<ul>
+<li>Quelle est leur expérience jusqu’à présent</li>
+<li>Quels sont leurs blockages?</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="le-déluge-de-données" class="slide level2">
 <h2>Le déluge de données</h2>
@@ -280,6 +306,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <p><span style="font-size: 0.5em;">&nbsp;</span></p>
 <p>→ Le problème n’est plus de <strong>trouver des données</strong> mais de savoir <strong>les valider</strong> et <strong>les exploiter</strong>.</p>
 <aside class="notes">
+<p>Jusqu’a présent en Géologie code = modélisation numérique → ecosysteme pour accedér, traiter, analyser les données</p>
 <p>Croissance ds données exponentielle → pas seulement de nouveaux instruments, aussi politiques de recherche ouverte :</p>
 <ul>
 <li>FAIR encouragent des données faciles à trouver, accessibles, interopérables et réutilisables ;</li>
@@ -352,8 +379,16 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <li>documenter l’interprétation</li>
 </ul>
 </div></div>
-<div class="fragment">
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Aujourd’hui la science doit etre reproductible</p>
 <p>Le code conserve une <span class="alert">trace explicite</span> de ces choix et permet de répéter l’analyse lorsque les données changent.</p>
+</div>
+</div>
 </div>
 <aside class="notes">
 <ul>
@@ -381,9 +416,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <figcaption>Zones de végétations en fonction de la latitude et de l’altitude <span class="citation" data-cites="berghaus1838">(<a href="#/references" role="doc-biblioref" onclick="">Berghaus 1838</a>)</span></figcaption>
 </figure>
 </div>
-<div class="fragment">
 <p><strong>Maintenant</strong>… <a href="https://www.reuters.com/graphics/TONGA-VOLCANO/LIGHTNING/zgpomjdbypd/">The perfect storm</a></p>
-</div>
 </section></section>
 <section>
 <section id="pourquoi-python" class="title-slide slide level1 center" data-background-color="#2F4647">
@@ -436,6 +469,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </section>
 <section id="python-comme-une-langue" class="slide level2">
 <h2>Python comme une langue</h2>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -474,8 +508,15 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </table>
 <p><span style="font-size: 0.5em;"></span></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a>df.sort_values(<span class="st">"Elevation (m)"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="fragment">
+<div class="callout callout-important callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
 <p>Python contrôle la grammaire du code. Il ne contrôle pas la <span class="alert">pertinence scientifique</span> de la phrase.</p>
+</div>
+</div>
 </div>
 <aside class="notes">
 <p>Lire l’instruction à voix haute : trier le tableau selon l’altitude, de la plus grande à la plus petite.</p>
@@ -498,6 +539,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </section>
 <section id="objectif-du-cours" class="slide level2">
 <h2>Objectif du cours</h2>
+<p><span style="font-size: 0.5em;"></span></p>
 <h3 id="développer-une-autonomie-scientifique">Développer une autonomie scientifique</h3>
 <ul>
 <li>Formuler une <strong>question de recherche</strong></li>
@@ -505,9 +547,63 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <li>Produire un résultat vérifiable</li>
 <li>Interpréter ses limites</li>
 </ul>
-<p><strong>But</strong>: Un maximum de <span class="alert">raisonnement scientifique</span> avec le code le plus simple possible.</p>
+<p><strong>Buts</strong>:</p>
+<ul>
+<li>Savoir poser une <span class="alert">question scientifique</span> et avoir les outils pour y répondre (= <span class="alert">Python</span>)</li>
+<li>Un maximum de <span class="alert">raisonnement scientifique</span> avec le code le plus simple possible.</li>
+</ul>
 <aside class="notes">
+<p>L’objectif du cours est développer la pensée scientifique. Python n’est qu’une excuse pour améliorer notre pensée scientifique. Nous ne serons jamais des programmeurs / développeurs.</p>
 <p>Présenter le code comme un moyen de formaliser une démarche scientifique, et non comme l’objectif final du cours.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="informations-pratiques" class="slide level2">
+<h2>Informations pratiques</h2>
+<div class="columns">
+<div class="column" style="width:48%;">
+<h3 id="cours">Cours</h3>
+<ul>
+<li>Vendredi, 13h15–15h00</li>
+<li>Salle 0013, Sciences III</li>
+<li>Introduction + exercice guidé</li>
+</ul>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<h3 id="support">Support</h3>
+<ul>
+<li>Site du cours comme manuel</li>
+<li>Commentaires avec <a href="https://hypothes.is">Hypothesis</a></li>
+<li>Questions et retours bienvenus</li>
+</ul>
+</div></div>
+<!-- BEGIN COL -->
+<div class="columns">
+<div class="column" style="width:48%;">
+<ul>
+<li>Autonomie augmente au fil du semestre</li>
+<li>Exercices ≠ liste de commandes → avancer l’argument scientifique</li>
+</ul>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<div style="width:100%; display:flex; justify-content:center; text-align: center">
+<p><a href="img/semaine_01/hypothesis.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="img/semaine_01/hypothesis.png" class="img-up-0" style="width:60.0%"></a></p>
+</div>
+</div></div>
+<!-- END COL -->
+<aside class="notes">
+<p>Montrer le site.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -559,59 +655,13 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </tr>
 </tbody>
 </table>
+<p><span style="font-size: 0.5em;"></span></p>
+<ul>
+<li>Exploration de jeux de données divers</li>
+<li>Semaine 12-14 → <span class="alert">travail personnel</span></li>
+</ul>
 <aside class="notes">
 <p>Montrer que les fonctions Python changent, mais que le raisonnement reste stable : question, données, méthode, résultat, discussion.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="informations-pratiques" class="slide level2">
-<h2>Informations pratiques</h2>
-<div class="columns">
-<div class="column" style="width:48%;">
-<h3 id="cours">Cours</h3>
-<ul>
-<li>Vendredi, 13h15–15h00</li>
-<li>Salle 0013, Sciences III</li>
-<li>Introduction + exercice guidé</li>
-</ul>
-</div><div class="column" style="width:4%;">
-
-</div><div class="column" style="width:48%;">
-<h3 id="support">Support</h3>
-<ul>
-<li>Site du cours comme manuel</li>
-<li>Commentaires avec Hypothesis</li>
-<li>Questions et retours bienvenus</li>
-</ul>
-</div></div>
-<!-- BEGIN COL -->
-<div class="columns">
-<div class="column" style="width:48%;">
-<div class="fragment">
-<ul>
-<li>Autonomie augmente au fil du semestre</li>
-<li>Exercices ≠ liste de commandes → avancer l’argument scientifique</li>
-</ul>
-</div>
-</div><div class="column" style="width:4%;">
-
-</div><div class="column" style="width:48%;">
-<div style="width:100%; display:flex; justify-content:center; text-align: center">
-<p><a href="img/semaine_01/hypothesis.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="img/semaine_01/hypothesis.png" class="img-up-0" style="width:60.0%"></a></p>
-</div>
-</div></div>
-<!-- END COL -->
-<aside class="notes">
-<p>Montrer où trouver les cours, les pages de données et les documentations sur le site.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -660,8 +710,10 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <li>Petrelli M (2021) Introduction to Python in Earth Science Data Analysis: From Descriptive Statistics to Machine Learning <span class="citation" data-cites="Petrelli2021a">(<a href="#/references" role="doc-biblioref" onclick="">Petrelli 2021</a>)</span></li>
 <li>Trauth MH (2022) Python Recipes for Earth Sciences <span class="citation" data-cites="Trauth2022">(<a href="#/references" role="doc-biblioref" onclick="">Trauth 2022</a>)</span></li>
 </ul>
+<p><span style="font-size: 0.5em;"></span></p>
 <h3 id="cheat-sheets">Cheat sheets</h3>
 <p>→ Voir site</p>
+<p><span style="font-size: 0.5em;"></span></p>
 <h3 id="documentation">Documentation</h3>
 <p>→ Documentation simplifiée</p>
 </section>
@@ -709,13 +761,20 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <h2>Usage des LLM</h2>
 <p>Un LLM peut faire gagner du temps si vous pouvez :</p>
 <ul>
-<li>lire et expliquer le code proposé</li>
-<li>identifier les fonctions et leurs arguments</li>
-<li>vérifier que les variables correspondent aux données</li>
-<li>tester si le résultat répond à la question</li>
+<li>Lire et expliquer le code proposé</li>
+<li>Identifier les fonctions et leurs arguments</li>
+<li>Vérifier que les variables correspondent aux données</li>
+<li>Tester si le résultat répond à la question</li>
 </ul>
-<div class="fragment">
+<div class="callout callout-caution callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
 <p>Accepter une réponse sans la comprendre empêche d’évaluer sa <span class="alert">validité scientifique</span>.</p>
+</div>
+</div>
 </div>
 <aside class="notes">
 <p>Encourager les questions sur les usages utiles et les limites. La responsabilité de l’analyse reste celle de la personne qui la présente.</p>
@@ -738,13 +797,14 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </section>
 <section id="plan-de-la-séance" class="slide level2">
 <h2>Plan de la séance</h2>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
 <ol type="1">
 <li>Installer ou vérifier <strong>Miniconda</strong> et l’environnement <code>outils-info</code></li>
 <li>Configurer <strong>VS Code</strong> et ses extensions</li>
-<li>Créer un premier notebook <strong>Jupyter</strong></li>
+<li>Créer un premier notebook <strong><a href="../intro_jupyter.html">Jupyter</a></strong></li>
 <li>Alterner cellules Python et <strong>Markdown</strong>
 <ul>
-<li>Prenez un peu de temps pour voir le guide Markdown</li>
+<li>Prenez un peu de temps pour étudier le guide <a href="../intro_markdown.html">Markdown</a></li>
 </ul></li>
 <li>Vérifier que le notebook se réexécute dans l’ordre</li>
 </ol>
@@ -764,19 +824,22 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </section>
 <section id="les-quatre-composantes" class="slide level2">
 <h2>Les quatre composantes</h2>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
 <div class="columns">
 <div class="column" style="width:48%;">
-<h3 id="miniconda">Miniconda</h3>
+<h3 id="miniconda">1. Miniconda</h3>
 <p>Gère des environnements Python isolés.</p>
-<h3 id="environnement-outils-info">Environnement <code>outils-info</code></h3>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
+<h3 id="environnement-outils-info">2. Environnement <code>outils-info</code></h3>
 <p>Contient Python et les bibliothèques du cours.</p>
 </div><div class="column" style="width:4%;">
 
 </div><div class="column" style="width:48%;">
-<h3 id="visual-studio-code">Visual Studio Code</h3>
-<p>Éditeur utilisé pour organiser les fichiers.</p>
-<h3 id="jupyter">Jupyter</h3>
+<h3 id="jupyter">3. Jupyter</h3>
 <p>Exécute et documente l’analyse dans un notebook.</p>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
+<h3 id="visual-studio-code">4. Visual Studio Code</h3>
+<p>Éditeur utilisé pour organiser les fichiers.</p>
 </div></div>
 <aside class="notes">
 <p>Utiliser l’analogie de l’atelier isolé : chaque projet possède ses outils sans modifier le Python du système.</p>
@@ -814,7 +877,7 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
 </section>
 <section id="jupyter-dans-vs-code" class="slide level2">
 <h2>Jupyter dans VS Code</h2>
-<p><a href="img/semaine_01/vscode.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Notebook Jupyter dans VS Code"><img data-src="img/semaine_01/vscode.png" style="width:96.0%" alt="Notebook Jupyter dans VS Code"></a> <!-- 
+<p><a href="img/semaine_01/vscode.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Notebook Jupyter dans VS Code"><img data-src="img/semaine_01/vscode.png" style="width:80.0%" alt="Notebook Jupyter dans VS Code"></a> <!-- 
 :::: {.columns}
 ::: {.column width="38%"}
 
@@ -907,13 +970,23 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
           display:block!important;
       }</style></aside>
 </section>
-<section id="le-kernel-conserve-un-état" class="slide level2">
-<h2>Le kernel conserve un état</h2>
+<section id="le-kernel-conserve-la-mémoire" class="slide level2">
+<h2>Le kernel conserve la mémoire</h2>
 <p>Le kernel garde en mémoire les variables et fonctions déjà exécutées.</p>
+<p><span style="font-size: 0.5em;"></span></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href=""></a>altitude <span class="op">=</span> <span class="dv">4200</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="fragment">
-<p>Modifier cette cellule sans la réexécuter ne modifie pas la valeur mémorisée.</p>
+<p><span style="font-size: 0.5em;"></span></p>
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
+<div class="callout-content">
+<p>Modifier cette cellule sans la réexécuter ne modifie pas la valeur mémorisée!</p>
+</div>
+</div>
+</div>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
 <div class="callout callout-important callout-titled callout-style-simple">
 <div class="callout-body">
 <div class="callout-title">
@@ -923,7 +996,11 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
 <p><strong>Règle d’or</strong></p>
 </div>
 <div class="callout-content">
-<p>Après une modification importante, redémarrer le kernel puis exécuter toutes les cellules dans l’ordre.</p>
+<p>Après une modification importante:</p>
+<ol type="1">
+<li>Redémarrer le kernel pour effacer la mémoire</li>
+<li>Ré-exécuter toutes les cellules dans l’ordre.</li>
+</ol>
 </div>
 </div>
 </div>
@@ -943,6 +1020,16 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
 </section>
 <section id="markdown-comme-carnet-scientifique" class="slide level2">
 <h2>Markdown comme carnet scientifique</h2>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Documentez votre réflexion, pas juste le code!</p>
+</div>
+</div>
+</div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href=""></a><span class="fu"># Question</span></span>
 <span id="cb5-2"><a href=""></a>La hauteur des volcans dépend-elle du contexte tectonique ?</span>
 <span id="cb5-3"><a href=""></a></span>
@@ -951,10 +1038,10 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
 <span id="cb5-6"><a href=""></a></span>
 <span id="cb5-7"><a href=""></a><span class="fu">## Conclusion</span></span>
 <span id="cb5-8"><a href=""></a>...</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Markdown permet aussi d’insérer des <strong>liens</strong>, des images, des tableaux, du <code>code</code> et des équations comme <span class="math inline">\(PV=nRT\)</span>.</p>
-<div class="fragment">
-<p>Le notebook doit pouvoir être compris par une personne qui ne connaît pas encore les données.</p>
-</div>
+<ul>
+<li><a href="../intro_markdown.html">Markdown</a> permet aussi d’insérer des <strong>liens</strong>, des images, des tableaux, du <code>code</code> et des équations comme <span class="math inline">\(PV=nRT\)</span>.</li>
+<li>Le notebook doit pouvoir être compris par une personne qui ne connaît pas encore les données.</li>
+</ul>
 <aside class="notes">
 <p>Renvoyer au guide Markdown du site pour la syntaxe complète. Insister sur la documentation du pourquoi, pas seulement du quoi.</p>
 <style type="text/css">
@@ -971,6 +1058,7 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
 </section>
 <section id="raccourcis-essentiels" class="slide level2">
 <h2>Raccourcis essentiels</h2>
+<p><span style="font-size: 0.5em;"></span></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1002,6 +1090,7 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
 </tr>
 </tbody>
 </table>
+<p><span style="font-size: 0.5em;"></span></p>
 <p>En mode commande : <code>A</code> ajoute une cellule au-dessus, <code>B</code> en dessous, <code>M</code> choisit Markdown et <code>Y</code> choisit Code.</p>
 <aside class="notes">
 <p>Ne pas demander de mémoriser tous les raccourcis. Shift + Entrée, sauvegarder et sélectionner le kernel suffisent pour commencer.</p>
@@ -1030,6 +1119,15 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
 <div class="fragment">
 <p>La semaine 2 utilisera un catalogue réel de volcans pour apprendre à lire et interroger des données avec <code>pandas</code>.</p>
 </div>
+</section>
+<section id="a-vous" class="slide level2">
+<h2>A vous!</h2>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
+<ol type="1">
+<li>(Re-) lisez l’<a href="../introduction.html">introduction</a> à un moment ou un autre</li>
+<li><strong>Suivez méthodiquement</strong> le <a href="../intro_python.html">guide d’installation</a></li>
+<li>Lisez l’introduction à <a href="../intro_jupyter.html">Jupyter</a> et <a href="../intro_markdown.html">Markdown</a></li>
+</ol>
 </section>
 <section id="references" class="slide level2 smaller scrollable">
 <h2>References</h2>
@@ -1298,8 +1396,26 @@ Trauth MH (2022) <a href="https://doi.org/10.1007/978-3-031-07719-7">Python <spa
           }
         }
 
-        Reveal.on("ready", update);
+        function openLinksInNewTab() {
+          document.querySelectorAll(".reveal .slides a[href]").forEach(link => {
+            const href = link.getAttribute("href");
+
+            // Keep in-slide navigation, annotations and image lightboxes local.
+            if (!href || href.startsWith("#") || link.classList.contains("lightbox")) {
+              return;
+            }
+
+            link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener noreferrer");
+          });
+        }
+
+        Reveal.on("ready", () => {
+          update();
+          openLinksInNewTab();
+        });
         update();
+        openLinksInNewTab();
       }
 
       boot();

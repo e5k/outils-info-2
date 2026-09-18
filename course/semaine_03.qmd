@@ -22,20 +22,26 @@ Avant de compter, filtrer ou représenter des données, il faut comprendre ce qu
 
 La [page de présentation des données](data_tsunami.qmd) décrit la source et les variables. Cette semaine se concentre sur quatre questions :
 
-1. le bon fichier a-t-il été chargé ?
-2. quelles variables répondent à notre question ?
-3. une ligne représente-t-elle un glissement ou un tsunami ?
-4. quelles catégories sont effectivement documentées ?
+1.  le bon fichier a-t-il été chargé ?
+2.  quelles variables répondent à notre question ?
+3.  une ligne représente-t-elle un glissement ou un tsunami ?
+4.  quelles catégories sont effectivement documentées ?
 
-### Fonctions mobilisées
+### Fonctions utilisées
 
 Nous réutiliserons [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv), [`head()`](doc_pandas.qmd#pandas-head), [`shape`](doc_pandas.qmd#pandas-shape) et le filtrage booléen. Deux opérations nouvelles seront introduites : [`nunique()`](doc_pandas.qmd#pandas-nunique) pour compter les identifiants distincts et [`value_counts()`](doc_pandas.qmd#pandas-value-counts) pour compter les catégories.
+
+::: callout-tip
+## N'oubliez pas...
+
+...de consulter la documentation simplifiée et les cheat sheets!
+:::
 
 ## Exercise
 
 ### 1. Charger et inspecter le catalogue
 
-Avant toute analyse, il faut vérifier que le bon fichier a été chargé et examiner sa structure. Ici, une ligne représente un **glissement de terrain documenté** ; plusieurs lignes peuvent donc être associées au même tsunami.
+Avant toute analyse, il faut examiner la structure des données. Ici, une ligne représente un **glissement de terrain documenté** ; plusieurs lignes peuvent donc être associées au même tsunami.
 
 ```{python}
 #| lst-label: lst-w3-charger
@@ -46,13 +52,20 @@ import pandas as pd                                      # <1>
 df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
 ```
 
-1. Importe la bibliothèque `pandas` sous l’abréviation conventionnelle `pd`.
-2. Lit le fichier CSV et stocke le tableau dans le `DataFrame` `df`.
+1.  Importe la bibliothèque `pandas` sous l’abréviation conventionnelle `pd`.
+2.  Lit le fichier CSV et stocke le tableau dans le `DataFrame` `df`.
 
 ::: question
 ### Contrôler le tableau
 
-À l’aide des méthodes rencontrées en [semaine 2](semaine_02.qmd#sec-inspecter), affichez les cinq premières lignes, la taille du tableau, les noms des colonnes et les informations sur leurs types et valeurs disponibles.
+À l’aide des méthodes rencontrées en [semaine 2](semaine_02.qmd#sec-inspecter), affichez:
+
+-   les cinq premières lignes
+-   la taille du tableau
+-   les noms des colonnes
+-   les informations sur leurs types et valeurs disponibles.
+
+Combien de valeurs non manquantes contient la colonne `landslide_distance_m`? L'utiliseriez-vous comme une variable d'un modèle décrivant le catalogue entier?
 :::
 
 ::: answer
@@ -64,33 +77,32 @@ df.head()              # <1>
 df.shape               # <2>
 df.columns.tolist()    # <3>
 df.info()              # <4>
+df[["landslide_distance_m"]].info()  # <5>
 ```
 
-1. Affiche les cinq premières lignes afin de vérifier visuellement le contenu.
-2. Renvoie le nombre de lignes et de colonnes.
-3. Transforme les noms de colonnes en une liste lisible.
-4. Résume les types et le nombre de valeurs disponibles dans chaque colonne.
+1.  Affiche les cinq premières lignes afin de vérifier visuellement le contenu.
+2.  Renvoie le nombre de lignes et de colonnes.
+3.  Transforme les noms de colonnes en une liste lisible.
+4.  Résume les types et le nombre de valeurs disponibles dans chaque colonne.
+5.  Conserve cette colonne sous forme de tableau et affiche son nombre de valeurs non manquantes.
 
 Le catalogue contient de nombreuses variables, mais elles ne sont pas toutes complètes. Sa taille indique le nombre d’enregistrements, pas encore le nombre de phénomènes indépendants.
 :::
 
-::: question
-### Examiner une variable incomplète
 
-Combien de valeurs non manquantes contient la colonne `landslide_distance_m` ?
+::: {.callout-tip}
+
+## Raisonnement scientifique
+
+On observe que toutes les variables ne sont pas renseignées avec la même complétude. Certaines sont faciles à contraindre, comme `country` ou `continent`. D'autres, plus précises, sont plus difficiles à rapporter, comme `landslide_distance_m` ou `max_inundation_distance_m`. Si le but de la recherche est de développer un modèle pouvant capturer et décrire les relations entre toutes les variables, celles avec un grand nombre de valeurs manquantes devraient sûrement être omises...
+
 :::
 
-::: answer
-```{python}
-df[["landslide_distance_m"]].info()  # <1>
-```
 
-1. Conserve cette colonne sous forme de tableau et affiche son nombre de valeurs non manquantes.
-:::
 
 ### 2. Sélectionner les variables utiles
 
-Le catalogue contient davantage de colonnes que nécessaire pour notre première exploration. En sélectionner quelques-unes ne crée pas de nouvelles données : cela matérialise les variables jugées pertinentes pour la question.
+Le catalogue contient davantage de colonnes que nécessaire pour notre première exploration. En sélectionner quelques-unes ne crée pas de nouvelles données: cela matérialise les variables jugées pertinentes pour la question.
 
 ::: question
 ### Construire un sous-tableau lisible
@@ -105,7 +117,7 @@ colonnes = [  # <1>
 ]
 ```
 
-1. Définit explicitement les variables jugées utiles pour la question scientifique.
+1.  Définit explicitement les variables jugées utiles pour l'investigation.
 :::
 
 ::: answer
@@ -117,8 +129,8 @@ dfs = df[colonnes]  # <1>
 dfs.head(10)        # <2>
 ```
 
-1. Crée un sous-tableau contenant uniquement les colonnes choisies.
-2. Contrôle les dix premières observations du résultat.
+1.  Crée un sous-tableau contenant uniquement les colonnes choisies.
+2.  Contrôle les dix premières observations du résultat.
 :::
 
 ### 3. Identifier l’unité d’analyse
@@ -143,15 +155,15 @@ print("Glissements uniques :", df["landslide_id"].nunique())  # <2>
 print("Tsunamis uniques :", df["tsunami_id"].nunique())       # <3>
 ```
 
-1. Compte les enregistrements du tableau.
-2. Compte les identifiants distincts de glissements.
-3. Compte les identifiants distincts de tsunamis.
+1.  Compte les enregistrements du tableau.
+2.  Compte les identifiants distincts de glissements.
+3.  Compte les identifiants distincts de tsunamis.
 
 La différence entre les nombres de glissements et de tsunamis révèle les événements associés à plusieurs mouvements de masse. Elle détermine quelles lignes peuvent être considérées comme indépendantes pour une question donnée.
 :::
 
 ::: question
-### Identifier les tsunamis à plusieurs glissements
+### Quels tsunamis ont été causés par plusieurs glissements?
 
 Filtrez les lignes pour lesquelles `is_multiple_landslide_tsunami` vaut `True`, puis comptez les `tsunami_id` distincts. Pourquoi faut-il compter les identifiants plutôt que les lignes ?
 :::
@@ -165,13 +177,16 @@ multiples = df[df["is_multiple_landslide_tsunami"]]  # <1>
 multiples["tsunami_id"].nunique()                    # <2>
 ```
 
-1. Conserve les lignes signalant un tsunami associé à plusieurs glissements.
-2. Compte les tsunamis distincts plutôt que leurs lignes répétées.
+1.  Conserve les lignes signalant un tsunami associé à plusieurs glissements.
+2.  Compte les tsunamis distincts plutôt que leurs lignes répétées.
 
 Chaque tsunami multiple apparaît sur plusieurs lignes. Compter ces lignes compterait certains événements plusieurs fois.
 :::
 
-::: {.callout-note title="Conséquence scientifique"}
+::: {.callout-tip }
+
+## Raisonnement scientifique
+
 Les propriétés d’un tsunami multiple ne doivent pas être attribuées arbitrairement à un seul glissement. Le choix de l’unité d’analyse doit suivre la question : mécanisme du glissement, caractéristiques du tsunami ou événement historique.
 :::
 
@@ -182,11 +197,12 @@ Les propriétés d’un tsunami multiple ne doivent pas être attribuées arbitr
 ```{python}
 #| lst-label: lst-w3-statuts
 #| lst-cap: "Compter les statuts présents dans le catalogue."
+#| eval: false
 
 df[["status_clean"]].value_counts(dropna=False).reset_index(name="n")  # <1>
 ```
 
-1. Compte tous les statuts, conserve les valeurs manquantes et nomme la colonne d’effectif `n`.
+1.  Compte tous les statuts, conserve les valeurs manquantes. `value_counts` retourne le comptage comme index: [`reset_index()`](doc_pandas.qmd#pandas-reset-index) la replace comme une colonne, en spécifiant le nom de la colonne (`n`)
 
 ::: question
 ### Quels types de glissements sont représentés ?
@@ -203,8 +219,8 @@ print("Types distincts :", df["landslide_type"].nunique())  # <1>
 df[["landslide_type"]].value_counts(dropna=False).reset_index(name="n")  # <2>
 ```
 
-1. Compte le nombre de catégories renseignées distinctes.
-2. Calcule l’effectif de chaque catégorie, y compris celui des valeurs manquantes.
+1.  Compte le nombre de catégories renseignées distinctes.
+2.  Calcule l’effectif de chaque catégorie, y compris celui des valeurs manquantes.
 
 Ces effectifs décrivent le **catalogue**. Ils ne représentent pas nécessairement les fréquences naturelles : certains événements sont plus faciles à observer, à mesurer ou à publier que d’autres.
 :::
@@ -212,7 +228,13 @@ Ces effectifs décrivent le **catalogue**. Ils ne représentent pas nécessairem
 ### Investigation finale
 
 ::: question
-Choisissez `country`, `water_body` ou `landslide_cause`. Formulez d’abord une question qui précise si vous comptez des lignes, des glissements ou des tsunamis. Produisez ensuite le comptage correspondant et rédigez deux phrases : une observation et une limite d’interprétation.
+Choisissez `country`, `water_body` ou `landslide_cause`. Formulez d’abord une question qui précise si vous comptez des lignes, des glissements ou des tsunamis. Produisez ensuite le comptage correspondant et rédigez trois phrases : une question, une observation et une limite d’interprétation.
+
+Par exemple, pour l'exemple donné dans @lst-w3-types, cela pourrait être:
+
+- **Question**: Quels types de glissement de terrains provoquent des tsunamis?
+- **Observation**: Les glissements suivis des chutes sont les plus fréquents. Les basculements/rotations sont les moins fréquents.
+- **Limite**: Près de 50% des entrées n'ont pas un type de glissement de terrain associé. Un catalogue ne représente qu'un échantillon limité de toutes les observations: nous ne sommes, à ce point, pas sur que le catalogue soit complet.
 :::
 
 ::: answer
@@ -223,10 +245,10 @@ Il n’existe pas une réponse unique. La correction doit vérifier que l’unit
 
 ### Synthèse scientifique
 
-1. La taille d’un tableau ne donne pas automatiquement le nombre de phénomènes indépendants.
-2. Une sélection de colonnes explicite les variables mobilisées par la question.
-3. `len()` compte des lignes ; `nunique()` compte des identifiants distincts ; `value_counts()` décrit des catégories.
-4. Les fréquences observées décrivent d’abord la couverture du catalogue.
+1.  La taille d’un tableau ne donne pas automatiquement le nombre de phénomènes indépendants.
+2.  Une sélection de colonnes explicite les variables mobilisées par la question.
+3.  `len()` compte des lignes ; `nunique()` compte des identifiants distincts ; `value_counts()` décrit des catégories.
+4.  Les fréquences observées décrivent d’abord la couverture du catalogue.
 
 ### Conclusion de la question fil rouge
 
@@ -235,7 +257,7 @@ Une ligne représente ici un glissement documenté, alors qu’un tsunami peut �
 ### Aide-mémoire
 
 | Besoin scientifique | Code simple |
-|---|---|
+|------------------------------------|------------------------------------|
 | charger un fichier | [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) |
 | compter les lignes | `len(df)` |
 | compter les valeurs distinctes | [`s.nunique()`](doc_pandas.qmd#pandas-nunique) |

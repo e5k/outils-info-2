@@ -12,6 +12,12 @@ format:
     include-after-body: assets/after-body.html
     include-in-header:
       - text: <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+      - text: |
+          <style>
+          .reveal .slides section div.callout {
+            font-size: 0.9em;
+          }
+          </style>
     verticator:
       themetag: 'h1'
       color: ''
@@ -38,4 +44,3 @@ author:
     affiliation: Group of physical volcanology and geological risk - 1st floor, office 103
 bibliography: ../OI2.bib
 csl: ../bulletin-of-volcanology.csl
-output-dir: ../_site/slides

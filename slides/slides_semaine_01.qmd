@@ -1,11 +1,22 @@
 ---
-title: "Outils informatiques pour les géosciences II"
-subtitle: "Semaine 1 — Données, Python et notebooks"
+subtitle: "Outils informatiques appliqués aux géosciences II"
+title: "Semaine 1 — Données, Python et notebooks"
 date: "18 septembre 2026"
 lang: fr
 ---
 
+# https://e5k.github.io/outils-info-2/
+
+
+
 # Pourquoi programmer ? {background-color="#2F4647"}
+
+::: {.notes}
+Poser la question
+
+- Quelle est leur expérience jusqu'à présent
+- Quels sont leurs blockages?
+:::
 
 
 ## Le déluge de données
@@ -24,6 +35,10 @@ lang: fr
 
 
 ::: {.notes}
+
+Jusqu'a présent en Géologie code = modélisation numérique → ecosysteme pour accedér, traiter, analyser les données
+
+
 Croissance ds données exponentielle → pas seulement de nouveaux instruments, aussi politiques de recherche ouverte :
 
 - FAIR encouragent des données faciles à trouver, accessibles, interopérables et réutilisables ;
@@ -83,9 +98,18 @@ Entre une observation brute et une conclusion, il faut :
 :::
 ::::
 
-::: {.fragment}
+
+
+::: {.callout-tip}
+
+Aujourd'hui la science doit etre reproductible
+
+
 Le code conserve une [trace explicite]{.alert} de ces choix et permet de répéter l’analyse lorsque les données changent.
+
+
 :::
+
 
 ::: {.notes}
 
@@ -99,13 +123,7 @@ Le code conserve une [trace explicite]{.alert} de ces choix et permet de répét
 
 ![Zones de végétations en fonction de la latitude et de l'altitude [@berghaus1838]](img/semaine_01/berghaus_1838.jpg){width=100% .img-up-0 .lightbox}
 
-
-::: {.fragment }
-
 **Maintenant**... [The perfect storm](https://www.reuters.com/graphics/TONGA-VOLCANO/LIGHTNING/zgpomjdbypd/)
-
-
-:::
 
 # Pourquoi Python? {background-color="#2F4647"}
 
@@ -153,6 +171,8 @@ Le code conserve une [trace explicite]{.alert} de ces choix et permet de répét
 
 ## Python comme une langue
 
+<span style="font-size: 0.5em;">&nbsp;</span>
+
 | Français | Python | Exemple |
 |---|---|---|
 | Nom | objet ou variable | `volcans`, `df` |
@@ -169,13 +189,13 @@ df.sort_values("Elevation (m)", ascending=False)
 ```
 
 
+::: {.callout-important}
 
-
-
-
-::: {.fragment}
 Python contrôle la grammaire du code. Il ne contrôle pas la [pertinence scientifique]{.alert} de la phrase.
+
 :::
+
+
 
 ::: {.notes}
 Lire l’instruction à voix haute : trier le tableau selon l’altitude, de la plus grande à la plus petite.
@@ -187,6 +207,8 @@ Lire l’instruction à voix haute : trier le tableau selon l’altitude, de la 
 
 ## Objectif du cours
 
+<span style="font-size: 0.5em;"></span>
+
 ### Développer une autonomie scientifique
 
 
@@ -196,31 +218,21 @@ Lire l’instruction à voix haute : trier le tableau selon l’altitude, de la 
 - Interpréter ses limites
 
 
-**But**: Un maximum de [raisonnement scientifique]{.alert} avec le code le plus simple possible.
+**Buts**: 
+
+- Savoir poser une [question scientifique]{.alert} et avoir les outils pour y répondre (= [Python]{.alert})
+- Un maximum de [raisonnement scientifique]{.alert} avec le code le plus simple possible.
 
 
 
 
 ::: {.notes}
+
+L'objectif du cours est développer la pensée scientifique. Python n'est qu'une excuse pour améliorer notre pensée scientifique. Nous ne serons jamais des programmeurs / développeurs.
+
 Présenter le code comme un moyen de formaliser une démarche scientifique, et non comme l’objectif final du cours.
 :::
 
-
-## Plan du semestre
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-| Semaines | Données | Compétence principale |
-|---:|---|---|
-| 1 | Installation et premiers exemples | Environnement de travail |
-| 2 | Volcans | Lire et interroger avec `pandas` |
-| 3–6 | Tsunamis | Construire et décrire un échantillon |
-| 7–11 | Géochimie | Comparer et quantifier des relations |
-| 12–14 | Données choisies par l’étudiant·e | Projet et communication |
-
-::: {.notes}
-Montrer que les fonctions Python changent, mais que le raisonnement reste stable : question, données, méthode, résultat, discussion.
-:::
 
 
 
@@ -243,7 +255,7 @@ Montrer que les fonctions Python changent, mais que le raisonnement reste stable
 ### Support
 
 - Site du cours comme manuel
-- Commentaires avec Hypothesis
+- Commentaires avec [Hypothesis](https://hypothes.is)
 - Questions et retours bienvenus
 
 :::
@@ -254,10 +266,10 @@ Montrer que les fonctions Python changent, mais que le raisonnement reste stable
 <!-- BEGIN COL -->
 :::: {.columns} 
 ::: {.column width="48%"}
-::: {.fragment}
+
 - Autonomie augmente au fil du semestre
 - Exercices ≠ liste de commandes → avancer l’argument scientifique
-:::
+
 :::
 ::: {.column width="4%"}
 :::
@@ -273,7 +285,33 @@ Montrer que les fonctions Python changent, mais que le raisonnement reste stable
 
 
 ::: {.notes}
-Montrer où trouver les cours, les pages de données et les documentations sur le site.
+Montrer le site.
+:::
+
+
+
+
+
+## Plan du semestre
+
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+| Semaines | Données | Compétence principale |
+|---:|---|---|
+| 1 | Installation et premiers exemples | Environnement de travail |
+| 2 | Volcans | Lire et interroger avec `pandas` |
+| 3–6 | Tsunamis | Construire et décrire un échantillon |
+| 7–11 | Géochimie | Comparer et quantifier des relations |
+| 12–14 | Données choisies par l’étudiant·e | Projet et communication |
+
+<span style="font-size: 0.5em;"></span>
+
+- Exploration de jeux de données divers
+- Semaine 12-14 → [travail personnel]{.alert}
+
+
+::: {.notes}
+Montrer que les fonctions Python changent, mais que le raisonnement reste stable : question, données, méthode, résultat, discussion.
 :::
 
 
@@ -302,9 +340,13 @@ Les exercices ne constituent pas une liste de commandes. Chaque partie doit fair
 - Petrelli M (2021) Introduction to Python in Earth Science Data Analysis: From Descriptive Statistics to Machine Learning [@Petrelli2021a]
 - Trauth MH (2022) Python Recipes for Earth Sciences [@Trauth2022]
 
+<span style="font-size: 0.5em;"></span>
+
 ### Cheat sheets
 
 → Voir site
+
+<span style="font-size: 0.5em;"></span>
 
 ### Documentation
 
@@ -360,14 +402,16 @@ Semaine 12 : travail accompagné sur le projet. Semaine 14 : synthèse et questi
 
 Un LLM peut faire gagner du temps si vous pouvez :
 
-- lire et expliquer le code proposé
-- identifier les fonctions et leurs arguments
-- vérifier que les variables correspondent aux données
-- tester si le résultat répond à la question
+- Lire et expliquer le code proposé
+- Identifier les fonctions et leurs arguments
+- Vérifier que les variables correspondent aux données
+- Tester si le résultat répond à la question
 
-::: {.fragment}
+
+::: {.callout-caution}
 Accepter une réponse sans la comprendre empêche d’évaluer sa [validité scientifique]{.alert}.
 :::
+
 
 ::: {.notes}
 Encourager les questions sur les usages utiles et les limites. La responsabilité de l’analyse reste celle de la personne qui la présente.
@@ -379,11 +423,13 @@ Encourager les questions sur les usages utiles et les limites. La responsabilit�
 
 ## Plan de la séance
 
+<span style="font-size: 0.5em;">&nbsp;</span>
+
 1. Installer ou vérifier **Miniconda** et l’environnement `outils-info`
 2. Configurer **VS Code** et ses extensions
-3. Créer un premier notebook **Jupyter**
+3. Créer un premier notebook **[Jupyter](../intro_jupyter.html)**
 4. Alterner cellules Python et **Markdown**
-    - Prenez un peu de temps pour voir le guide Markdown
+    - Prenez un peu de temps pour étudier le guide [Markdown](../intro_markdown.html)
 5. Vérifier que le notebook se réexécute dans l’ordre
 
 ::: {.notes}
@@ -393,14 +439,18 @@ Le reste de la séance est pratique. Les étudiant·es déjà configuré·es peu
 
 ## Les quatre composantes
 
+<span style="font-size: 0.5em;">&nbsp;</span>
+
 :::: {.columns}
 ::: {.column width="48%"}
 
-### Miniconda
+### 1. Miniconda
 
 Gère des environnements Python isolés.
 
-### Environnement `outils-info`
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+### 2. Environnement `outils-info`
 
 Contient Python et les bibliothèques du cours.
 
@@ -409,13 +459,17 @@ Contient Python et les bibliothèques du cours.
 :::
 ::: {.column width="48%"}
 
-### Visual Studio Code
+
+### 3. Jupyter
+
+Exécute et documente l’analyse dans un notebook.
+
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+### 4. Visual Studio Code
 
 Éditeur utilisé pour organiser les fichiers.
 
-### Jupyter
-
-Exécute et documente l’analyse dans un notebook.
 
 :::
 ::::
@@ -447,7 +501,7 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
 
 ## Jupyter dans VS Code
 
-![Notebook Jupyter dans VS Code](img/semaine_01/vscode.png){width=96% .lightbox}
+![Notebook Jupyter dans VS Code](img/semaine_01/vscode.png){width=80% .lightbox}
 <!-- 
 :::: {.columns}
 ::: {.column width="38%"}
@@ -529,22 +583,31 @@ Cette règle sera utilisée pendant tout le cours et pour évaluer le notebook f
 :::
 
 
-## Le kernel conserve un état
+## Le kernel conserve la mémoire
 
 Le kernel garde en mémoire les variables et fonctions déjà exécutées.
+
+<span style="font-size: 0.5em;"></span>
 
 ```python
 altitude = 4200
 ```
 
-::: {.fragment}
-Modifier cette cellule sans la réexécuter ne modifie pas la valeur mémorisée.
+<span style="font-size: 0.5em;"></span>
+
+::: {.callout-warning}
+Modifier cette cellule sans la réexécuter ne modifie pas la valeur mémorisée!
 :::
+
+<span style="font-size: 0.5em;">&nbsp;</span>
 
 ::: {.callout-important}
 ### Règle d’or
 
-Après une modification importante, redémarrer le kernel puis exécuter toutes les cellules dans l’ordre.
+Après une modification importante: 
+
+1. Redémarrer le kernel pour effacer la mémoire
+2. Ré-exécuter toutes les cellules dans l’ordre.
 :::
 
 ::: {.notes}
@@ -553,6 +616,14 @@ Expliquer qu’un notebook peut sembler correct tout en dépendant d’un ordre 
 
 
 ## Markdown comme carnet scientifique
+
+
+::: {.callout-tip}
+
+Documentez votre réflexion, pas juste le code!
+
+:::
+
 
 ```markdown
 # Question
@@ -565,11 +636,9 @@ Nous comparons les distributions d’altitude.
 ...
 ```
 
-Markdown permet aussi d’insérer des **liens**, des images, des tableaux, du `code` et des équations comme $PV=nRT$.
+- [Markdown](../intro_markdown.html) permet aussi d’insérer des **liens**, des images, des tableaux, du `code` et des équations comme $PV=nRT$.
+- Le notebook doit pouvoir être compris par une personne qui ne connaît pas encore les données.
 
-::: {.fragment}
-Le notebook doit pouvoir être compris par une personne qui ne connaît pas encore les données.
-:::
 
 ::: {.notes}
 Renvoyer au guide Markdown du site pour la syntaxe complète. Insister sur la documentation du pourquoi, pas seulement du quoi.
@@ -578,12 +647,17 @@ Renvoyer au guide Markdown du site pour la syntaxe complète. Insister sur la do
 
 ## Raccourcis essentiels
 
+
+<span style="font-size: 0.5em;"></span>
+
 | Action | macOS | Windows / Linux |
 |---|---|---|
 | Exécuter et avancer | `Shift + Entrée` | `Shift + Entrée` |
 | Exécuter et rester | `Cmd + Entrée` | `Ctrl + Entrée` |
 | Palette de commande | `Cmd + Shift + P` | `Ctrl + Shift + P` |
 | Sauvegarder | `Cmd + S` | `Ctrl + S` |
+
+<span style="font-size: 0.5em;"></span>
 
 En mode commande : `A` ajoute une cellule au-dessus, `B` en dessous, `M` choisit Markdown et `Y` choisit Code.
 
@@ -605,6 +679,14 @@ Avant la semaine 2 :
 ::: {.fragment}
 La semaine 2 utilisera un catalogue réel de volcans pour apprendre à lire et interroger des données avec `pandas`.
 :::
+
+## A vous!
+
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+1. (Re-) lisez l'[introduction](../introduction.html) à un moment ou un autre
+2. **Suivez méthodiquement** le [guide d'installation](../intro_python.html)
+3. Lisez l'introduction à [Jupyter](../intro_jupyter.html) et [Markdown](../intro_markdown.html)
 
 
 ## References

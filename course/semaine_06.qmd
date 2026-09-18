@@ -1,5 +1,6 @@
 ---
 title: "Décrire une distribution"
+draft: true
 ---
 
 ```{python}

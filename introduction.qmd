@@ -2,6 +2,10 @@
 title: "Introduction au cours"
 ---
 
+[{{< fa display >}} Présentation HTML](slides/slides_semaine_01.html){.btn .btn-download target="_blank"}
+[{{< fa file-pdf >}} Présentation PDF](slides/slides_semaine_01.pdf){.btn .btn-download target="_blank"}
+
+
 ## Le déluge de données
 
 Nous vivons dans un âge dans lequel la croissance des données est exponentielle. Cette croissance ne vient pas seulement de nouveaux instruments, elle résulte aussi du développement des **politiques de recherche ouverte** :

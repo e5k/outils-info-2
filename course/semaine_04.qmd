@@ -1,5 +1,6 @@
 ---
 title: "Construire un échantillon analysable"
+draft: true
 ---
 
 ```{python}

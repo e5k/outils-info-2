@@ -27,8 +27,26 @@
       }
     }
 
-    Reveal.on("ready", update);
+    function openLinksInNewTab() {
+      document.querySelectorAll(".reveal .slides a[href]").forEach(link => {
+        const href = link.getAttribute("href");
+
+        // Keep in-slide navigation, annotations and image lightboxes local.
+        if (!href || href.startsWith("#") || link.classList.contains("lightbox")) {
+          return;
+        }
+
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+      });
+    }
+
+    Reveal.on("ready", () => {
+      update();
+      openLinksInNewTab();
+    });
     update();
+    openLinksInNewTab();
   }
 
   boot();

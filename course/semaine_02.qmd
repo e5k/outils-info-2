@@ -1,5 +1,6 @@
 ---
 title: "Lire et interroger des données avec `pandas`"
+draft: false
 ---
 
 ## Introduction

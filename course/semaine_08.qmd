@@ -1,5 +1,6 @@
 ---
 title: "Estimer et tester une différence"
+draft: true
 ---
 
 ## Introduction

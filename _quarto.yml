@@ -7,13 +7,20 @@ project:
     - "!course/bkp/**"
     - "!course/backup_20260825/**"
     - "!slides/**" # Exclude slides from rendering
+  resources:
+    - "slides/*.html"
+    - "slides/*_files/**"
+    - "slides/img/**"
+    - "slides/mathjax-config.js"
 
 website:
   title: "Outils informatiques appliqués aux géosciences II"
+  repo-url: https://github.com/e5k/outils-info-2
   page-navigation: true
   search:
     location: sidebar
   reader-mode: true
+  draft-mode: unlinked
   sidebar:
     style: "floating"
     collapse-level: 1
