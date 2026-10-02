@@ -1,14 +1,60 @@
 profile:
   group:
-    - [website, book]
     - [answer, question]
 
 project:
+  type: book
+  output-dir: _book
   resources:
     - "slides/*.html"
     - "slides/*_files/**"
     - "slides/img/**"
     - "slides/mathjax-config.js"
+
+book:
+  title: "Outils informatiques appliqués aux géosciences II"
+  repo-url: https://github.com/e5k/outils-info-2
+  page-navigation: true
+  search: true
+  sidebar:
+    collapse-level: 1
+  chapters:
+    - part: index.qmd
+    - part: course/semaine_01_intro.qmd
+      chapters:
+        - course/semaine_01.qmd
+    - part: course/semaine_02_intro.qmd
+      chapters:
+        - course/semaine_02.qmd
+    - part: course/semaine_03-05_intro.qmd
+      chapters:
+        - course/semaine_03.qmd
+        - course/semaine_04.qmd
+        - course/semaine_05.qmd
+    - part: course/semaine_06-08_intro.qmd
+      chapters:
+        - course/semaine_06.qmd
+        - course/semaine_07.qmd
+        - course/semaine_08.qmd
+  appendices:
+    - part: "Documentation"
+      chapters:
+        - appendices/intro_markdown.qmd
+        - appendices/doc_pandas.qmd
+        - appendices/doc_visualisation.qmd
+        - appendices/doc_numpy_scipy.qmd
+        - appendices/doc_statsmodels.qmd
+    - part: "Préparation des données"
+      chapters:
+        - appendices/data_volcano.qmd
+        - appendices/data_landslides.qmd
+        - appendices/data_sandstones.qmd
+    - part: "Autres"
+      chapters:
+        - intro_0013.qmd
+    - references.qmd
+  page-footer:
+    center: "© 2026 - [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr) - Sébastien Biass"
 
 bibliography: OI2.bib
 csl: bulletin-of-volcanology.csl
@@ -30,6 +76,7 @@ execute:
 
 format:
   html:
+    number-sections: true
     theme:
       light: cosmo
       dark:
@@ -49,6 +96,7 @@ format:
     include-after-body:
       - assets/webex.js
       - assets/theme-toggle.html
+      - assets/book-index-link.html
     toc: true
     toc-depth: 4
     toc-location: right
@@ -78,4 +126,3 @@ comments:
       accentColor: "#ff8f15"
       ctaBackgroundColor: "#0d6efd"
       ctaTextColor: "#ffffff"
-

@@ -33,7 +33,7 @@ où :
 - $\beta_1$ la variation moyenne de $Y$ pour un point de pourcentage de porosité ;
 - $\varepsilon_i$ l’écart propre à l’échantillon, non décrit par la droite.
 
-Les coefficients inconnus sont estimés par les moindres carrés : la droite choisie minimise la somme des résidus au carré. [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) recharge les données ; [`loc[]`](doc_pandas.qmd#pandas-loc) (@sec-loc-iloc), [`copy()`](doc_pandas.qmd#pandas-copy) (@sec-w3-tables) et [`np.log10()`](doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) reproduisent exactement l’échantillon défini en [semaine 6 @sec-w6-log]. [`smf.ols()`](doc_statsmodels.qmd#statsmodels-ols) construit ensuite le modèle à partir d’une formule, puis [`.fit()`](doc_statsmodels.qmd#statsmodels-ols) estime ses coefficients.
+Les coefficients inconnus sont estimés par les moindres carrés : la droite choisie minimise la somme des résidus au carré. [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) recharge les données ; [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-loc-iloc), [`copy()`](../appendices/doc_pandas.qmd#pandas-copy) (@sec-w3-tables) et [`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) reproduisent exactement l’échantillon défini en [semaine 6 @sec-w6-log]. [`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) construit ensuite le modèle à partir d’une formule, puis [`.fit()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) estime ses coefficients.
 
 ```{python}
 #| lst-label: lst-w7-preparer
@@ -131,7 +131,7 @@ $$
 e_i=Y_i-\widehat{Y}_i,
 $$ {#eq-w7-residu}
 
-où $Y_i$ est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité ; un résidu négatif indique l’inverse. Les attributs `.fittedvalues` et [`.resid`](doc_statsmodels.qmd#statsmodels-residuals) donnent ces deux quantités. [`sns.scatterplot()`](doc_visualisation.qmd#seaborn-scatterplot) (@sec-w6-scatterplot) affiche les mesures et [`sns.lineplot()`](doc_visualisation.qmd#seaborn-lineplot) trace les valeurs ajustées après leur tri.
+où $Y_i$ est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité ; un résidu négatif indique l’inverse. Les attributs `.fittedvalues` et [`.resid`](../appendices/doc_statsmodels.qmd#statsmodels-residuals) donnent ces deux quantités. [`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) (@sec-w6-scatterplot) affiche les mesures et [`sns.lineplot()`](../appendices/doc_visualisation.qmd#seaborn-lineplot) trace les valeurs ajustées après leur tri.
 
 ```{python}
 #| lst-label: lst-w7-droite-residus
@@ -223,7 +223,7 @@ Retour à la @exr-w7-r2
 
 ### Estimer l’incertitude sur la pente {#sec-w7-ic-pente}
 
-La pente calculée dépend des échantillons disponibles. Son intervalle de confiance décrit les valeurs de la pente de population compatibles avec le modèle et les données. La méthode [`.conf_int()`](doc_statsmodels.qmd#statsmodels-ols) renvoie les intervalles de tous les coefficients.
+La pente calculée dépend des échantillons disponibles. Son intervalle de confiance décrit les valeurs de la pente de population compatibles avec le modèle et les données. La méthode [`.conf_int()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) renvoie les intervalles de tous les coefficients.
 
 ```{python}
 #| lst-label: lst-w7-ic-pente
@@ -265,7 +265,7 @@ Deux incertitudes répondent à deux questions différentes :
 - l’**intervalle de confiance** encadre la log-perméabilité moyenne attendue pour toutes les roches ayant une porosité donnée ;
 - l’**intervalle de prédiction** encadre une nouvelle roche individuelle et ajoute donc la dispersion des résidus autour de la moyenne.
 
-L’intervalle de prédiction est nécessairement plus large. [`np.linspace()`](doc_numpy_scipy.qmd#numpy-linspace) crée une grille limitée aux porosités observées ; [`pd.DataFrame()`](doc_pandas.qmd#pandas-dataframe) (@sec-w3-groupby) la place dans une table et [`get_prediction().summary_frame()`](doc_statsmodels.qmd#statsmodels-prediction) calcule les deux intervalles. [`ax.plot()`](doc_visualisation.qmd#matplotlib-plot) trace la moyenne et [`ax.fill_between()`](doc_visualisation.qmd#matplotlib-fill-between) colore les intervalles.
+L’intervalle de prédiction est nécessairement plus large. [`np.linspace()`](../appendices/doc_numpy_scipy.qmd#numpy-linspace) crée une grille limitée aux porosités observées ; [`pd.DataFrame()`](../appendices/doc_pandas.qmd#pandas-dataframe) (@sec-w3-groupby) la place dans une table et [`get_prediction().summary_frame()`](../appendices/doc_statsmodels.qmd#statsmodels-prediction) calcule les deux intervalles. [`ax.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot) trace la moyenne et [`ax.fill_between()`](../appendices/doc_visualisation.qmd#matplotlib-fill-between) colore les intervalles.
 
 ```{python}
 #| lst-label: lst-w7-intervalles
@@ -389,10 +389,10 @@ Ces résultats reposent toutefois sur des hypothèses qu’un coefficient élev�
 
 | Besoin scientifique | Code simple |
 |---|---|
-| [ajuster une régression linéaire](doc_statsmodels.qmd#statsmodels-ols) | `smf.ols("y ~ x", data=df).fit()` |
+| [ajuster une régression linéaire](../appendices/doc_statsmodels.qmd#statsmodels-ols) | `smf.ols("y ~ x", data=df).fit()` |
 | obtenir l’ordonnée à l’origine et la pente | `modele.params` |
 | obtenir les valeurs ajustées et les résidus | `modele.fittedvalues`, `modele.resid` |
 | mesurer la variation décrite | `modele.rsquared` |
-| [obtenir l’intervalle de la pente](doc_statsmodels.qmd#statsmodels-ols) | `modele.conf_int()` |
-| [prédire sur une grille](doc_statsmodels.qmd#statsmodels-prediction) | `modele.get_prediction(grille).summary_frame()` |
+| [obtenir l’intervalle de la pente](../appendices/doc_statsmodels.qmd#statsmodels-ols) | `modele.conf_int()` |
+| [prédire sur une grille](../appendices/doc_statsmodels.qmd#statsmodels-prediction) | `modele.get_prediction(grille).summary_frame()` |
 | distinguer moyenne et nouvelle observation | `mean_ci_*` et `obs_ci_*` |

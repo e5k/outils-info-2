@@ -39,7 +39,7 @@ Pour chaque exercise, il faut:
 2. Copier, executer et expérimenter les blocks de code décrits dans l'exercise;
 3. Résoudre les questions posées dans l'exercise.
 
-Il est impératif d'apprendre à documenter son code. Dans le contexte de Jupyter notebooks, [Markdown](../intro_markdown.qmd) est un langage simple, efficace et élégant pour formater du texte.
+Il est impératif d'apprendre à documenter son code. Dans le contexte de Jupyter notebooks, [Markdown](../appendices/intro_markdown.qmd) est un langage simple, efficace et élégant pour formater du texte.
 
 N'oubliez pas de revoir les bonnes pratiques des notebook Jupyter (@sec-good-practices) et leurs raccourcis clavier (@sec-shortcuts). 
 
@@ -100,7 +100,7 @@ En Python, la première position est `0`, la deuxième est `1`, etc.
 Nous utilisons le fichier `GVP_Volcanoes.csv` [décrit précédemment](semaine_02_intro.qmd). @lst-import-pandas illustre ce à quoi l'en-tête d'un notebook - ou sa premiere cellule - ressemble.
 
 - On commence par importer les bibliothèques. Ici `pandas` est abrégé en `pd` par convention.
-- [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) lit le fichier et enregistre son contenu dans la variable `df`.
+- [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) lit le fichier et enregistre son contenu dans la variable `df`.
 -  `index_col=0` indique que la première colonne (@cau-indexing) du fichier csv doit être utilisée comme index (@fig-anatomie-dataframe).
 
 
@@ -117,8 +117,8 @@ df = pd.read_csv(        # <2>
 ```
 
 1. Importe la bibliothèque `pandas`. Par convention, `pandas` est abrégé en `pd`.
-2. Utilise [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) pour lire un fichier csv
-3. Le premier argument de [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) doit être le chemin vers le fichier
+2. Utilise [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) pour lire un fichier csv
+3. Le premier argument de [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) doit être le chemin vers le fichier
 4. L'argument `index_col=0` utilise la premiere colonne comme index
 
 
@@ -126,7 +126,7 @@ df = pd.read_csv(        # <2>
 
 #### Afficher les premières lignes {#sec-inspecter-head}
 
-Commençons par afficher les premières lignes des données avec [`head()`](doc_pandas.qmd#pandas-head). Observer quelques lignes permet de comprendre ce que représente une observation, de repérer les principales variables et de détecter rapidement certaines erreurs d’importation.
+Commençons par afficher les premières lignes des données avec [`head()`](../appendices/doc_pandas.qmd#pandas-head). Observer quelques lignes permet de comprendre ce que représente une observation, de repérer les principales variables et de détecter rapidement certaines erreurs d’importation.
 
 ```{python}
 #| lst-label: lst-head-semaine-1
@@ -144,7 +144,7 @@ On peut choisir le nombre de lignes à afficher :
 df.head(10)
 ```
 
-De façon similaire, on peut afficher les dernières lignes avec [`tail()`](doc_pandas.qmd#pandas-tail).
+De façon similaire, on peut afficher les dernières lignes avec [`tail()`](../appendices/doc_pandas.qmd#pandas-tail).
 
 ::: {#nte-semaine-02-que-peut-on-conclure-1 .callout-note title="Que peut-on conclure ?"}
 
@@ -153,7 +153,7 @@ Chaque ligne représente ici un volcan. Les colonnes décrivent notamment son no
 
 #### Examiner la taille et les labels
 
-Commencons par examiner la taille des donnée. L’attribut [`shape`](doc_pandas.qmd#pandas-shape) indique combien d’observations et de variables sont disponibles. Les attributs [`index`](doc_pandas.qmd#pandas-index) et [`columns`](doc_pandas.qmd#pandas-columns) donnent les labels des lignes et des colonnes. La méthode [`.tolist()`](doc_pandas.qmd#pandas-tolist) permet de convertir ces labels en liste Python.
+Commencons par examiner la taille des donnée. L’attribut [`shape`](../appendices/doc_pandas.qmd#pandas-shape) indique combien d’observations et de variables sont disponibles. Les attributs [`index`](../appendices/doc_pandas.qmd#pandas-index) et [`columns`](../appendices/doc_pandas.qmd#pandas-columns) donnent les labels des lignes et des colonnes. La méthode [`.tolist()`](../appendices/doc_pandas.qmd#pandas-tolist) permet de convertir ces labels en liste Python.
 
 ```{python}
 #| lst-label: lst-structure-semaine-1
@@ -169,7 +169,7 @@ df.columns.tolist()  # <3>
 2.  Affiche l’index du `DataFrame`, c’est-à-dire les étiquettes utilisées pour identifier les lignes.
 3.  Convertit les noms de colonnes en liste Python.
 
-[`df.shape`](doc_pandas.qmd#pandas-shape) retourne un tuple `(nombre_de_lignes, nombre_de_colonnes)`. On peut accéder aux résultats avec des crochets (\`\[ \]\`). Souvenez-vous qu'en Python, le premier élément est **0** (@cau-indexing)!
+[`df.shape`](../appendices/doc_pandas.qmd#pandas-shape) retourne un tuple `(nombre_de_lignes, nombre_de_colonnes)`. On peut accéder aux résultats avec des crochets (\`\[ \]\`). Souvenez-vous qu'en Python, le premier élément est **0** (@cau-indexing)!
 
 ```{python}
 #| eval: false
@@ -185,7 +185,7 @@ On connaît le nombre d’enregistrements et les variables présentes. La prése
 
 #### Examiner les types de données
 
-Le type d’une colonne détermine les opérations possibles. Une date importée comme texte, par exemple, ne se comporte pas comme une véritable date. Parfois, une valeur numérique est importée comme texte, auquel cas il faut la convertir en nombre avant de pouvoir faire des opérations arithmétiques. [`info()`](doc_pandas.qmd#pandas-info) affiche un résumé des types de colonnes (`dtype` pour *data type*, voir @tip-dtype) ainsi que le nombre de valeurs valides (`Non-Null`).
+Le type d’une colonne détermine les opérations possibles. Une date importée comme texte, par exemple, ne se comporte pas comme une véritable date. Parfois, une valeur numérique est importée comme texte, auquel cas il faut la convertir en nombre avant de pouvoir faire des opérations arithmétiques. [`info()`](../appendices/doc_pandas.qmd#pandas-info) affiche un résumé des types de colonnes (`dtype` pour *data type*, voir @tip-dtype) ainsi que le nombre de valeurs valides (`Non-Null`).
 
 ```{python}
 #| lst-label: lst-info-semaine-1
@@ -210,7 +210,7 @@ Les types les plus fréquents sont :
 
 ::: {#nte-semaine-02-que-peut-on-conclure-3 .callout-note title="Que peut-on conclure ?"}
 
-[`info()`](doc_pandas.qmd#pandas-info) permet de vérifier si les variables ont été importées avec le type attendu et si certaines valeurs sont manquantes. Il ne permet pas, à lui seul, de vérifier l’exactitude scientifique des valeurs.
+[`info()`](../appendices/doc_pandas.qmd#pandas-info) permet de vérifier si les variables ont été importées avec le type attendu et si certaines valeurs sont manquantes. Il ne permet pas, à lui seul, de vérifier l’exactitude scientifique des valeurs.
 :::
 
 ::: {#exr-w2-structure-catalogue .question title="Vérifier la structure du catalogue"}
@@ -221,7 +221,7 @@ Les types les plus fréquents sont :
 
 #### Trier les observations {#sec-trier}
 
-Trier les valeurs est important lors de l'exploration initiale des données, car cela permet d’identifier des observations extrêmes. La méthode [`sort_values()`](doc_pandas.qmd#pandas-sort-values) permet de modifier l’ordre d’affichage en utilisant une (@lst-trier-altitude) ou plusieurs (@lst-trier-multi) colonnes.
+Trier les valeurs est important lors de l'exploration initiale des données, car cela permet d’identifier des observations extrêmes. La méthode [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) permet de modifier l’ordre d’affichage en utilisant une (@lst-trier-altitude) ou plusieurs (@lst-trier-multi) colonnes.
 
 ```{python}
 #| lst-label: lst-trier-altitude
@@ -294,14 +294,14 @@ volcans[0]  # "Etna"
 
 Il existe deux manières complémentaires d’accéder aux données :
 
--   [`.loc`](doc_pandas.qmd#pandas-loc) utilise les **labels**;
--   [`.iloc`](doc_pandas.qmd#pandas-iloc) utilise les **positions**.
+-   [`.loc`](../appendices/doc_pandas.qmd#pandas-loc) utilise les **labels**;
+-   [`.iloc`](../appendices/doc_pandas.qmd#pandas-iloc) utilise les **positions**.
 
 #### Sélection par label
 
 ![Sélection de lignes et de colonnes par leurs labels avec `.loc`.](img/pandas_loc.png){#fig-pandas-loc}
 
-La sélection par label est utile lorsque l’observation recherchée **possède un identifiant connu et explicite**. Pour utiliser le nom du volcan comme label de ligne, on le définit comme index avec [`.set_index()`](doc_pandas.qmd#pandas-set-index). @lst-loc-semaine-1 illustre comment sélectionner une ou plusieurs lignes, et une ou un sous-ensemble des colonnes.
+La sélection par label est utile lorsque l’observation recherchée **possède un identifiant connu et explicite**. Pour utiliser le nom du volcan comme label de ligne, on le définit comme index avec [`.set_index()`](../appendices/doc_pandas.qmd#pandas-set-index). @lst-loc-semaine-1 illustre comment sélectionner une ou plusieurs lignes, et une ou un sous-ensemble des colonnes.
 
 ```{python}
 #| lst-label: lst-loc-semaine-1
@@ -425,10 +425,10 @@ Le résultat identifie les volcans indonésiens dont la dernière éruption conn
 
 ::: {#exr-w2-autres-filtres .question title="Utiliser d’autres fonctions pour filtrer"}
 
-`pandas` contient certaines fonctions pour trier de façon plus efficace. En utilisant la [documentation](doc_pandas.qmd):
+`pandas` contient certaines fonctions pour trier de façon plus efficace. En utilisant la [documentation](../appendices/doc_pandas.qmd):
 
--   Filtrer toutes les volcans dont la dernière éruption a eu lieu entre 1990 et 2000 avec [`.between()`](doc_pandas.qmd#pandas-between)
--   Filtrer les volcans ou le `Primary Volcano Type` est soit `Caldera` ou `Caldera(s)` avec [`.isin()`](doc_pandas.qmd#pandas-isin)
+-   Filtrer toutes les volcans dont la dernière éruption a eu lieu entre 1990 et 2000 avec [`.between()`](../appendices/doc_pandas.qmd#pandas-between)
+-   Filtrer les volcans ou le `Primary Volcano Type` est soit `Caldera` ou `Caldera(s)` avec [`.isin()`](../appendices/doc_pandas.qmd#pandas-isin)
 :::
 
 ### Effectuer une opération sur une colonne {#sec-operations}
@@ -442,8 +442,8 @@ Une opération appliquée à une colonne est effectuée sur toutes ses valeurs. 
 | multiplication | `df["Elevation (m)"] * 2` |
 | puissance | `df["Elevation (m)"] ** 2` |
 | division | `df["Elevation (m)"] / 1000` |
-| arrondi avec [`.round()`](doc_pandas.qmd#pandas-round) | `df["Longitude"].round(1)` |
-| valeur absolue avec [`np.abs()`](doc_numpy_scipy.qmd#numpy-abs) | `np.abs(df["Latitude"])` |
+| arrondi avec [`.round()`](../appendices/doc_pandas.qmd#pandas-round) | `df["Longitude"].round(1)` |
+| valeur absolue avec [`np.abs()`](../appendices/doc_numpy_scipy.qmd#numpy-abs) | `np.abs(df["Latitude"])` |
 
 : Exemples d’opérations arithmétiques avec `pandas` et `NumPy` {#tbl-arith}
 
@@ -478,11 +478,11 @@ Ces opérations peuvent être utiles, mais elles ne sont pas nécessaires pour t
 
 | Objectif | Exemple |
 |------------------------------------|------------------------------------|
-| valeur absolue avec [`.abs()`](doc_pandas.qmd#pandas-abs) | `df["Longitude"].abs()` |
-| limiter un intervalle avec [`.clip()`](doc_pandas.qmd#pandas-clip) | `df["Elevation (m)"].clip(lower=0)` |
-| chercher du texte avec [`.str.contains()`](doc_pandas.qmd#pandas-string-methods) | `df["Volcano Name"].str.contains("Etna")` |
-| convertir en minuscules avec [`.str.lower()`](doc_pandas.qmd#pandas-string-methods) | `df["Country"].str.lower()` |
-| remplacer du texte avec [`.str.replace()`](doc_pandas.qmd#pandas-string-methods) | `df["Country"].str.replace("USA", "United States")` |
+| valeur absolue avec [`.abs()`](../appendices/doc_pandas.qmd#pandas-abs) | `df["Longitude"].abs()` |
+| limiter un intervalle avec [`.clip()`](../appendices/doc_pandas.qmd#pandas-clip) | `df["Elevation (m)"].clip(lower=0)` |
+| chercher du texte avec [`.str.contains()`](../appendices/doc_pandas.qmd#pandas-string-methods) | `df["Volcano Name"].str.contains("Etna")` |
+| convertir en minuscules avec [`.str.lower()`](../appendices/doc_pandas.qmd#pandas-string-methods) | `df["Country"].str.lower()` |
+| remplacer du texte avec [`.str.replace()`](../appendices/doc_pandas.qmd#pandas-string-methods) | `df["Country"].str.replace("USA", "United States")` |
 
 ### Mini-investigation {#sec-mini-investigation}
 
@@ -559,7 +559,7 @@ df[df["Last Known Eruption"].between(1990, 2000)]
 df[df["Primary Volcano Type"].isin(["Caldera", "Caldera(s)"])]
 ```
 
-[`between(1990, 2000)`](doc_pandas.qmd#pandas-between) inclut les deux bornes. [`isin()`](doc_pandas.qmd#pandas-isin) conserve les lignes dont la valeur correspond à l’une des catégories indiquées dans la liste.
+[`between(1990, 2000)`](../appendices/doc_pandas.qmd#pandas-between) inclut les deux bornes. [`isin()`](../appendices/doc_pandas.qmd#pandas-isin) conserve les lignes dont la valeur correspond à l’une des catégories indiquées dans la liste.
 
 Retour à la @exr-w2-autres-filtres
 :::
@@ -606,15 +606,15 @@ La démarche utilisée durant ce cours peut être résumée ainsi :
 
 | Objectif | Code |
 |------------------------------------|------------------------------------|
-| charger un CSV avec [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) | `pd.read_csv("fichier.csv")` |
-| premières lignes avec [`.head()`](doc_pandas.qmd#pandas-head) | `df.head()` |
-| taille avec [`.shape`](doc_pandas.qmd#pandas-shape) | `df.shape` |
-| types et valeurs manquantes avec [`.info()`](doc_pandas.qmd#pandas-info) | `df.info()` |
-| noms de colonnes avec [`.columns`](doc_pandas.qmd#pandas-columns) et [`.tolist()`](doc_pandas.qmd#pandas-tolist) | `df.columns.tolist()` |
-| trier avec [`.sort_values()`](doc_pandas.qmd#pandas-sort-values) | `df.sort_values("colonne")` |
+| charger un CSV avec [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) | `pd.read_csv("fichier.csv")` |
+| premières lignes avec [`.head()`](../appendices/doc_pandas.qmd#pandas-head) | `df.head()` |
+| taille avec [`.shape`](../appendices/doc_pandas.qmd#pandas-shape) | `df.shape` |
+| types et valeurs manquantes avec [`.info()`](../appendices/doc_pandas.qmd#pandas-info) | `df.info()` |
+| noms de colonnes avec [`.columns`](../appendices/doc_pandas.qmd#pandas-columns) et [`.tolist()`](../appendices/doc_pandas.qmd#pandas-tolist) | `df.columns.tolist()` |
+| trier avec [`.sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) | `df.sort_values("colonne")` |
 | sélectionner des colonnes | `df[["colonne_1", "colonne_2"]]` |
-| sélectionner par label avec [`.loc`](doc_pandas.qmd#pandas-loc) | `df.loc[lignes, colonnes]` |
-| sélectionner par position avec [`.iloc`](doc_pandas.qmd#pandas-iloc) | `df.iloc[lignes, colonnes]` |
+| sélectionner par label avec [`.loc`](../appendices/doc_pandas.qmd#pandas-loc) | `df.loc[lignes, colonnes]` |
+| sélectionner par position avec [`.iloc`](../appendices/doc_pandas.qmd#pandas-iloc) | `df.iloc[lignes, colonnes]` |
 | filtrer | `df[df["colonne"] > valeur]` |
 | combiner des conditions | `(condition_1) & (condition_2)` |
 

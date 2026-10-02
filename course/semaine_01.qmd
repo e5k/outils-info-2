@@ -166,15 +166,15 @@ Vérifions que tout fonctionne correctement en créant notre premier notebook.
  -->
 ```
 
-## Introduction aux Jupyter notebooks
+## Introduction aux Jupyter notebooks {#sec-jupyter-notebooks}
 
 
-Un notebook Jupyter est un moyen d'executer des fragments de code de façon interactive et de les documenter en [markdown](../intro_markdown.qmd). Nous utiliserons cette approche dans ce cours et, au besoin, pourrons discuter d'alternatives. L'important ici est d'apprendre à **documenter** vos notebooks: voyez-les comme un journal que vous tiendriez pour garder le fil de votre recherche.
+Un notebook Jupyter est un moyen d'executer des fragments de code de façon interactive et de les documenter en [markdown](../appendices/intro_markdown.qmd). Nous utiliserons cette approche dans ce cours et, au besoin, pourrons discuter d'alternatives. L'important ici est d'apprendre à **documenter** vos notebooks: voyez-les comme un journal que vous tiendriez pour garder le fil de votre recherche.
 
 Pour créer un nouveau notebook dans VS Code, ouvrez la palette de commande  (@tip-cmd) et tapez "jupyter". Sélectionnez l'entrée la plus proche de `Créer un Jupyter Notebook`. @fig-python-vscode illustre ce à quoi un notebook ressemble dans VS Code et identifie quelques fonctions utiles:
 
 -   `I`: Ajouter une cellule de code
--   `II`: Ajouter une cellule de [markdown](../intro_markdown.qmd) - super utile pour **documenter** votre recherche
+-   `II`: Ajouter une cellule de [markdown](../appendices/intro_markdown.qmd) - super utile pour **documenter** votre recherche
 -   `III`: Redémarrer le *kernel* Python - en d'autre terme, redémarrer votre session en effaçant tous les calculs déjà effectués. Cela n'efface pas le code, juste la mémoire utilisée
 -   `IV`: Efface tout les outputs du code
 -   `V` & `VI`: Quelques options pour explorer les variables créées par notre code
@@ -218,7 +218,7 @@ Pour gagner en efficacité, utilisez ces raccourcis (en vous assurant que la cel
 ## Bonnes pratiques pour ce cours {#sec-good-practices}
 
 1.  Explorer un fragment de code dans une cellule. Une fois que la cellule marche et que vous êtes satisfait-es du résultat, passez à la suivante. **Expérimentez!** Comme avec une nouvelle langue qu'on apprendrait, on ne formule pas une phrase parfaîte dès le début. Essayez des fonctions simples et analysez leurs résultats avant d'essayer d'exprimer des phrases plus compliquées.
-2.  **Commentez votre raisonnement** : Utilisez abondamment les cellules [Markdown](../intro_markdown.qmd) pour expliquer *pourquoi* vous écrivez tel bout de code. *Un bon notebook se lit comme un rapport scientifique*.
+2.  **Commentez votre raisonnement** : Utilisez abondamment les cellules [Markdown](../appendices/intro_markdown.qmd) pour expliquer *pourquoi* vous écrivez tel bout de code. *Un bon notebook se lit comme un rapport scientifique*.
 3.  **Sauvegardez souvent** : `Ctrl + S` (ou `Cmd + S` sur Mac).
 
 ::: callout-tip

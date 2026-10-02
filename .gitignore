@@ -4,14 +4,15 @@
 
 # Quarto
 /.quarto/
-.quarto/
 /_site/
 /_book/
+**/.quarto/
 **/bkp/
-/backup_*/
+**/backup*/
+**/*_bkp*/
+*_bkp_*
+*_backup_*
 /exam/
-/scripts/*
-!/scripts/prepare_georoc.py
 data_raw/
 .Rproj.user
 .Rhistory
@@ -46,12 +47,9 @@ ENV/
 .ipynb_checkpoints/
 *.ipynb
 
-# ignore quarto generated files
+# Quarto caches and generated files
 **/*.quarto_ipynb
-
-# ignore site
-_site/
-.quarto-cache/
+**/.quarto-cache/
 
 # movies
 *.mov

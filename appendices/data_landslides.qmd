@@ -18,7 +18,7 @@ Le fichier contient 398 lignes de métadonnées avant l’en-tête de la table. 
 
 ## Lire la table et stabiliser ses colonnes {#sec-app-landslides-processing}
 
-Le premier bloc localise l’en-tête au lieu de supposer silencieusement qu’il restera toujours à la même ligne. [`pd.read_csv()`](../course/doc_pandas.qmd#pandas-read-csv) lit ensuite la partie tabulée. Les 31 noms explicites décrivent les colonnes originales sans encore transformer leurs valeurs.
+Le premier bloc localise l’en-tête au lieu de supposer silencieusement qu’il restera toujours à la même ligne. [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) lit ensuite la partie tabulée. Les 31 noms explicites décrivent les colonnes originales sans encore transformer leurs valeurs.
 
 ```{python}
 #| lst-label: lst-app-landslides-read
@@ -71,7 +71,7 @@ df.columns = colonnes_source  # <3>
 
 La colonne `event_date_raw` est conservée telle quelle, car la précision historique varie d’un événement à l’autre. La fonction suivante extrait seulement l’information réellement présente : une année, un mois ou un jour. Elle ne fabrique donc pas un 1er janvier lorsque seule l’année est connue.
 
-Les dictionnaires traduisent ensuite les codes de milieu, de cause et de dommage. [`map()`](../course/doc_pandas.qmd#pandas-map) crée une nouvelle colonne descriptive sans supprimer le code source.
+Les dictionnaires traduisent ensuite les codes de milieu, de cause et de dommage. [`map()`](doc_pandas.qmd#pandas-map) crée une nouvelle colonne descriptive sans supprimer le code source.
 
 ```{python}
 #| lst-label: lst-app-landslides-categories
@@ -145,7 +145,7 @@ df["damage_class"] = df["damage_class_code"].map({
 
 ## Convertir les mesures et documenter les décisions {#sec-app-landslides-cleaning}
 
-[`pd.to_numeric()`](../course/doc_pandas.qmd#pandas-to-numeric) garantit que les mesures sont numériques et transforme les textes incompatibles en valeurs manquantes. Un volume exactement égal à zéro ne représente pas ici un glissement sans volume : il signale une valeur non renseignée. Le remplacement est donc accompagné d’un indicateur qui permet de retrouver les lignes concernées.
+[`pd.to_numeric()`](doc_pandas.qmd#pandas-to-numeric) garantit que les mesures sont numériques et transforme les textes incompatibles en valeurs manquantes. Un volume exactement égal à zéro ne représente pas ici un glissement sans volume : il signale une valeur non renseignée. Le remplacement est donc accompagné d’un indicateur qui permet de retrouver les lignes concernées.
 
 ```{python}
 #| lst-label: lst-app-landslides-clean

@@ -19,7 +19,7 @@ Les **résidus** ne sont donc pas des déchets à éliminer. Dans ce jeu de grè
 
 ### Reconstruire exactement le modèle évalué {#sec-w8-reproduire}
 
-Un diagnostic doit porter sur le même échantillon, la même transformation et la même équation que le modèle original. Modifier silencieusement l’une de ces étapes empêcherait de relier les erreurs aux résultats de la [semaine 7 @sec-w7-pente]. Nous réutilisons donc [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees), [`loc[]`](doc_pandas.qmd#pandas-loc) (@sec-loc-iloc), [`copy()`](doc_pandas.qmd#pandas-copy) (@sec-w3-tables) et [`np.log10()`](doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) tels qu’ils ont été documentés dans la [préparation du modèle @sec-w7-modele], puis [`smf.ols()`](doc_statsmodels.qmd#statsmodels-ols) (@sec-w7-modele) ajuste la même formule.
+Un diagnostic doit porter sur le même échantillon, la même transformation et la même équation que le modèle original. Modifier silencieusement l’une de ces étapes empêcherait de relier les erreurs aux résultats de la [semaine 7 @sec-w7-pente]. Nous réutilisons donc [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees), [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-loc-iloc), [`copy()`](../appendices/doc_pandas.qmd#pandas-copy) (@sec-w3-tables) et [`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) tels qu’ils ont été documentés dans la [préparation du modèle @sec-w7-modele], puis [`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) (@sec-w7-modele) ajuste la même formule.
 
 ```{python}
 #| lst-label: lst-w8-modele
@@ -72,7 +72,7 @@ Le graphique résidus–valeurs ajustées confronte directement les erreurs à l
 
 Cette vérification complète deux résultats antérieurs : la [corrélation de Pearson @sec-w6-pearson] mesurait une association globale de $r\approx0.90$, puis la [régression simple @sec-w7-r2] donnait $R^2\approx0.81=r^2$. Ces valeurs élevées ne montrent pas **où** le modèle échoue. Comme elles résument tout l’échantillon par un seul nombre, une courbure locale, une variance croissante ou un groupe systématiquement décalé peuvent rester invisibles. Les résidus replacent donc la qualité globale du modèle dans la structure réelle des erreurs.
 
-[`sns.scatterplot()`](doc_visualisation.qmd#seaborn-scatterplot) (@sec-w6-scatterplot) représente les erreurs et [`ax.axhline()`](doc_visualisation.qmd#matplotlib-axhline) marque l’absence d’écart.
+[`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) (@sec-w6-scatterplot) représente les erreurs et [`ax.axhline()`](../appendices/doc_visualisation.qmd#matplotlib-axhline) marque l’absence d’écart.
 
 ```{python}
 #| lst-label: lst-w8-residus
@@ -117,7 +117,7 @@ Les intervalles et tests usuels du modèle supposent notamment une relation moye
 
 ### Examiner la distribution des erreurs {#sec-w8-distribution}
 
-Une distribution très asymétrique ou dominée par quelques erreurs extrêmes peut rendre les intervalles fondés sur un petit échantillon fragiles. L’histogramme décrit la forme ; le graphique quantile–quantile compare les résidus ordonnés aux quantiles d’une distribution normale. [`statsmodels.api.qqplot()`](doc_statsmodels.qmd#statsmodels-residuals) fournit ce second diagnostic.
+Une distribution très asymétrique ou dominée par quelques erreurs extrêmes peut rendre les intervalles fondés sur un petit échantillon fragiles. L’histogramme décrit la forme ; le graphique quantile–quantile compare les résidus ordonnés aux quantiles d’une distribution normale. [`statsmodels.api.qqplot()`](../appendices/doc_statsmodels.qmd#statsmodels-residuals) fournit ce second diagnostic.
 
 ```{python}
 #| lst-label: lst-w8-distribution
@@ -214,7 +214,7 @@ Retour à la @exr-w8-champs
 
 Une observation peut avoir un grand résidu, une porosité extrême, ou les deux. La **distance de Cook** combine ces informations pour mesurer combien l’ajustement global changerait si l’observation était retirée. Elle sert à prioriser une vérification, jamais à justifier automatiquement une suppression.
 
-[`get_influence().summary_frame()`](doc_statsmodels.qmd#statsmodels-influence) calcule les diagnostics de chaque ligne. Nous retenons ici `cooks_d` et l’associons à l’identifiant de la carotte. [`sort_values()`](doc_pandas.qmd#pandas-sort-values) (@sec-trier) classe les observations, puis [`head()`](doc_pandas.qmd#pandas-head) (@sec-inspecter) conserve les cinq premières.
+[`get_influence().summary_frame()`](../appendices/doc_statsmodels.qmd#statsmodels-influence) calcule les diagnostics de chaque ligne. Nous retenons ici `cooks_d` et l’associons à l’identifiant de la carotte. [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) (@sec-trier) classe les observations, puis [`head()`](../appendices/doc_pandas.qmd#pandas-head) (@sec-inspecter) conserve les cinq premières.
 
 ```{python}
 #| lst-label: lst-w8-cook
@@ -259,7 +259,7 @@ Retour à la @exr-w8-influence
 
 ### Quantifier la sensibilité de la conclusion {#sec-w8-sensibilite}
 
-Une analyse de sensibilité ne cherche pas la version donnant le résultat préféré. Elle demande si la conclusion principale dépend d’une seule observation. [`idxmax()`](doc_pandas.qmd#pandas-idxmax) repère l’index de la plus grande distance et [`drop()`](doc_pandas.qmd#pandas-drop) crée le scénario sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et $R^2$ dans un [`DataFrame`](doc_pandas.qmd#pandas-dataframe) (@sec-w3-groupby).
+Une analyse de sensibilité ne cherche pas la version donnant le résultat préféré. Elle demande si la conclusion principale dépend d’une seule observation. [`idxmax()`](../appendices/doc_pandas.qmd#pandas-idxmax) repère l’index de la plus grande distance et [`drop()`](../appendices/doc_pandas.qmd#pandas-drop) crée le scénario sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et $R^2$ dans un [`DataFrame`](../appendices/doc_pandas.qmd#pandas-dataframe) (@sec-w3-groupby).
 
 ```{python}
 #| lst-label: lst-w8-sensibilite
@@ -338,9 +338,9 @@ Le modèle reste utile précisément parce que ses limites sont explicites. Il r
 | Besoin scientifique | Code simple |
 |---|---|
 | calculer valeurs ajustées et résidus | `modele.fittedvalues`, `modele.resid` |
-| [chercher une structure dans les erreurs](doc_visualisation.qmd#seaborn-scatterplot) | `sns.scatterplot(x=ajustee, y=residu)` |
-| [comparer les résidus à une référence normale](doc_statsmodels.qmd#statsmodels-residuals) | `sm.qqplot(residus, line="45")` |
-| [comparer les erreurs entre groupes](doc_visualisation.qmd#seaborn-boxplot) | `sns.boxplot(data=df, x="groupe", y="residu")` |
-| [calculer les diagnostics d’influence](doc_statsmodels.qmd#statsmodels-influence) | `modele.get_influence().summary_frame()` |
-| [identifier la distance de Cook maximale](doc_pandas.qmd#pandas-idxmax) | `df["cooks_d"].idxmax()` |
+| [chercher une structure dans les erreurs](../appendices/doc_visualisation.qmd#seaborn-scatterplot) | `sns.scatterplot(x=ajustee, y=residu)` |
+| [comparer les résidus à une référence normale](../appendices/doc_statsmodels.qmd#statsmodels-residuals) | `sm.qqplot(residus, line="45")` |
+| [comparer les erreurs entre groupes](../appendices/doc_visualisation.qmd#seaborn-boxplot) | `sns.boxplot(data=df, x="groupe", y="residu")` |
+| [calculer les diagnostics d’influence](../appendices/doc_statsmodels.qmd#statsmodels-influence) | `modele.get_influence().summary_frame()` |
+| [identifier la distance de Cook maximale](../appendices/doc_pandas.qmd#pandas-idxmax) | `df["cooks_d"].idxmax()` |
 | tester la sensibilité à une observation | réajuster la même formule sans cette ligne |

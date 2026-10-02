@@ -52,7 +52,7 @@ Utilisez `#` pour créer des titres et des niveaux de section.
 **Lien :**
 
 ```markdown
-[Page d’accueil du cours](index.qmd)
+[Page d’accueil du cours](../index.qmd)
 ```
 
 **Image :**
@@ -233,7 +233,7 @@ Utilisez le **mode mathématique LaTeX** pour écrire proprement les indices et 
 | Code dans le texte | `` `code` `` | `print()` |
 | Bloc de code | ```` ```python ... ``` ```` | code sur plusieurs lignes |
 | Liste | `-` ou `1.` | liste à puces ou numérotée |
-| Lien | `[titre](adresse)` | [Page d’accueil du cours](index.qmd) |
+| Lien | `[titre](adresse)` | [Page d’accueil du cours](../index.qmd) |
 | Image | `![description](adresse)` | image avec texte alternatif |
 | Mathématiques | `$...$` ou `$$...$$` | formule dans le texte ou séparée |
 | Indice ou exposant | `$H_2O$`, `$x^2$` | $H_2O$, $x^2$ |

@@ -18,7 +18,7 @@ Les semaines 6–8 utilisent le premier fichier. Les deux autres sont conservés
 
 ## Lire et renommer les variables {#sec-app-sandstones-processing}
 
-[`pd.read_csv()`](../course/doc_pandas.qmd#pandas-read-csv) charge les 38 lignes sans filtre. [`rename()`](../course/doc_pandas.qmd#pandas-rename) remplace ensuite les en-têtes longs par des noms qui conservent explicitement les unités.
+[`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) charge les 38 lignes sans filtre. [`rename()`](doc_pandas.qmd#pandas-rename) remplace ensuite les en-têtes longs par des noms qui conservent explicitement les unités.
 
 ```{python}
 #| lst-label: lst-app-sandstones-read
@@ -49,7 +49,7 @@ gres = source.rename(columns=renommage)  # <2>
 
 ## Ajouter les variables nécessaires au cours {#sec-app-sandstones-derived}
 
-Le nom de chaque échantillon commence par son champ pétrolier. [`str.extract()`](../course/doc_pandas.qmd#pandas-string-methods) récupère ce préfixe. La porosité est aussi exprimée en pourcentage pour faciliter sa lecture.
+Le nom de chaque échantillon commence par son champ pétrolier. [`str.extract()`](doc_pandas.qmd#pandas-string-methods) récupère ce préfixe. La porosité est aussi exprimée en pourcentage pour faciliter sa lecture.
 
 La source exprime la perméabilité en $10^{-15}$ m², une unité peu intuitive à lire. Nous la convertissons en **millidarcys** (mD), une unité courante pour les roches réservoirs :
 
@@ -59,7 +59,7 @@ k_{\mathrm{mD}}
 \frac{k_{\mathrm{source}}\times10^{-15}}{9.869233\times10^{-16}}.
 $$ {#eq-app-sandstones-md}
 
-Dans @eq-app-sandstones-md, $k_{\mathrm{source}}$ est la valeur numérique fournie dans l’unité $10^{-15}$ m², $9.869233\times10^{-16}$ m² est la valeur d’un millidarcy et $k_{\mathrm{mD}}$ est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne `permeability_detected` signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. [`insert()`](../course/doc_pandas.qmd#pandas-insert) place les nouvelles variables à proximité de la colonne dont elles dérivent, [`rename()`](../course/doc_pandas.qmd#pandas-rename) remplace le nom temporaire après la conversion et [`round()`](../course/doc_pandas.qmd#pandas-round) limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.
+Dans @eq-app-sandstones-md, $k_{\mathrm{source}}$ est la valeur numérique fournie dans l’unité $10^{-15}$ m², $9.869233\times10^{-16}$ m² est la valeur d’un millidarcy et $k_{\mathrm{mD}}$ est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne `permeability_detected` signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. [`insert()`](doc_pandas.qmd#pandas-insert) place les nouvelles variables à proximité de la colonne dont elles dérivent, [`rename()`](doc_pandas.qmd#pandas-rename) remplace le nom temporaire après la conversion et [`round()`](doc_pandas.qmd#pandas-round) limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.
 
 ```{python}
 #| lst-label: lst-app-sandstones-derived

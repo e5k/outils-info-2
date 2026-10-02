@@ -1,12 +1,3 @@
----
-nocite: |
-  @Dohmen2025, @Dohmen2025b, @GEOROCConvergent2022,
-  @GEOROCOceanIslands2022, @GEOROCRift2022, @Giuliani2020a,
-  @Hey2009, @Lehnert2000, @PearcePeate1995, @PearceStern2006,
-  @Petrelli2021a, @Qin2022, @Simkin2010, @Trauth2022,
-  @Weydt2020, @Weydt2021, @berghaus1838, @wickham2023
----
-
 # Références {.unnumbered}
 
 ::: {#refs}

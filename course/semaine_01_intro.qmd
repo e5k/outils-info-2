@@ -148,7 +148,7 @@ import matplotlib.pyplot as plt
 -   `matplotlib` est la **bibliothèque** ;
 -   `pyplot` est le **module** importé ;
 -   `plt` est l’alias donné à ce module ;
--   [`plt.plot()`](doc_visualisation.qmd#matplotlib-plot) est une **fonction** du module.
+-   [`plt.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot) est une **fonction** du module.
 
 > Une *bibliothèque* est une collection générale d’outils ; un *module* est une unité de code importable ; une *fonction* réalise une action précise.
 
@@ -168,7 +168,7 @@ Un langage de programmation comme Python peut être comparé à une langue conç
 
 @lst-data charge la table de données des volcans contenue dans le catalogue du [Global Volcanism Program](https://volcano.si.edu) du *Smithsonian Institution* [@Simkin2010]. @tbl-gramm compare des types de commandes Python au français. Les objets représentent les éléments dont nous parlons, les fonctions et les méthodes représentent les actions, et les arguments précisent comment ces actions doivent être réalisées.
 
-Dans @lst-data, [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) charge le catalogue, [`sample()`](doc_pandas.qmd#pandas-sample) sélectionne cinq lignes pour l’affichage et [`sort_values()`](doc_pandas.qmd#pandas-sort-values) les trie. Le catalogue complet reste conservé dans `df` afin que les analyses suivantes portent sur toutes les observations.
+Dans @lst-data, [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) charge le catalogue, [`sample()`](../appendices/doc_pandas.qmd#pandas-sample) sélectionne cinq lignes pour l’affichage et [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) les trie. Le catalogue complet reste conservé dans `df` afin que les analyses suivantes portent sur toutes les observations.
 
 ```{python}
 #| echo: true
@@ -207,22 +207,22 @@ exemple = (                                            # <4>
 exemple                                                # <5>
 ```
 
-1.  Charge le catalogue de volcans avec la fonction [`read_csv()`](doc_pandas.qmd#pandas-read-csv) dans un objet nommé `df`. `index_col=0` utilise la première colonne comme index.
+1.  Charge le catalogue de volcans avec la fonction [`read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) dans un objet nommé `df`. `index_col=0` utilise la première colonne comme index.
 2.  Définit la liste des variables (=colonnes) utiles pour cet exemple.
 3.  Conserve uniquement ces variables dans un tableau indépendant.
-4.  Sélectionne cinq volcans reproductibles avec [`sample()`](doc_pandas.qmd#pandas-sample), puis les classe de l’éruption la plus récente à la plus ancienne avec [`sort_values()`](doc_pandas.qmd#pandas-sort-values).
+4.  Sélectionne cinq volcans reproductibles avec [`sample()`](../appendices/doc_pandas.qmd#pandas-sample), puis les classe de l’éruption la plus récente à la plus ancienne avec [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values).
 5.  Affiche l’extrait sans remplacer le catalogue complet.
 
 | Français | Python | Exemple dans notre jeu de données |
 |:-----------------------|:-----------------------|:-----------------------|
 | Noms | Variables et objets | `df` |
-| Verbes | Fonctions et méthodes | [`read_csv()`](doc_pandas.qmd#pandas-read-csv), [`sample()`](doc_pandas.qmd#pandas-sample), [`sort_values()`](doc_pandas.qmd#pandas-sort-values) |
+| Verbes | Fonctions et méthodes | [`read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv), [`sample()`](../appendices/doc_pandas.qmd#pandas-sample), [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) |
 | Adjectifs | Propriétés ou conditions décrivant les objets | `df["Country"] == "Russia"` |
 | Adverbes | Arguments précisant comment effectuer une action | `n=5`, `random_state=42`, `ascending=False` |
 | Déterminants | Syntaxe permettant de sélectionner une partie d’un objet | `df["Elevation (m)"]`, `df[["Latitude", "Longitude"]]` |
 | Prépositions | Opérateurs d’appartenance ou de relation | `in`, `>`, `>=`, `==` |
 | Conjonctions | Opérateurs combinant plusieurs conditions | `&`, `|`, `~` |
-| Phrase | Instruction complète | [`df.sort_values("Elevation (m)")`](doc_pandas.qmd#pandas-sort-values) |
+| Phrase | Instruction complète | [`df.sort_values("Elevation (m)")`](../appendices/doc_pandas.qmd#pandas-sort-values) |
 | Ponctuation | Symboles structurant le code | `()`, `[]`, `:`, `,` |
 | Paragraphe | Bloc de code | Charger, sélectionner puis afficher les volcans |
 | Texte | Script ou notebook | Une analyse scientifique complète et reproductible |
@@ -231,7 +231,7 @@ exemple                                                # <5>
 
 ### Construire une phrase en Python {#sec-construire-une-phrase-en-python}
 
-Nous pouvons maintenant utiliser le catalogue complet pour sélectionner les volcans dont la dernière éruption connue date de 2000 ou après. [`head()`](doc_pandas.qmd#pandas-head) permet ensuite de contrôler les premières lignes du résultat.
+Nous pouvons maintenant utiliser le catalogue complet pour sélectionner les volcans dont la dernière éruption connue date de 2000 ou après. [`head()`](../appendices/doc_pandas.qmd#pandas-head) permet ensuite de contrôler les premières lignes du résultat.
 
 ```{python}
 #| lst-label: lst-volcans-recents
@@ -281,7 +281,7 @@ df.sort_values(
 Dans cette instruction :
 
 -   `df` est le **nom**, c’est-à-dire le tableau ;
--   [`sort_values()`](doc_pandas.qmd#pandas-sort-values) est le **verbe**, c’est-à-dire l’action de trier ;
+-   [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) est le **verbe**, c’est-à-dire l’action de trier ;
 -   `"Elevation (m)"` est le **complément**, qui indique selon quelle propriété effectuer le tri ;
 -   `ascending=False` joue le rôle d’un **adverbe**, puisqu’il précise comment effectuer l’action.
 

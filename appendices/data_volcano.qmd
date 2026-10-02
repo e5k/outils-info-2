@@ -16,7 +16,7 @@ L’export original du GVP, sa date de téléchargement et son numéro de versio
 
 ## Lire l’export et sélectionner les colonnes {#sec-app-volcano-reading}
 
-[`pd.read_csv()`](../course/doc_pandas.qmd#pandas-read-csv) lit l’export archivé. La liste `colonnes` fixe ensuite explicitement les variables distribuées : une modification future du catalogue ne changera donc pas silencieusement la structure du cours.
+[`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) lit l’export archivé. La liste `colonnes` fixe ensuite explicitement les variables distribuées : une modification future du catalogue ne changera donc pas silencieusement la structure du cours.
 
 ```{python}
 #| lst-label: lst-app-volcano-read
@@ -51,7 +51,7 @@ colonnes = [
 
 ## Convertir l’année et filtrer les volcans {#sec-app-volcano-processing}
 
-[`pd.to_numeric()`](../course/doc_pandas.qmd#pandas-to-numeric) convertit l’année en nombre ; `errors="coerce"` transforme les libellés non numériques, notamment les dates inconnues, en valeurs manquantes. [`loc[]`](../course/doc_pandas.qmd#pandas-loc) conserve ensuite les années supérieures ou égales à zéro et les colonnes définies précédemment.
+[`pd.to_numeric()`](doc_pandas.qmd#pandas-to-numeric) convertit l’année en nombre ; `errors="coerce"` transforme les libellés non numériques, notamment les dates inconnues, en valeurs manquantes. [`loc[]`](doc_pandas.qmd#pandas-loc) conserve ensuite les années supérieures ou égales à zéro et les colonnes définies précédemment.
 
 ```{python}
 #| lst-label: lst-app-volcano-filter
@@ -78,7 +78,7 @@ Ce filtre définit le périmètre pédagogique : le fichier ne représente pas t
 
 ## Écrire et contrôler le fichier distribué {#sec-app-volcano-output}
 
-[`to_csv()`](../course/doc_pandas.qmd#pandas-to-csv) écrit le fichier chargé par les étudiants. Les assertions vérifient sa structure actuelle et les propriétés imposées par la préparation.
+[`to_csv()`](doc_pandas.qmd#pandas-to-csv) écrit le fichier chargé par les étudiants. Les assertions vérifient sa structure actuelle et les propriétés imposées par la préparation.
 
 ```{python}
 #| lst-label: lst-app-volcano-write

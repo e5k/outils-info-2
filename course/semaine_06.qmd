@@ -30,7 +30,7 @@ Commencez par:
 -   Importer les différentes bibliothèques: `pandas`, `numpy`, `matplotlib.pyplot`, `seaborn` et le module `stats` de `scipy` (@sec-w5-echantillons)
 -   Chargez le fichier `"data/sandstones_norway.csv"` dans une variable nommée `df`
 -   Afficher les premières lignes pour les colonnes suivantes: `"sample_id","field","porosity_pct","permeability_md"` (@sec-inspecter-head; @sec-selection-colonnes)
--   Sélectionnez les colonnes `"porosity_pct","permeability_md"` et utilisez [`describe()`](doc_pandas.qmd#pandas-describe) pour afficher un aperçu rapide des distributions
+-   Sélectionnez les colonnes `"porosity_pct","permeability_md"` et utilisez [`describe()`](../appendices/doc_pandas.qmd#pandas-describe) pour afficher un aperçu rapide des distributions
 -   Affichez les histogrammes des deux distributions (@sec-w4-distribution)
 
 ```{python}
@@ -66,7 +66,7 @@ plt.tight_layout()  # <5>
 5.  Affiche des histogrammes
 
 ::: {#exr-w6-unites .question title="Observez les données"}
-1.  Décrivez la distribution de porosité et perméabilité en utilisant le résultat de [`describe()`](doc_pandas.qmd#pandas-describe) et des histogrammes
+1.  Décrivez la distribution de porosité et perméabilité en utilisant le résultat de [`describe()`](../appendices/doc_pandas.qmd#pandas-describe) et des histogrammes
 2.  Quelle association attendez-vous entre porosité et perméabilité ?
 3.  Donnez aussi une raison physique pour laquelle deux échantillons de même porosité pourraient avoir des perméabilités différentes.
 :::
@@ -83,7 +83,7 @@ Retour à la @exr-w6-unites
 
 ### Représentation graphique {#sec-w6-scatterplot}
 
-Une façon rapide de représenter la relation entre deux variable est un nuage de points. [`sns.scatterplot()`](doc_visualisation.qmd#seaborn-scatterplot) représente chaque paire $(x,y)$. La documentation montre qu'il est possible d'ajouter des variables supplémentaires à la couleur, la taille ou la forme des points.
+Une façon rapide de représenter la relation entre deux variable est un nuage de points. [`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) représente chaque paire $(x,y)$. La documentation montre qu'il est possible d'ajouter des variables supplémentaires à la couleur, la taille ou la forme des points.
 
 Affichez un nuage de points ou:
 
@@ -128,7 +128,9 @@ Retour à la @exr-w6-scatter
 :::
 ::::
 
-Toutes ces premières analyses tendent à démontrer que la perméabilité varie sur plusieurs ordres de grandeur. Comme pour les volumes en [semaine 5 @sec-w5-distributions], [`np.log10()`](doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) transforme un facteur 10 en une différence de 1 et rend la relation plus proche d’une droite.
+#### Transformer la perméabilité {#sec-w6-log}
+
+Toutes ces premières analyses tendent à démontrer que la perméabilité varie sur plusieurs ordres de grandeur. Comme pour les volumes en [semaine 5 @sec-w5-distributions], [`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) transforme un facteur 10 en une différence de 1 et rend la relation plus proche d’une droite.
 
 Quatre valeurs ont des perméabilités nulles dans le fichier de données. Or, comme $\log_{10}(0)$ n’est pas défini, nous devons d'abord créer un sous-ensemble des données qui exclue les valeurs nulles
 
@@ -181,13 +183,13 @@ Retour à la @exr-w6-log
 
 Les deux sections précédentes vous ont fait pratiquer les concepts appris durant les semaines précédentes. Mais la beauté des bibliothèques open-source disponible en Python est... que beaucoup de fonctions existent pour faciliter tout cela! Cela revient au parallèle entre language de programmation et langue naturelle que nous avons fait dans [l'introduction](semaine_01_intro.qmd): plus vous apprendrez du vocabulaire, plus vous vous exprimerez de façon efficace.
 
-La fonction [`sns.pairplot()`](doc_visualisation.qmd#seaborn-pairplot) combine distributions univariées sur la diagonale et nuages de points hors diagonale pour toutes les variables spécifiées, ce qui en fait un outil utile dans l'exploration initiale des données. 
+La fonction [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairplot) combine distributions univariées sur la diagonale et nuages de points hors diagonale pour toutes les variables spécifiées, ce qui en fait un outil utile dans l'exploration initiale des données.
 
 
 ::: {#exr-w6-matrice .question title="Transformer un motif en question scientifique"}
 
 - Créez une nouvelle liste (@sec-selection-colonnes) contenant les colonnes suivantes: "porosity_pct", "log10_permeability_md", "bulk_density_g_cm3", "grain_bulk_modulus_gpa".
-- Utilisez [`sns.pairplot()`](doc_visualisation.qmd#seaborn-pairplot). Consultez la documentation pour:
+- Utilisez [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairplot). Consultez la documentation pour:
   - Utiliser la variable `mesures` comme données (@lst-w6-log)
   - Utiliser la liste de colonnes que vous venez de créer
   - Utiliser la colonne `field` pour controller la couleur des points
@@ -262,9 +264,9 @@ où $Cov(X,Y)$ est la covariance, $s_x$ et $s_y$ sont les écarts-types, $n$ est
 La *covariance* mesure la tendance conjointe de deux variables géologiques à varier dans le même sens (positive) ou en sens opposé (négative), comme la porosité et la perméabilité d'un réservoir. Cependant, sa valeur brute est inexploitable car elle dépend entièrement des unités de mesure (par exemple, des millidarcys pour la perméabilité contre des pourcents pour la porosité). Un chiffre brut est donc impossible à interpréter, car changer d'échelle modifierait ce résultat sans altérer la réalité physique du terrain. Pour corriger cela, on normalise la covariance en la divisant par le produit des écarts-types des deux variables. Cette opération annule les unités et ramène le résultat sur une échelle universelle de -1 à +1 (le coefficient de Pearson), permettant d'évaluer objectivement la force du lien entre les propriétés du sous-sol.
 :::
 
-La fonction [`stats.pearsonr()`](doc_numpy_scipy.qmd#scipy-pearsonr) calcule $r$ et teste l’hypothèse $H_0:\rho=0$, où $\rho$ est la corrélation linéaire dans la population dont proviennent les échantillons. La valeur $p$ répond à la question suivante: si $\rho=0$ (→ no corrélation, $H_0$ est vrai), quelle est la probabilité d’obtenir, par variabilité d’échantillonnage (→ par hasard), un coefficient $|r|$ au moins aussi éloigné de zéro que celui observé ?
+La fonction [`stats.pearsonr()`](../appendices/doc_numpy_scipy.qmd#scipy-pearsonr) calcule $r$ et teste l’hypothèse $H_0:\rho=0$, où $\rho$ est la corrélation linéaire dans la population dont proviennent les échantillons. La valeur $p$ répond à la question suivante: si $\rho=0$ (→ no corrélation, $H_0$ est vrai), quelle est la probabilité d’obtenir, par variabilité d’échantillonnage (→ par hasard), un coefficient $|r|$ au moins aussi éloigné de zéro que celui observé ?
 
-Si le résultat de [`stats.pearsonr()`](doc_numpy_scipy.qmd#scipy-pearsonr) est une variable nommée `pearson`: `person.statistic` retourne la valeur $r$, et `person.pvalue` retourne la valeur $p$.
+Si le résultat de [`stats.pearsonr()`](../appendices/doc_numpy_scipy.qmd#scipy-pearsonr) est une variable nommée `pearson`: `person.statistic` retourne la valeur $r$, et `person.pvalue` retourne la valeur $p$.
 
 <!-- Ici, $p\approx4\times10^{-13}$ indique qu’un coefficient de cette amplitude serait extrêmement improbable sous $H_0$. Cette valeur ne donne pas la probabilité que $H_0$ soit vraie et ne démontre pas que la porosité est l’unique cause de la perméabilité. -->
 
@@ -304,7 +306,7 @@ Pearson résume une relation linéaire entre paires indépendantes. Il est sensi
 
 #### Coefficient de Spearman {#sec-w6-spearman}
 
-Le coefficient de Spearman remplace les valeurs par leurs **rangs** - la plus petite reçoit le rang 1, la suivante le rang 2, puis calcule leur corrélation. Il mesure donc une association monotone : lorsque $X$ augmente, $Y$ tend à augmenter ou diminuer, **sans exiger une droite** ni préserver les distances entre valeurs. [`stats.spearmanr()`](doc_numpy_scipy.qmd#scipy-spearmanr) est moins sensible aux valeurs extrêmes que Pearson.
+Le coefficient de Spearman remplace les valeurs par leurs **rangs** - la plus petite reçoit le rang 1, la suivante le rang 2, puis calcule leur corrélation. Il mesure donc une association monotone : lorsque $X$ augmente, $Y$ tend à augmenter ou diminuer, **sans exiger une droite** ni préserver les distances entre valeurs. [`stats.spearmanr()`](../appendices/doc_numpy_scipy.qmd#scipy-spearmanr) est moins sensible aux valeurs extrêmes que Pearson.
 
 ::: {#exr-w6-spearman .question title="Calculer et interpréter Spearman"}
 Pourquoi peut-on calculer Spearman sur la perméabilité brute alors que Pearson a été calculé sur son logarithme ? Que suggère la proximité des deux coefficients ?
@@ -339,13 +341,13 @@ Retour à la @exr-w6-spearman
 
 ### Résumer l'exploration avec une matrice de corrélation {#sec-w6-heatmap}
 
-Nous avons calculé les coefficients pour une seule paire de variables. La méthode [`corr()`](doc_pandas.qmd#pandas-corr) étend le calcul à toutes les paires de variables numériques. Par défaut, elle calcule le coefficient de Pearson. La matrice obtenue constitue un outil d'exploration : elle aide à repérer les relations qui méritent un examen plus approfondi, mais elle ne suffit pas à établir leur mécanisme.
+Nous avons calculé les coefficients pour une seule paire de variables. La méthode [`corr()`](../appendices/doc_pandas.qmd#pandas-corr) étend le calcul à toutes les paires de variables numériques. Par défaut, elle calcule le coefficient de Pearson. La matrice obtenue constitue un outil d'exploration : elle aide à repérer les relations qui méritent un examen plus approfondi, mais elle ne suffit pas à établir leur mécanisme.
 
-Une matrice numérique peut être difficile à lire. [`sns.heatmap()`](doc_visualisation.qmd#seaborn-heatmap) associe chaque coefficient à une couleur. Les arguments `vmin=-1` et `vmax=1` imposent la même échelle à toutes les cellules, tandis que `annot=True` affiche les valeurs numériques.
+Une matrice numérique peut être difficile à lire. [`sns.heatmap()`](../appendices/doc_visualisation.qmd#seaborn-heatmap) associe chaque coefficient à une couleur. Les arguments `vmin=-1` et `vmax=1` imposent la même échelle à toutes les cellules, tandis que `annot=True` affiche les valeurs numériques.
 
 ::: {#exr-w6-heatmap .question title="Construire et interpréter une matrice de corrélation"}
--   Utilisez `mesures[variables]` et [`corr()`](doc_pandas.qmd#pandas-corr) pour calculer la matrice de corrélation. Sauvez le résultat sous une variable nommée `correlations`.
--   Représentez cette matrice avec [`sns.heatmap()`](doc_visualisation.qmd#seaborn-heatmap).
+-   Utilisez `mesures[variables]` et [`corr()`](../appendices/doc_pandas.qmd#pandas-corr) pour calculer la matrice de corrélation. Sauvez le résultat sous une variable nommée `correlations`.
+-   Représentez cette matrice avec [`sns.heatmap()`](../appendices/doc_visualisation.qmd#seaborn-heatmap).
 -   Après porosité–perméabilité, quelles sont les associations les plus fortes ? Leur signe est-il cohérent avec les graphiques de @lst-w6-pairplot ?
 :::
 
@@ -380,7 +382,7 @@ Retour à la @exr-w6-heatmap
 
 ### Séparer association globale et structure des groupes {#sec-w6-groupes}
 
-Les champs indiquent la provenance des échantillons, pas une expérience contrôlée. Une corrélation globale peut combiner une relation à l’intérieur des champs et des différences entre champs. [`sns.lmplot()`](doc_visualisation.qmd#seaborn-lmplot) permet ici de juxtaposer les nuages et une tendance visuelle, sans encore interpréter les droites comme des modèles validés.
+Les champs indiquent la provenance des échantillons, pas une expérience contrôlée. Une corrélation globale peut combiner une relation à l’intérieur des champs et des différences entre champs. [`sns.lmplot()`](../appendices/doc_visualisation.qmd#seaborn-lmplot) permet ici de juxtaposer les nuages et une tendance visuelle, sans encore interpréter les droites comme des modèles validés.
 
 ```{python}
 #| lst-label: lst-w6-groupes
@@ -429,12 +431,12 @@ Une corrélation résume une association symétrique ; elle ne fournit ni équat
 
 | Besoin scientifique | Code simple |
 |------------------------------------|------------------------------------|
-| [représenter deux variables continues](doc_visualisation.qmd#seaborn-scatterplot) | `sns.scatterplot(data=df, x="x", y="y")` |
-| [distinguer un contexte catégoriel](doc_visualisation.qmd#seaborn-scatterplot) | `sns.scatterplot(..., hue="field")` |
-| [transformer une variable couvrant plusieurs ordres de grandeur](doc_numpy_scipy.qmd#numpy-log10) | `df["log_y"] = np.log10(df["y"])` |
-| [mesurer une association linéaire](doc_numpy_scipy.qmd#scipy-pearsonr) | `stats.pearsonr(x, y)` |
-| [mesurer une association monotone par les rangs](doc_numpy_scipy.qmd#scipy-spearmanr) | `stats.spearmanr(x, y)` |
-| [explorer plusieurs paires de variables](doc_visualisation.qmd#seaborn-pairplot) | `sns.pairplot(data=df, vars=variables)` |
-| [calculer une matrice de corrélation](doc_pandas.qmd#pandas-corr) | `df[variables].corr()` |
-| [représenter une matrice de corrélation](doc_visualisation.qmd#seaborn-heatmap) | `sns.heatmap(correlations, annot=True)` |
-| [comparer visuellement plusieurs groupes](doc_visualisation.qmd#seaborn-lmplot) | `sns.lmplot(..., col="field")` |
+| [représenter deux variables continues](../appendices/doc_visualisation.qmd#seaborn-scatterplot) | `sns.scatterplot(data=df, x="x", y="y")` |
+| [distinguer un contexte catégoriel](../appendices/doc_visualisation.qmd#seaborn-scatterplot) | `sns.scatterplot(..., hue="field")` |
+| [transformer une variable couvrant plusieurs ordres de grandeur](../appendices/doc_numpy_scipy.qmd#numpy-log10) | `df["log_y"] = np.log10(df["y"])` |
+| [mesurer une association linéaire](../appendices/doc_numpy_scipy.qmd#scipy-pearsonr) | `stats.pearsonr(x, y)` |
+| [mesurer une association monotone par les rangs](../appendices/doc_numpy_scipy.qmd#scipy-spearmanr) | `stats.spearmanr(x, y)` |
+| [explorer plusieurs paires de variables](../appendices/doc_visualisation.qmd#seaborn-pairplot) | `sns.pairplot(data=df, vars=variables)` |
+| [calculer une matrice de corrélation](../appendices/doc_pandas.qmd#pandas-corr) | `df[variables].corr()` |
+| [représenter une matrice de corrélation](../appendices/doc_visualisation.qmd#seaborn-heatmap) | `sns.heatmap(correlations, annot=True)` |
+| [comparer visuellement plusieurs groupes](../appendices/doc_visualisation.qmd#seaborn-lmplot) | `sns.lmplot(..., col="field")` |

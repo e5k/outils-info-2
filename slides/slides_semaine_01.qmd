@@ -427,9 +427,9 @@ Encourager les questions sur les usages utiles et les limites. La responsabilit�
 
 1. Installer ou vérifier **Miniconda** et l’environnement `outils-info`
 2. Configurer **VS Code** et ses extensions
-3. Créer un premier notebook **[Jupyter](../intro_jupyter.html)**
+3. Créer un premier notebook **[Jupyter](../course/semaine_01.html#sec-jupyter-notebooks)**
 4. Alterner cellules Python et **Markdown**
-    - Prenez un peu de temps pour étudier le guide [Markdown](../intro_markdown.html)
+    - Prenez un peu de temps pour étudier le guide [Markdown](../appendices/intro_markdown.html)
 5. Vérifier que le notebook se réexécute dans l’ordre
 
 ::: {.notes}
@@ -636,7 +636,7 @@ Nous comparons les distributions d’altitude.
 ...
 ```
 
-- [Markdown](../intro_markdown.html) permet aussi d’insérer des **liens**, des images, des tableaux, du `code` et des équations comme $PV=nRT$.
+- [Markdown](../appendices/intro_markdown.html) permet aussi d’insérer des **liens**, des images, des tableaux, du `code` et des équations comme $PV=nRT$.
 - Le notebook doit pouvoir être compris par une personne qui ne connaît pas encore les données.
 
 
@@ -686,7 +686,7 @@ La semaine 2 utilisera un catalogue réel de volcans pour apprendre à lire et i
 
 1. (Re-) lisez l'[introduction](../course/semaine_01_intro.html) à un moment ou un autre
 2. **Suivez méthodiquement** le [guide d'installation](../course/semaine_01.html)
-3. Lisez l'introduction à [Jupyter](../intro_jupyter.html) et [Markdown](../intro_markdown.html)
+3. Lisez l'introduction à [Jupyter](../course/semaine_01.html#sec-jupyter-notebooks) et [Markdown](../appendices/intro_markdown.html)
 
 
 ## References

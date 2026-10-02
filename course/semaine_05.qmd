@@ -34,7 +34,7 @@ Le catalogue réel contient peu d’observations dans certaines catégories. Pou
 
 ### Charger les données {#sec-w5-echantillons}
 
-Une ligne du fichier représente un volume simulé. La colonne `landslide_cause` indique la population dont il a été tiré et `landslide_volume_m3` contient sa valeur en mètres cubes. [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) charge le fichier, tandis que [`value_counts()`](doc_pandas.qmd#pandas-value-counts) (@sec-w3-categories) vérifie la taille des deux échantillons.
+Une ligne du fichier représente un volume simulé. La colonne `landslide_cause` indique la population dont il a été tiré et `landslide_volume_m3` contient sa valeur en mètres cubes. [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) charge le fichier, tandis que [`value_counts()`](../appendices/doc_pandas.qmd#pandas-value-counts) (@sec-w3-categories) vérifie la taille des deux échantillons.
 
 ```{python}
 #| lst-label: lst-w5-charger
@@ -61,14 +61,14 @@ df["landslide_cause"].value_counts()  # <4>
 
 Les volumes de glissements résultent de plusieurs facteurs qui se combinent — dimensions de la masse mobilisée, épaisseur, géométrie de la rupture — plutôt que de s’additionner simplement. Leur distribution est donc souvent très asymétrique. Nous commençons par représenter les deux groupes sur l’échelle physique originale afin d’observer cette asymétrie et d’évaluer si les centres et les dispersions restent lisibles.
 
-Nous reprenons le [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot) (@sec-w4-boxplot), introduit en semaine 4. Nous lui superposons pour la première fois un [`sns.stripplot()`](doc_visualisation.qmd#seaborn-stripplot) : ce graphique place un point par observation et permet ainsi de voir l’effectif, la concentration des valeurs et les observations éloignées que le boxplot résume.
+Nous reprenons le [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) (@sec-w4-boxplot), introduit en semaine 4. Nous lui superposons pour la première fois un [`sns.stripplot()`](../appendices/doc_visualisation.qmd#seaborn-stripplot) : ce graphique place un point par observation et permet ainsi de voir l’effectif, la concentration des valeurs et les observations éloignées que le boxplot résume.
 
 ::: {#exr-w5-brut .question title="la distribution brute permet-elle de comparer les groupes ?"}
 Représentez `landslide_volume_m3` pour les deux modalités de `landslide_cause` en superposant un boxplot et un stripplot. Décrivez ce que deviennent la majorité des valeurs. Cette échelle permet-elle de comparer correctement la position et la dispersion des groupes ?
 :::
 
 ::: {#tip-semaine-05-indice-1 .callout-tip collapse="true" title="Indice"}
-Utilisez [`plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) (@sec-w4-distribution), puis tracez sur le même axe un [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot) et un [`sns.stripplot()`](doc_visualisation.qmd#seaborn-stripplot). Les deux fonctions reçoivent le même tableau, la même variable catégorielle en `x` et la même variable numérique en `y`.
+Utilisez [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) (@sec-w4-distribution), puis tracez sur le même axe un [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) et un [`sns.stripplot()`](../appendices/doc_visualisation.qmd#seaborn-stripplot). Les deux fonctions reçoivent le même tableau, la même variable catégorielle en `x` et la même variable numérique en `y`.
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -99,7 +99,7 @@ Nous observons que quelques volumes sont extremes, causant une distribution asym
 
 Une transformation logarithmique réduit l'asymétrie et rapproche les distributions d’une forme gaussienne et symétrique. En utilisant un logarithme en base 10, on remplace chaque volume par son ordre de grandeur : $10^6$ m³ devient 6 et $10^7$ m³ devient 7. Une différence de 1 sur cette échelle signifie donc un facteur 10 sur l’échelle originale.
 
-[`np.log10()`](doc_numpy_scipy.qmd#numpy-log10) calcule l’ordre de grandeur et [`sns.violinplot()`](doc_visualisation.qmd#seaborn-violinplot) (@sec-w4-comparaison-graphiques) montre simultanément la forme et les quartiles des deux distributions. Pour une opération sur une colonne, référez-vous à la Semaine 2 (@sec-operations).
+[`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) calcule l’ordre de grandeur et [`sns.violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) (@sec-w4-comparaison-graphiques) montre simultanément la forme et les quartiles des deux distributions. Pour une opération sur une colonne, référez-vous à la Semaine 2 (@sec-operations).
 
 ::: {#exr-w5-log .question title="que révèle la transformation logarithmique ?"}
 Créez `log10_volume`, puis représentez sa distribution pour chaque mécanisme. La séparation des centres devient-elle plus lisible ? Les distributions ont-elles la même dispersion ?
@@ -173,7 +173,7 @@ Que signifierait un facteur égal à 1 ?
 :::
 
 ::: {#tip-w5-effet .callout-tip title="Indice" collapse="true"}
-[`groupby()`](doc_pandas.qmd#pandas-groupby) (@sec-w3-groupby) forme les groupes et [`agg()`](doc_pandas.qmd#pandas-agg) (@sec-w3-groupby) calcule plusieurs résumés. [`loc[]`](doc_pandas.qmd#pandas-loc) (@sec-loc-iloc) extrait ensuite les deux séries utilisées par le test.
+[`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) (@sec-w3-groupby) forme les groupes et [`agg()`](../appendices/doc_pandas.qmd#pandas-agg) (@sec-w3-groupby) calcule plusieurs résumés. [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-loc-iloc) extrait ensuite les deux séries utilisées par le test.
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -318,7 +318,7 @@ La comparaison de $p$ et $\alpha$ guide la décision statistique, mais ne mesure
 ::: -->
 
 
-La fonction Scipy [`stats.ttest_ind(equal_var=False)`](doc_numpy_scipy.qmd#scipy-ttest-ind) applique le test de Welch. L’argument `equal_var=False` indique précisément que les variances des populations ne sont pas supposées égales. Disons que la fonction retourne une variable nommée `welch`: `welch.statistic` retourne la valeur $t$, et `welch.pvalue` retourne la valeur $p$
+La fonction Scipy [`stats.ttest_ind(equal_var=False)`](../appendices/doc_numpy_scipy.qmd#scipy-ttest-ind) applique le test de Welch. L’argument `equal_var=False` indique précisément que les variances des populations ne sont pas supposées égales. Disons que la fonction retourne une variable nommée `welch`: `welch.statistic` retourne la valeur $t$, et `welch.pvalue` retourne la valeur $p$
 
 
 
@@ -371,7 +371,7 @@ L'interpretation pourrait être formulée de façon suivante:
 
 :::
 
-Pour calculer l'intervalle de confiance, on peut utiliser la fonction [`confidence_interval()`](doc_numpy_scipy.qmd#scipy-ttest-ind) directement depuis la variable retournée par le test de Welch (ici `welch` selon @sec-w5-welch). Ce processus est illustré dans @lst-w5-intervalle
+Pour calculer l'intervalle de confiance, on peut utiliser la fonction [`confidence_interval()`](../appendices/doc_numpy_scipy.qmd#scipy-ttest-ind) directement depuis la variable retournée par le test de Welch (ici `welch` selon @sec-w5-welch). Ce processus est illustré dans @lst-w5-intervalle
 
 
 ```{python}
@@ -439,10 +439,10 @@ La [semaine 6 @sec-w6-question] changera de problème : nous étudierons comment
 
 | Besoin scientifique | Code simple |
 |------------------------------------|------------------------------------|
-| [examiner deux distributions](doc_visualisation.qmd#seaborn-boxplot) | `sns.boxplot(...)`, `sns.stripplot(...)` |
-| [travailler par ordres de grandeur](doc_numpy_scipy.qmd#numpy-log10) | `df["log10_volume"] = np.log10(df["volume"])` |
-| [résumer par groupe](doc_pandas.qmd#pandas-groupby) | `df.groupby("groupe")["valeur"].agg(...)` |
-| [tester deux moyennes sans supposer des variances égales](doc_numpy_scipy.qmd#scipy-ttest-ind) | `stats.ttest_ind(a, b, equal_var=False)` |
+| [examiner deux distributions](../appendices/doc_visualisation.qmd#seaborn-boxplot) | `sns.boxplot(...)`, `sns.stripplot(...)` |
+| [travailler par ordres de grandeur](../appendices/doc_numpy_scipy.qmd#numpy-log10) | `df["log10_volume"] = np.log10(df["volume"])` |
+| [résumer par groupe](../appendices/doc_pandas.qmd#pandas-groupby) | `df.groupby("groupe")["valeur"].agg(...)` |
+| [tester deux moyennes sans supposer des variances égales](../appendices/doc_numpy_scipy.qmd#scipy-ttest-ind) | `stats.ttest_ind(a, b, equal_var=False)` |
 | obtenir $t$ et $p$ | `test.statistic`, `test.pvalue` |
-| [obtenir l’intervalle de confiance](doc_numpy_scipy.qmd#scipy-ttest-ind) | `test.confidence_interval()` |
+| [obtenir l’intervalle de confiance](../appendices/doc_numpy_scipy.qmd#scipy-ttest-ind) | `test.confidence_interval()` |
 | retranscrire une différence log₁₀ en rapport | `10 ** difference` |

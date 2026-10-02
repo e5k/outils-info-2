@@ -38,7 +38,7 @@ Nous poursuivons avec la [table des glissements valides enregistrée en semaine 
 
 [Seaborn](https://seaborn.pydata.org/tutorial/introduction.html) utilise cette structure, mais accepte directement un `DataFrame` et les noms de ses colonnes. Les deux bibliothèques sont complémentaires : Seaborn représente les données, puis Matplotlib contrôle les axes, unités et annotations.
 
-La cellule suivante part directement du fichier préparé en [semaine 3 @sec-w3-sauvegarder] : [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) charge les glissements déjà validés et [`dropna()`](doc_pandas.qmd#pandas-dropna) (@sec-w3-echantillon) retire les volumes absents. Le filtre de validité n’est donc pas répété.
+La cellule suivante part directement du fichier préparé en [semaine 3 @sec-w3-sauvegarder] : [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) charge les glissements déjà validés et [`dropna()`](../appendices/doc_pandas.qmd#pandas-dropna) (@sec-w3-echantillon) retire les volumes absents. Le filtre de validité n’est donc pas répété.
 
 ```{python}
 #| lst-label: lst-w4-preparation
@@ -60,7 +60,7 @@ volume = volume[volume > 0]                  # <4>
 3.  S'assure qu'aucune valeur manquante ne reste dans le tableau...
 4.  Et que tous les volumes sont positifs et non-nuls.
 
-La construction minimale d’une figure est [`fig, ax = plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots). Par convention, `fig` contrôle la figure entière et `ax` le panneau dans lequel les données sont tracées.
+La construction minimale d’une figure est [`fig, ax = plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots). Par convention, `fig` contrôle la figure entière et `ax` le panneau dans lequel les données sont tracées.
 
 
 ## Exercise
@@ -138,7 +138,7 @@ Plusieurs figures acceptent une variable numérique mais ne répondent pas à la
 
 ### Représenter une distribution {#sec-w4-distribution}
 
-Un histogramme compte combien d’observations tombent dans chaque intervalle, ou *bin*. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend du découpage choisi. [`plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) crée la figure (@tip-subplots), [`sns.histplot()`](doc_visualisation.qmd#seaborn-histplot) construit les classes et les [méthodes d’axes](doc_visualisation.qmd#matplotlib-labels) explicitent variable, unité et quantité comptée.
+Un histogramme compte combien d’observations tombent dans chaque intervalle, ou *bin*. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend du découpage choisi. [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) crée la figure (@tip-subplots), [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) construit les classes et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels) explicitent variable, unité et quantité comptée.
 
 ```{python}
 #| eval: false
@@ -169,17 +169,17 @@ Retour à la @exr-w4-classes
 
 Le nombre de classes modifie le niveau de détail et peut créer ou masquer de petits pics. L’asymétrie extrême et la présence de quelques volumes très élevés restent cependant visibles.
 
-Les fonctions comme [`sns.histplot()`](doc_visualisation.qmd#seaborn-histplot) tentent généralement de trouver le nombre optimal de classes - mais **restez critiques de ce que vous voyez** et, au besoin, expérimentez.
+Les fonctions comme [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) tentent généralement de trouver le nombre optimal de classes - mais **restez critiques de ce que vous voyez** et, au besoin, expérimentez.
 :::
 ::::
 
 ::: {#tip-subplots .callout-tip title="plt.subplots()"}
-Ici, nous utilisons [`plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) **avec une liste d'argument vide** pour créer *une figure* retourné sous l'argument `fig` - et *un axe* `ax` (@fig-w4-anatomie). L'utilisation des noms de variables `fig` et `ax` sont des conventions que vous pourrez adapter dans vos codes futures.
+Ici, nous utilisons [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) **avec une liste d'argument vide** pour créer *une figure* retourné sous l'argument `fig` - et *un axe* `ax` (@fig-w4-anatomie). L'utilisation des noms de variables `fig` et `ax` sont des conventions que vous pourrez adapter dans vos codes futures.
 :::
 
 ### Changer d’échelle, pas de données {#sec-w4-echelle-log}
 
-Sur l’échelle linéaire, quelques volumes immenses étirent l’axe et compriment la majorité des observations. Une échelle logarithmique compare les ordres de grandeur. Avec `log_scale=True`, [`sns.histplot()`](doc_visualisation.qmd#seaborn-histplot) construit aussi des classes régulières dans l’espace logarithmique ; il ne suffit pas de tracer des classes linéaires puis de transformer seulement l’axe. La figure réutilise [`plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) et les [méthodes d’axes](doc_visualisation.qmd#matplotlib-labels).
+Sur l’échelle linéaire, quelques volumes immenses étirent l’axe et compriment la majorité des observations. Une échelle logarithmique compare les ordres de grandeur. Avec `log_scale=True`, [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) construit aussi des classes régulières dans l’espace logarithmique ; il ne suffit pas de tracer des classes linéaires puis de transformer seulement l’axe. La figure réutilise [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels).
 
 ::: {#exr-w4-histogramme-log .question title="Construire un histogramme logarithmique"}
 
@@ -248,7 +248,7 @@ $$ {#eq-w4-stat-moyenne}
 
 Dans @eq-w4-stat-moyenne, $x_i$ est le volume de l’observation $i$, $n$ est le nombre de volumes analysés et $\bar{x}$ est la moyenne de l'échantillon. Le symbole de la moyenne de la *population* est $\mu$.
 
-La **médiane** partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes ; la médiane dépend principalement de leur ordre. [`mean()`](doc_pandas.qmd#pandas-mean) et [`median()`](doc_pandas.qmd#pandas-median) calculent ces deux centres.
+La **médiane** partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes ; la médiane dépend principalement de leur ordre. [`mean()`](../appendices/doc_pandas.qmd#pandas-mean) et [`median()`](../appendices/doc_pandas.qmd#pandas-median) calculent ces deux centres.
 
 
 ```{python}
@@ -274,13 +274,13 @@ ax.legend(frameon=False)                                      # <7>
 2.  Calcule le centre à partir de l’ordre des valeurs.
 3.  Affiche les résultats en notation scientifique avec leur unité.
 4.  Crée un histogramme logarithmique.
-5.  Ajoute les deux mesures de position avec [`ax.axvline()`](doc_visualisation.qmd#matplotlib-axvline). Le mot-clé `label` nomme chaque entrée de la légende.
+5.  Ajoute les deux mesures de position avec [`ax.axvline()`](../appendices/doc_visualisation.qmd#matplotlib-axvline). Le mot-clé `label` nomme chaque entrée de la légende.
 6.  Annote les axes.
-7.  Ajoute une légende avec [`ax.legend()`](doc_visualisation.qmd#matplotlib-labels).
+7.  Ajoute une légende avec [`ax.legend()`](../appendices/doc_visualisation.qmd#matplotlib-labels).
 
 ::: {#tip-semaine-04-ajouter-plusieurs-objets-sur-un-meme-axe-2 .callout-tip title="Ajouter plusieurs objets sur un même axe"}
 
-@lst-w4-stat-position illustre comment on peut ajouter plusieurs objets sur un même axe. Pour les fonctions [Matplotlib](doc_visualisation.qmd), on peut simplement les appeler avec `ax.nom_fonction` (par exemple [`ax.plot()`](doc_visualisation.qmd#matplotlib-plot)). Pour les fonctions [Seaborn](doc_visualisation.qmd#seaborn-histplot), on spécifie l'argument `ax` dans la fonction (par exemple [`sns.histplot(ax=ax, ...)`](doc_visualisation.qmd#seaborn-histplot)).
+@lst-w4-stat-position illustre comment on peut ajouter plusieurs objets sur un même axe. Pour les fonctions [Matplotlib](../appendices/doc_visualisation.qmd), on peut simplement les appeler avec `ax.nom_fonction` (par exemple [`ax.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot)). Pour les fonctions [Seaborn](../appendices/doc_visualisation.qmd#seaborn-histplot), on spécifie l'argument `ax` dans la fonction (par exemple [`sns.histplot(ax=ax, ...)`](../appendices/doc_visualisation.qmd#seaborn-histplot)).
 
 :::
 
@@ -325,7 +325,7 @@ Dans @eq-w4-stat-ecart-type, $x_i$ est l’observation $i$, $\bar{x}$ la moyenne
 
 ::: {#exr-w4-resumes .question title="Calculer les résumés classiques"}
 
-Calculez le minimum, le maximum et l’écart-type avec [`min()`](doc_pandas.qmd#pandas-min), [`max()`](doc_pandas.qmd#pandas-max) et [`std()`](doc_pandas.qmd#pandas-std), puis l’étendue par soustraction. Affichez-les avec [`print()`](doc_pandas.qmd#python-print) (@sec-w3-unite). Quelle mesure dépend seulement de deux observations ? Pourquoi ces résumés sont-ils sensibles à la longue queue de la distribution ?
+Calculez le minimum, le maximum et l’écart-type avec [`min()`](../appendices/doc_pandas.qmd#pandas-min), [`max()`](../appendices/doc_pandas.qmd#pandas-max) et [`std()`](../appendices/doc_pandas.qmd#pandas-std), puis l’étendue par soustraction. Affichez-les avec [`print()`](../appendices/doc_pandas.qmd#python-print) (@sec-w3-unite). Quelle mesure dépend seulement de deux observations ? Pourquoi ces résumés sont-ils sensibles à la longue queue de la distribution ?
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -365,7 +365,7 @@ $$ {#eq-w4-stat-iqr}
 
 Dans @eq-w4-stat-iqr, $Q_1$ est le premier quartile, $Q_3$ le troisième quartile et $IQR$ leur différence.
 
-[`quantile()`](doc_pandas.qmd#pandas-quantile) calcule les trois quartiles en une opération, [`loc[]`](doc_pandas.qmd#pandas-loc) (@sec-loc-iloc) extrait chacun d’eux et [`print()`](doc_pandas.qmd#python-print) affiche le résultat.
+[`quantile()`](../appendices/doc_pandas.qmd#pandas-quantile) calcule les trois quartiles en une opération, [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-loc-iloc) extrait chacun d’eux et [`print()`](../appendices/doc_pandas.qmd#python-print) affiche le résultat.
 
 ```{python}
 #| lst-label: lst-w4-stat-quartiles
@@ -389,11 +389,11 @@ La médiane et l’IQR décrivent la position et la dispersion centrale sans dé
 
 #### Transférer les résumés à une autre variable
 
-Les mêmes mesures peuvent décrire une autre variable quantitative, à condition de définir explicitement l’échantillon analysé. Ici, [`dropna()`](doc_pandas.qmd#pandas-dropna) retire les hauteurs non documentées, le filtre conserve les hauteurs strictement positives et [`print()`](doc_pandas.qmd#python-print) affiche chaque résultat avec un nom explicite.
+Les mêmes mesures peuvent décrire une autre variable quantitative, à condition de définir explicitement l’échantillon analysé. Ici, [`dropna()`](../appendices/doc_pandas.qmd#pandas-dropna) retire les hauteurs non documentées, le filtre conserve les hauteurs strictement positives et [`print()`](../appendices/doc_pandas.qmd#python-print) affiche chaque résultat avec un nom explicite.
 
 ::: {#exr-w4-hauteurs .question title="Décrire les hauteurs d’eau"}
 
-Construisez une série `hauteur` avec [`dropna()`](doc_pandas.qmd#pandas-dropna) et un filtre positif. Calculez l’effectif avec [`len()`](doc_pandas.qmd#python-len) (@sec-w3-unite), puis la moyenne, la médiane, l’écart-type et l’IQR avec [`mean()`](doc_pandas.qmd#pandas-mean), [`median()`](doc_pandas.qmd#pandas-median), [`std()`](doc_pandas.qmd#pandas-std) et [`quantile()`](doc_pandas.qmd#pandas-quantile). Affichez chaque résultat avec [`print()`](doc_pandas.qmd#python-print). Les deux mesures de position racontent-elles la même histoire ?
+Construisez une série `hauteur` avec [`dropna()`](../appendices/doc_pandas.qmd#pandas-dropna) et un filtre positif. Calculez l’effectif avec [`len()`](../appendices/doc_pandas.qmd#python-len) (@sec-w3-unite), puis la moyenne, la médiane, l’écart-type et l’IQR avec [`mean()`](../appendices/doc_pandas.qmd#pandas-mean), [`median()`](../appendices/doc_pandas.qmd#pandas-median), [`std()`](../appendices/doc_pandas.qmd#pandas-std) et [`quantile()`](../appendices/doc_pandas.qmd#pandas-quantile). Affichez chaque résultat avec [`print()`](../appendices/doc_pandas.qmd#python-print). Les deux mesures de position racontent-elles la même histoire ?
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -495,7 +495,7 @@ Un boxplot traduit les quartiles en une figure compacte : la ligne centrale repr
 
 ![Composantes d’un boxplot pour des distributions asymétrique et symétrique.](img/fig-boxplot.png){#fig-w4-stat-boxplot width="80%"}
 
-[`plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) crée l’axe, [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot) traduit les quartiles graphiquement, [`set_xscale()`](doc_visualisation.qmd#matplotlib-logscale) conserve une lecture par ordres de grandeur et les [méthodes d’axes](doc_visualisation.qmd#matplotlib-labels) indiquent la variable et son unité.
+[`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) crée l’axe, [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) traduit les quartiles graphiquement, [`set_xscale()`](../appendices/doc_visualisation.qmd#matplotlib-logscale) conserve une lecture par ordres de grandeur et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels) indiquent la variable et son unité.
 
 ```{python}
 #| lst-label: lst-w4-stat-boxplot
@@ -518,7 +518,7 @@ Dans un catalogue de risques naturels, les événements rares peuvent être scie
 
 #### Le violinplot
 
-Un [`sns.violinplot()`](doc_visualisation.qmd#seaborn-violinplot) représente une estimation lissée de la densité : sa largeur indique les régions où les observations sont concentrées. Cette forme peut révéler une asymétrie ou plusieurs modes, mais elle dépend du lissage et ne correspond pas directement à un effectif. Pour ces volumes, `log_scale=True` estime la densité dans l’espace logarithmique, `cut=0` empêche le violon de dépasser les valeurs observées et `inner="quart"` ajoute les trois quartiles.
+Un [`sns.violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) représente une estimation lissée de la densité : sa largeur indique les régions où les observations sont concentrées. Cette forme peut révéler une asymétrie ou plusieurs modes, mais elle dépend du lissage et ne correspond pas directement à un effectif. Pour ces volumes, `log_scale=True` estime la densité dans l’espace logarithmique, `cut=0` empêche le violon de dépasser les valeurs observées et `inner="quart"` ajoute les trois quartiles.
 
 ```{python}
 #| lst-label: lst-w4-stat-violinplot
@@ -538,7 +538,7 @@ La largeur maximale du violon situe la région où les volumes sont les plus con
 
 #### Le boxenplot
 
-Un [`sns.boxenplot()`](doc_visualisation.qmd#seaborn-boxenplot), ou *letter-value plot*, emboîte des intervalles définis par des quantiles de plus en plus éloignés du centre. Il renseigne davantage sur les queues qu’un boxplot, sans estimer une densité continue. Il demande toutefois un échantillon assez grand pour que les quantiles éloignés soient informatifs.
+Un [`sns.boxenplot()`](../appendices/doc_visualisation.qmd#seaborn-boxenplot), ou *letter-value plot*, emboîte des intervalles définis par des quantiles de plus en plus éloignés du centre. Il renseigne davantage sur les queues qu’un boxplot, sans estimer une densité continue. Il demande toutefois un échantillon assez grand pour que les quantiles éloignés soient informatifs.
 
 ```{python}
 #| lst-label: lst-w4-stat-boxenplot
@@ -557,9 +557,9 @@ Les boîtes centrales décrivent la majorité des observations ; les boîtes suc
 
 | Graphique | Information mise en avant | Atout principal | Limite principale | Usage privilégié |
 |---|---|---|---|---|
-| [`boxplot()`](doc_visualisation.qmd#seaborn-boxplot) | médiane, $Q_1$, $Q_3$, moustaches et observations éloignées | résumé compact et comparable entre groupes | masque la forme détaillée et l’effectif | communiquer position et dispersion centrale |
-| [`violinplot()`](doc_visualisation.qmd#seaborn-violinplot) | densité estimée et, facultativement, quartiles | rend visibles asymétrie et modes possibles | la forme dépend du lissage et peut être trompeuse avec peu de données | étudier la forme d’un échantillon assez fourni |
-| [`boxenplot()`](doc_visualisation.qmd#seaborn-boxenplot) | quantiles emboîtés jusque dans les queues | détaille davantage les valeurs centrales et extrêmes | lecture moins immédiate et quantiles instables avec peu de données | comparer les queues de grands échantillons |
+| [`boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) | médiane, $Q_1$, $Q_3$, moustaches et observations éloignées | résumé compact et comparable entre groupes | masque la forme détaillée et l’effectif | communiquer position et dispersion centrale |
+| [`violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) | densité estimée et, facultativement, quartiles | rend visibles asymétrie et modes possibles | la forme dépend du lissage et peut être trompeuse avec peu de données | étudier la forme d’un échantillon assez fourni |
+| [`boxenplot()`](../appendices/doc_visualisation.qmd#seaborn-boxenplot) | quantiles emboîtés jusque dans les queues | détaille davantage les valeurs centrales et extrêmes | lecture moins immédiate et quantiles instables avec peu de données | comparer les queues de grands échantillons |
 
 : Comparaison de trois représentations univariées. {#tbl-w4-resumes-graphiques}
 
@@ -580,7 +580,7 @@ Le boxplot permet la comparaison la plus directe des médianes et des IQR. Le vi
 
 Jusqu’ici, chaque graphique décrivait l’ensemble des volumes comme une seule distribution. Ajouter une variable catégorielle permet de poser une nouvelle question : **la position et la dispersion des volumes documentés diffèrent-elles selon la cause du glissement ?**
 
-Dans [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot), `x="landslide_volume_m3"` définit la variable numérique et `y="landslide_cause"` la variable catégorielle. Seaborn construit alors un boxplot horizontal pour chaque catégorie sur le même axe. Le filtre conserve les volumes positifs ; `log_scale=True` permet de comparer des valeurs couvrant plusieurs ordres de grandeur.
+Dans [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot), `x="landslide_volume_m3"` définit la variable numérique et `y="landslide_cause"` la variable catégorielle. Seaborn construit alors un boxplot horizontal pour chaque catégorie sur le même axe. Le filtre conserve les volumes positifs ; `log_scale=True` permet de comparer des valeurs couvrant plusieurs ordres de grandeur.
 
 ::: {#exr-w4-boxplot-causes .question title="Tracer un boxplot par cause"}
 
@@ -616,12 +616,12 @@ Les glissements associés à l’activité volcanique ont ici la médiane la plu
 ::::
 
 ::: {#wrn-semaine-04-comparer-les-groupes-exige-de-connaitre-leurs-effectifs-2 .callout-warning title="Comparer les groupes exige de connaître leurs effectifs"}
-Un boxplot ne montre pas directement combien d’observations composent chaque catégorie. Un groupe peu représenté produit des quartiles moins stables. Avant toute conclusion, il faut donc compléter la figure par les effectifs calculés avec [`groupby()`](doc_pandas.qmd#pandas-groupby) (@sec-w3-groupby) et [`size()`](doc_pandas.qmd#pandas-groupby-size) (@sec-w3-groupby).
+Un boxplot ne montre pas directement combien d’observations composent chaque catégorie. Un groupe peu représenté produit des quartiles moins stables. Avant toute conclusion, il faut donc compléter la figure par les effectifs calculés avec [`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) (@sec-w3-groupby) et [`size()`](../appendices/doc_pandas.qmd#pandas-groupby-size) (@sec-w3-groupby).
 :::
 
 ### Réunir plusieurs vues avec des subplots {#sec-w4-subplots}
 
-Une figure peut contenir plusieurs axes complémentaires. Dans [`plt.subplots(1, 2)`](doc_visualisation.qmd#matplotlib-subplots), `1` indique une ligne et `2` deux colonnes. `axes[0]` désigne le panneau gauche et `axes[1]` le panneau droit. Chaque panneau réutilise [`sns.histplot()`](doc_visualisation.qmd#seaborn-histplot) et les [méthodes d’axes](doc_visualisation.qmd#matplotlib-labels) ; [`fig.tight_layout()`](doc_visualisation.qmd#matplotlib-tight-layout) évite le chevauchement des textes.
+Une figure peut contenir plusieurs axes complémentaires. Dans [`plt.subplots(1, 2)`](../appendices/doc_visualisation.qmd#matplotlib-subplots), `1` indique une ligne et `2` deux colonnes. `axes[0]` désigne le panneau gauche et `axes[1]` le panneau droit. Chaque panneau réutilise [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels) ; [`fig.tight_layout()`](../appendices/doc_visualisation.qmd#matplotlib-tight-layout) évite le chevauchement des textes.
 
 ::: {#exr-w4-subplots .question title="Construire une figure autonome"}
 
@@ -704,14 +704,14 @@ La [semaine 5 @sec-w5-distributions] transférera ce principe — regarder la di
 
 | Besoin scientifique | Code simple |
 |------------------------------------|------------------------------------|
-| créer une figure | [`plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) |
-| représenter une distribution | [`sns.histplot()`](doc_visualisation.qmd#seaborn-histplot) |
-| passer l’axe en logarithme | [`ax.set_xscale("log")`](doc_visualisation.qmd#matplotlib-logscale) |
-| calculer le centre | [`s.mean()`](doc_pandas.qmd#pandas-mean), [`s.median()`](doc_pandas.qmd#pandas-median), [`10 ** np.log10(s).mean()`](doc_numpy_scipy.qmd#numpy-log10) |
-| mesurer la dispersion | [`s.std()`](doc_pandas.qmd#pandas-std), [`s.quantile()`](doc_pandas.qmd#pandas-quantile) |
-| lire un quantile comme une proportion cumulée | [`sns.ecdfplot()`](doc_visualisation.qmd#seaborn-ecdfplot) |
-| représenter les quartiles | [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot) |
-| représenter une densité lissée | [`sns.violinplot()`](doc_visualisation.qmd#seaborn-violinplot) |
-| détailler les quantiles des queues | [`sns.boxenplot()`](doc_visualisation.qmd#seaborn-boxenplot) |
-| comparer une distribution entre catégories | [`sns.boxplot(data=df, x="valeur", y="catégorie")`](doc_visualisation.qmd#seaborn-boxplot) |
-| juxtaposer des panneaux | [`plt.subplots(1, 2)`](doc_visualisation.qmd#matplotlib-subplots) |
+| créer une figure | [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) |
+| représenter une distribution | [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) |
+| passer l’axe en logarithme | [`ax.set_xscale("log")`](../appendices/doc_visualisation.qmd#matplotlib-logscale) |
+| calculer le centre | [`s.mean()`](../appendices/doc_pandas.qmd#pandas-mean), [`s.median()`](../appendices/doc_pandas.qmd#pandas-median), [`10 ** np.log10(s).mean()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) |
+| mesurer la dispersion | [`s.std()`](../appendices/doc_pandas.qmd#pandas-std), [`s.quantile()`](../appendices/doc_pandas.qmd#pandas-quantile) |
+| lire un quantile comme une proportion cumulée | [`sns.ecdfplot()`](../appendices/doc_visualisation.qmd#seaborn-ecdfplot) |
+| représenter les quartiles | [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) |
+| représenter une densité lissée | [`sns.violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) |
+| détailler les quantiles des queues | [`sns.boxenplot()`](../appendices/doc_visualisation.qmd#seaborn-boxenplot) |
+| comparer une distribution entre catégories | [`sns.boxplot(data=df, x="valeur", y="catégorie")`](../appendices/doc_visualisation.qmd#seaborn-boxplot) |
+| juxtaposer des panneaux | [`plt.subplots(1, 2)`](../appendices/doc_visualisation.qmd#matplotlib-subplots) |

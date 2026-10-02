@@ -57,7 +57,7 @@ Pour chaque exercise, il faut:
 2. Copier, executer et expérimenter les blocks de code décrits dans l'exercise;
 3. Résoudre les questions posées dans l'exercise.
 
-Il est impératif d'apprendre à documenter son code. Dans le contexte de Jupyter notebooks, [Markdown](intro_markdown.qmd) est un langage simple, efficace et élégant pour formater du texte.
+Il est impératif d'apprendre à documenter son code. Dans le contexte de Jupyter notebooks, [Markdown](appendices/intro_markdown.qmd) est un langage simple, efficace et élégant pour formater du texte.
 
 ### Examen
 
@@ -120,9 +120,9 @@ Plusieurs *cheat sheets* existent pour les bibliothèques que nous allons utilis
 
 Des versions simplifiées des documentations des diverses bibliothèques utilisées dans le cours sont disponibles:
 
-- [Pandas](course/doc_pandas.qmd)
-- [Matplotlib & Seabborn](course/doc_visualisation.qmd)
-- [Numpy & Scipy](course/doc_numpy_scipy.qmd)
+- [Pandas](appendices/doc_pandas.qmd)
+- [Matplotlib & Seabborn](appendices/doc_visualisation.qmd)
+- [Numpy & Scipy](appendices/doc_numpy_scipy.qmd)
 
 
 

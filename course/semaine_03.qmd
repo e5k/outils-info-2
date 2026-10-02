@@ -21,7 +21,7 @@ Avant de calculer une statistique, il faut établir ce que représente une ligne
 
 > Comment passer d’un catalogue hétérogène à un échantillon dont l’unité d’analyse, les exclusions et les limites sont explicites ?
 
-La [page de présentation des données](data_tsunami.qmd) décrit la source et les variables. Nous allons :
+L’[introduction du bloc @sec-intro-univarie-donnees] décrit la source, la structure et les limites des données. Nous allons :
 
 1.  inspecter la structure du fichier ;
 2.  identifier ce que représente une ligne ;
@@ -34,7 +34,7 @@ La [page de présentation des données](data_tsunami.qmd) décrit la source et l
 
 ### Charger et inspecter le catalogue
 
-Après avoir chargé les données, la première étape est d'inspecter le tableau et de comprendre sa structure. Ici, une ligne représente un **glissement de terrain documenté** ; plusieurs lignes peuvent donc être associées au même tsunami. [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) lit le fichier CSV et construit le tableau `df`.
+Après avoir chargé les données, la première étape est d'inspecter le tableau et de comprendre sa structure. Ici, une ligne représente un **glissement de terrain documenté** ; plusieurs lignes peuvent donc être associées au même tsunami. [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) lit le fichier CSV et construit le tableau `df`.
 
 ```{python}
 #| lst-label: lst-w3-charger
@@ -59,7 +59,7 @@ df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
 
 Combien de valeurs non manquantes contient la colonne `landslide_distance_m`? L'utiliseriez-vous comme une variable d'un modèle décrivant le catalogue entier?
 
-Utilisez [`head()`](doc_pandas.qmd#pandas-head) (@sec-inspecter), [`shape`](doc_pandas.qmd#pandas-shape) (@sec-inspecter), [`columns.tolist()`](doc_pandas.qmd#pandas-tolist) (@sec-inspecter) et [`info()`](doc_pandas.qmd#pandas-info) (@sec-inspecter) pour réaliser ces contrôles.
+Utilisez [`head()`](../appendices/doc_pandas.qmd#pandas-head) (@sec-inspecter), [`shape`](../appendices/doc_pandas.qmd#pandas-shape) (@sec-inspecter), [`columns.tolist()`](../appendices/doc_pandas.qmd#pandas-tolist) (@sec-inspecter) et [`info()`](../appendices/doc_pandas.qmd#pandas-info) (@sec-inspecter) pour réaliser ces contrôles.
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -97,7 +97,7 @@ Le catalogue contient davantage de colonnes que nécessaire pour notre première
 
 ::: {#exr-w3-selection .question title="Construire un sous-tableau lisible"}
 
-À partir de la liste `colonnes`, créez un nouveau `DataFrame` nommé `dfs`, puis affichez ses dix premières lignes. La sélection des colonnes a été vue en [semaine 2 @sec-selection-colonnes]. [`head()`](doc_pandas.qmd#pandas-head) contrôle le résultat.
+À partir de la liste `colonnes`, créez un nouveau `DataFrame` nommé `dfs`, puis affichez ses dix premières lignes. La sélection des colonnes a été vue en [semaine 2 @sec-selection-colonnes]. [`head()`](../appendices/doc_pandas.qmd#pandas-head) contrôle le résultat.
 
 ```{python}
 colonnes = [  # <1>
@@ -131,7 +131,7 @@ dfs.head(10)        # <2>
 
 Le catalogue contient une ligne par glissement, mais **plusieurs glissements peuvent être associés au même tsunami**. Une fréquence calculée par ligne, par glissement ou par tsunami répond donc à trois questions différentes.
 
-[`nunique()`](doc_pandas.qmd#pandas-nunique) compte le nombre de valeurs distinctes d’une colonne, alors que [`len()`](doc_pandas.qmd#python-len) compte les lignes. [`print()`](doc_pandas.qmd#python-print) permet d’afficher chaque quantité avec une étiquette explicite.
+[`nunique()`](../appendices/doc_pandas.qmd#pandas-nunique) compte le nombre de valeurs distinctes d’une colonne, alors que [`len()`](../appendices/doc_pandas.qmd#python-len) compte les lignes. [`print()`](../appendices/doc_pandas.qmd#python-print) permet d’afficher chaque quantité avec une étiquette explicite.
 
 ::: {#exr-w3-objets .question title="Compter les objets distincts"}
 
@@ -203,7 +203,7 @@ Les propriétés d’un tsunami multiple ne doivent pas être attribuées arbitr
 
 ### Examiner les catégories documentées {#sec-w3-categories}
 
-Combien de catégories sont représentées dans une colonne? @lst-w3-statuts illustre ce processus en comptant le nombre de catégories contenues dans la colonne `status_clean`. Notez qu'il est possible **d'enchaîner plusieurs** fonctions à la suite. [`value_counts()`](doc_pandas.qmd#pandas-value-counts) compte les occurrences de chaque catégorie. L’argument `dropna=False` conserve les valeurs manquantes dans le comptage. [`reset_index()`](doc_pandas.qmd#pandas-reset-index) replace ensuite les catégories de l’index dans une colonne ordinaire et nomme la colonne d’effectif avec `name="n"`.
+Combien de catégories sont représentées dans une colonne? @lst-w3-statuts illustre ce processus en comptant le nombre de catégories contenues dans la colonne `status_clean`. Notez qu'il est possible **d'enchaîner plusieurs** fonctions à la suite. [`value_counts()`](../appendices/doc_pandas.qmd#pandas-value-counts) compte les occurrences de chaque catégorie. L’argument `dropna=False` conserve les valeurs manquantes dans le comptage. [`reset_index()`](../appendices/doc_pandas.qmd#pandas-reset-index) replace ensuite les catégories de l’index dans une colonne ordinaire et nomme la colonne d’effectif avec `name="n"`.
 
 ```{python}
 #| lst-label: lst-w3-statuts
@@ -215,7 +215,7 @@ df[["status_clean"]].value_counts(dropna=False).reset_index(name="n")   # <2>
 ```
 
 1.  Compte tous les statuts en conservant les valeurs manquantes. `value_counts` retourne le nombre de valeurs dans l'[index @sec-dataframe].
-2.  Pour extraire les valeurs de l'index dans une colonne plus facile à interroger, on utilise [`reset_index()`](doc_pandas.qmd#pandas-reset-index). L'argument `name` permet d'assigner un nom à la colonne (→ `n`)
+2.  Pour extraire les valeurs de l'index dans une colonne plus facile à interroger, on utilise [`reset_index()`](../appendices/doc_pandas.qmd#pandas-reset-index). L'argument `name` permet d'assigner un nom à la colonne (→ `n`)
 
 ::: {#tip-semaine-03-argument-3 .callout-tip title="Argument `dropna`"}
 `dropna` est un argument que vous retrouverez dans de nombreuses fonctions `pandas`. Il signifie:
@@ -257,7 +257,7 @@ Ces effectifs décrivent le **catalogue**. Ils ne représentent pas nécessairem
 
 ### Construire deux tables cohérentes {#sec-w3-tables}
 
-Dans `df`, la colonne booléenne `is_valid_entry` identifie les entrées jugées valides et pouvant être utilisées sans retenue dans une analyse. Comme vu en [semaine 2 @sec-filtrer], nous pouvons l'utiliser pour extraire un sous-ensemble de `df` ne contenant que les entrées valide: [`copy()`](doc_pandas.qmd#pandas-copy) isole les lignes valides, et [`len()`](doc_pandas.qmd#python-len) avec [`print()`](doc_pandas.qmd#python-print) affiche l’effet du filtre.
+Dans `df`, la colonne booléenne `is_valid_entry` identifie les entrées jugées valides et pouvant être utilisées sans retenue dans une analyse. Comme vu en [semaine 2 @sec-filtrer], nous pouvons l'utiliser pour extraire un sous-ensemble de `df` ne contenant que les entrées valide: [`copy()`](../appendices/doc_pandas.qmd#pandas-copy) isole les lignes valides, et [`len()`](../appendices/doc_pandas.qmd#python-len) avec [`print()`](../appendices/doc_pandas.qmd#python-print) affiche l’effet du filtre.
 
 ```{python}
 #| lst-label: lst-w3b-valides
@@ -273,14 +273,14 @@ print("Glissements valides :", len(ls))       # <2>
 2.  Compare le nombre d'entrées avant et après cette sélection.
 
 ::: {#wrn-semaine-03-pourquoi-utiliser-copy-1 .callout-warning title="Pourquoi utiliser copy() ?"}
-Lorsque l’on prévoit de modifier un sous-ensemble, [`.copy()`](doc_pandas.qmd#pandas-copy) crée un tableau indépendant et évite de modifier involontairement les données d’origine.
+Lorsque l’on prévoit de modifier un sous-ensemble, [`.copy()`](../appendices/doc_pandas.qmd#pandas-copy) crée un tableau indépendant et évite de modifier involontairement les données d’origine.
 :::
 
-Pour les questions portant sur les tsunamis, nous voulons une seule ligne par `tsunami_id`. [`drop_duplicates()`](doc_pandas.qmd#pandas-drop-duplicates) garde une ligne pour chaque identifiant distinct.
+Pour les questions portant sur les tsunamis, nous voulons une seule ligne par `tsunami_id`. [`drop_duplicates()`](../appendices/doc_pandas.qmd#pandas-drop-duplicates) garde une ligne pour chaque identifiant distinct.
 
 ::: {#exr-w3-tsunamis .question title="Construire la table des tsunamis"}
 
-Triez `ls` avec [`sort_values()`](doc_pandas.qmd#pandas-sort-values) (@sec-trier), puis gardez une seule ligne par `tsunami_id` avec [`drop_duplicates()`](doc_pandas.qmd#pandas-drop-duplicates). [`copy()`](doc_pandas.qmd#pandas-copy), [`len()`](doc_pandas.qmd#python-len) et [`print()`](doc_pandas.qmd#python-print) créent un résultat indépendant et en comparent les effectifs. Nommez-le `tsunami`.
+Triez `ls` avec [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) (@sec-trier), puis gardez une seule ligne par `tsunami_id` avec [`drop_duplicates()`](../appendices/doc_pandas.qmd#pandas-drop-duplicates). [`copy()`](../appendices/doc_pandas.qmd#pandas-copy), [`len()`](../appendices/doc_pandas.qmd#python-len) et [`print()`](../appendices/doc_pandas.qmd#python-print) créent un résultat indépendant et en comparent les effectifs. Nommez-le `tsunami`.
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -314,7 +314,7 @@ La table `tsunami` n'a uniquement du sense pour les colonnes dont les valeurs so
 
 #### Sauvegarder la table réutilisée {#sec-w3-sauvegarder}
 
-La semaine 4 réutilisera l’ensemble des glissements valides pour étudier plusieurs variables. Plutôt que de répéter le filtre `is_valid_entry`, nous enregistrons donc `ls` avec [`to_csv()`](doc_pandas.qmd#pandas-to-csv). L’argument `index=False` évite d’ajouter au fichier une colonne technique contenant l’index du `DataFrame`.
+La semaine 4 réutilisera l’ensemble des glissements valides pour étudier plusieurs variables. Plutôt que de répéter le filtre `is_valid_entry`, nous enregistrons donc `ls` avec [`to_csv()`](../appendices/doc_pandas.qmd#pandas-to-csv). L’argument `index=False` évite d’ajouter au fichier une colonne technique contenant l’index du `DataFrame`.
 
 ```{python}
 #| lst-label: lst-w3-sauvegarder-valides
@@ -334,7 +334,7 @@ Nous ne sauvegardons pas `tsunami` ici, car aucune séance suivante ne réutilis
 
 ### Décrire les catégories dans la bonne table {#sec-w3-groupby}
 
-Le type de plan d’eau décrit le contexte du tsunami : nous le comptons donc dans `tsunami` utilisant la colonne `water_body` (@lst-w3b-plans-eau). La cause décrit le glissement : nous la comptons dans `ls`. [`value_counts()`](doc_pandas.qmd#pandas-value-counts) et [`reset_index()`](doc_pandas.qmd#pandas-reset-index) construisent les effectifs ; [`sum()`](doc_pandas.qmd#pandas-sum) fournit le total et [`round()`](doc_pandas.qmd#pandas-round) (@sec-operations) simplifie les pourcentages affichés.
+Le type de plan d’eau décrit le contexte du tsunami : nous le comptons donc dans `tsunami` utilisant la colonne `water_body` (@lst-w3b-plans-eau). La cause décrit le glissement : nous la comptons dans `ls`. [`value_counts()`](../appendices/doc_pandas.qmd#pandas-value-counts) et [`reset_index()`](../appendices/doc_pandas.qmd#pandas-reset-index) construisent les effectifs ; [`sum()`](../appendices/doc_pandas.qmd#pandas-sum) fournit le total et [`round()`](../appendices/doc_pandas.qmd#pandas-round) (@sec-operations) simplifie les pourcentages affichés.
 
 ::: {#tip-semaine-03-essayez-et-experimentez-4 .callout-tip title="Essayez et expérimentez!"}
 Encore une fois, n'imaginez pas écrire la bonne "phrase" du premier coup: essayez les fonctions, expérimentez avec la documentation et analysez le résultat avant de complexifier votre requête.
@@ -381,7 +381,7 @@ Les proportions décrivent les glissements **documentés et retenus**. Elles ref
 
 ### Évaluer la disponibilité des données {#sec-w3-completude}
 
-Avant de conduire une analyse quantitative, il faut mesurer quelles variables sont suffisamment renseignées. [`notna()`](doc_pandas.qmd#pandas-notna) renvoie `True` lorsqu’une valeur est présente. Comme `True` vaut 1 et `False` vaut 0, [`mean()`](doc_pandas.qmd#pandas-mean) donne la fraction de données disponibles. [`sort_values()`](doc_pandas.qmd#pandas-sort-values) et [`round()`](doc_pandas.qmd#pandas-round) servent ensuite à ordonner et présenter les résultats.
+Avant de conduire une analyse quantitative, il faut mesurer quelles variables sont suffisamment renseignées. [`notna()`](../appendices/doc_pandas.qmd#pandas-notna) renvoie `True` lorsqu’une valeur est présente. Comme `True` vaut 1 et `False` vaut 0, [`mean()`](../appendices/doc_pandas.qmd#pandas-mean) donne la fraction de données disponibles. [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) et [`round()`](../appendices/doc_pandas.qmd#pandas-round) servent ensuite à ordonner et présenter les résultats.
 
 ```{python}
 #| lst-label: lst-w3b-completude-simple
@@ -428,7 +428,7 @@ Une variable peu renseignée réduit l’échantillon utilisable. Une bonne comp
 
 ### Les données manquantes sont-elles distribuées aléatoirement? {#sec-w3-donnees-manquantes}
 
-Identifier si les valeurs manquantes sont distribuées de façon aléatoire ou structurée est important dans le choix des variables utilisables dans un contexte spécifique. Par exemple, certains mécanismes peuvent être plus difficiles à observer ou à mesurer. Nous examinons donc la disponibilité du volume séparément pour chaque cause. [`notna()`](doc_pandas.qmd#pandas-notna) identifie la présence de valeurs valides, [`groupby()`](doc_pandas.qmd#pandas-groupby) forme les groupes, puis [`mean()`](doc_pandas.qmd#pandas-mean), [`mul()`](doc_pandas.qmd#pandas-mul), [`sort_values()`](doc_pandas.qmd#pandas-sort-values) et [`round()`](doc_pandas.qmd#pandas-round) produisent des pourcentages lisibles.
+Identifier si les valeurs manquantes sont distribuées de façon aléatoire ou structurée est important dans le choix des variables utilisables dans un contexte spécifique. Par exemple, certains mécanismes peuvent être plus difficiles à observer ou à mesurer. Nous examinons donc la disponibilité du volume séparément pour chaque cause. [`notna()`](../appendices/doc_pandas.qmd#pandas-notna) identifie la présence de valeurs valides, [`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) forme les groupes, puis [`mean()`](../appendices/doc_pandas.qmd#pandas-mean), [`mul()`](../appendices/doc_pandas.qmd#pandas-mul), [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) et [`round()`](../appendices/doc_pandas.qmd#pandas-round) produisent des pourcentages lisibles.
 
 ```{python}
 #| lst-label: lst-w3b-volume-cause
@@ -452,20 +452,20 @@ volume_par_cause.round(1)
 5.  Classe les valeurs.
 
 ::: {#tip-semaine-03-regrouper-avant-de-calculer-5 .callout-tip title="Regrouper avant de calculer"}
-La méthode [`groupby()`](doc_pandas.qmd#pandas-groupby) sépare les lignes d’un tableau selon les catégories d’une variable. Elle ne produit généralement pas un résultat final à elle seule : elle doit être suivie d’une fonction indiquant l’opération à effectuer dans chaque groupe. Par exemple, pour calculer le volume moyen par cause de glissement :
+La méthode [`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) sépare les lignes d’un tableau selon les catégories d’une variable. Elle ne produit généralement pas un résultat final à elle seule : elle doit être suivie d’une fonction indiquant l’opération à effectuer dans chaque groupe. Par exemple, pour calculer le volume moyen par cause de glissement :
 
 ``` python
 df.groupby("landslide_cause")["landslide_volume_m3"].mean()
 ```
 
-Ici, [`groupby()`](doc_pandas.qmd#pandas-groupby) forme les groupes et [`mean()`](doc_pandas.qmd#pandas-mean) calcule une moyenne dans chacun d’eux. On peut également utiliser [`median()`](doc_pandas.qmd#pandas-median), [`size()`](doc_pandas.qmd#pandas-groupby-size), [`sum()`](doc_pandas.qmd#pandas-sum) ou [`agg()`](doc_pandas.qmd#pandas-agg), selon la question scientifique.
+Ici, [`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) forme les groupes et [`mean()`](../appendices/doc_pandas.qmd#pandas-mean) calcule une moyenne dans chacun d’eux. On peut également utiliser [`median()`](../appendices/doc_pandas.qmd#pandas-median), [`size()`](../appendices/doc_pandas.qmd#pandas-groupby-size), [`sum()`](../appendices/doc_pandas.qmd#pandas-sum) ou [`agg()`](../appendices/doc_pandas.qmd#pandas-agg), selon la question scientifique.
 
-> **[`groupby()`](doc_pandas.qmd#pandas-groupby) indique “par quel groupe ?” ; la fonction suivante indique “quel calcul effectuer ?”.**
+> **[`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) indique “par quel groupe ?” ; la fonction suivante indique “quel calcul effectuer ?”.**
 :::
 
 ::: {#exr-w3-effectifs .question title="Relier complétude et effectif"}
 
-Pourquoi faut-il connaître l’effectif total de chaque cause avant de comparer ces pourcentages ? Ajoutez ce comptage avec [`groupby()`](doc_pandas.qmd#pandas-groupby) et [`size()`](doc_pandas.qmd#pandas-groupby-size), réunissez les séries dans un [`pd.DataFrame()`](doc_pandas.qmd#pandas-dataframe), puis utilisez [`sort_values()`](doc_pandas.qmd#pandas-sort-values).
+Pourquoi faut-il connaître l’effectif total de chaque cause avant de comparer ces pourcentages ? Ajoutez ce comptage avec [`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) et [`size()`](../appendices/doc_pandas.qmd#pandas-groupby-size), réunissez les séries dans un [`pd.DataFrame()`](../appendices/doc_pandas.qmd#pandas-dataframe), puis utilisez [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values).
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -501,7 +501,7 @@ Nous étudierons la distribution des volumes. Une valeur absente ne peut pas êt
 
 ::: {#exr-w3-echantillon .question title="Préparer une série de volumes analysables"}
 
-À partir de `ls`, sélectionnez `landslide_volume_m3`, retirez les valeurs absentes avec [`dropna()`](doc_pandas.qmd#pandas-dropna), puis conservez uniquement les volumes strictement positifs. Utilisez [`len()`](doc_pandas.qmd#python-len) et [`print()`](doc_pandas.qmd#python-print) pour afficher le nombre de valeurs retenues et exclues.
+À partir de `ls`, sélectionnez `landslide_volume_m3`, retirez les valeurs absentes avec [`dropna()`](../appendices/doc_pandas.qmd#pandas-dropna), puis conservez uniquement les volumes strictement positifs. Utilisez [`len()`](../appendices/doc_pandas.qmd#python-len) et [`print()`](../appendices/doc_pandas.qmd#python-print) pour afficher le nombre de valeurs retenues et exclues.
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -567,10 +567,10 @@ Le catalogue contient des informations à plusieurs niveaux : une ligne décrit 
 
 | Besoin scientifique | Code simple |
 |------------------------------------|------------------------------------|
-| inspecter un tableau | [`df.head()`](doc_pandas.qmd#pandas-head), [`df.shape`](doc_pandas.qmd#pandas-shape), [`df.info()`](doc_pandas.qmd#pandas-info) |
-| compter des objets distincts | [`s.nunique()`](doc_pandas.qmd#pandas-nunique) |
-| compter des catégories | [`s.value_counts(dropna=False)`](doc_pandas.qmd#pandas-value-counts) |
-| créer une copie indépendante | [`df[condition].copy()`](doc_pandas.qmd#pandas-copy) |
-| conserver une ligne par objet | [`df.drop_duplicates(...)`](doc_pandas.qmd#pandas-drop-duplicates) |
-| retirer les valeurs manquantes | [`s.dropna()`](doc_pandas.qmd#pandas-dropna) |
-| résumer par groupe | [`df.groupby(...)`](doc_pandas.qmd#pandas-groupby) |
+| inspecter un tableau | [`df.head()`](../appendices/doc_pandas.qmd#pandas-head), [`df.shape`](../appendices/doc_pandas.qmd#pandas-shape), [`df.info()`](../appendices/doc_pandas.qmd#pandas-info) |
+| compter des objets distincts | [`s.nunique()`](../appendices/doc_pandas.qmd#pandas-nunique) |
+| compter des catégories | [`s.value_counts(dropna=False)`](../appendices/doc_pandas.qmd#pandas-value-counts) |
+| créer une copie indépendante | [`df[condition].copy()`](../appendices/doc_pandas.qmd#pandas-copy) |
+| conserver une ligne par objet | [`df.drop_duplicates(...)`](../appendices/doc_pandas.qmd#pandas-drop-duplicates) |
+| retirer les valeurs manquantes | [`s.dropna()`](../appendices/doc_pandas.qmd#pandas-dropna) |
+| résumer par groupe | [`df.groupby(...)`](../appendices/doc_pandas.qmd#pandas-groupby) |
