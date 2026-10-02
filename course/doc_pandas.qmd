@@ -1,13 +1,11 @@
 ---
-title: "Documentation pandas simplifiée"
+title: "Pandas"
 # subtitle: "Fonctions utilisées pendant les semaines 2 à 11"
 lang: fr
 format:
   html:
     toc: true
     number-sections: false
-    code-annotations: below
-bibliography: ../OI2.bib
 execute:
   eval: false
 jupyter: python3
@@ -33,7 +31,9 @@ Les exemples privilégient les `DataFrame`, car c’est l’objet principal mani
 
 **Objectif** : calculer la valeur absolue de chaque valeur numérique.
 
-**Arguments principaux** : cette méthode est généralement utilisée sans argument.
+**Arguments principaux** :
+
+- Aucun argument n’est requis ; la méthode s’applique à chaque valeur numérique de la `Series` ou du `DataFrame`.
 
 **Exemple** :
 
@@ -55,9 +55,8 @@ resultats["ecart"] = (
 
 **Arguments principaux** :
 
-- une fonction comme `"mean"`, `"median"` ou `"count"`;
-- une liste de fonctions;
-- une syntaxe nommée comme `nom_resultat=("colonne", "fonction")`, très pratique après `groupby()`.
+- `func` (`str`, fonction ou `list`) : opération à appliquer, par exemple `"mean"`, `"median"`, `"count"` ou une liste de ces fonctions ;
+- `nom_resultat=("colonne", "fonction")` (`tuple[str, str]`) : syntaxe nommée indiquant la colonne source et le résumé à calculer après `groupby()`.
 
 **Exemple** :
 
@@ -85,7 +84,7 @@ resume = (
 
 **Arguments principaux** :
 
-- `nouvelle_colonne=...` : nom et contenu de la colonne à créer.
+- `nouvelle_colonne` (`Series`, tableau ou valeur) : argument nommé dont le nom devient celui de la nouvelle colonne et dont la valeur fournit son contenu.
 
 **Exemple** :
 
@@ -113,7 +112,7 @@ resume = (
 
 **Arguments principaux** :
 
-- `deep=True` : comportement par défaut; crée une vraie copie des données.
+- `deep` (`bool`) : `True` crée une copie indépendante des données et de leur index.
 
 **Exemple** :
 
@@ -133,8 +132,8 @@ df_valides = df[df["is_valid_entry"]].copy()  # <1>
 
 **Arguments principaux** :
 
-- `other` : seconde série ;
-- `min_periods` : nombre minimal de paires complètes.
+- `other` (`Series` numérique) : seconde variable, alignée sur le même index ;
+- `min_periods` (`int`) : nombre minimal de paires non manquantes exigé pour calculer la covariance.
 
 **Exemple** :
 
@@ -154,8 +153,8 @@ covariance = df["SiO2"].cov(df["K2O"])  # <1>
 
 **Arguments principaux** :
 
-- `lower` : valeur minimale autorisée;
-- `upper` : valeur maximale autorisée.
+- `lower` (`float`) : valeur minimale autorisée ; les valeurs plus faibles sont remplacées par cette borne ;
+- `upper` (`float`) : valeur maximale autorisée ; les valeurs plus élevées sont remplacées par cette borne.
 
 **Exemple** :
 
@@ -175,9 +174,8 @@ df["VEI_limite"] = df["VEI"].clip(lower=0, upper=8)  # <1>
 
 **Arguments principaux** :
 
-- `method="pearson"` : corrélation linéaire classique;
-- `method="spearman"` : corrélation basée sur les rangs, utile quand la relation n’est pas linéaire;
-- `numeric_only` : limite le calcul aux colonnes numériques.
+- `method` (`str`) : coefficient à calculer ; `"pearson"` mesure une relation linéaire et `"spearman"` une association fondée sur les rangs ;
+- `numeric_only` (`bool`) : limiter la matrice aux colonnes numériques du `DataFrame`.
 
 **Exemple** :
 
@@ -197,7 +195,9 @@ correlation = df[
 
 **Objectif** : obtenir les noms des colonnes d’un `DataFrame`.
 
-**Arguments principaux** : `.columns` est un attribut, pas une fonction. Il s’utilise donc sans parenthèses.
+**Arguments principaux** :
+
+- Aucun argument : `.columns` est un attribut qui renvoie l’`Index` contenant les noms des colonnes.
 
 **Exemple** :
 
@@ -217,10 +217,10 @@ df.columns  # <1>
 
 **Arguments principaux** :
 
-- `index` : variable placée en lignes;
-- `columns` : variable placée en colonnes;
-- `margins=True` : ajoute les totaux;
-- `normalize="index"` : transforme chaque ligne en proportions.
+- `index` (`Series`) : variable catégorielle placée en lignes ;
+- `columns` (`Series`) : variable catégorielle placée en colonnes ;
+- `margins` (`bool`) : `True` ajoute les totaux marginaux ;
+- `normalize` (`str`) : `"index"` transforme les effectifs de chaque ligne en proportions.
 
 **Exemple** :
 
@@ -244,8 +244,8 @@ pd.crosstab(  # <1>
 
 **Arguments principaux** :
 
-- `data` : dictionnaire, liste de dictionnaires, liste de listes, etc.;
-- `columns` : noms des colonnes si nécessaire.
+- `data` (`dict` ou liste de `dict`) : données à organiser en lignes et colonnes ;
+- `columns` (`list[str]`) : noms et ordre des colonnes à conserver.
 
 **Exemple** :
 
@@ -257,6 +257,30 @@ resultats = pd.DataFrame(resultats)  # <1>
 
 **À retenir** : dans le cours, cette fonction sert surtout à transformer une liste de résultats en tableau exploitable.
 
+### `pd.Series()` {#pandas-series}
+
+[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.Series.html)
+
+**Objectif** : créer une série pandas unidimensionnelle à partir de valeurs déjà calculées.
+
+**Arguments principaux** :
+
+- `data` (`list`, tableau ou `dict`) : valeurs à convertir en série unidimensionnelle ;
+- `name` (`str`) : nom facultatif attribué à la série.
+
+**Exemple** :
+
+```{python}
+resume = pd.Series({       # <1>
+    "moyenne": volume.mean(),
+    "mediane": volume.median(),
+})
+```
+
+1. Réunir plusieurs résultats nommés dans un objet affichable.
+
+**À retenir** : utile pour présenter quelques résultats ; un `DataFrame` convient mieux à plusieurs observations organisées en lignes et colonnes.
+
 ### `.describe()` {#pandas-describe}
 
 [Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.describe.html)
@@ -265,8 +289,8 @@ resultats = pd.DataFrame(resultats)  # <1>
 
 **Arguments principaux** :
 
-- `include="all"` : inclut aussi les colonnes non numériques;
-- `percentiles=[...]` : choisit les quantiles affichés.
+- `include` (`str`) : `"all"` inclut aussi les colonnes non numériques d’un `DataFrame` ;
+- `percentiles` (`list[float]`) : quantiles à afficher, exprimés entre `0` et `1`.
 
 **Exemple** :
 
@@ -286,9 +310,9 @@ df[["max_water_height_m", "landslide_volume_m3"]].describe()  # <1>
 
 **Arguments principaux** :
 
-- `index=...` : retire une ou plusieurs lignes;
-- `columns=...` : retire une ou plusieurs colonnes;
-- `inplace=False` : comportement par défaut; renvoie un nouveau tableau.
+- `index` (`str`, `int` ou liste) : étiquette(s) des lignes à retirer ;
+- `columns` (`str` ou `list[str]`) : nom(s) des colonnes à retirer ;
+- `inplace` (`bool`) : `False` renvoie un nouveau tableau sans modifier l’original.
 
 **Exemple** :
 
@@ -309,11 +333,8 @@ df_sans_max = df.drop(index=i_max)  # <1>
 
 **Arguments principaux** :
 
-- `subset="colonne"` : colonne utilisée pour identifier les doublons;
-- `subset=["col1", "col2"]` : plusieurs colonnes;
-- `keep="first"` : garde la première ligne rencontrée;
-- `keep="last"` : garde la dernière ligne rencontrée;
-- `keep=False` : supprime toutes les lignes dupliquées.
+- `subset` (`str` ou `list[str]`) : colonne(s) utilisées pour identifier les doublons ;
+- `keep` (`str` ou `bool`) : `"first"` conserve la première occurrence, `"last"` la dernière et `False` supprime toutes les occurrences dupliquées.
 
 **Exemple** :
 
@@ -338,9 +359,8 @@ tsunamis = (
 
 **Arguments principaux** :
 
-- `subset=[...]` : ne vérifie les valeurs manquantes que dans certaines colonnes;
-- `how="any"` : retire une ligne si au moins une valeur est manquante;
-- `how="all"` : retire une ligne seulement si toutes les valeurs sont manquantes.
+- `subset` (`list[str]`) : colonnes dans lesquelles rechercher les valeurs manquantes ;
+- `how` (`str`) : `"any"` retire une ligne dès qu’une valeur est manquante ; `"all"` exige que toutes le soient.
 
 **Exemple** :
 
@@ -360,10 +380,9 @@ hauteurs = df.dropna(subset=["max_water_height_m"]).copy()  # <1>
 
 **Arguments principaux** :
 
-- `by="colonne"` : colonne utilisée pour former les groupes;
-- `by=["col1", "col2"]` : groupes définis par plusieurs colonnes;
-- `dropna=False` : conserve aussi un groupe pour les valeurs manquantes;
-- `observed=True` : avec des catégories, limite parfois le résultat aux combinaisons réellement observées.
+- `by` (`str` ou `list[str]`) : colonne(s) catégorielles utilisées pour former les groupes ;
+- `dropna` (`bool`) : `False` conserve un groupe correspondant aux valeurs manquantes ;
+- `observed` (`bool`) : `True` conserve uniquement les catégories réellement observées.
 
 **Exemple** :
 
@@ -379,6 +398,26 @@ resume = (
 
 **À retenir** : `groupby()` prépare les groupes; il faut ensuite appeler une méthode comme `.agg()`, `.mean()` ou `.median()`.
 
+### `.size()` après `groupby()` {#pandas-groupby-size}
+
+[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.size.html)
+
+**Objectif** : compter le nombre de lignes dans chaque groupe, y compris lorsque certaines valeurs des autres colonnes sont manquantes.
+
+**Arguments principaux** :
+
+- Aucun argument : après `groupby()`, la méthode renvoie le nombre de lignes de chaque groupe sous la forme d’une `Series`.
+
+**Exemple** :
+
+```{python}
+effectifs = df.groupby("contexte").size()  # <1>
+```
+
+1. Compter toutes les lignes de chaque contexte.
+
+**À retenir** : `.size()` compte les lignes ; `.count()` compte les valeurs non manquantes d’une colonne.
+
 ### `.head()` {#pandas-head}
 
 [Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.head.html)
@@ -387,7 +426,7 @@ resume = (
 
 **Arguments principaux** :
 
-- `n` : nombre de lignes à afficher; par défaut `n=5`.
+- `n` (`int`) : nombre de premières lignes à renvoyer ; la valeur par défaut est `5`.
 
 **Exemple** :
 
@@ -399,6 +438,26 @@ df.head(10)  # <1>
 
 **À retenir** : `.head()` sert à inspecter, pas à analyser tout le tableau.
 
+### `.tail()` {#pandas-tail}
+
+[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.tail.html)
+
+**Objectif** : afficher les dernières lignes d’un tableau.
+
+**Arguments principaux** :
+
+- `n` (`int`) : nombre de dernières lignes à renvoyer ; la valeur par défaut est `5`.
+
+**Exemple** :
+
+```{python}
+df.tail(10)  # <1>
+```
+
+1. Afficher les dix dernières lignes sans modifier le tableau.
+
+**À retenir** : `.tail()` complète `.head()` lorsque l’ordre du fichier peut révéler un problème d’importation ou de tri.
+
 ### `.idxmax()` {#pandas-idxmax}
 
 [Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.idxmax.html)
@@ -407,7 +466,7 @@ df.head(10)  # <1>
 
 **Arguments principaux** :
 
-- `axis=0` : recherche par colonne, comportement le plus courant.
+- `axis` (`int`) : `0` recherche l’étiquette de la valeur maximale dans chaque colonne.
 
 **Exemple** :
 
@@ -428,9 +487,8 @@ ligne_max = df.loc[i_max]
 
 **Arguments principaux** :
 
-- `df.iloc[0]` : première ligne;
-- `df.iloc[0, 1]` : valeur située à la première ligne et deuxième colonne;
-- `df.iloc[:, 0]` : première colonne.
+- `rows` (`int` ou `slice`) : position(s) numériques des lignes, par exemple `0` ou `:` ;
+- `columns` (`int` ou `slice`) : position(s) numériques des colonnes, placées après la virgule.
 
 **Exemple** :
 
@@ -450,8 +508,8 @@ rho = df[["landslide_volume_m3", "max_water_height_m"]].corr(method="spearman").
 
 **Arguments principaux** :
 
-- `verbose=True` : affiche plus de détails;
-- `show_counts=True` : affiche le nombre de valeurs non manquantes.
+- `verbose` (`bool`) : `True` affiche le détail de toutes les colonnes ;
+- `show_counts` (`bool`) : `True` affiche le nombre de valeurs non manquantes par colonne.
 
 **Exemple** :
 
@@ -469,7 +527,9 @@ df.info()  # <1>
 
 **Objectif** : obtenir les labels des lignes d’un `DataFrame`.
 
-**Arguments principaux** : `.index` est un attribut, pas une fonction. Il s’utilise sans parenthèses.
+**Arguments principaux** :
+
+- Aucun argument : `.index` est un attribut qui renvoie les étiquettes des lignes sous la forme d’un `Index`.
 
 **Exemple** :
 
@@ -487,7 +547,9 @@ df.index  # <1>
 
 **Objectif** : repérer les valeurs manquantes.
 
-**Arguments principaux** : cette méthode est généralement utilisée sans argument.
+**Arguments principaux** :
+
+- Aucun argument : la méthode teste chaque valeur et renvoie des booléens, avec `True` pour une valeur manquante.
 
 **Exemple** :
 
@@ -505,7 +567,9 @@ df[["landslide_volume_m3", "max_water_height_m"]].isna()  # <1>
 
 **Objectif** : parcourir les lignes d’un tableau une par une.
 
-**Arguments principaux** : cette méthode est utilisée sans argument.
+**Arguments principaux** :
+
+- Aucun argument : la méthode parcourt les lignes et produit pour chacune un couple `(index, Series)`.
 
 **Exemple** :
 
@@ -526,7 +590,7 @@ for _, evenement in top3.iterrows():  # <1>
 
 **Arguments principaux** :
 
-- l’objet à compter.
+- `obj` (`DataFrame`, `Series`, `list` ou `str`) : objet dont compter le nombre d’éléments.
 
 **Exemple** :
 
@@ -538,6 +602,71 @@ n = len(df)  # <1>
 
 **À retenir** : `len(df)` compte les lignes, pas les tsunamis uniques.
 
+### `print()` {#python-print}
+
+[Documentation officielle](https://docs.python.org/3/library/functions.html#print)
+
+**Objectif** : afficher une valeur ou un message dans la sortie d’une cellule.
+
+**Arguments principaux** :
+
+- `objects` (tout type Python) : un ou plusieurs objets à afficher ;
+- `sep` (`str`) : texte placé entre plusieurs objets ;
+- `end` (`str`) : texte ajouté à la fin de l’affichage, `"\n"` par défaut.
+
+**Exemple** :
+
+```{python}
+print("Nombre de provinces :", len(df))  # <1>
+```
+
+1. Afficher un message et le résultat d’un calcul.
+
+**À retenir** : `print()` facilite la lecture d’un résultat, mais ne modifie pas les données.
+
+### `round()` {#python-round}
+
+[Documentation officielle](https://docs.python.org/3/library/functions.html#round)
+
+**Objectif** : arrondir une valeur numérique Python pour l’affichage.
+
+**Arguments principaux** :
+
+- `number` (`float`) : valeur numérique à arrondir ;
+- `ndigits` (`int`) : nombre de décimales conservées.
+
+**Exemple** :
+
+```{python}
+rapport = round(moyenne / mediane, 1)  # <1>
+```
+
+1. Arrondir le rapport à une décimale.
+
+**À retenir** : l’arrondi simplifie la présentation ; il ne doit pas remplacer la valeur non arrondie dans les calculs intermédiaires.
+
+### `list.append()` {#python-list-append}
+
+[Documentation officielle](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists)
+
+**Objectif** : ajouter un nouvel élément à la fin d’une liste Python.
+
+**Arguments principaux** :
+
+- `object` (tout type Python) : élément ajouté à la fin de la liste.
+
+**Exemple** :
+
+```{python}
+resultats = []                 # <1>
+resultats.append({"n": 10})  # <2>
+```
+
+1. Créer une liste vide.
+2. Ajouter un dictionnaire de résultats à cette liste.
+
+**À retenir** : cette construction est utile lorsqu’une boucle produit un résultat par groupe ; `pd.DataFrame(resultats)` peut ensuite transformer la liste en tableau.
+
 ### `.loc[]` {#pandas-loc}
 
 [Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.loc.html)
@@ -546,8 +675,8 @@ n = len(df)  # <1>
 
 **Arguments principaux** :
 
-- `df.loc[index]` : sélectionne une ligne par son index;
-- `df.loc[condition, colonnes]` : filtre des lignes et sélectionne des colonnes.
+- `rows` (étiquette, `Series` booléenne ou `slice`) : lignes sélectionnées par leur nom ou par une condition ;
+- `columns` (`str` ou `list[str]`) : colonne(s) sélectionnées après la virgule.
 
 **Exemple** :
 
@@ -560,6 +689,50 @@ ligne_max = df.loc[i_max]  # <1>
 
 **À retenir** : `.loc[]` utilise les étiquettes d’index et les noms de colonnes, contrairement à `.iloc[]`.
 
+### `.insert()` {#pandas-insert}
+
+[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.insert.html)
+
+**Objectif** : ajouter une colonne à une position précise du tableau.
+
+**Arguments principaux** :
+
+- `loc` (`int`) : position numérique où insérer la nouvelle colonne ;
+- `column` (`str`) : nom de la nouvelle colonne ;
+- `value` (`Series`, tableau ou valeur) : contenu à insérer dans la colonne.
+
+**Exemple** :
+
+```{python}
+df.insert(1, "volume_km3", df["landslide_volume_m3"] / 1e9)  # <1>
+```
+
+1. Insérer une colonne après la première colonne existante.
+
+**À retenir** : `.insert()` est utile lorsque la position facilite la lecture ; sinon, une affectation comme `df["nouvelle"] = ...` est plus simple.
+
+### `.map()` {#pandas-map}
+
+[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html)
+
+**Objectif** : remplacer chaque valeur d’une série selon un dictionnaire ou une fonction.
+
+**Arguments principaux** :
+
+- `arg` (`dict`, `Series` ou fonction) : correspondance ou transformation appliquée à chaque valeur ;
+- `na_action` (`str`) : `"ignore"` laisse les valeurs manquantes inchangées.
+
+**Exemple** :
+
+```{python}
+causes = {"EQ": "earthquake", "V": "volcanic activity"}
+df["cause_complete"] = df["landslide_cause_code"].map(causes)  # <1>
+```
+
+1. Traduire les codes à partir d’un dictionnaire explicite.
+
+**À retenir** : les valeurs absentes du dictionnaire deviennent manquantes ; il faut donc contrôler le résultat après la conversion.
+
 ### `.max()` {#pandas-max}
 
 [Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.max.html)
@@ -568,8 +741,8 @@ ligne_max = df.loc[i_max]  # <1>
 
 **Arguments principaux** :
 
-- `numeric_only=True` : limite le calcul aux colonnes numériques;
-- `skipna=True` : ignore les valeurs manquantes.
+- `numeric_only` (`bool`) : `True` limite le calcul aux colonnes numériques d’un `DataFrame` ;
+- `skipna` (`bool`) : `True` ignore les valeurs manquantes.
 
 **Exemple** :
 
@@ -589,8 +762,8 @@ df[["max_water_height_m", "landslide_volume_m3"]].max()  # <1>
 
 **Arguments principaux** :
 
-- `numeric_only=True` : limite le calcul aux colonnes numériques;
-- `skipna=True` : ignore les valeurs manquantes.
+- `numeric_only` (`bool`) : `True` limite le calcul aux colonnes numériques d’un `DataFrame` ;
+- `skipna` (`bool`) : `True` ignore les valeurs manquantes.
 
 **Exemple** :
 
@@ -610,8 +783,8 @@ df[["max_water_height_m", "landslide_volume_m3"]].mean()  # <1>
 
 **Arguments principaux** :
 
-- `numeric_only=True` : limite le calcul aux colonnes numériques;
-- `skipna=True` : ignore les valeurs manquantes.
+- `numeric_only` (`bool`) : `True` limite le calcul aux colonnes numériques d’un `DataFrame` ;
+- `skipna` (`bool`) : `True` ignore les valeurs manquantes.
 
 **Exemple** :
 
@@ -631,10 +804,9 @@ df[["max_water_height_m", "landslide_volume_m3"]].median()  # <1>
 
 **Arguments principaux** :
 
-- `right` : second tableau à combiner;
-- `on="colonne"` : colonne commune;
-- `how="inner"` : garde seulement les correspondances;
-- `how="left"` : garde toutes les lignes du tableau de gauche.
+- `right` (`DataFrame`) : second tableau à combiner avec celui placé à gauche de `.merge()` ;
+- `on` (`str`) : nom de la colonne commune utilisée comme clé ;
+- `how` (`str`) : `"inner"` conserve seulement les correspondances et `"left"` toutes les lignes du tableau de gauche.
 
 **Exemple** :
 
@@ -658,8 +830,8 @@ resultats = resultats.merge(  # <1>
 
 **Arguments principaux** :
 
-- `numeric_only=True` : limite le calcul aux colonnes numériques;
-- `skipna=True` : ignore les valeurs manquantes.
+- `numeric_only` (`bool`) : `True` limite le calcul aux colonnes numériques d’un `DataFrame` ;
+- `skipna` (`bool`) : `True` ignore les valeurs manquantes.
 
 **Exemple** :
 
@@ -679,7 +851,7 @@ df[["max_water_height_m", "landslide_volume_m3"]].min()  # <1>
 
 **Arguments principaux** :
 
-- `other` : valeur ou objet par lequel multiplier.
+- `other` (`float`, `Series` ou `DataFrame`) : valeur ou objet aligné par lequel multiplier les données.
 
 **Exemple** :
 
@@ -699,8 +871,8 @@ pourcentages = df[["landslide_volume_m3", "max_water_height_m"]].notna().mean().
 
 **Arguments principaux** :
 
-- `n` : nombre de lignes à garder;
-- `columns` : colonne utilisée pour trier.
+- `n` (`int`) : nombre de lignes ayant les plus grandes valeurs à conserver ;
+- `columns` (`str` ou `list[str]`) : colonne(s) numériques utilisées pour classer les lignes.
 
 **Exemple** :
 
@@ -718,7 +890,9 @@ top3 = df.nlargest(3, "max_water_height_m")  # <1>
 
 **Objectif** : repérer les valeurs disponibles, c’est-à-dire non manquantes.
 
-**Arguments principaux** : cette méthode est généralement utilisée sans argument.
+**Arguments principaux** :
+
+- Aucun argument : la méthode teste chaque valeur et renvoie des booléens, avec `True` pour une valeur présente.
 
 **Exemple** :
 
@@ -738,8 +912,8 @@ disponibilite = df[["landslide_volume_m3", "max_water_height_m"]].notna().mean()
 
 **Arguments principaux** :
 
-- `dropna=True` : ignore les valeurs manquantes;
-- `axis=0` : compte par colonne.
+- `dropna` (`bool`) : `True` exclut les valeurs manquantes du nombre de valeurs uniques ;
+- `axis` (`int`) : `0` effectue le comptage séparément dans chaque colonne d’un `DataFrame`.
 
 **Exemple** :
 
@@ -759,8 +933,8 @@ df[["landslide_id", "tsunami_id"]].nunique()  # <1>
 
 **Arguments principaux** :
 
-- `q=0.5` : quantile demandé; `0.5` correspond à la médiane;
-- `numeric_only=True` : limite le calcul aux colonnes numériques.
+- `q` (`float` ou `list[float]`) : quantile(s) compris entre `0` et `1` ; `0.5` correspond à la médiane ;
+- `numeric_only` (`bool`) : `True` limite le calcul aux colonnes numériques d’un `DataFrame`.
 
 **Exemple** :
 
@@ -780,10 +954,10 @@ df[["max_water_height_m"]].quantile(0.75)  # <1>
 
 **Arguments principaux** :
 
-- `filepath_or_buffer` : chemin du fichier;
-- `sep=","` : séparateur des colonnes;
-- `na_values=...` : valeurs à interpréter comme manquantes;
-- `dtype=...` : types de colonnes à imposer si nécessaire.
+- `filepath_or_buffer` (`str`) : chemin du fichier CSV à lire ;
+- `sep` (`str`) : caractère séparant les colonnes, `","` par défaut ;
+- `na_values` (`str` ou `list`) : valeurs supplémentaires à interpréter comme manquantes ;
+- `dtype` (`dict`) : type imposé à certaines colonnes, sous la forme `{"colonne": "type"}`.
 
 **Exemple** :
 
@@ -795,6 +969,28 @@ df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <1>
 
 **À retenir** : toujours inspecter le résultat avec `.head()` et `.info()` après l’import.
 
+### `pd.to_numeric()` {#pandas-to-numeric}
+
+[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html)
+
+**Objectif** : convertir des valeurs en nombres de manière explicite.
+
+**Arguments principaux** :
+
+- `arg` (`Series` ou liste) : valeurs à convertir en nombres ;
+- `errors` (`str`) : `"coerce"` remplace les valeurs incompatibles par `NaN` ;
+- `downcast` (`str`) : demande éventuellement un type numérique plus compact, par exemple `"integer"`.
+
+**Exemple** :
+
+```{python}
+df["volume"] = pd.to_numeric(df["volume"], errors="coerce")  # <1>
+```
+
+1. Convertir la colonne et rendre les textes non numériques explicitement manquants.
+
+**À retenir** : `errors="coerce"` évite une erreur d’exécution, mais les nouvelles valeurs manquantes doivent être comptées et interprétées.
+
 ### `.rename()` {#pandas-rename}
 
 [Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html)
@@ -803,8 +999,8 @@ df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <1>
 
 **Arguments principaux** :
 
-- `columns={...}` : dictionnaire pour renommer des colonnes;
-- `index={...}` : dictionnaire pour renommer des lignes.
+- `columns` (`dict[str, str]`) : correspondance entre anciens et nouveaux noms de colonnes ;
+- `index` (`dict`) : correspondance entre anciennes et nouvelles étiquettes de lignes.
 
 **Exemple** :
 
@@ -826,8 +1022,8 @@ df2 = df.rename(  # <1>
 
 **Arguments principaux** :
 
-- `index` : nom de l’index;
-- `columns` : nom de l’axe des colonnes.
+- `index` (`str`) : nom donné à l’axe des lignes ;
+- `columns` (`str`) : nom donné à l’axe des colonnes.
 
 **Exemple** :
 
@@ -852,8 +1048,8 @@ comptage = (
 
 **Arguments principaux** :
 
-- `drop=True` : supprime l’ancien index au lieu de le transformer en colonne;
-- `names=...` : nom donné à la colonne créée à partir de l’index.
+- `drop` (`bool`) : `True` supprime l’ancien index au lieu de le transformer en colonne ;
+- `names` (`str`) : nom donné à la colonne créée à partir de l’index.
 
 **Exemple** :
 
@@ -873,7 +1069,7 @@ resume = resume.reset_index()  # <1>
 
 **Arguments principaux** :
 
-- `decimals` : nombre de décimales.
+- `decimals` (`int` ou `dict[str, int]`) : nombre de décimales appliqué à toutes les valeurs ou séparément à chaque colonne.
 
 **Exemple** :
 
@@ -893,9 +1089,9 @@ resume.round(2)  # <1>
 
 **Arguments principaux** :
 
-- `keys` : nom de la colonne à utiliser;
-- `drop=True` : retire cette colonne du tableau après son transfert dans l’index;
-- `inplace=False` : retourne un nouveau tableau au lieu de modifier directement l’original.
+- `keys` (`str` ou `list[str]`) : colonne(s) à utiliser comme nouvel index ;
+- `drop` (`bool`) : `True` retire ces colonnes du tableau après leur transfert dans l’index ;
+- `inplace` (`bool`) : `False` renvoie un nouveau tableau sans modifier l’original.
 
 **Exemple** :
 
@@ -913,7 +1109,9 @@ volcans = df.set_index("Name")  # <1>
 
 **Objectif** : connaître la taille d’un `DataFrame`.
 
-**Arguments principaux** : `.shape` est un attribut, pas une fonction. Il s’utilise donc sans parenthèses.
+**Arguments principaux** :
+
+- Aucun argument : `.shape` est un attribut qui renvoie un `tuple[int, int]` contenant le nombre de lignes et de colonnes.
 
 **Exemple** :
 
@@ -933,10 +1131,8 @@ df.shape  # <1>
 
 **Arguments principaux** :
 
-- `by="colonne"` : colonne de tri;
-- `by=["col1", "col2"]` : tri hiérarchique;
-- `ascending=True` : ordre croissant;
-- `ascending=False` : ordre décroissant.
+- `by` (`str` ou `list[str]`) : colonne(s) utilisées successivement pour trier les lignes ;
+- `ascending` (`bool` ou `list[bool]`) : `True` trie par ordre croissant et `False` par ordre décroissant.
 
 **Exemple** :
 
@@ -956,9 +1152,10 @@ df2 = df.sort_values("max_water_height_m", ascending=False)  # <1>
 
 **Arguments principaux** :
 
-- `.str.contains("texte")` : teste si chaque valeur contient un texte;
-- `.str.lower()` : convertit le texte en minuscules;
-- `.str.replace("ancien", "nouveau")` : remplace un texte.
+- `.str.contains(pat)` (`str`) : teste si chaque valeur contient le texte ou motif régulier fourni ;
+- `.str.extract(pat)` (`str`) : extrait la partie correspondant à une expression régulière ;
+- `.str.lower()` : ne reçoit aucun argument et convertit les textes en minuscules ;
+- `.str.replace(pat, repl)` (`str`, `str`) : remplace le texte ou motif `pat` par `repl`.
 
 **Exemple** :
 
@@ -979,8 +1176,8 @@ df[df["event_label"].str.contains("Bay", na=False)]
 
 **Arguments principaux** :
 
-- `numeric_only=True` : limite le calcul aux colonnes numériques;
-- `skipna=True` : ignore les valeurs manquantes.
+- `numeric_only` (`bool`) : `True` limite la somme aux colonnes numériques d’un `DataFrame` ;
+- `skipna` (`bool`) : `True` ignore les valeurs manquantes.
 
 **Exemple** :
 
@@ -992,6 +1189,27 @@ df[["is_valid_entry", "is_multiple_landslide_tsunami"]].sum()  # <1>
 
 **À retenir** : sur des colonnes booléennes, `.sum()` compte le nombre de `True`.
 
+### `.std()` {#pandas-std}
+
+[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html)
+
+**Objectif** : calculer l’écart-type empirique d’une série numérique.
+
+**Arguments principaux** :
+
+- `skipna` (`bool`) : `True` ignore les valeurs manquantes ;
+- `ddof` (`int`) : correction des degrés de liberté ; `1` produit l’écart-type d’échantillon avec le dénominateur $n-1$.
+
+**Exemple** :
+
+```{python}
+ecart_type = df["hauteur"].std()  # <1>
+```
+
+1. Mesurer la dispersion des hauteurs autour de leur moyenne dans l’unité originale.
+
+**À retenir** : l’écart-type décrit la variabilité des observations ; il ne doit pas être confondu avec l’erreur-type d’une estimation.
+
 ### `.to_frame()` {#pandas-to-frame}
 
 [Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.Series.to_frame.html)
@@ -1000,7 +1218,7 @@ df[["is_valid_entry", "is_multiple_landslide_tsunami"]].sum()  # <1>
 
 **Arguments principaux** :
 
-- `name` : nom de la colonne créée.
+- `name` (`str`) : nom de la colonne créée à partir de la `Series`.
 
 **Exemple** :
 
@@ -1023,7 +1241,9 @@ disponibilite = (
 
 **Objectif** : convertir des noms de colonnes ou des valeurs pandas en liste Python.
 
-**Arguments principaux** : cette méthode est généralement utilisée sans argument.
+**Arguments principaux** :
+
+- Aucun argument : la méthode convertit les valeurs de la `Series` ou du tableau NumPy en `list` Python.
 
 **Exemple** :
 
@@ -1043,8 +1263,8 @@ colonnes = df.columns.tolist()  # <1>
 
 **Arguments principaux** :
 
-- `level` : niveau d’index à déplacer;
-- `fill_value` : valeur à utiliser pour remplacer les cases vides.
+- `level` (`str` ou `int`) : niveau de l’index à déplacer vers les colonnes ;
+- `fill_value` (nombre ou `str`) : valeur utilisée pour remplir les combinaisons absentes.
 
 **Exemple** :
 
@@ -1064,10 +1284,10 @@ tableau = resume2["mediane_m"].unstack("landslide_location")  # <1>
 
 **Arguments principaux** :
 
-- `subset=[...]` : colonnes utilisées pour compter les combinaisons;
-- `normalize=True` : renvoie des proportions;
-- `dropna=False` : conserve les valeurs manquantes dans le comptage;
-- `sort=True` : trie les résultats.
+- `subset` (`list[str]`) : colonnes utilisées pour compter les combinaisons dans un `DataFrame` ;
+- `normalize` (`bool`) : `True` renvoie des proportions plutôt que des effectifs ;
+- `dropna` (`bool`) : `False` conserve les valeurs manquantes dans le comptage ;
+- `sort` (`bool`) : `True` classe les résultats par fréquence décroissante.
 
 **Exemple** :
 
@@ -1086,9 +1306,9 @@ df[["water_body"]].value_counts(dropna=False)  # <1>
 
 **Arguments principaux** :
 
-- `left` : borne inférieure;
-- `right` : borne supérieure;
-- `inclusive="both"` : inclut les deux bornes par défaut.
+- `left` (`float`) : borne inférieure de l’intervalle ;
+- `right` (`float`) : borne supérieure de l’intervalle ;
+- `inclusive` (`str`) : `"both"` inclut les deux bornes.
 
 **Exemple** :
 
@@ -1108,9 +1328,9 @@ df["total"].between(90, 102)  # <1>
 
 **Arguments principaux** :
 
-- `objs` : liste des tableaux à assembler;
-- `axis=0` : empile les lignes;
-- `ignore_index=True` : crée un nouvel index continu.
+- `objs` (`list[DataFrame]`) : tableaux à assembler ;
+- `axis` (`int`) : `0` empile les lignes et `1` juxtapose les colonnes ;
+- `ignore_index` (`bool`) : `True` crée un nouvel index continu après l’empilement.
 
 **Exemple** :
 
@@ -1130,8 +1350,8 @@ df = pd.concat([df1, df2], ignore_index=True)  # <1>
 
 **Arguments principaux** :
 
-- `periods=1` : compare chaque valeur à la précédente;
-- `axis=0` : calcule les différences le long des lignes.
+- `periods` (`int`) : décalage utilisé pour la comparaison ; `1` soustrait la valeur précédente ;
+- `axis` (`int`) : `0` calcule les différences successives le long des lignes.
 
 **Exemple** :
 
@@ -1151,7 +1371,7 @@ df["depth_m"].diff()  # <1>
 
 **Arguments principaux** :
 
-- `values` : liste ou objet contenant les valeurs acceptées.
+- `values` (`list`, `set` ou `Series`) : ensemble des valeurs considérées comme appartenant à la sélection.
 
 **Exemple** :
 
@@ -1171,9 +1391,9 @@ df[df["eruption"].isin(groupes)]  # <1>
 
 **Arguments principaux** :
 
-- `window` : nombre d’observations dans la fenêtre;
-- `center=True` : aligne le résultat au centre de la fenêtre;
-- `min_periods` : nombre minimal d’observations exigé pour calculer un résultat.
+- `window` (`int`) : nombre d’observations incluses dans chaque fenêtre ;
+- `center` (`bool`) : `True` aligne le résultat au centre de la fenêtre ;
+- `min_periods` (`int`) : nombre minimal d’observations non manquantes exigé pour produire un résultat.
 
 **Exemple** :
 
@@ -1193,9 +1413,9 @@ df["sand_pct"].rolling(5, center=True).mean()  # <1>
 
 **Arguments principaux** :
 
-- `n` : nombre de lignes ;
-- `frac` : fraction des lignes ;
-- `random_state` : graine assurant un résultat reproductible.
+- `n` (`int`) : nombre de lignes à tirer ;
+- `frac` (`float`) : fraction des lignes à tirer, utilisée à la place de `n` ;
+- `random_state` (`int`) : graine rendant le tirage reproductible.
 
 **Exemple** :
 
@@ -1207,13 +1427,42 @@ test = df.sample(frac=0.2, random_state=42)  # <1>
 
 **À retenir** : une graine reproduit le tirage ; elle ne garantit pas que le sous-échantillon représente parfaitement la population.
 
+### `.to_csv()` {#pandas-to-csv}
+
+[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_csv.html)
+
+**Objectif** : enregistrer un `DataFrame` dans un fichier CSV afin de réutiliser une table préparée.
+
+**Arguments principaux** :
+
+- `path_or_buf` (`str`) : chemin et nom du fichier à créer ;
+- `index` (`bool`) : `False` n’enregistre pas l’index comme colonne supplémentaire ;
+- `columns` (`list[str]`) : colonnes à exporter et ordre dans lequel les écrire.
+
+**Exemple** :
+
+```{python}
+df.to_csv(                       # <1>
+    "data/echantillon.csv",     # <2>
+    index=False,                 # <3>
+)
+```
+
+1. Enregistrer le tableau `df` dans un fichier CSV.
+2. Choisir un nom décrivant le contenu du fichier.
+3. Ne pas ajouter l’index de `pandas` aux variables scientifiques.
+
+**À retenir** : sauvegarder une table préparée évite de répéter silencieusement des filtres ou des transformations dans une analyse ultérieure. Le nom du fichier doit rendre son contenu et son niveau de préparation explicites.
+
 ### `.transform()` {#pandas-transform}
 
 [Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.transform.html)
 
 **Objectif** : calculer une valeur par groupe tout en conservant une sortie de même longueur que le tableau original.
 
-**Arguments principaux** : une fonction comme `"mean"`, `"median"` ou une fonction personnalisée.
+**Arguments principaux** :
+
+- `func` (`str` ou fonction) : transformation appliquée à chaque groupe, par exemple `"mean"` ou `"median"`, tout en renvoyant une valeur par ligne d’origine.
 
 **Exemple** :
 
@@ -1233,7 +1482,10 @@ df["x_centre"] = df["x"] - moyenne_groupe                     # <2>
 
 **Objectif** : calculer la variance d’une série numérique.
 
-**Arguments principaux** : `ddof=1` utilise par défaut la variance d’échantillon.
+**Arguments principaux** :
+
+- `ddof` (`int`) : correction des degrés de liberté ; `1` produit la variance d’échantillon avec le dénominateur $n-1$ ;
+- `skipna` (`bool`) : `True` ignore les valeurs manquantes.
 
 **Exemple** :
 

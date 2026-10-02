@@ -1,7 +1,7 @@
 ---
 subtitle: "Outils informatiques appliqués aux géosciences II"
 title: "Semaine 1 — Données, Python et notebooks"
-date: "18 septembre 2026"
+date: "9 octobre 2026"
 lang: fr
 ---
 
@@ -300,14 +300,14 @@ Montrer le site.
 |---:|---|---|
 | 1 | Installation et premiers exemples | Environnement de travail |
 | 2 | Volcans | Lire et interroger avec `pandas` |
-| 3–6 | Tsunamis | Construire et décrire un échantillon |
-| 7–11 | Géochimie | Comparer et quantifier des relations |
-| 12–14 | Données choisies par l’étudiant·e | Projet et communication |
+| 3–4 | Tsunamis | Construire et décrire un échantillon |
+| 5–8 | Géochimie | Comparer et quantifier des relations |
+| 9–11 | Données choisies par l’étudiant·e | Projet et communication |
 
 <span style="font-size: 0.5em;"></span>
 
 - Exploration de jeux de données divers
-- Semaine 12-14 → [travail personnel]{.alert}
+- Semaines 9–11 → [travail personnel]{.alert}
 
 
 ::: {.notes}
@@ -382,7 +382,7 @@ Les exercices ne constituent pas une liste de commandes. Chaque partie doit fair
 - Même raisonnement scientifique
 - Figures lisibles
 - Conclusion défendable
-- Semaine 13 → 11 décembre
+- Semaine 10 → 11 décembre
 
 :::
 ::::
@@ -393,7 +393,7 @@ Les exercices ne constituent pas une liste de commandes. Chaque partie doit fair
 
 
 ::: {.notes}
-Semaine 12 : travail accompagné sur le projet. Semaine 14 : synthèse et questions.
+Semaine 9 : travail accompagné sur le projet. Semaine 11 : synthèse et questions.
 :::
 
 
@@ -684,8 +684,8 @@ La semaine 2 utilisera un catalogue réel de volcans pour apprendre à lire et i
 
 <span style="font-size: 0.5em;">&nbsp;</span>
 
-1. (Re-) lisez l'[introduction](../introduction.html) à un moment ou un autre
-2. **Suivez méthodiquement** le [guide d'installation](../intro_python.html)
+1. (Re-) lisez l'[introduction](../course/semaine_01_intro.html) à un moment ou un autre
+2. **Suivez méthodiquement** le [guide d'installation](../course/semaine_01.html)
 3. Lisez l'introduction à [Jupyter](../intro_jupyter.html) et [Markdown](../intro_markdown.html)
 
 

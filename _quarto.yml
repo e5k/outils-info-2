@@ -1,96 +1,32 @@
+profile:
+  group:
+    - [website, book]
+    - [answer, question]
+
 project:
-  type: website
-  output-dir: _site
-  render:
-    - "*.qmd"
-    - "course/*.qmd"
-    - "!course/bkp/**"
-    - "!course/backup_20260825/**"
-    - "!slides/**" # Exclude slides from rendering
   resources:
     - "slides/*.html"
     - "slides/*_files/**"
     - "slides/img/**"
     - "slides/mathjax-config.js"
 
-website:
-  title: "Outils informatiques appliqués aux géosciences II"
-  repo-url: https://github.com/e5k/outils-info-2
-  page-navigation: true
-  search:
-    location: sidebar
-  reader-mode: true
-  draft-mode: unlinked
-  sidebar:
-    style: "floating"
-    collapse-level: 1
-    contents:
-      - text: "Accueil"
-        href: index.qmd
-      - section: "Semaines 1"
-        contents:
-        - text: "Introduction"
-          href: introduction.qmd
-        - text: "Configurer Python"
-          href: intro_python.qmd
-        - text: "Intro à Jupyter"
-          href: intro_jupyter.qmd
-      - section: "Semaines 2"
-        contents:
-          - text: "Données volcans"
-            href: course/data_volcano.qmd
-          - text: "Semaine 2"
-            href: course/semaine_02.qmd
-      - section: "Semaines 3–6 — Décrire une variable"
-        contents:
-          - text: "Données tsunami"
-            href: course/data_tsunami.qmd
-          - text: "Semaine 3"
-            href: course/semaine_03.qmd
-          - text: "Semaine 4"
-            href: course/semaine_04.qmd
-          - text: "Semaine 5"
-            href: course/semaine_05.qmd
-          - text: "Semaine 6"
-            href: course/semaine_06.qmd
-      - section: "Semaines 7–9 — Comparer des contextes"
-        contents:
-          - text: "Introduction et données géochimiques"
-            href: course/data_geochimie.qmd
-          - text: "Semaine 7"
-            href: course/semaine_07.qmd
-          - text: "Semaine 8"
-            href: course/semaine_08.qmd
-          - text: "Semaine 9"
-            href: course/semaine_09.qmd
-      - section: "Semaines 10–11 — Quantifier une relation"
-        contents:
-          - text: "Semaine 10"
-            href: course/semaine_10.qmd
-          - text: "Semaine 11"
-            href: course/semaine_11.qmd
-      - section: "Documentation"
-        contents:
-          - text: "Markdown"
-            href: intro_markdown.qmd
-          - text: "Pandas"
-            href: course/doc_pandas.qmd
-          - text: "Matplotlib et Seaborn"
-            href: course/doc_visualisation.qmd
-          - text: "NumPy et SciPy"
-            href: course/doc_numpy_scipy.qmd
-      - section: "Annexes"
-        contents:
-          - text: "Python / Salle 0013"
-            href: intro_0013.qmd
-  page-footer:
-    center: "© 2026 - [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr) - Sébastien Biass"
-
 bibliography: OI2.bib
 csl: bulletin-of-volcanology.csl
 jupyter: python3
 keep-ipynb: false
 lang: fr
+answers: true
+
+language:
+  crossref-exr-title: "Question"
+  crossref-exr-prefix: "question"
+  crossref-sol-title: "Réponse"
+  crossref-sol-prefix: "réponse"
+
+execute:
+  echo: true
+  warning: false
+  message: false
 
 format:
   html:
@@ -105,8 +41,8 @@ format:
     code-fold: false
     code-tools: false
     code-line-numbers: true
+    code-annotations: hover
     link-external-newwindow: true
-    number-sections: false
     css:
       - assets/custom.css
       - assets/webex.css
@@ -118,11 +54,6 @@ format:
     toc-location: right
     toc-expand: 2
     toc-title: "Table des matières"
-
-execute:
-  echo: true
-  warning: false
-  message: false
 
 filters:
   - custom-callout
@@ -140,11 +71,11 @@ custom-callout:
     collapse: true
 
 comments:
-  hypothesis: 
+  hypothesis:
     theme: clean
     branding:
-      appBackgroundColor: '#fafafa'  # Light grey background for the sidebar
-      accentColor: '#ff8f15'         # Color for highlights and links (Bootstrap Blue)
-      ctaBackgroundColor: '#0d6efd'  # Background for the 'Post' button
-      ctaTextColor: '#ffffff'        # Text color for the 'Post' button
-      # annotationFontFamily: 'Arial, sans-serif' # Optional: Custom font
+      appBackgroundColor: "#fafafa"
+      accentColor: "#ff8f15"
+      ctaBackgroundColor: "#0d6efd"
+      ctaTextColor: "#ffffff"
+

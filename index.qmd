@@ -1,7 +1,8 @@
 ---
-title: "Outils informatiques pour les géosciences II"
+title: "Outils informatiques appliquées aux géosciences II"
 subtitle: "3ème année Bachelor, Département des Sciences de la Terre, UNIGE"
 lang: fr
+number-sections: false
 author:
   - name: Sébastien Biass
     id: sb
@@ -11,45 +12,40 @@ author:
       - name: Département des Sciences de la Terre, Université de Genève
 ---
 
-
-
 Cette page rassemble le matériel du cours **Outils informatiques pour les géosciences II**, destiné aux étudiant·es de 3ème année Bachelor en Sciences de la Terre à l’Université de Genève.
 
 ## Objectifs et philosophie du cours
 
-Le cours vise à renforcer l’autonomie avec Python pour l’analyse de données scientifiques en géosciences. Le but n'est pas de devenir programmeur ou programmeuse, mais d'apprendre, à partir de jeux de données réels, à **formuler une question de recherche**, **extraire de l'information de la masse de données disponible** et **répondre à cette question**.
+Le cours vise à renforcer l’autonomie avec Python pour l’analyse de données scientifiques en géosciences. Le but n'est pas de devenir programmeur ou programmeuse, mais d'apprendre, à partir de jeux de données réels, à **formuler une question de recherche**, **extraire de l'information de la masse de données disponible** et **répondre à cette question**. En faisant cela, nous allons aussi développer les bases de la **pensée statistique**: comment *décrire* et *quantifier* des données, puis comment *inférer* si les données peuvent nous apprendre quelque chose sur les mécanismes qui nous intéressent,
 
-Chaque cours est articulé autour d'un jeu de données existant. Bien qu'en réalité la démarche scientifique suive souvent une logique *formulation d'une question* → *recherche de données* → *analyse*, ici nous partirons de données pour apprendre à formuler des questions de recherche. Nous utiliserons des jeux de données variés sur les [volcans](course/data_volcano.qmd), les [tsunamis](course/data_tsunami.qmd) et la [géochimie](course/data_geochimie.qmd) afin d'entraîner notre capacité à poser de nouvelles questions scientifiques. Chaque cours suivra la même structure:
+Chaque cours est articulé autour d'un jeu de données existant. Bien qu'en réalité la démarche scientifique suive souvent une logique *formulation d'une question* → *recherche de données* → *analyse*, ici nous partirons de données pour apprendre à formuler des questions de recherche. Nous utiliserons des jeux de données sur des [volcans](course/semaine_02_intro.qmd), des [glissements ayant déclenché un tsunami](course/semaine_03-05_intro.qmd) et des [propriétés de grès](course/semaine_06-08_intro.qmd) afin d'entraîner notre capacité à poser de nouvelles questions scientifiques. Chaque cours suivra la même structure:
 
 1. Une introduction théorique sur les données et les méthodes que nous allons utiliser dans l'exercise;
 2. Une exploration initiale des données;
-3. La formulation d'une question de recherche basé sur ces données;
+3. La formulation d'une question de recherche basée sur ces données;
 4. Une analyse pour y répondre.
 
 
 ### Structure du cours
 
-Le cours se déroule sur **14 semaines**:
+Le cours se déroule sur **11 semaines**:
 
 - **Horaire**: Vendredi après-midi, 13h15-15h00
 - **Lieu**: Salle 0013, Sciences III
 
 | Date | Semaine | Bloc | Contenu |
 |:---|:---|:---|:---|
-| 18/9/2026 | [Semaine 1](introduction.qmd) | | Introduction, configuration de Python |
-| 25/9/2026 | [Semaine 2](course/data_volcano.qmd) | | Lire et interroger des données avec `pandas` |
-| 2/10/2026 | [Semaine 3](course/semaine_03.qmd) | [Bloc 1](course/data_tsunami.qmd) | Comprendre la structure d’un catalogue scientifique |
-| 9/10/2026 | [Semaine 4](course/semaine_04.qmd) | [Bloc 1](course/data_tsunami.qmd) | Construire un échantillon analysable |
-| 16/10/2026 | [Semaine 5](course/semaine_05.qmd) | [Bloc 1](course/data_tsunami.qmd) | Passer des données aux figures |
-| 23/10/2026 | [Semaine 6](course/semaine_06.qmd) | [Bloc 1](course/data_tsunami.qmd) | Décrire une distribution |
-| 30/10/2026 | [Semaine 7](course/semaine_07.qmd) | [Bloc 2](course/data_geochimie.qmd) | Comparer deux populations géochimiques |
-| 6/11/2026 | [Semaine 8](course/semaine_08.qmd) | [Bloc 2](course/data_geochimie.qmd) | Estimer et tester une différence |
-| 13/11/2026 | [Semaine 9](course/semaine_09.qmd) | [Bloc 2](course/data_geochimie.qmd) | Visualiser une signature multidimensionnelle |
-| 20/11/2026 | [Semaine 10](course/semaine_10.qmd) | [Bloc 2](course/data_geochimie.qmd) | Quantifier une association |
-| 27/11/2026 | [Semaine 11](course/semaine_11.qmd) | [Bloc 2](course/data_geochimie.qmd) | Décrire une relation par une régression linéaire |
-| 4/12/2026 | Semaine 12 | Bloc 4 | Projet personnel |
-| 11/12/2026 | Semaine 13 | Bloc 4 | Présentations |
-| 18/12/2026 | Semaine 14 | Bloc 4 | Résumé et questions |
+| 9/10/2026 | [Semaine 1](course/semaine_01_intro.qmd) | | Introduction, configuration de Python |
+| 16/10/2026 | [Semaine 2](course/semaine_02.qmd) | [Intro aux données tabulaires](course/semaine_02_intro.qmd) | Lire et interroger des données avec `pandas` |
+| 23/10/2026 | [Semaine 3](course/semaine_03.qmd) | [Statistiques univariées](course/semaine_03-05_intro.qmd) | Du catalogue à l’échantillon analysable |
+| 30/10/2026 | [Semaine 4](course/semaine_04.qmd) | [Statistiques univariées](course/semaine_03-05_intro.qmd) | Visualiser et décrire une distribution |
+| 6/11/2026 | [Semaine 5](course/semaine_05.qmd) | [Statistiques univariées](course/semaine_03-05_intro.qmd) | De l’échantillon à la population |
+| 13/11/2026 | [Semaine 6](course/semaine_06.qmd) | [Statistiques bivariées](course/semaine_06-08_intro.qmd) | Visualiser et quantifier une association |
+| 20/11/2026 | [Semaine 7](course/semaine_07.qmd) | [Statistiques bivariées](course/semaine_06-08_intro.qmd) | Décrire une relation par une régression linéaire |
+| 27/11/2026 | [Semaine 8](course/semaine_08.qmd) | [Statistiques bivariées](course/semaine_06-08_intro.qmd) | Diagnostiquer et évaluer un modèle |
+| 4/12/2026 | Semaine 9 |  | Projet personnel |
+| 11/12/2026 | Semaine 10 |  | Présentations |
+| 18/12/2026 | Semaine 11 |  | Résumé et questions |
 
 ### Déroulement du cours
 
@@ -81,9 +77,9 @@ Cette recherche devra être accompagnée:
   3. **Méthode**: Traitement et analyse des données
   4. **Résultats**: Visualisation et quantification de l'analyse
   5. **Discussion & conclusion**: Dans quelle mesure l'analyse répond-elle à la question initiale?
-- D'une présentation en **Semaine 13** à toute la classe. La présentation suivra la même logique que le notebook
+- D'une présentation en **Semaine 10** à toute la classe. La présentation suivra la même logique que le notebook
 
-La note sera composée de notes attribuées au notebook et à la présentation à parts égales. Une session de travail dédiée au projet est prévue en **Semaine 12**.
+La note sera composée de notes attribuées au notebook et à la présentation à parts égales. Une session de travail dédiée au projet est prévue en **Semaine 9**.
 
 
 ### Support du cours
@@ -122,7 +118,11 @@ Plusieurs *cheat sheets* existent pour les bibliothèques que nous allons utilis
 
 #### Documentation
 
+Des versions simplifiées des documentations des diverses bibliothèques utilisées dans le cours sont disponibles:
 
+- [Pandas](course/doc_pandas.qmd)
+- [Matplotlib & Seabborn](course/doc_visualisation.qmd)
+- [Numpy & Scipy](course/doc_numpy_scipy.qmd)
 
 
 

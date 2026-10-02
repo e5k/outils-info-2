@@ -3,7 +3,6 @@ title: "Outils informatiques pour les géosciences II"
 subtitle: "Semaine 2: Lire et interroger des données avec pandas"
 date: "25 septembre 2026"
 lang: fr
-code-annotations: hover
 ---
 
 # Données tabulaires {background-color="#2F4647"}

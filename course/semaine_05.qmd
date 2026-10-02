@@ -1,286 +1,448 @@
 ---
-title: "Introduction aux figures"
+title: "De l’échantillon à la population"
 draft: true
+answers: true
 ---
-
-```{python}
-#| echo: false
-#| eval: true
-
-from pywebexercises.exercises import longmcq
-```
 
 ## Introduction
 
-Après avoir appris à interroger un catalogue et à construire un échantillon, nous allons maintenant rendre sa structure visible. Une figure scientifique n’est pas une décoration : le choix de l’échelle, du résumé et des observations représentées influence directement la conclusion.
+Les semaines [3](semaine_03.qmd) et [4](semaine_04.qmd) ont construit puis décrit un échantillon de volumes de glissements de terrain. Nous savons montrer sa distribution, sa position et sa dispersion. Nous allons maintenant introduire l’**inférence statistique** : utiliser un nombre limité d’observations (*échantillon*) pour estimer une propriété plus générale (*population*), tout en quantifiant ce que l’échantillonnage laisse incertain.
 
-> Une bonne figure vaut mille mots.
+Nous allons ici nous concentrer sur les volumes des glissements associés à deux mécanismes déclencheurs:
 
-Cette semaine suit le processus proposé par [Data to Viz](https://www.data-to-viz.com) : partir de la question et du type de données avant de choisir une fonction graphique. La visualisation doit nous aider à **poser**, **examiner** et **résoudre** une question scientifique.
+-   Les **précipitations** peuvent réduire la résistance des matériaux en augmentant la pression de l’eau dans les pores.
+-   L’**activité volcanique** peut déstabiliser un édifice par déformation, séisme, altération hydrothermale ou effondrement.
+
+Nous allons formuler une question parmis d'autres possibles: les volumes des glissements générés par les précipitations sont-ils les mêmes que ceux générés par l'activité volcanique? Il ne s'agira pas seulement de répondre par *oui* ou *non*, mais de quantifier cette différence afin de justifier et de pouvoir défendre notre argument.
+
+La démarche suivra deux étapes. Nous mesurerons d’abord l’amplitude de la différence observée entre les échantillons. Nous introduirons ensuite un **test d’hypothèse** qui nous permettra de définir si cette différence est assez grande, par rapport à la variabilité des données, pour justifier si les volumes générés par les différent mécanismes sont les mêmes ou sont différents.
+
+::: {#nte-semaine-05-population-et-echantillon-1 .callout-note title="Population et échantillon"}
+Une **population** est l’ensemble des observations auxquelles une question scientifique souhaite s’appliquer. Un **échantillon** est le sous-ensemble effectivement observé ou simulé et utilisé pour estimer une propriété de cette population.
+
+La moyenne et la écarts-types d'une *population* sont généralement définies respectivement par $\mu$ et $\sigma$. Leurs estimations par des *échantillons* sont généralement définies par $x$ et $s$.
+<!-- Dans cette séance, les 60 volumes volcaniques et les 90 volumes associés aux précipitations forment deux échantillons synthétiques. Leurs populations sont les distributions définies par le modèle de simulation. Cette distinction est essentielle : une moyenne calculée décrit exactement l’échantillon, mais elle n’est qu’une estimation de la moyenne de sa population. -->
+:::
 
 ### Question fil rouge
 
-> Comment transformer une variable du catalogue en une visualisation qui transmet un message scientifique clair ?
+> Est-ce que les glissements générés par des précipitations produit des volumes différents de ceux générés par de l'activité volcanique?
 
-Nous poursuivons avec les volumes de glissement préparés en [semaine 4](semaine_04.qmd). Nous chercherons à comprendre leur distribution sans cacher les valeurs extrêmes.
-
-### Matplotlib et Seaborn
-
-[Matplotlib](https://matplotlib.org) fournit la structure de la figure. Une **Figure** est le canevas complet ; un ou plusieurs **Axes** sont les zones où les données sont tracées (@fig-w5-anatomie).
-
-![Une Figure contient un ou plusieurs Axes.](img/fig-anatomy-1.png){#fig-w5-anatomie width="80%"}
-
-[Seaborn](https://seaborn.pydata.org/tutorial/introduction.html) utilise cette structure, mais accepte directement un `DataFrame` et les noms de ses colonnes. Les deux bibliothèques sont complémentaires : Seaborn représente les données, puis Matplotlib contrôle les axes, unités et annotations.
-
-```{python}
-#| lst-label: lst-w5-preparation
-#| lst-cap: "Importer les bibliothèques et reconstruire l’échantillon de volumes."
-
-import pandas as pd               # <1>
-import matplotlib.pyplot as plt  # <1>
-import seaborn as sns             # <1>
-
-df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
-df = df[df["is_valid_entry"]].copy()                       # <3>
-
-volume = df["landslide_volume_m3"].dropna()  # <4>
-volume = volume[volume > 0]                  # <4>
-```
-
-1. Importe les bibliothèques de tableaux et de visualisation.
-2. Charge le catalogue.
-3. Conserve les entrées valides.
-4. Reconstruit exactement l’échantillon de volumes défini en semaine 4.
-
-La construction minimale d’une figure est `fig, ax = plt.subplots()`. Par convention, `fig` contrôle la figure entière et `ax` le panneau dans lequel les données sont tracées.
-
-### Fonctions nouvelles
-
-Nous utiliserons [`sns.histplot()`](doc_visualisation.qmd#seaborn-histplot) et [`sns.ecdfplot()`](doc_visualisation.qmd#seaborn-ecdfplot). [`plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) permettra ensuite de comparer deux représentations.
+Le catalogue réel contient peu d’observations dans certaines catégories. Pour démontrer le raisonnement statistique avec un effectif plus adapté, **nous avons produit un jeu de données synthétique** qui conserve les ordres de grandeur et l’asymétrie des volumes observés. Sa [génération est entièrement reproductible @sec-app-synthetic-code] à la suite de la préparation du catalogue réel.
 
 ## Exercise
 
-### 1. Partir du rôle scientifique des variables
+### Charger les données {#sec-w5-echantillons}
 
-Une fonction graphique ne doit pas être choisie avant les variables. Le point de départ est toujours :
-
-1. quelle est la question scientifique ?
-2. quelles variables permettent d’y répondre ?
-3. quel est leur rôle scientifique ?
-4. quelle structure la figure doit-elle rendre visible ?
-
-| Rôle | Exemples | Figure de départ |
-|---|---|---|
-| identifiant | `tsunami_id` | aucune distribution quantitative |
-| numérique | `landslide_volume_m3` | histogramme, ECDF ou boxplot |
-| catégoriel | `landslide_cause` | diagramme en barres |
-| coordonnée | latitude et longitude | carte ou nuage spatial |
-| temporel | `event_year` | série ou distribution temporelle |
-
-::: question
-### Le type informatique suffit-il ?
-
-Affichez le type de `tsunami_id`, `landslide_volume_m3`, `landslide_cause`, `landslide_latitude` et `event_year`. Pourquoi `tsunami_id`, bien que numérique, ne doit-il pas être représenté par un histogramme ?
-:::
-
-::: answer
-```{python}
-#| lst-label: lst-w5-types
-#| lst-cap: "Comparer le type informatique et le rôle scientifique des variables."
-
-variables = [  # <1>
-    "tsunami_id", "landslide_volume_m3", "landslide_cause",
-    "landslide_latitude", "event_year",
-]
-df[variables].dtypes  # <2>
-```
-
-1. Sélectionne des variables ayant des rôles scientifiques différents.
-2. Affiche leur type informatique pour le comparer à leur signification.
-
-`tsunami_id` est stocké comme un nombre, mais il sert uniquement à distinguer les tsunamis. L’écart entre deux identifiants ne mesure aucune quantité scientifique.
-:::
-
-::: question
-### Choisir une figure avant de coder
-
-Associez chaque question à une représentation et justifiez votre choix :
-
-1. combien de glissements sont associés à chaque cause ?
-2. comment les volumes sont-ils distribués ?
-3. quelle proportion des volumes est inférieure à une valeur donnée ?
-4. où se situent la médiane et les quartiles ?
-:::
-
-::: answer
-1. diagramme en barres ;
-2. histogramme ;
-3. ECDF ;
-4. boxplot.
-
-Plusieurs figures acceptent une variable numérique mais ne répondent pas à la même question.
-:::
-
-### 2. Représenter une distribution
-
-Un histogramme compte combien d’observations tombent dans chaque intervalle, ou *bin*. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend du découpage choisi.
+Une ligne du fichier représente un volume simulé. La colonne `landslide_cause` indique la population dont il a été tiré et `landslide_volume_m3` contient sa valeur en mètres cubes. [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) charge le fichier, tandis que [`value_counts()`](doc_pandas.qmd#pandas-value-counts) (@sec-w3-categories) vérifie la taille des deux échantillons.
 
 ```{python}
-#| eval: false
-#| lst-label: lst-w5-histogramme
-#| lst-cap: "Construire un histogramme des volumes avec Seaborn."
+#| lst-label: lst-w5-charger
+#| lst-cap: "Charger le jeu synthétique et contrôler les deux échantillons."
 
-fig, ax = plt.subplots()                              # <1>
-sns.histplot(x=volume, bins=20, ax=ax)               # <2>
-ax.set_xlabel("Volume du glissement (m³)")           # <3>
-ax.set_ylabel("Nombre de glissements")               # <4>
-ax.set_title("Distribution des volumes documentés") # <5>
+import pandas as pd                 # <1>
+import numpy as np                  # <1>
+import matplotlib.pyplot as plt     # <1>
+import seaborn as sns               # <1>
+from scipy import stats             # <1>
+
+df = pd.read_csv("data/landslides_volumes_synthetic.csv") # <2>
+
+df.head()                            # <3>
+df["landslide_cause"].value_counts()  # <4>
 ```
 
-1. Crée une figure et un axe.
-2. Répartit les volumes dans 20 classes de largeur régulière.
-3. Indique la variable et son unité.
-4. Indique ce qui est compté.
-5. Résume le message de la figure.
+1.  Importe les bibliothèques utilisées pendant la séance.
+2.  Charge les 150 volumes simulés.
+3.  Vérifie ce que représente une ligne et les trois colonnes disponibles.
+4.  Confirme les effectifs : 60 observations volcaniques et 90 associées aux précipitations.
 
-::: question
-### Le nombre de classes change-t-il le message ?
+### Choisir une échelle adaptée aux données {#sec-w5-distributions}
 
-Exécutez @lst-w5-histogramme avec 10, 30 puis 100 classes. Quelles structures sont stables ? Lesquelles dépendent du choix de `bins` ?
+Les volumes de glissements résultent de plusieurs facteurs qui se combinent — dimensions de la masse mobilisée, épaisseur, géométrie de la rupture — plutôt que de s’additionner simplement. Leur distribution est donc souvent très asymétrique. Nous commençons par représenter les deux groupes sur l’échelle physique originale afin d’observer cette asymétrie et d’évaluer si les centres et les dispersions restent lisibles.
+
+Nous reprenons le [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot) (@sec-w4-boxplot), introduit en semaine 4. Nous lui superposons pour la première fois un [`sns.stripplot()`](doc_visualisation.qmd#seaborn-stripplot) : ce graphique place un point par observation et permet ainsi de voir l’effectif, la concentration des valeurs et les observations éloignées que le boxplot résume.
+
+::: {#exr-w5-brut .question title="la distribution brute permet-elle de comparer les groupes ?"}
+Représentez `landslide_volume_m3` pour les deux modalités de `landslide_cause` en superposant un boxplot et un stripplot. Décrivez ce que deviennent la majorité des valeurs. Cette échelle permet-elle de comparer correctement la position et la dispersion des groupes ?
 :::
 
-::: answer
-Le nombre de classes modifie le niveau de détail et peut créer ou masquer de petits pics. L’asymétrie extrême et la présence de quelques volumes très élevés restent cependant visibles.
+::: {#tip-semaine-05-indice-1 .callout-tip collapse="true" title="Indice"}
+Utilisez [`plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) (@sec-w4-distribution), puis tracez sur le même axe un [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot) et un [`sns.stripplot()`](doc_visualisation.qmd#seaborn-stripplot). Les deux fonctions reçoivent le même tableau, la même variable catégorielle en `x` et la même variable numérique en `y`.
 :::
 
-### 3. Changer d’échelle, pas de données
-
-Sur l’échelle linéaire, quelques volumes immenses étirent l’axe et compriment la majorité des observations. Une échelle logarithmique compare les ordres de grandeur. Avec `log_scale=True`, Seaborn construit aussi des classes régulières dans l’espace logarithmique ; il ne suffit pas de tracer des classes linéaires puis de transformer seulement l’axe.
-
-::: question
-### Construire un histogramme logarithmique
-
-Adaptez @lst-w5-histogramme avec `log_scale=True`. Décrivez ce qui devient visible et ce qui n’a pas changé dans l’échantillon.
-:::
-
-::: answer
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w5-brut .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w5-histogramme-log
-#| lst-cap: "Représenter les volumes avec des classes logarithmiques."
+#| lst-label: lst-w5-volumes-bruts
+#| lst-cap: "Comparer les volumes dans leur unité physique."
 
-fig, ax = plt.subplots()                                      # <1>
-sns.histplot(x=volume, bins=20, log_scale=True, ax=ax)       # <2>
-ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <3>
-ax.set_ylabel("Nombre de glissements")                      # <3>
-ax.set_title("Volumes documentés sur plusieurs ordres de grandeur")  # <4>
+fig, ax = plt.subplots()  # <1>
+sns.boxplot(data=df, x="landslide_cause", y="landslide_volume_m3", ax=ax)  # <2>
+sns.stripplot(data=df, x="landslide_cause", y="landslide_volume_m3", ax=ax)  # <3>
+ax.set_xlabel("Mécanisme déclencheur")  # <4>
+ax.set_ylabel("Volume du glissement (m³)")  # <4>
 ```
 
-1. Crée la figure et son axe.
-2. Construit vingt classes régulières sur l’échelle logarithmique.
-3. Nomme les axes et indique l’unité.
-4. Formule le message principal dans le titre.
+1.  Crée la figure.
+2.  Résume la position, la dispersion centrale et les observations éloignées.
+3.  Superpose toutes les observations en noir.
+4.  Explicite les variables et l’unité.
 
-La transformation sépare les volumes couvrant plusieurs ordres de grandeur. Elle ne corrige ni les valeurs manquantes ni les biais de documentation.
+Quelques volumes très élevés étirent l’axe vertical et compriment la majorité des observations près de zéro. Les données ne sont pas fausses, mais leur échelle linéaire rend les centres et les dispersions difficiles à comparer.
+
+Retour à la @exr-w5-brut
+:::
+::::
+
+Nous observons que quelques volumes sont extremes, causant une distribution asymétrique couvrant plusieurs ordres de grandeur. Si une analyse préliminaire de données montre une telle dispersion de valeurs, un premier réflexe à avoir est d'utiliser une **transformation logarithmique**. Nous avons déjà vu une transformation logarithmique en Semaine 4 (@sec-w4-echelle-log), mais nous avions seulement changé la **représentation** des données, pas les données elles-mêmes.
+
+Une transformation logarithmique réduit l'asymétrie et rapproche les distributions d’une forme gaussienne et symétrique. En utilisant un logarithme en base 10, on remplace chaque volume par son ordre de grandeur : $10^6$ m³ devient 6 et $10^7$ m³ devient 7. Une différence de 1 sur cette échelle signifie donc un facteur 10 sur l’échelle originale.
+
+[`np.log10()`](doc_numpy_scipy.qmd#numpy-log10) calcule l’ordre de grandeur et [`sns.violinplot()`](doc_visualisation.qmd#seaborn-violinplot) (@sec-w4-comparaison-graphiques) montre simultanément la forme et les quartiles des deux distributions. Pour une opération sur une colonne, référez-vous à la Semaine 2 (@sec-operations).
+
+::: {#exr-w5-log .question title="que révèle la transformation logarithmique ?"}
+Créez `log10_volume`, puis représentez sa distribution pour chaque mécanisme. La séparation des centres devient-elle plus lisible ? Les distributions ont-elles la même dispersion ?
 :::
 
-::: {.callout-note title="Conséquence scientifique"}
-L’échelle logarithmique révèle la structure de la majorité des volumes, mais réduit visuellement la distance aux événements extrêmes. Les deux échelles soutiennent donc des lectures complémentaires.
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w5-log .answer title="Réponse"}
+```{python}
+#| lst-label: lst-w5-log
+#| lst-cap: "Transformer les volumes et comparer leur distribution logarithmique."
+
+df["log10_volume"] = np.log10(df["landslide_volume_m3"]) # <1>
+
+fig, ax = plt.subplots()  # <2>
+sns.violinplot(data=df, x="landslide_cause", y="log10_volume", ax=ax)  # <3>
+ax.set_xlabel("Mécanisme déclencheur")  # <4>
+ax.set_ylabel("log₁₀(volume en m³)")  # <4>
+```
+
+1.  Exprime chaque volume par son ordre de grandeur décimal.
+2.  Crée la figure.
+3.  Compare les formes et les quartiles.
+4.  Indique explicitement la transformation.
+
+Le groupe volcanique est décalé vers les grands volumes et présente une dispersion plus forte. La transformation ne crée pas cette différence : elle rend visible la structure auparavant comprimée par l’échelle linéaire.
+
+Retour à la @exr-w5-log
+:::
+::::
+
+::: {#nte-semaine-05-convention-pour-la-suite-2 .callout-note title="Convention pour la suite"}
+À partir de maintenant, toutes les moyennes, variances et analyses portent sur `log10_volume`. Pour alléger le texte, le terme **volume** désignera donc le log-volume. Chaque retour à l’unité originale en m³ ou à un facteur multiplicatif sera indiqué explicitement.
 :::
 
-### 4. Lire une distribution cumulée
+### Quantifier l’écart entre les volumes typiques {#sec-w5-estimation}
 
-Une fonction de répartition empirique, ou **ECDF**, conserve chaque observation et indique directement la proportion de l’échantillon inférieure ou égale à une valeur donnée. Contrairement à l’histogramme, elle ne dépend pas du choix de classes.
+La figure suggère que les glissements associés à l’activité volcanique ont généralement des volumes plus élevés. Pour quantifier cet écart, nous calculons la moyenne de `log10_volume` dans chaque groupe, puis leur différence :
+
+$$
+\widehat{\Delta}
+=
+\overline{\log_{10}(V)}_{\mathrm{volcanique}}
+-
+\overline{\log_{10}(V)}_{\mathrm{précipitations}}.
+$$ {#eq-w5-difference-moyenne}
+
+Dans @eq-w5-difference-moyenne, $V$ représente le volume d’un glissement en m³ et $\widehat{\Delta}$ la différence observée entre les deux moyennes de log-volumes. Une différence égale à zéro indiquerait que les deux groupes ont le même centre sur l’échelle logarithmique. Une différence positive indique que les volumes volcaniques sont généralement plus élevés.
+
+Une différence exprimée en unités logarithmiques reste toutefois difficile à interpréter directement. Nous calculons donc :
+
+$$
+F = 10^{\widehat{\Delta}}.
+$$ {#eq-w5-facteur}
+
+Dans @eq-w5-facteur, $F$ est le facteur multiplicatif correspondant à la différence logarithmique. Il exprime **le même résultat** sous une forme plus intuitive. Par exemple, une différence de $0.3$ unité $\log_{10}$ correspond à un facteur $10^{0.3}\approx2$. Le volume typique du premier groupe est alors environ 2 fois celui du second groupe.
+
+::: {.callout-note title="Pourquoi parle-t-on parfois de moyenne géométrique ?" collapse="true"}
+La moyenne est ici calculée après transformation logarithmique. Lorsque cette moyenne est retranscrite dans l’unité originale avec $10^{\overline{\log_{10}(V)}}$, elle correspond mathématiquement à la **moyenne géométrique** des volumes.
+
+Il ne s’agit donc pas de la moyenne arithmétique des volumes bruts. Cette distinction est surtout technique : dans l’exercice, nous interpréterons simplement cette quantité comme le centre des volumes sur l’échelle logarithmique.
+:::
+
+::: {#exr-w5-effet .question title="quelle est l’amplitude de l’écart observé ?"}
+À partir de `log10_volume`, calculez l’effectif, la moyenne et l’écart-type de chaque groupe. Extrayez ensuite les deux séries, puis calculez `difference_moyenne` selon @eq-w5-difference-moyenne et `facteur` selon @eq-w5-facteur.
+
+Interprétez `difference_moyenne`, puis exprimez le même écart à l’aide de `facteur`.
+
+Complétez la phrase : « Dans les échantillons, le volume typique associé à l’activité volcanique est environ … fois celui associé aux précipitations. »
+
+Que signifierait un facteur égal à 1 ?
+:::
+
+::: {#tip-w5-effet .callout-tip title="Indice" collapse="true"}
+[`groupby()`](doc_pandas.qmd#pandas-groupby) (@sec-w3-groupby) forme les groupes et [`agg()`](doc_pandas.qmd#pandas-agg) (@sec-w3-groupby) calcule plusieurs résumés. [`loc[]`](doc_pandas.qmd#pandas-loc) (@sec-loc-iloc) extrait ensuite les deux séries utilisées par le test.
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w5-effet .answer title="Réponse"}
+```{python}
+#| lst-label: lst-w5-resume
+#| lst-cap: "Résumer les échantillons et estimer leur différence."
+
+resume = df.groupby("landslide_cause")["log10_volume"].agg(n="count", moyenne="mean", ecart_type="std")
+volcanique = df.loc[df["landslide_cause"] == "volcanic activity", "log10_volume"]
+pluie = df.loc[df["landslide_cause"] == "precipitation", "log10_volume"]
+difference_moyenne = volcanique.mean() - pluie.mean()
+facteur = 10 ** difference_moyenne
+
+print(resume)
+print(f"Différence observée : {difference_moyenne:.2f} unité log₁₀")
+print(f"Facteur multiplicatif : {facteur:.2f}")
+```
+
+La différence observée vaut environ 0.50 unité $\log_{10}$. Elle est positive : le centre de la distribution volcanique est donc plus élevé sur l’échelle logarithmique.
+
+Cette même différence correspond à un facteur d’environ 3.15. Dans les échantillons, le volume typique associé à l’activité volcanique est donc environ 3.15 fois celui associé aux précipitations. Un facteur égal à 1 indiquerait l’absence d’écart entre les centres des deux distributions logarithmiques.
+
+Ce facteur décrit l’amplitude et la direction de l’effet observé. Comme il provient d’échantillons, sa valeur varierait avec un autre tirage ; les sections suivantes détermineront si la différence moyenne est distinguable de zéro et avec quelle précision elle est estimée.
+
+Retour à la @exr-w5-effet
+:::
+::::
+
+### Tester une différence moyenne avec Welch {#sec-w5-welch}
+
+Le **test de Welch** évalue si la différence moyenne observée entre deux échantillons indépendants est:
+
+-   "vraie" → et due au fait que les deux *échantillons* proviennent de *distributions* différentes (@imp-sample-pop);
+-   "fausse" → et due à la variabilité naturelle des données.
+
+On utilise ici un test de [Welch](https://en.wikipedia.org/wiki/Welch%27s_t-test) qui, contrairement à d'autres tests (par exemple [Student](https://en.wikipedia.org/wiki/Student%27s_t-test)), **ne requiert pas que les deux échantillons aient des variances égales**. Ici, le groupe volcanique est plus dispersé et contient moins d’observations que le groupe associé aux précipitations. Welch est donc le choix le plus défendable.
+
+Avant de se pencher sur le test de Welch, nous devons introduire le concept **d'erreur-type**. Si nous répétions l’échantillonnage, les deux moyennes — et donc leur différence — changeraient légèrement d’un échantillon à l’autre. L’**erreur-type de la différence** estime l’amplitude habituelle de ces fluctuations d’échantillonnage (@eq-w5-SE). Elle mesure donc l’incertitude sur la différence **entre les moyennes**, et non la dispersion des volumes individuels. Dans @eq-w5-SE, $s_V$ et $s_P$ sont les écarts-types observés dans les deux échantillons (@imp-sample-pop), $n_V$ et $n_P$ le nombre d'observations de chaque échantillon, et $SE_{\bar{x}_V-\bar{x}_P}$ l’erreur-type estimée de la différence entre leurs moyennes.
+
+$$
+SE_{\bar{x}_V-\bar{x}_P}
+=
+\sqrt{
+\frac{s_V^2}{n_V}
++
+\frac{s_P^2}{n_P}
+}
+$$ {#eq-w5-SE}
+
+La valeur de $t$ relie directement l’écart estimé précédemment à son incertitude. Le **signal** est la différence $\widehat{\Delta}$ définie dans @eq-w5-difference-moyenne ; le **bruit** est son erreur-type définie dans @eq-w5-SE. @eq-w5-statistique-welch exprime donc la même différence, mais en nombre d’erreurs-types :
+
+$$
+t
+=
+\frac{Signal}{Bruit}
+=
+\frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
+=
+\frac{\bar{x}_V-\bar{x}_P}{SE_{\bar{x}_V-\bar{x}_P}}
+$$ {#eq-w5-statistique-welch}
+
+Dans @eq-w5-statistique-welch, $\bar{x}_V-\bar{x}_P$ est exactement la différence moyenne observée dans @eq-w5-difference-moyenne, et $SE_{\bar{x}_V-\bar{x}_P}$ son erreur-type. Dès lors :
+
+- Une valeur de $t$ **proche de 0** indique que le *signal* — la différence entre les moyennes au numérateur — est faible par rapport à son incertitude d’échantillonnage au dénominateur ;
+- Plus $|t|$ augmente, plus la différence observée est grande relativement à son erreur-type. Une valeur de $t=2.5$ signifie que la différence observée se situe à 2.5 erreurs-types de zéro.
+
+La valeur de $t$ estime la magnitude de la différence, mais ne communique pas une *probabilité*. Notons $\mu_V$ la moyenne de la *population* volcanique et $\mu_P$ celle de la *population* associée aux précipitations (@sec-w4-central). Nous posons deux hypothèses:
+
+- $H_0:\mu_V=\mu_P$ - **Hypothèse nulle**: Il n'y a aucune vraie différence entre les moyennes des deux groupes 
+- $H_1:\mu_V\ne\mu_P$ - **Hypothèse alternative**: Les moyennes des deux groupes sont réellement différentes
+
+Plus $t$ est grand, plus cette différence est difficile à attribuer à la variabilité d’échantillonnage prévue sous $H_0$. Introduisons maintenant la valeur de $p$ - qui est trop compliquée à calculer à la main mais que les fonctions Python que nous allons utiliser retournent. La valeur de $p$ répond à la question suivante:
+
+> Si il n'y avait aucune différence entre les deux échantillons (hypothèse que $H_0$ est vraie), quelle serait la probabilité d'observer la valeur de $t$ calculée?
+
+Dès lors, un valeur $p$ faible suggère que les deux échantillons proviennent de populations différentes, mais ne rejète pas encore $H_0$. Pour cela, nous devons définir $\alpha$, qui peut être vue comme une tolérance à l'erreur. Une valeur d'$\alpha=0.05$ traduit un risque de 5% de déclarer *a tort* que $H_0$ est fausse. Nous pouvons désormais exprimer une **décision**. Pour $\alpha=0.05$:
+
+- $p<\alpha$: On rejette $H_0$ et considère que les deux échantillons proviennent de deux populations différentes, en admettant **un risque maximal de 5% de commettre une erreur**.
+- $p>\alpha$: On ne peut pas rejeter $H_0$: dès lors, il n'est pas possible de déclarer que les échantillons proviennent de populations différentes.
+
+::: {#nte-semaine-05-test-ex .callout-note title="Un exemple concret" collapse=true}
+
+Imaginez que vous comparez les niveaux d'arsenic dans le sol entre un site contaminé (Site A) et un site témoin (Site B) à l'aide d'un test t de Welch.
+
+**1. Le résultat observé (Le signal)**
+
+Vous effectuez le test et calculez **une valeur $t$ de 3,2**. Cela signifie que la différence entre les moyennes des deux sites est 3,2 fois plus grande que le "bruit" de fond attendu, c'est-à-dire l'erreur standard.
+
+**2. La p-value (La probabilité d'un coup de chance)**
+
+Le logiciel statistique traduit cette valeur $t$ de 3,2 en une **p-value de 0.01**. 
+
+> "S'il n'y avait réellement **aucune** différence de niveau d'arsenic entre ces sites (l'hypothèse nulle), il n'y aurait qu'**1 % de chances** que le pur hasard de l'échantillonnage génère une valeur $t$ de 3,2 ou plus."
+
+**3. L'alpha ($\alpha$) (Votre tolérance prédéfinie à l'erreur)**
+
+Avant même de prélever les échantillons de sol, vous deviez décider du risque de faux positif que vous étiez prêt à accepter. C'est l'**alpha ($\alpha$)**. Disons que vous avez fixé **$\alpha = 0.05$** (5 %). 
+
+> "J'accepte un risque de 5 % de déclarer à tort que le site est contaminé alors qu'il est en réalité sûr."
+
+**4. La décision (Comparer la p-value à l'alpha)**
+
+Maintenant, vous comparez simplement votre probabilité observée de coup de chance (p-value) à votre probabilité maximale tolérée (alpha).
+
+-  **Est-ce que $0.01 \le 0.05$ ?** Oui. 
+-  **Conclusion :** La valeur $t$ observée de 3,2 est *trop extrême* pour être simplement attribuée à la chance. Elle franchit votre ligne rouge. Vous **rejetez l'hypothèse nulle** et déclarez que la différence est **statistiquement significative**.
+
+---
+
+**$\alpha est un choix**
+
+Pour vraiment comprendre $\alpha$, considérons un cas ou la tolérance aurait des conséquences réelles dans le monde réel.
+
+*Scénario A : Enjeux faibles ($\alpha = 0.05$)*
+
+Le contexte est une recherche préliminaire. Une erreur (→ faux positif) signifie simplement que plus de tests sont nécessaires. 
+
+* P-value (0.01) < Alpha (0.05) $\rightarrow$ **Significatif.** Vous avancez dans vos recherches.
+
+*Scénario B : Enjeux élevés ($\alpha = 0.001$)*
+
+Supposons que déclarer un site "significativement contaminé" déclenche automatiquement un procès fédéral de plusieurs millions de dollars et la fermeture d'une entreprise locale. Vous devez être *absolument certain* avant de faire cette affirmation. Vous abaissez votre alpha à **0.001** (0.1 %).
+
+* P-value (0.01) > Alpha (0.001) $\rightarrow$ **Non significatif.** 
+* *Pourquoi ?* Même si 1 % de chance d'un coup de chance est faible, cela reste *supérieur* à votre tolérance ultra-stricte de 0.1 %. La valeur $t$ de 3,2, bien que grande, n'est pas assez grande pour atteindre ce niveau de preuve plus élevé. Vous ne pouvez pas rejeter l'hypothèse nulle.
+
+
+:::
+
+
+<!-- Dans @eq-w5-statistique-welch, $\bar{x}_V-\bar{x}_P$ est la différence moyenne observée et $SE_{\bar{x}_V-\bar{x}_P}$ son erreur-type. Ici, $t\approx2.76$ signifie que la différence observée se situe à environ 2.76 erreurs-types au-dessus de zéro.  -->
+
+<!-- La **valeur** $p$ traduit cette distance en probabilité. Si $H_0$ et les hypothèses de Welch sont vraies, elle est la probabilité d’obtenir, en répétant l’échantillonnage avec les mêmes effectifs, une statistique au moins aussi éloignée de zéro que celle observée. Elle n’est ni la probabilité que $H_0$ soit vraie, ni la probabilité que le résultat soit « dû au hasard ». -->
+
+<!-- ::: {#tip-semaine-05-interpreter-t-p-et-2 .callout-tip title="Interpréter t, p et α"}
+-   $t$ exprime la différence observée en nombre d’erreurs-types. Son signe indique la direction de la différence ; sa valeur absolue indique son éloignement par rapport à zéro.
+-   $p$ indique à quel point une valeur de $|t|$ au moins aussi grande serait rare si $H_0$ et les hypothèses du test étaient vraies. Ce n’est pas la probabilité que $H_0$ soit vraie.
+-   $\alpha$ est le seuil de décision choisi avant d’examiner le résultat, souvent 0.05. Si $p<\alpha$, nous rejetons $H_0$ ; si $p\ge\alpha$, nous ne la rejetons pas. Ne pas rejeter $H_0$ ne prouve pas qu’elle est vraie.
+
+La comparaison de $p$ et $\alpha$ guide la décision statistique, mais ne mesure pas l’amplitude de l’effet. Celle-ci est donnée par la différence moyenne, son facteur multiplicatif et, dans la section suivante, son intervalle de confiance.
+::: -->
+
+
+La fonction Scipy [`stats.ttest_ind(equal_var=False)`](doc_numpy_scipy.qmd#scipy-ttest-ind) applique le test de Welch. L’argument `equal_var=False` indique précisément que les variances des populations ne sont pas supposées égales. Disons que la fonction retourne une variable nommée `welch`: `welch.statistic` retourne la valeur $t$, et `welch.pvalue` retourne la valeur $p$
+
+
+
+::: {#exr-w5-welch .question title="que permettent de conclure t et p ?"}
+
+- Calculez le test welch entre les échantillons de volumes générés par les pluies et l'activité volcanique.
+- Interprétez les valeurs de $t$ et de $p$. 
+- Avec $\alpha=0.05$, les données sont-elles compatibles avec une différence moyenne nulle ? 
+- Le résultat démontre-t-il que le mécanisme déclencheur est l’unique cause des différences de volume ?
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w5-welch .answer title="Réponse"}
 
 ```{python}
-#| lst-label: lst-w5-ecdf
-#| lst-cap: "Représenter la proportion cumulée des volumes documentés."
+#| lst-label: lst-w5-welch
+#| lst-cap: "Tester l’hypothèse d’une différence moyenne nulle."
 
-fig, ax = plt.subplots()                                      # <1>
-sns.ecdfplot(x=volume, ax=ax)                                # <2>
-ax.set_xscale("log")                                        # <3>
-ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <4>
-ax.set_ylabel("Proportion cumulée")                         # <4>
+welch = stats.ttest_ind(volcanique, pluie, equal_var=False)
+
+print(f"t = {welch.statistic:.2f}")
+print(f"p = {welch.pvalue:.3f}")
 ```
 
-1. Crée un axe unique.
-2. Trace la proportion cumulée sans regrouper les observations en classes.
-3. Passe l’axe des volumes en échelle logarithmique.
-4. Rend explicites la variable, son unité et la quantité cumulée.
+La différence observée est éloignée de zéro d’environ 2.76 erreurs-types. Si les moyennes de population étaient identiques, une valeur de $|t|$ au moins aussi grande apparaîtrait dans environ 0.7 % des répétitions prévues par le test. Comme $p<\alpha$, les données fournissent un argument contre $H_0$. Elles ne démontrent pas une causalité exclusive : dans des données naturelles, les contextes géologiques pourraient aussi différer entre groupes.
 
-::: question
-### Interpréter l’ECDF
+Retour à la @exr-w5-welch
+:::
+::::
 
-Que signifie une proportion cumulée de `0.75` ?
+### Estimer l’intevalle de confiance {#sec-w5-intervalle}
+
+Alors que la p-value donne une réponse de type "Oui/Non" sur l'existence d'une différence, l'**intervalle de confiance**  indique l'**ampleur probable de la différence** $\widehat{\Delta}$ (@eq-w5-difference-moyenne). Si l'intervalle de confiance à 95 % est [1,2 ; 8,8], la traduction intuitive est:
+
+> D'après nos échantillons, nous sommes sûrs à 95 % que la moyenne de la population A est quelque part entre 1,2 et 8,8 unités supérieure à la moyenne de la population B.
+
+::: {#nte-semaine-05-test-ex .callout-note title="Un exemple concret" collapse=true}
+
+Pour continuer notre exemple vu dans @nte-semaine-05-test-ex, un test t de Welch compare l'arsenic au Site A et au Site B:
+
+- **Moyenne A :** 15 mg/kg
+- **Moyenne B :** 10 mg/kg
+- **Différence observée $\widehat{\Delta}$ :** 5 mg/kg
+- **p-value :** 0,01 (Significatif pour $\alpha = 0,05$)
+- **Intervalle de confiance à 95 % :** **[1,8 ; 8,2]**
+
+L'interpretation pourrait être formulée de façon suivante:
+
+> Nous avons trouvé une différence statistiquement significative des niveaux d'arsenic entre les deux sites ($p = 0,01$). Le site A présentait en moyenne 5 mg/kg d'arsenic de plus que le site B. Sur la base de l'intervalle de confiance à 95 % **[1,8 ; 8,2]**, nous sommes très confiants que le vrai niveau de contamination au site A est compris entre 1,8 et 8,2 mg/kg de plus qu'au site B.
+
+:::
+
+Pour calculer l'intervalle de confiance, on peut utiliser la fonction [`confidence_interval()`](doc_numpy_scipy.qmd#scipy-ttest-ind) directement depuis la variable retournée par le test de Welch (ici `welch` selon @sec-w5-welch). Ce processus est illustré dans @lst-w5-intervalle
+
 
 ```{python}
-#| echo: false
-longmcq({
-    "75 % des observations sont exactement égales à cette valeur": 0,
-    "75 % des observations sont inférieures ou égales à cette valeur": 1,
-    "La valeur appartient aux 75 plus grands événements": 0,
-    "75 % des données sont manquantes": 0,
-})
+#| lst-label: lst-w5-intervalle
+#| lst-cap: "Calculer et interpréter l’intervalle de confiance."
+
+ic = welch.confidence_interval(confidence_level=0.95)   # <1>
+ic_low = ic.low     # <2>
+ic_high = ic.high   # <2>
+print(f"Différence : {difference_moyenne:.2f}")
+print(f"IC 95 % : [{ic.low:.2f}, {ic.high:.2f}]")
+print(f"Rapport plausible : [{10 ** ic.low:.2f}, {10 ** ic.high:.2f}]")
 ```
+
+1. Calcule un intervalle de confiance à 95%
+2. Accède aux valeurs
+
+::: {#exr-w5-intervalle .question title="quelle amplitude reste compatible avec les données ?"}
+Interprétez les bornes de l'intervalle de confiance:
+
+- Contient-il 0?
+- Est-il symétrique par rapport à $\widehat{\Delta}$?
+- Ces bornes sont calculées en unités log₁₀. Que nous disent-elles après retransformation?
 :::
 
-### 5. Réunir deux vues avec des subplots
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w5-intervalle .answer title="Réponse"}
 
-Une figure peut contenir plusieurs axes complémentaires. Dans `plt.subplots(1, 2)`, `1` indique une ligne et `2` deux colonnes. `axes[0]` désigne le panneau gauche et `axes[1]` le panneau droit.
-
-::: question
-### Construire une figure autonome
-
-Créez deux panneaux montrant l’histogramme linéaire et l’histogramme logarithmique des mêmes volumes. Ajoutez un titre et les unités à chaque panneau, puis rédigez une légende expliquant ce que leur comparaison apporte.
-:::
-
-::: answer
 ```{python}
-#| lst-label: lst-w5-subplots
-#| lst-cap: "Comparer les échelles linéaire et logarithmique dans une même figure."
-
-fig, axes = plt.subplots(1, 2, figsize=(10, 4))  # <1>
-
-sns.histplot(x=volume, bins=30, ax=axes[0])      # <2>
-axes[0].set_title("Échelle linéaire")
-axes[0].set_xlabel("Volume (m³)")
-axes[0].set_ylabel("Nombre de glissements")
-
-sns.histplot(x=volume, bins=30, log_scale=True, ax=axes[1])  # <3>
-axes[1].set_title("Échelle logarithmique")
-axes[1].set_xlabel("Volume (m³, échelle log)")
-axes[1].set_ylabel("Nombre de glissements")
-
-fig.tight_layout()  # <4>
+print(f"Différence : {difference_moyenne:.2f}")
+print(f"IC 95 % : [{ic_low:.2f}, {ic_high:.2f}]")
+print(f"Rapport plausible : [{10 ** ic_low:.2f}, {10 ** ic_high:.2f}]")
 ```
 
-1. Crée une figure composée d’une ligne et de deux axes.
-2. Place la représentation linéaire dans le panneau gauche.
-3. Place la représentation logarithmique dans le panneau droit.
-4. Ajuste automatiquement les espacements entre panneaux.
 
-Le panneau linéaire montre l’influence des plus grands événements sur l’étendue. Le panneau logarithmique rend visible la distribution de la majorité des volumes.
+L’intervalle log₁₀ est approximativement $[0.14;0.86]$ et ne contient pas zéro. Dans les populations simulées, la moyenne géométrique des volumes volcaniques est compatible avec un facteur d’environ 1.4 à 7.2 par rapport aux volumes associés aux précipitations. 
+
+Retour à la @exr-w5-intervalle
 :::
+::::
+
+### Note: Revenir au petit échantillon réel {#sec-w5-petit-n}
+
+Dans ce jeu de données, nous avons considéré des données *simulées* afin d'augmenter la taille du catalogue à disposition et de rendre les conclusions évidentes. Le fichier réel sauvegardé en [semaine 3 @sec-w3-sauvegarder] contient peu d’événements pour certaines causes et résulte d’un catalogue de cas publiés. 
+
+Un petit effectif ne rend pas le test de Welch invalide par définition, mais il rend la forme des populations et l’influence d’un événement extrême difficiles à évaluer. Un [bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) ou un [test de permutation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) peuvent compléter l’analyse si leurs hypothèses sont défendables. Aucun test ne compense un catalogue biaisé, des événements dépendants ou des volumes mesurés de façon non comparable.
+
+
+## Questions de recherche supplémentaires {#sec-w5-questions-supplementaires}
+
+1. Dans quelle mesure la différence de volume estimée dépend-elle des événements les plus volumineux de chaque groupe ?
+2. Les glissements associés aux précipitations et à l’activité volcanique sont-ils documentés dans des contextes comparables en matière de localisation (`landslide_location`), de type de mouvement (`landslide_type`) et de plan d’eau (`water_body`) ?
+3. Si l’analyse est limitée aux glissements subaériens, la direction et l’amplitude de la différence entre les deux mécanismes restent-elles similaires ?
+4. La disponibilité des mesures de volume varie-t-elle selon le mécanisme ou le contexte géomorphologique, et cette sélection pourrait-elle influencer la comparaison ?
 
 ## Conclusion
 
-### Synthèse scientifique
+Les échantillons synthétiques permettent bien de dire quelque chose sur les populations **définies par la simulation** : leur différence moyenne de log-volume est estimée à 0.50, l’hypothèse d’une différence nulle est peu compatible avec les données, et un facteur d’environ 1.4 à 7.2 reste plausible entre leurs moyennes géométriques. L’objectif annoncé dans l’introduction est donc atteint, mais dans un domaine précisément délimité.
 
-1. Le rôle scientifique d’une variable doit être identifié avant de choisir une figure.
-2. Un histogramme dépend du découpage en classes.
-3. Une échelle logarithmique révèle plusieurs ordres de grandeur sans modifier les observations.
-4. Une ECDF indique une proportion cumulée sans choisir de classes.
-5. Des subplots permettent de comparer des lectures complémentaires.
+Cette conclusion ne s’étend pas directement à tous les glissements naturels. Le catalogue réel n’est pas un échantillon aléatoire des phénomènes terrestres et ses groupes sont petits. La séance montre ainsi la fonction exacte de l’inférence : relier un échantillon à une population **définie**, tout en séparant l’amplitude estimée, l’incertitude et les limites de généralisation.
 
-### Conclusion de la question fil rouge
-
-Les volumes documentés forment une distribution fortement asymétrique couvrant plusieurs ordres de grandeur. Une figure honnête doit rendre cette structure visible et annoncer l’échelle utilisée. La semaine 6 traduira cette forme visuelle en statistiques de position et de dispersion.
+La [semaine 6 @sec-w6-question] changera de problème : nous étudierons comment deux propriétés continues varient ensemble dans des grès.
 
 ### Aide-mémoire
 
 | Besoin scientifique | Code simple |
-|---|---|
-| créer un axe | [`fig, ax = plt.subplots()`](doc_visualisation.qmd#matplotlib-subplots) |
-| créer deux axes | `fig, axes = plt.subplots(1, 2)` |
-| tracer un histogramme | [`sns.histplot(x=s, ax=ax)`](doc_visualisation.qmd#seaborn-histplot) |
-| utiliser des classes logarithmiques | `sns.histplot(x=s, log_scale=True)` |
-| tracer une ECDF | [`sns.ecdfplot(x=s, ax=ax)`](doc_visualisation.qmd#seaborn-ecdfplot) |
+|------------------------------------|------------------------------------|
+| [examiner deux distributions](doc_visualisation.qmd#seaborn-boxplot) | `sns.boxplot(...)`, `sns.stripplot(...)` |
+| [travailler par ordres de grandeur](doc_numpy_scipy.qmd#numpy-log10) | `df["log10_volume"] = np.log10(df["volume"])` |
+| [résumer par groupe](doc_pandas.qmd#pandas-groupby) | `df.groupby("groupe")["valeur"].agg(...)` |
+| [tester deux moyennes sans supposer des variances égales](doc_numpy_scipy.qmd#scipy-ttest-ind) | `stats.ttest_ind(a, b, equal_var=False)` |
+| obtenir $t$ et $p$ | `test.statistic`, `test.pvalue` |
+| [obtenir l’intervalle de confiance](doc_numpy_scipy.qmd#scipy-ttest-ind) | `test.confidence_interval()` |
+| retranscrire une différence log₁₀ en rapport | `10 ** difference` |

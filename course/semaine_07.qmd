@@ -1,229 +1,398 @@
 ---
-title: "Comparer deux populations géochimiques"
+title: "Décrire une relation par une régression linéaire"
 draft: true
+answers: true
 ---
 
 ## Introduction
 
-La composition des basaltes dépend à la fois de leur source mantellique, du degré de fusion, de la cristallisation et des matériaux ajoutés au magma. Dans une zone de subduction, les fluides libérés par la plaque plongeante enrichissent généralement le manteau sus-jacent en éléments mobiles, dont Ba. Nb est comparativement moins mobile. Le rapport $Ba/Nb$ peut ainsi contribuer à distinguer les magmas des marges convergentes de ceux des îles océaniques [@PearcePeate1995].
+La [semaine 6 @sec-w6-pearson] a montré une forte association entre porosité et log-perméabilité. Une corrélation répond à la question « les deux variables varient-elles ensemble ? », mais elle est symétrique : échanger $X$ et $Y$ ne change pas le coefficient. Une régression répond à une autre question : **comment la perméabilité attendue varie-t-elle lorsque la porosité change ?**
 
-La base GEOROC contient des milliers d’analyses réparties très inégalement entre les régions. Afin qu’une province très étudiée ne pèse pas des centaines de fois plus qu’une autre, le fichier pédagogique contient **une ligne par province géologique**. Chaque valeur est la médiane d’au moins cinq analyses de roches volcaniques entières de composition basaltique. La préparation et les limites du fichier sont détaillées dans la [page d’introduction du bloc](data_geochimie.qmd).
-
-Cette semaine reste descriptive. Nous voulons d’abord voir les distributions et mesurer leur décalage avant de demander, en semaine 8, avec quelle précision cette différence permet de raisonner au-delà des provinces observées.
+Cette asymétrie correspond à notre raisonnement physique. La porosité décrit l’espace disponible pour les fluides ; la perméabilité est une réponse du réseau poreux. Le modèle ne prétend pas que la porosité est l’unique contrôle. Il décrit une tendance moyenne, puis mesure la dispersion des échantillons autour de cette tendance.
 
 ### Question fil rouge
 
-> De combien les valeurs moyennes de $\log_{10}(Ba/Nb)$ diffèrent-elles entre les provinces de marge convergente et d’île océanique, et cette différence suffit-elle à séparer toutes les provinces ?
+> Quelle variation de perméabilité est associée à un point de pourcentage de porosité, et avec quelle incertitude peut-on estimer la moyenne ou prédire un nouvel échantillon ?
 
-### Progression de la séance
-
-1. représenter les deux distributions ;
-2. distinguer échantillon et population ;
-3. définir la différence ciblée ;
-4. calculer et interpréter la différence observée ;
-5. confronter le décalage des centres au chevauchement des provinces.
-
-### Fonctions mobilisées
-
-La préparation réutilise [`isin()`](doc_pandas.qmd#pandas-isin), [`dropna()`](doc_pandas.qmd#pandas-dropna) et [`np.log10()`](doc_numpy_scipy.qmd#numpy-log10). La comparaison mobilise [`groupby()`](doc_pandas.qmd#pandas-groupby), [`agg()`](doc_pandas.qmd#pandas-agg), [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot) et [`sns.stripplot()`](doc_visualisation.qmd#seaborn-stripplot).
 
 ## Exercise
 
-### 1. Préparer la comparaison
+### Formuler un modèle reliant les variables {#sec-w7-modele}
 
-Nous comparons `Marge convergente` et `Île océanique`. Le logarithme transforme des rapports multiplicatifs en distances additives : une différence de 1 sur l’échelle logarithmique correspond à un facteur 10 sur l’échelle originale.
+Une régression linéaire simple sépare la tendance moyenne de la variabilité qui reste inexpliquée :
+
+$$
+Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
+$$ {#eq-w7-modele}
+
+où :
+
+- $Y_i$ est la log-perméabilité de l’échantillon $i$ ;
+- $X_i$ sa porosité en pourcentage ;
+- $\beta_0$ l’ordonnée à l’origine de la population ;
+- $\beta_1$ la variation moyenne de $Y$ pour un point de pourcentage de porosité ;
+- $\varepsilon_i$ l’écart propre à l’échantillon, non décrit par la droite.
+
+Les coefficients inconnus sont estimés par les moindres carrés : la droite choisie minimise la somme des résidus au carré. [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) recharge les données ; [`loc[]`](doc_pandas.qmd#pandas-loc) (@sec-loc-iloc), [`copy()`](doc_pandas.qmd#pandas-copy) (@sec-w3-tables) et [`np.log10()`](doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) reproduisent exactement l’échantillon défini en [semaine 6 @sec-w6-log]. [`smf.ols()`](doc_statsmodels.qmd#statsmodels-ols) construit ensuite le modèle à partir d’une formule, puis [`.fit()`](doc_statsmodels.qmd#statsmodels-ols) estime ses coefficients.
 
 ```{python}
-#| lst-label: lst-w7-preparation
-#| lst-cap: "Charger les provinces et préparer log₁₀(Ba/Nb)."
+#| lst-label: lst-w7-preparer
+#| lst-cap: "Préparer les mesures positives et ajuster le modèle linéaire."
 
-import pandas as pd               # <1>
-import numpy as np                # <1>
-import matplotlib.pyplot as plt  # <1>
-import seaborn as sns             # <1>
+import pandas as pd                         # <1>
+import numpy as np                          # <1>
+import matplotlib.pyplot as plt            # <1>
+import seaborn as sns                       # <1>
+import statsmodels.formula.api as smf       # <1>
 
-df = pd.read_csv("data/georoc_provinces.csv")  # <2>
+df = pd.read_csv("data/sandstones_norway.csv")  # <2>
 
-contextes = ["Marge convergente", "Île océanique"]
-comparaison = (                                  # <3>
-    df[df["contexte"].isin(contextes)]          # <4>
-    .dropna(subset=["Ba_Nb"])
-    .copy()
+mesures = df.loc[df["permeability_detected"]].copy()  # <3>
+mesures["log10_permeability_md"] = np.log10(          # <4>
+    mesures["permeability_md"]
 )
-comparaison["log_Ba_Nb"] = np.log10(comparaison["Ba_Nb"])  # <5>
+
+modele = smf.ols(                             # <5>
+    "log10_permeability_md ~ porosity_pct",
+    data=mesures,
+).fit()
+
+modele.params                                 # <6>
 ```
 
-1. Importe les outils de tableaux, calcul et visualisation.
-2. Charge le fichier contenant une province par ligne.
-3. Construit un échantillon indépendant pour la comparaison.
-4. Conserve les deux contextes ciblés et les rapports disponibles.
-5. Transforme le rapport multiplicatif en variable logarithmique additive.
+1. Importe les bibliothèques de données, visualisation et modélisation.
+2. Recharge le jeu documenté.
+3. Reproduit la sélection justifiée en semaine 6.
+4. Reproduit la transformation logarithmique.
+5. Estime la log-perméabilité comme fonction de la porosité.
+6. Affiche les coefficients estimés.
 
-::: question
-### Vérifier l’échantillon analysé
+::: {#exr-w7-equation .question title="Écrire l’équation estimée"}
+Remplacez $\beta_0$ et $\beta_1$ dans l’@eq-w7-modele par leurs estimations. Quelle variable est prédite et quelle variable sert de prédicteur ?
 
-Comptez les provinces de chaque contexte et vérifiez que `Ba_Nb` est strictement positif. Pourquoi une ligne représente-t-elle une unité plus pertinente qu’une analyse individuelle pour cette comparaison globale ?
 :::
 
-::: answer
-```{python}
-#| lst-label: lst-w7-effectifs
-#| lst-cap: "Documenter les effectifs de la comparaison."
-
-print(comparaison["contexte"].value_counts())       # <1>
-print("Rapport minimal :", comparaison["Ba_Nb"].min())  # <2>
-```
-
-1. Documente l’effectif réellement utilisé dans chaque contexte.
-2. Vérifie que toutes les valeurs sont compatibles avec le logarithme.
-
-L’agrégation par province empêche une région contenant des milliers d’analyses de dominer mécaniquement une région moins étudiée. Elle masque toutefois la variabilité entre roches au sein des provinces.
-:::
-
-### 2. Construire la première preuve graphique
-
-La figure doit montrer à la fois le centre, la dispersion et les provinces individuelles. Un boxplot seul résume la distribution ; le `stripplot` rend le chevauchement directement visible.
-
-::: question
-### Comparer les deux distributions
-
-Représentez `log_Ba_Nb` pour les deux contextes avec un boxplot et les observations individuelles. Décrivez le sens du décalage, l’étendue de chaque groupe et leur chevauchement.
-:::
-
-::: answer
-```{python}
-#| lst-label: lst-w7-distributions
-#| lst-cap: "Comparer les distributions provinciales de log₁₀(Ba/Nb)."
-
-fig, ax = plt.subplots(figsize=(7, 5))  # <1>
-sns.boxplot(
-    data=comparaison, x="contexte", y="log_Ba_Nb",
-    order=contextes, color="lightsteelblue", ax=ax,
-)                                             # <2>
-sns.stripplot(
-    data=comparaison, x="contexte", y="log_Ba_Nb",
-    order=contextes, color="black", alpha=0.30, ax=ax,
-)                                             # <3>
-ax.set_xlabel("Contexte géodynamique")
-ax.set_ylabel("log₁₀(Ba/Nb)")
-ax.set_title("Rapport Ba/Nb médian des provinces basaltiques")  # <4>
-```
-
-1. Crée le support graphique.
-2. Résume le centre et la dispersion de chaque contexte.
-3. Superpose chaque province afin de rendre le chevauchement visible.
-4. Rend explicites le contexte, la variable et le message de la figure.
-
-Les provinces de marge convergente possèdent généralement un rapport $Ba/Nb$ plus élevé. Le chevauchement est faible mais non nul : le rapport d’une province inconnue ne garantit pas à lui seul son contexte.
-:::
-
-::: {.callout-note title="Conséquence géologique"}
-Une différence entre les centres peut caractériser deux contextes à l’échelle globale sans constituer une règle universelle d’attribution. Comparer deux populations et classer une nouvelle province sont deux problèmes différents.
-:::
-
-### 3. Distinguer population et échantillon
-
-Une **population statistique** est l’ensemble des observations auxquelles nous souhaitons généraliser une conclusion. Un **échantillon** est le sous-ensemble effectivement observé. Ici, les échantillons contiennent les provinces présentes dans GEOROC et satisfaisant nos critères ; les populations visées sont les ensembles plus larges de provinces basaltiques appartenant à ces contextes.
-
-La moyenne de population des marges convergentes est notée $\mu_{MC}$ et celle des îles océaniques $\mu_{IO}$. La quantité inconnue ciblée est leur différence (@eq-w7-difference-populations).
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w7-equation .answer title="Réponse"}
+Le modèle estimé est approximativement
 
 $$
-\Delta=\mu_{MC}-\mu_{IO}.
-$$ {#eq-w7-difference-populations}
+\widehat{\log_{10}(k)}=-2.15+0.180\,\phi,
+$$
 
-Dans @eq-w7-difference-populations, $\Delta$ est la différence entre les moyennes de population ; $\mu_{MC}$ et $\mu_{IO}$ sont les moyennes inconnues de $\log_{10}(Ba/Nb)$ dans les deux contextes.
+où $k$ est la perméabilité en mD et $\phi$ la porosité en pourcentage. Le modèle prédit donc la log-perméabilité à partir de la porosité.
 
-Nous estimons cette quantité avec les moyennes des échantillons (@eq-w7-difference-observee).
+Retour à la @exr-w7-equation
+:::
+::::
+
+### Interpréter la pente dans l’unité scientifique {#sec-w7-pente}
+
+La pente vaut environ 0.180 unité log₁₀ par point de pourcentage de porosité. Sur l’échelle originale, une différence additive en logarithme devient un facteur multiplicatif :
 
 $$
-\widehat{\Delta}=\bar{x}_{MC}-\bar{x}_{IO}.
-$$ {#eq-w7-difference-observee}
+\frac{\widehat{k}(\phi+1)}{\widehat{k}(\phi)}=10^{\widehat{\beta}_1}.
+$$ {#eq-w7-facteur-pente}
 
-Dans @eq-w7-difference-observee, $\widehat{\Delta}$ est la différence observée ; $\bar{x}_{MC}$ et $\bar{x}_{IO}$ sont les moyennes calculées dans les provinces disponibles.
+L’ordonnée à l’origine correspond à la valeur prédite pour une porosité nulle. Comme 0 % est loin du domaine observé, elle sert à positionner mathématiquement la droite mais ne doit pas être interprétée comme une mesure de roche compacte.
 
-::: {.callout-warning title="Portée de la population"}
-Les provinces de GEOROC ne constituent pas un tirage aléatoire de la Terre. Toute généralisation au-delà de la compilation reste conditionnelle à sa couverture, aux publications disponibles et à l’indépendance approximative des provinces.
-:::
-
-### 4. Mesurer la différence observée
-
-::: question
-### Calculer les centres et leur différence
-
-Calculez l’effectif, la moyenne et l’écart-type par contexte. Extrayez ensuite les deux séries et calculez `Marge convergente − Île océanique`.
-:::
-
-::: answer
 ```{python}
-#| lst-label: lst-w7-difference
-#| lst-cap: "Estimer la différence moyenne de log₁₀(Ba/Nb)."
+#| lst-label: lst-w7-pente
+#| lst-cap: "Retraduire la pente en facteur de perméabilité."
 
-resume = comparaison.groupby("contexte")["log_Ba_Nb"].agg(["count", "mean", "std"])  # <1>
+pente = modele.params["porosity_pct"]         # <1>
+facteur = 10 ** pente                          # <2>
 
-marges = comparaison.loc[  # <2>
-    comparaison["contexte"] == "Marge convergente", "log_Ba_Nb"
-]
-iles = comparaison.loc[    # <2>
-    comparaison["contexte"] == "Île océanique", "log_Ba_Nb"
-]
-
-diff = marges.mean() - iles.mean()  # <3>
-
-print(resume)
-print(f"\nDifférence observée : {diff:.2f} unité logarithmique")
-print(f"Facteur sur l’échelle originale : {10 ** diff:.1f}")  # <4>
+print(f"Pente : {pente:.3f} unité log₁₀ par point de %")
+print(f"Facteur multiplicatif : {facteur:.2f}")
 ```
 
-1. Résume séparément les deux distributions.
-2. Extrait les séries nécessaires à la comparaison.
-3. Calcule la différence dans le sens annoncé.
-4. Retransforme la différence logarithmique en facteur multiplicatif.
+1. Extrait la pente associée à la porosité.
+2. Retransforme une différence logarithmique en rapport de perméabilité.
 
-La différence est d’environ 0,77 unité logarithmique. Sur l’échelle originale, le rapport moyen géométrique $Ba/Nb$ est donc environ $10^{0.77}\approx5.9$ fois plus élevé dans les marges convergentes.
+::: {#exr-w7-pente .question title="Donner un sens physique à la pente"}
+Interprétez le facteur obtenu pour deux échantillons dont la porosité diffère d’un point de pourcentage. Pourquoi cette interprétation décrit-elle une moyenne plutôt qu’une règle exacte ?
+
 :::
 
-::: question
-### Lire correctement l’estimation
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w7-pente .answer title="Réponse"}
+Le modèle associe un point de pourcentage de porosité supplémentaire à une perméabilité moyenne multipliée par environ 1.51. Deux échantillons individuels peuvent s’écarter fortement de ce facteur, car la connectivité, les goulots de pores et la minéralogie ne figurent pas dans le modèle.
 
-Pourquoi ces formulations ne sont-elles pas équivalentes ?
+Retour à la @exr-w7-pente
+:::
+::::
 
-1. « Les moyennes des deux échantillons diffèrent de 0,77. »
-2. « Toute province de marge convergente possède un rapport $Ba/Nb$ 5,9 fois supérieur à toute province d’île océanique. »
+### Représenter la droite et calculer les résidus {#sec-w7-residus}
+
+Pour chaque échantillon, la valeur ajustée $\widehat{Y}_i$ est la réponse moyenne prédite par la droite. Le **résidu** est
+
+$$
+e_i=Y_i-\widehat{Y}_i,
+$$ {#eq-w7-residu}
+
+où $Y_i$ est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité ; un résidu négatif indique l’inverse. Les attributs `.fittedvalues` et [`.resid`](doc_statsmodels.qmd#statsmodels-residuals) donnent ces deux quantités. [`sns.scatterplot()`](doc_visualisation.qmd#seaborn-scatterplot) (@sec-w6-scatterplot) affiche les mesures et [`sns.lineplot()`](doc_visualisation.qmd#seaborn-lineplot) trace les valeurs ajustées après leur tri.
+
+```{python}
+#| lst-label: lst-w7-droite-residus
+#| lst-cap: "Visualiser la droite ajustée et calculer les résidus."
+
+mesures["log10_permeability_md_pred"] = modele.fittedvalues  # <1>
+mesures["residu"] = modele.resid                              # <1>
+
+fig, ax = plt.subplots()                                   # <2>
+sns.scatterplot(                                           # <3>
+    data=mesures,
+    x="porosity_pct",
+    y="log10_permeability_md",
+    hue="field",
+    s=60,
+    ax=ax,
+)
+sns.lineplot(                                              # <4>
+    data=mesures.sort_values("porosity_pct"),
+    x="porosity_pct",
+    y="log10_permeability_md_pred",
+    color="0.15",
+    legend=False,
+    ax=ax,
+)
+
+ax.set_xlabel("Porosité (%)")                             # <5>
+ax.set_ylabel("log₁₀[perméabilité (mD)]")                   # <5>
+
+mesures[["sample_id", "residu"]].head(6)                 # <6>
+```
+
+1. Ajoute les valeurs ajustées et les résidus au tableau.
+2. Crée la figure.
+3. Trace les observations et leur champ.
+4. Trace la réponse moyenne ajustée.
+5. Explicite les deux axes.
+6. Affiche simplement les six premiers résidus avec leur identifiant.
+
+::: {#exr-w7-residus .question title="Interpréter un résidu"}
+Repérez un résidu positif et un résidu négatif. Quelle interprétation géologique pouvez-vous leur donner sans conclure immédiatement à une erreur de mesure ?
+
 :::
 
-::: answer
-La première compare les centres des échantillons. La seconde applique une différence moyenne à chaque province et ignore la dispersion et le chevauchement montrés par @lst-w7-distributions.
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w7-residus .answer title="Réponse"}
+À porosité donnée, un résidu positif correspond à un réseau laissant circuler le fluide plus facilement que la tendance moyenne ; un résidu négatif peut indiquer une connectivité plus faible ou des goulots plus étroits. Une erreur analytique reste possible, mais les résidus peuvent aussi porter l’information sur des mécanismes absents du modèle.
+
+Retour à la @exr-w7-residus
+:::
+::::
+
+### Quantifier la part de variation décrite {#sec-w7-r2}
+
+Le coefficient de détermination compare la variation des résidus à la variation totale de la réponse :
+
+$$
+R^2=1-\frac{\sum_{i=1}^{n}(Y_i-\widehat{Y}_i)^2}
+{\sum_{i=1}^{n}(Y_i-\bar{Y})^2},
+$$ {#eq-w7-r2}
+
+où $\bar{Y}$ est la moyenne des log-perméabilités. $R^2$ mesure la proportion de la variation **observée dans cet échantillon** que la droite décrit mieux qu’une prédiction constante égale à la moyenne.
+
+Ce résultat doit être relié à la [corrélation de Pearson calculée en semaine 6 @sec-w6-pearson]. Dans une régression linéaire simple avec un seul prédicteur et une ordonnée à l’origine, $R^2=r^2$. Nous avions trouvé $r\approx0.90$ ; son carré vaut environ 0.81. Les nombres diffèrent parce qu’ils répondent à deux questions : $r$ conserve le signe et mesure la force d’une association linéaire, tandis que $R^2$ est positif et mesure la proportion de variation de la réponse décrite par la droite.
+
+```{python}
+#| lst-label: lst-w7-r2
+#| lst-cap: "Extraire la qualité descriptive globale du modèle."
+
+print(f"R² = {modele.rsquared:.3f}")        # <1>
+print(f"n = {int(modele.nobs)}")            # <2>
+```
+
+1. Affiche la proportion de variation décrite par la droite.
+2. Rappelle le nombre d’observations effectivement utilisées.
+
+::: {#exr-w7-r2 .question title="Éviter une interprétation causale de R²"}
+Interprétez $R^2\approx0.81$. Peut-on écrire que la porosité « cause 81 % » de la perméabilité ?
+
 :::
 
-### Investigation finale
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w7-r2 .answer title="Réponse"}
+Dans ces 34 mesures positives, la droite fondée sur la porosité décrit environ 81 % de la variation de la log-perméabilité autour de sa moyenne. Ce nombre ne partitionne pas les causes physiques et ne démontre pas que la porosité produit 81 % de la perméabilité.
 
-::: question
-Répétez uniquement la partie **descriptive** de l’analyse avec $Nb/Yb$ : préparez $\log_{10}(Nb/Yb)$, représentez les distributions, calculez la différence moyenne et traduisez-la en facteur. La direction est-elle identique à celle de $Ba/Nb$ ?
+Retour à la @exr-w7-r2
+:::
+::::
+
+### Estimer l’incertitude sur la pente {#sec-w7-ic-pente}
+
+La pente calculée dépend des échantillons disponibles. Son intervalle de confiance décrit les valeurs de la pente de population compatibles avec le modèle et les données. La méthode [`.conf_int()`](doc_statsmodels.qmd#statsmodels-ols) renvoie les intervalles de tous les coefficients.
+
+```{python}
+#| lst-label: lst-w7-ic-pente
+#| lst-cap: "Calculer l’intervalle de confiance de la pente."
+
+ic_pente = modele.conf_int().loc["porosity_pct"]  # <1>
+
+print(                                            # <2>
+    "IC 95 % de la pente : "
+    f"[{ic_pente.iloc[0]:.3f}, {ic_pente.iloc[1]:.3f}]"
+)
+print(                                            # <3>
+    "Facteur par point de porosité : "
+    f"[{10 ** ic_pente.iloc[0]:.2f}, {10 ** ic_pente.iloc[1]:.2f}]"
+)
+```
+
+1. Sélectionne l’intervalle du coefficient de porosité.
+2. L’exprime sur l’échelle log₁₀.
+3. Retransforme les bornes en facteurs multiplicatifs.
+
+::: {#exr-w7-ic-pente .question title="Interpréter la précision de la pente"}
+L’intervalle contient-il zéro ? Quelle plage de facteurs de perméabilité est compatible avec une augmentation d’un point de porosité ?
+
 :::
 
-::: answer
-La différence `Marge convergente − Île océanique` est négative pour $\log_{10}(Nb/Yb)$ : les îles océaniques possèdent généralement un rapport $Nb/Yb$ plus élevé. Les deux rapports séparent donc les contextes dans des directions complémentaires.
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w7-ic-pente .answer title="Réponse"}
+L’intervalle est approximativement $[0.149;0.211]$ et ne contient pas zéro. Il correspond à un facteur d’environ 1.41 à 1.63 par point de pourcentage de porosité, dans le cadre du modèle et de l’échantillon étudié.
+
+Retour à la @exr-w7-ic-pente
 :::
+::::
+
+### Distinguer intervalle de confiance et de prédiction {#sec-w7-intervalles}
+
+Deux incertitudes répondent à deux questions différentes :
+
+- l’**intervalle de confiance** encadre la log-perméabilité moyenne attendue pour toutes les roches ayant une porosité donnée ;
+- l’**intervalle de prédiction** encadre une nouvelle roche individuelle et ajoute donc la dispersion des résidus autour de la moyenne.
+
+L’intervalle de prédiction est nécessairement plus large. [`np.linspace()`](doc_numpy_scipy.qmd#numpy-linspace) crée une grille limitée aux porosités observées ; [`pd.DataFrame()`](doc_pandas.qmd#pandas-dataframe) (@sec-w3-groupby) la place dans une table et [`get_prediction().summary_frame()`](doc_statsmodels.qmd#statsmodels-prediction) calcule les deux intervalles. [`ax.plot()`](doc_visualisation.qmd#matplotlib-plot) trace la moyenne et [`ax.fill_between()`](doc_visualisation.qmd#matplotlib-fill-between) colore les intervalles.
+
+```{python}
+#| lst-label: lst-w7-intervalles
+#| lst-cap: "Représenter la moyenne ajustée et les deux types d’intervalles."
+
+grille = pd.DataFrame({                               # <1>
+    "porosity_pct": np.linspace(
+        mesures["porosity_pct"].min(),
+        mesures["porosity_pct"].max(),
+        150,
+    )
+})
+
+prediction = modele.get_prediction(grille).summary_frame()  # <2>
+
+fig, ax = plt.subplots()                             # <3>
+sns.scatterplot(                                     # <4>
+    data=mesures,
+    x="porosity_pct",
+    y="log10_permeability_md",
+    color="0.25",
+    ax=ax,
+)
+ax.plot(grille["porosity_pct"], prediction["mean"], color="tab:orange")  # <5>
+ax.fill_between(                                     # <6>
+    grille["porosity_pct"],
+    prediction["mean_ci_lower"],
+    prediction["mean_ci_upper"],
+    color="tab:orange",
+    alpha=0.35,
+    label="IC 95 % de la moyenne",
+)
+ax.fill_between(                                     # <7>
+    grille["porosity_pct"],
+    prediction["obs_ci_lower"],
+    prediction["obs_ci_upper"],
+    color="tab:blue",
+    alpha=0.15,
+    label="IP 95 % d’une observation",
+)
+ax.set_xlabel("Porosité (%)")                       # <8>
+ax.set_ylabel("log₁₀[perméabilité (mD)]")             # <8>
+ax.legend(frameon=False)                             # <8>
+```
+
+1. Crée des porosités régulièrement espacées sans extrapoler.
+2. Calcule prédictions moyennes et intervalles.
+3. Crée la figure.
+4. Affiche les observations.
+5. Trace la moyenne prédite.
+6. Ajoute l’incertitude sur cette moyenne.
+7. Ajoute l’incertitude pour une nouvelle roche.
+8. Nomme les grandeurs et les intervalles.
+
+::: {#exr-w7-intervalles .question title="Choisir l’intervalle correspondant à la décision"}
+Un ingénieur veut estimer la perméabilité d’une carotte encore non mesurée dont la porosité vaut 20 %. Doit-il utiliser l’intervalle de confiance ou l’intervalle de prédiction ? Justifiez à partir de la source de variabilité.
+
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w7-intervalles .answer title="Réponse"}
+Il doit utiliser l’intervalle de prédiction, car il s’intéresse à une roche individuelle. Même si la droite moyenne était connue précisément, cette carotte pourrait s’en écarter à cause de propriétés du réseau poreux absentes du modèle.
+
+Retour à la @exr-w7-intervalles
+:::
+::::
+
+### Prévoir sans extrapoler {#sec-w7-predire}
+
+La régression permet une prédiction numérique, mais seulement dans le domaine où le modèle a été confronté aux données. Un tableau à une ligne fournit ici la porosité cible ; la retransformation `10 ** valeur` rend le résultat dans l’unité originale.
+
+```{python}
+#| lst-label: lst-w7-predire
+#| lst-cap: "Prédire la perméabilité d’une roche de 20 % de porosité."
+
+nouvelle = pd.DataFrame({"porosity_pct": [20]})        # <1>
+resultat = modele.get_prediction(nouvelle).summary_frame()  # <2>
+
+resultat_original = 10 ** resultat[[                   # <3>
+    "mean",
+    "mean_ci_lower",
+    "mean_ci_upper",
+    "obs_ci_lower",
+    "obs_ci_upper",
+]]
+
+resultat_original
+```
+
+1. Définit la porosité de la nouvelle roche.
+2. Calcule la prédiction et ses intervalles sur l’échelle log₁₀.
+3. Retransforme toutes les bornes en mD.
+
+::: {#exr-w7-extrapolation .question title="Déterminer le domaine d’application"}
+Serait-il défendable d’appliquer directement ce modèle à une roche de 2 % ou de 40 % de porosité ? Que faudrait-il vérifier avant d’utiliser le modèle pour un autre bassin sédimentaire ?
+
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w7-extrapolation .answer title="Réponse"}
+Ces porosités sont hors du domaine observé : la droite n’a pas été testée dans ces conditions et la relation pourrait y changer. Pour un autre bassin, il faudrait vérifier la lithologie, la diagenèse, les méthodes de mesure et la présence de valeurs comparables avant toute généralisation.
+
+Retour à la @exr-w7-extrapolation
+:::
+::::
+
+## Questions de recherche supplémentaires {#sec-w7-questions-supplementaires}
+
+1. La densité des grains améliore-t-elle les prédictions une fois la porosité prise en compte ?
+2. L’incertitude de prédiction est-elle suffisamment faible pour distinguer deux classes de réservoir ?
+3. La pente change-t-elle si les quatre mesures sous la limite de détection sont représentées par des données censurées plutôt qu’exclues ?
+4. Le modèle est-il transportable d’un champ à l’autre ou décrit-il surtout la gamme d’échantillons réunie ?
 
 ## Conclusion
 
-### Synthèse scientifique
+La régression a transformé une association en relation quantitative : dans l’échantillon positif, un point de porosité supplémentaire est associé à une perméabilité moyenne multipliée par environ 1.5. $R^2$ décrit la variation observée capturée par la droite ; l’intervalle de confiance mesure la précision de la moyenne et l’intervalle de prédiction reconnaît la variabilité d’une nouvelle roche.
 
-1. Une différence de moyenne décrit un décalage entre centres, pas chaque observation.
-2. La figure reste indispensable pour voir dispersion et chevauchement.
-3. L’estimand $\Delta$ appartient aux populations ; $\widehat{\Delta}$ est calculé dans les échantillons.
-4. Une différence logarithmique peut être traduite en facteur sur l’échelle originale.
-
-### Conclusion de la question fil rouge
-
-Les centres des distributions provinciales de $\log_{10}(Ba/Nb)$ sont nettement séparés, avec une différence observée d’environ 0,77 unité logarithmique. Cette séparation est géochimiquement importante, mais le chevauchement empêche une attribution infaillible du contexte de chaque province. La semaine 8 demandera avec quelle précision la différence de population est estimée.
+Ces résultats reposent toutefois sur des hypothèses qu’un coefficient élevé ne vérifie pas. La [semaine 8 @sec-w8-residus] examinera les résidus, les observations influentes et la sensibilité des conclusions.
 
 ### Aide-mémoire
 
 | Besoin scientifique | Code simple |
 |---|---|
-| sélectionner des groupes | [`s.isin(contextes)`](doc_pandas.qmd#pandas-isin) |
-| transformer un rapport | [`np.log10(s)`](doc_numpy_scipy.qmd#numpy-log10) |
-| résumer par groupe | [`df.groupby("groupe")["x"].agg([...])`](doc_pandas.qmd#pandas-agg) |
-| calculer une différence | `groupe_1.mean() - groupe_2.mean()` |
-| revenir à un facteur | `10 ** difference_log` |
+| [ajuster une régression linéaire](doc_statsmodels.qmd#statsmodels-ols) | `smf.ols("y ~ x", data=df).fit()` |
+| obtenir l’ordonnée à l’origine et la pente | `modele.params` |
+| obtenir les valeurs ajustées et les résidus | `modele.fittedvalues`, `modele.resid` |
+| mesurer la variation décrite | `modele.rsquared` |
+| [obtenir l’intervalle de la pente](doc_statsmodels.qmd#statsmodels-ols) | `modele.conf_int()` |
+| [prédire sur une grille](doc_statsmodels.qmd#statsmodels-prediction) | `modele.get_prediction(grille).summary_frame()` |
+| distinguer moyenne et nouvelle observation | `mean_ci_*` et `obs_ci_*` |

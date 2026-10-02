@@ -3,7 +3,7 @@
 Ce tutoriel vous guide dans la configuration de Visual Studio Code (VS Code) pour utiliser Python sur les ordinateurs de la salle informatique 0013 de l’Université de Genève.
 
 
-::: {.callout-important}
+::: {#imp-intro-0013-important-1 .callout-important}
 
 Assurez-vous de connaître votre **identifiant ISIS et votre mot de passe** afin de pouvoir ouvrir une session.
 
@@ -30,7 +30,7 @@ Ces étapes définissent le dossier dans lequel Python cherchera les fichiers ut
 
 ![Créer un notebook Jupyter](img/0013/3.png){#fig-newnotebook width=80%}
 
-::: {.callout-tip title="La palette de commandes"}
+::: {#tip-intro-0013-la-palette-de-commandes-1 .callout-tip title="La palette de commandes"}
 La palette de commandes donne un accès rapide à la plupart des fonctions de VS Code. Apprendre à l’utiliser permet de gagner du temps dans de nombreuses tâches.
 :::
 

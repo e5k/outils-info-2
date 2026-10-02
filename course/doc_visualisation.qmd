@@ -1,11 +1,10 @@
 ---
-title: "Documentation Matplotlib et Seaborn simplifiée"
+title: "Matplotlib et Seaborn"
 lang: fr
 format:
   html:
     toc: true
     number-sections: false
-    code-annotations: below
 execute:
   eval: false
 jupyter: python3
@@ -28,7 +27,13 @@ Chaque entrée ci-dessous donne l’objectif, les arguments courants et un exemp
 
 **Objectif** : créer une figure (`fig`) et un ou plusieurs axes (`ax`).
 
-**Arguments principaux** : `nrows`, `ncols`, `figsize`, `sharex`, `sharey`.
+**Arguments principaux** :
+
+- `nrows` (`int`) : nombre de lignes de panneaux ;
+- `ncols` (`int`) : nombre de colonnes de panneaux ;
+- `figsize` (`tuple[float, float]`) : largeur et hauteur de la figure en pouces ;
+- `sharex` (`bool`) : utiliser la même échelle horizontale dans tous les panneaux ;
+- `sharey` (`bool`) : utiliser la même échelle verticale dans tous les panneaux.
 
 **Exemple** :
 
@@ -46,7 +51,13 @@ fig, axes = plt.subplots(1, 2, figsize=(10, 4))  # <1>
 
 **Objectif** : tracer une ligne reliant des coordonnées.
 
-**Arguments principaux** : `x`, `y`, `color`, `linestyle`, `label`.
+**Arguments principaux** :
+
+- `x` (`Series` ou tableau numérique) : coordonnées horizontales, placées dans l’ordre fourni ;
+- `y` (`Series` ou tableau numérique) : coordonnées verticales associées à `x` ;
+- `color` (`str`) : couleur de la ligne, par exemple `"tab:red"` ;
+- `linestyle` (`str`) : style de la ligne, par exemple `"--"` ;
+- `label` (`str`) : texte affiché dans la légende.
 
 **Exemple** :
 
@@ -64,7 +75,14 @@ ax.plot(aire, prediction, color="tab:red", label="Modèle")  # <1>
 
 **Objectif** : représenter une observation par point à partir de deux vecteurs numériques.
 
-**Arguments principaux** : `x`, `y`, `c`, `s`, `alpha`, `label`.
+**Arguments principaux** :
+
+- `x` (`Series` ou tableau numérique) : coordonnées horizontales des points ;
+- `y` (`Series` ou tableau numérique) : coordonnées verticales des points ;
+- `c` (`str` ou tableau de couleurs) : couleur unique ou couleur attribuée à chaque point ;
+- `s` (`float`) : surface des marqueurs ;
+- `alpha` (`float`) : opacité comprise entre `0` et `1` ;
+- `label` (`str`) : texte affiché dans la légende.
 
 **Exemple** :
 
@@ -82,7 +100,11 @@ ax.scatter(df["SiO2"], df["K2O"], alpha=0.4)  # <1>
 
 **Objectif** : ajouter une ligne horizontale de référence.
 
-**Arguments principaux** : `y`, `color`, `linestyle`.
+**Arguments principaux** :
+
+- `y` (`float`) : position de la ligne sur l’axe vertical ;
+- `color` (`str`) : couleur de la ligne ;
+- `linestyle` (`str`) : style de la ligne, par exemple `":"` ou `"--"`.
 
 **Exemple** :
 
@@ -94,6 +116,29 @@ ax.axhline(0, color="black", linestyle="--")  # <1>
 
 **À retenir** : une ligne de référence aide l’interprétation, mais ne remplace pas les données.
 
+### `ax.axvline()` {#matplotlib-axvline}
+
+[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.axvline.html)
+
+**Objectif** : ajouter une ligne verticale de référence.
+
+**Arguments principaux** :
+
+- `x` (`float`) : position de la ligne sur l’axe horizontal ;
+- `color` (`str`) : couleur de la ligne ;
+- `linestyle` (`str`) : style de la ligne ;
+- `label` (`str`) : texte affiché dans la légende.
+
+**Exemple** :
+
+```{python}
+ax.axvline(mediane, color="tab:orange", linestyle="--", label="Médiane")  # <1>
+```
+
+1. Situer la médiane sur une distribution.
+
+**À retenir** : la ligne matérialise une valeur déjà calculée ; elle ne constitue pas une nouvelle observation.
+
 ### `ax.errorbar()` {#matplotlib-errorbar}
 
 [Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.errorbar.html)
@@ -102,10 +147,12 @@ ax.axhline(0, color="black", linestyle="--")  # <1>
 
 **Arguments principaux** :
 
-- `x`, `y` : positions des estimations ;
-- `yerr` ou `xerr` : longueurs des barres d’erreur ;
-- `fmt` : symbole des estimations ;
-- `capsize` : largeur des extrémités des barres.
+- `x` (`Series` ou tableau numérique) : positions horizontales des estimations ;
+- `y` (`Series` ou tableau numérique) : positions verticales des estimations ;
+- `yerr` (`Series` ou tableau numérique) : longueurs des incertitudes verticales ;
+- `xerr` (`Series` ou tableau numérique) : longueurs des incertitudes horizontales ;
+- `fmt` (`str`) : symbole utilisé pour les estimations, par exemple `"o"` ;
+- `capsize` (`float`) : largeur des extrémités des barres, en points.
 
 **Exemple** :
 
@@ -123,13 +170,46 @@ ax.errorbar(  # <1>
 
 **À retenir** : précisez toujours ce que les barres représentent — écart-type, erreur-type ou intervalle de confiance. Ces quantités ne sont pas interchangeables.
 
+### `ax.fill_between()` {#matplotlib-fill-between}
+
+[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.fill_between.html)
+
+**Objectif** : colorer la région comprise entre deux courbes, par exemple les bornes d’un intervalle.
+
+**Arguments principaux** :
+
+- `x` (`Series` ou tableau numérique) : coordonnées horizontales communes aux deux limites ;
+- `y1` (`Series` ou tableau numérique) : limite inférieure de la zone ;
+- `y2` (`Series` ou tableau numérique) : limite supérieure de la zone ;
+- `color` (`str`) : couleur de remplissage ;
+- `alpha` (`float`) : opacité comprise entre `0` et `1` ;
+- `label` (`str`) : texte affiché dans la légende.
+
+**Exemple** :
+
+```{python}
+ax.fill_between(  # <1>
+    grille["porosity_pct"],
+    prediction["mean_ci_lower"],
+    prediction["mean_ci_upper"],
+    alpha=0.3,
+)
+```
+
+1. Représente l’intervalle autour de la réponse moyenne prédite.
+
+**À retenir** : la zone colorée ne montre pas automatiquement un intervalle de prédiction ; son sens dépend des deux bornes fournies.
+
 ### Axes et titres {#matplotlib-labels}
 
 [Documentation officielle](https://matplotlib.org/stable/api/axes_api.html#axis-labels-title-and-legend)
 
 **Objectif** : rendre la figure compréhensible hors du notebook.
 
-**Arguments principaux** : texte, unités, `label` pour la légende.
+**Arguments principaux** :
+
+- `xlabel`, `ylabel` ou `label` (`str`) : texte décrivant la variable et son unité ;
+- `title` (`str`) : titre de l’axe ou de la légende.
 
 **Exemple** :
 
@@ -147,13 +227,35 @@ ax.legend(title="Groupe")                   # <4>
 
 **À retenir** : une figure scientifique doit identifier variables, unités, groupes et contexte.
 
+### `fig.tight_layout()` {#matplotlib-tight-layout}
+
+[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.tight_layout.html)
+
+**Objectif** : ajuster automatiquement les marges entre les panneaux d’une figure.
+
+**Arguments principaux** :
+
+- Aucun argument n’est nécessaire dans les cas utilisés dans le cours.
+
+**Exemple** :
+
+```{python}
+fig.tight_layout()  # <1>
+```
+
+1. Réduire le chevauchement entre axes, titres et étiquettes.
+
+**À retenir** : cette méthode modifie la mise en page, pas les données ni leur interprétation.
+
 ### Échelles logarithmiques {#matplotlib-logscale}
 
 [Documentation officielle](https://matplotlib.org/stable/gallery/scales/log_demo.html)
 
 **Objectif** : afficher un axe sur une échelle logarithmique.
 
-**Arguments principaux** : `"log"`.
+**Arguments principaux** :
+
+- `value` (`str`) : type d’échelle ; `"log"` sélectionne une échelle logarithmique.
 
 **Exemple** :
 
@@ -173,7 +275,14 @@ ax.set_xscale("log")  # <1>
 
 **Objectif** : représenter la distribution d’une variable numérique.
 
-**Arguments principaux** : `data`, `x`, `bins`, `binwidth`, `hue`, `ax`.
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la colonne numérique représentée ;
+- `bins` (`int`) : nombre de classes de l’histogramme ;
+- `binwidth` (`float`) : largeur de chaque classe, dans l’unité de `x` ;
+- `hue` (`str`) : nom d’une colonne catégorielle utilisée pour séparer les groupes par couleur ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple** :
 
@@ -185,13 +294,44 @@ sns.histplot(data=df, x="SiO2", bins=20, ax=ax)  # <1>
 
 **À retenir** : vérifiez si la conclusion dépend fortement du choix des classes.
 
+### `sns.ecdfplot()` {#seaborn-ecdfplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.ecdfplot.html)
+
+**Objectif** : représenter, pour chaque valeur de l’axe horizontal, la proportion d’observations qui lui est inférieure ou égale.
+
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la colonne numérique cumulée ;
+- `hue` (`str`) : nom d’une colonne catégorielle séparant les courbes ;
+- `stat` (`str`) : grandeur cumulée ; `"proportion"` produit une échelle de `0` à `1` ;
+- `complementary` (`bool`) : afficher la proportion supérieure plutôt qu’inférieure à chaque valeur ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
+
+**Exemple** :
+
+```{python}
+sns.ecdfplot(data=df, x="hauteur_eau", ax=ax)  # <1>
+```
+
+1. Tracer la distribution cumulative sans choisir de classes d’histogramme.
+
+**À retenir** : l’ECDF conserve chaque observation et permet de lire directement des proportions ou des quantiles.
+
 ### `sns.countplot()` {#seaborn-countplot}
 
 [Documentation officielle](https://seaborn.pydata.org/generated/seaborn.countplot.html)
 
 **Objectif** : compter les observations de chaque catégorie.
 
-**Arguments principaux** : `data`, `x` ou `y`, `order`, `hue`, `ax`.
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` ou `y` (`str`) : nom de la colonne catégorielle à compter ;
+- `order` (`list[str]`) : ordre d’affichage des catégories ;
+- `hue` (`str`) : nom d’une seconde colonne catégorielle utilisée pour subdiviser les effectifs ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple** :
 
@@ -209,7 +349,15 @@ sns.countplot(data=df, y="eruption", order=ordre, ax=ax)  # <1>
 
 **Objectif** : représenter une statistique résumée par catégorie.
 
-**Arguments principaux** : `data`, `x`, `y`, `estimator`, `errorbar`, `hue`, `ax`.
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la colonne catégorielle définissant les groupes ;
+- `y` (`str`) : nom de la colonne numérique résumée ;
+- `estimator` (`str` ou fonction) : statistique représentée par la hauteur, la moyenne par défaut ;
+- `errorbar` (`str`) : incertitude affichée, par exemple `"sd"` pour l’écart-type ;
+- `hue` (`str`) : nom d’une seconde colonne catégorielle ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple** :
 
@@ -227,7 +375,15 @@ sns.barplot(data=df, x="eruption", y="SiO2", errorbar="sd", ax=ax)  # <1>
 
 **Objectif** : comparer médiane, quartiles et valeurs éloignées entre groupes.
 
-**Arguments principaux** : `data`, `x`, `y`, `order`, `hue`, `ax`.
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la variable placée sur l’axe horizontal ;
+- `y` (`str`) : nom de la variable placée sur l’axe vertical ;
+- `order` (`list[str]`) : ordre d’affichage des catégories ;
+- `hue` (`str`) : nom d’une colonne catégorielle séparant les boîtes ;
+- `log_scale` (`bool`) : afficher l’axe numérique sur une échelle logarithmique ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple** :
 
@@ -239,13 +395,96 @@ sns.boxplot(data=df, x="eruption", y="SiO2", ax=ax)  # <1>
 
 **À retenir** : la boîte ne montre pas directement l’effectif ni toutes les observations.
 
+### `sns.violinplot()` {#seaborn-violinplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.violinplot.html)
+
+**Objectif** : représenter une estimation lissée de la densité d’une variable numérique, éventuellement séparée par catégories.
+
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str` ou `Series`) : variable numérique ou catégorielle placée horizontalement ;
+- `y` (`str`) : nom de la variable placée verticalement lorsque `data` est utilisé ;
+- `hue` (`str`) : nom d’une colonne catégorielle séparant les distributions ;
+- `inner` (`str`) : résumé dessiné dans le violon, par exemple `"quart"` ;
+- `cut` (`float`) : prolongement de la densité au-delà des observations ; `0` l’empêche ;
+- `density_norm` (`str`) : règle utilisée pour normaliser la largeur des violons ;
+- `log_scale` (`bool`) : estimer et afficher la variable sur une échelle logarithmique ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
+
+**Exemple** :
+
+```{python}
+sns.violinplot(              # <1>
+    x=volume,                # <2>
+    inner="quart",           # <3>
+    cut=0,                   # <4>
+    log_scale=True,          # <5>
+    ax=ax,                   # <6>
+)
+```
+
+1. Tracer une densité symétrique autour d’un axe central.
+2. Utiliser les volumes comme variable numérique.
+3. Ajouter la médiane et les quartiles à l’intérieur du violon.
+4. Limiter l’estimation à l’étendue des observations.
+5. Estimer et afficher la densité dans l’espace logarithmique.
+6. Placer le graphique dans l’axe existant.
+
+**À retenir** : la largeur représente une densité estimée, pas un effectif. Sa forme dépend du lissage et devient peu fiable avec un petit échantillon.
+
+### `sns.boxenplot()` {#seaborn-boxenplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.boxenplot.html)
+
+**Objectif** : représenter des quantiles emboîtés afin de détailler le centre et les queues d’une distribution.
+
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str` ou `Series`) : variable numérique ou catégorielle placée horizontalement ;
+- `y` (`str`) : nom de la variable placée verticalement lorsque `data` est utilisé ;
+- `hue` (`str`) : nom d’une colonne catégorielle séparant les distributions ;
+- `order` (`list[str]`) : ordre d’affichage des catégories ;
+- `k_depth` (`str`) : profondeur des quantiles emboîtés ;
+- `outlier_prop` (`float`) : proportion attendue d’observations affichées comme éloignées ;
+- `log_scale` (`bool`) : afficher l’axe numérique sur une échelle logarithmique ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
+
+**Exemple** :
+
+```{python}
+sns.boxenplot(   # <1>
+    x=volume,   # <2>
+    log_scale=True,  # <3>
+    ax=ax,      # <4>
+)
+```
+
+1. Construire un *letter-value plot* à partir de quantiles successifs.
+2. Utiliser les volumes comme variable numérique.
+3. Afficher les quantiles dans l’espace logarithmique.
+4. Placer le graphique dans l’axe existant.
+
+**À retenir** : le boxenplot est surtout informatif pour les grands échantillons ; avec peu d’observations, les quantiles des queues sont instables et difficiles à interpréter.
+
 ### `sns.stripplot()` {#seaborn-stripplot}
 
 [Documentation officielle](https://seaborn.pydata.org/generated/seaborn.stripplot.html)
 
 **Objectif** : montrer les observations individuelles réparties selon une catégorie.
 
-**Arguments principaux** : `data`, `x`, `y`, `hue`, `jitter`, `alpha`, `size`, `ax`.
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la variable placée sur l’axe horizontal ;
+- `y` (`str`) : nom de la variable placée sur l’axe vertical ;
+- `hue` (`str`) : nom d’une colonne catégorielle utilisée pour la couleur ;
+- `jitter` (`bool`) : décaler légèrement les points pour limiter leur superposition ;
+- `alpha` (`float`) : opacité comprise entre `0` et `1` ;
+- `size` (`float`) : taille des marqueurs ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple** :
 
@@ -263,7 +502,16 @@ sns.stripplot(data=df, x="eruption", y="SiO2", alpha=0.3, ax=ax)  # <1>
 
 **Objectif** : représenter la relation entre deux variables numériques et, si nécessaire, encoder d’autres dimensions.
 
-**Arguments principaux** : `data`, `x`, `y`, `hue`, `style`, `size`, `alpha`, `ax`.
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la colonne numérique placée en abscisse ;
+- `y` (`str`) : nom de la colonne numérique placée en ordonnée ;
+- `hue` (`str`) : nom d’une colonne utilisée pour la couleur ;
+- `style` (`str`) : nom d’une colonne catégorielle utilisée pour la forme des marqueurs ;
+- `size` (`str` ou `float`) : colonne ou valeur déterminant la taille des marqueurs ;
+- `alpha` (`float`) : opacité comprise entre `0` et `1` ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple** :
 
@@ -284,7 +532,16 @@ sns.scatterplot(  # <1>
 
 **Objectif** : montrer les observations et une tendance de régression.
 
-**Arguments principaux** : `data`, `x`, `y`, `order`, `ci`, `scatter_kws`, `line_kws`, `ax`.
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la colonne utilisée comme prédicteur ;
+- `y` (`str`) : nom de la colonne utilisée comme réponse ;
+- `order` (`int`) : degré du polynôme ajusté ; `1` produit une droite ;
+- `ci` (`int` ou `None`) : niveau de l’intervalle de confiance en pourcentage, ou `None` pour le masquer ;
+- `scatter_kws` (`dict`) : propriétés graphiques transmises aux points ;
+- `line_kws` (`dict`) : propriétés graphiques transmises à la ligne ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple** :
 
@@ -296,13 +553,49 @@ sns.regplot(data=df, x="log_aire", y="log_magnitude", ax=ax)  # <1>
 
 **À retenir** : cette figure explore une tendance ; elle ne vérifie ni causalité, ni indépendance, ni adéquation des résidus.
 
+### `sns.lineplot()` {#seaborn-lineplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.lineplot.html)
+
+**Objectif** : tracer une ligne à partir de colonnes d’un `DataFrame`.
+
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la colonne définissant l’ordre horizontal ;
+- `y` (`str`) : nom de la colonne numérique représentée ;
+- `hue` (`str`) : nom d’une colonne séparant plusieurs lignes par couleur ;
+- `color` (`str`) : couleur unique de la ligne ;
+- `estimator` (`str` ou fonction) : résumé appliqué lorsque plusieurs valeurs partagent le même `x` ;
+- `errorbar` (`str` ou `None`) : incertitude affichée autour de la ligne ;
+- `ax` (`Axes`) : axe Matplotlib dans lequel tracer le graphique.
+
+**Exemple** :
+
+```{python}
+sns.lineplot(data=df, x="porosity_pct", y="prediction", ax=ax)  # <1>
+```
+
+1. Trace les valeurs prédites dans l’ordre de la variable en abscisse.
+
+**À retenir** : triez explicitement les valeurs de `x` lorsque la ligne doit représenter une fonction ajustée.
+
 ### `sns.relplot()` {#seaborn-relplot}
 
 [Documentation officielle](https://seaborn.pydata.org/generated/seaborn.relplot.html)
 
 **Objectif** : construire des nuages ou lignes séparés en facettes.
 
-**Arguments principaux** : `data`, `x`, `y`, `hue`, `col`, `row`, `col_wrap`, `kind`.
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la colonne placée en abscisse ;
+- `y` (`str`) : nom de la colonne placée en ordonnée ;
+- `hue` (`str`) : nom d’une colonne utilisée pour la couleur ;
+- `col` (`str`) : nom d’une colonne catégorielle créant un panneau par modalité ;
+- `row` (`str`) : nom d’une colonne catégorielle créant une ligne de panneaux ;
+- `col_wrap` (`int`) : nombre maximal de panneaux par ligne ;
+- `kind` (`str`) : type de graphique, par exemple `"scatter"` ou `"line"`.
 
 **Exemple** :
 
@@ -317,13 +610,52 @@ grille = sns.relplot(  # <1>
 
 **À retenir** : conservez des axes partagés lorsque l’objectif est de comparer les groupes.
 
+### `sns.lmplot()` {#seaborn-lmplot}
+
+[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.lmplot.html)
+
+**Objectif** : représenter un nuage de points et une tendance linéaire dans un ou plusieurs panneaux.
+
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `x` (`str`) : nom de la colonne utilisée comme prédicteur ;
+- `y` (`str`) : nom de la colonne utilisée comme réponse ;
+- `hue` (`str`) : nom d’une colonne séparant les groupes par couleur ;
+- `col` (`str`) : nom d’une colonne créant un panneau par modalité ;
+- `row` (`str`) : nom d’une colonne créant une ligne de panneaux ;
+- `ci` (`int` ou `None`) : niveau de l’intervalle de confiance, ou `None` pour le masquer ;
+- `height` (`float`) : hauteur de chaque panneau en pouces ;
+- `aspect` (`float`) : rapport largeur/hauteur de chaque panneau.
+
+**Exemple** :
+
+```{python}
+sns.lmplot(  # <1>
+    data=df, x="porosity_pct", y="log10_permeability_md",
+    col="field", hue="field", ci=None,
+)
+```
+
+1. Compare la forme de la relation dans plusieurs groupes avec le même encodage.
+
+**À retenir** : les droites produites par `lmplot()` sont d’abord descriptives. Des effectifs ou domaines de $x$ différents peuvent rendre leur comparaison trompeuse.
+
 ### `sns.heatmap()` {#seaborn-heatmap}
 
 [Documentation officielle](https://seaborn.pydata.org/generated/seaborn.heatmap.html)
 
 **Objectif** : représenter une matrice numérique par des couleurs.
 
-**Arguments principaux** : `data`, `annot`, `fmt`, `cmap`, `center`, `vmin`, `vmax`.
+**Arguments principaux** :
+
+- `data` (`DataFrame` numérique) : matrice dont les lignes et colonnes seront représentées ;
+- `annot` (`bool`) : afficher les valeurs numériques dans les cellules ;
+- `fmt` (`str`) : format des valeurs affichées, par exemple `".2f"` ;
+- `cmap` (`str`) : palette de couleurs ;
+- `center` (`float`) : valeur placée au centre de la palette divergente ;
+- `vmin` (`float`) : borne inférieure de l’échelle de couleurs ;
+- `vmax` (`float`) : borne supérieure de l’échelle de couleurs.
 
 **Exemple** :
 
@@ -341,7 +673,13 @@ sns.heatmap(correlations, annot=True, vmin=-1, vmax=1, center=0)  # <1>
 
 **Objectif** : explorer plusieurs distributions et relations deux à deux.
 
-**Arguments principaux** : `data`, `vars`, `hue`, `corner`, `diag_kind`.
+**Arguments principaux** :
+
+- `data` (`DataFrame`) : tableau contenant les observations ;
+- `vars` (`list[str]`) : noms des colonnes numériques à combiner deux à deux ;
+- `hue` (`str`) : nom d’une colonne catégorielle utilisée pour distinguer les groupes ;
+- `corner` (`bool`) : masquer la moitié supérieure redondante de la matrice ;
+- `diag_kind` (`str`) : graphique placé sur la diagonale, par exemple `"hist"`.
 
 **Exemple** :
 

@@ -1,6 +1,7 @@
 ---
-title: "Comprendre la structure d’un catalogue scientifique"
+title: "Du catalogue à l’échantillon analysable"
 draft: true
+answers: true
 ---
 
 ```{python}
@@ -12,36 +13,28 @@ from pywebexercises.exercises import longmcq, torf
 
 ## Introduction
 
-Cette séance poursuit notre introduction à `pandas` commencée pendant le [premier cours](semaine_02.qmd). Nous allons appliquer les mêmes opérations à un catalogue scientifique réel : les tsunamis déclenchés par des glissements de terrain, associé à une synthèse récente publiée dans *Natural Hazards* [@Dohmen2025; @Dohmen2025b]. Ces événements sont rares à l’échelle globale, mais ils peuvent produire des hauteurs d’eau très importantes, notamment dans les fjords, les lacs et les réservoirs.
+Cette séance ouvre le bloc consacré aux [statistiques univariées @sec-intro-univarie-importance]. Nous poursuivons l’introduction à `pandas` commencée en [semaine 2 @sec-inspecter] avec un nouveau catalogue de données : les tsunamis déclenchés par des glissements de terrain, associés à une synthèse récente publiée dans *Natural Hazards* [@Dohmen2025; @Dohmen2025b]. Ces événements sont rares à l’échelle globale, mais ils peuvent produire des hauteurs d’eau considérables dans les fjords, les lacs et les réservoirs.
 
-Avant de compter, filtrer ou représenter des données, il faut comprendre ce que contient le tableau. Une ligne, une observation scientifique et un phénomène naturel ne sont pas nécessairement la même chose. Cette distinction détermine le sens de tous les résultats qui suivront.
+Avant de calculer une statistique, il faut établir ce que représente une ligne, distinguer les objets enregistrés et rendre explicites les exclusions. Une ligne, une observation scientifique et un phénomène naturel ne sont pas nécessairement la même chose. Construire un échantillon ne consiste donc pas à supprimer silencieusement les données gênantes : ces choix définissent la population que nos résultats pourront décrire.
 
 ### Question fil rouge
 
-> Que représente exactement une observation dans le catalogue, et comment cette structure détermine-t-elle ce que nous pouvons compter ?
+> Comment passer d’un catalogue hétérogène à un échantillon dont l’unité d’analyse, les exclusions et les limites sont explicites ?
 
-La [page de présentation des données](data_tsunami.qmd) décrit la source et les variables. Cette semaine se concentre sur quatre questions :
+La [page de présentation des données](data_tsunami.qmd) décrit la source et les variables. Nous allons :
 
-1.  le bon fichier a-t-il été chargé ?
-2.  quelles variables répondent à notre question ?
-3.  une ligne représente-t-elle un glissement ou un tsunami ?
-4.  quelles catégories sont effectivement documentées ?
+1.  inspecter la structure du fichier ;
+2.  identifier ce que représente une ligne ;
+3.  distinguer glissements et tsunamis ;
+4.  examiner catégories et valeurs manquantes ;
+5.  construire les échantillons utilisés pendant la suite du bloc.
 
-### Fonctions utilisées
-
-Nous réutiliserons [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv), [`head()`](doc_pandas.qmd#pandas-head), [`shape`](doc_pandas.qmd#pandas-shape) et le filtrage booléen. Deux opérations nouvelles seront introduites : [`nunique()`](doc_pandas.qmd#pandas-nunique) pour compter les identifiants distincts et [`value_counts()`](doc_pandas.qmd#pandas-value-counts) pour compter les catégories.
-
-::: callout-tip
-## N'oubliez pas...
-
-...de consulter la documentation simplifiée et les cheat sheets!
-:::
 
 ## Exercise
 
-### 1. Charger et inspecter le catalogue
+### Charger et inspecter le catalogue
 
-Avant toute analyse, il faut examiner la structure des données. Ici, une ligne représente un **glissement de terrain documenté** ; plusieurs lignes peuvent donc être associées au même tsunami.
+Après avoir chargé les données, la première étape est d'inspecter le tableau et de comprendre sa structure. Ici, une ligne représente un **glissement de terrain documenté** ; plusieurs lignes peuvent donc être associées au même tsunami. [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) lit le fichier CSV et construit le tableau `df`.
 
 ```{python}
 #| lst-label: lst-w3-charger
@@ -55,10 +48,9 @@ df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
 1.  Importe la bibliothèque `pandas` sous l’abréviation conventionnelle `pd`.
 2.  Lit le fichier CSV et stocke le tableau dans le `DataFrame` `df`.
 
-::: question
-### Contrôler le tableau
+::: {#exr-w3-controler .question title="Contrôler le tableau"}
 
-À l’aide des méthodes rencontrées en [semaine 2](semaine_02.qmd#sec-inspecter), affichez:
+À l’aide des méthodes rencontrées en [semaine 2 @sec-inspecter], affichez:
 
 -   les cinq premières lignes
 -   la taille du tableau
@@ -66,9 +58,14 @@ df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
 -   les informations sur leurs types et valeurs disponibles.
 
 Combien de valeurs non manquantes contient la colonne `landslide_distance_m`? L'utiliseriez-vous comme une variable d'un modèle décrivant le catalogue entier?
+
+Utilisez [`head()`](doc_pandas.qmd#pandas-head) (@sec-inspecter), [`shape`](doc_pandas.qmd#pandas-shape) (@sec-inspecter), [`columns.tolist()`](doc_pandas.qmd#pandas-tolist) (@sec-inspecter) et [`info()`](doc_pandas.qmd#pandas-info) (@sec-inspecter) pour réaliser ces contrôles.
 :::
 
-::: answer
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-controler .answer title="Réponse"}
+Retour à la @exr-w3-controler
+
 ```{python}
 #| lst-label: lst-w3-inspecter
 #| lst-cap: "Inspecter la structure du catalogue."
@@ -88,26 +85,19 @@ df[["landslide_distance_m"]].info()  # <5>
 
 Le catalogue contient de nombreuses variables, mais elles ne sont pas toutes complètes. Sa taille indique le nombre d’enregistrements, pas encore le nombre de phénomènes indépendants.
 :::
+::::
 
-
-::: {.callout-tip}
-
-## Raisonnement scientifique
-
+::: {#tip-semaine-03-raisonnement-scientifique-1 .callout-tip title="Raisonnement scientifique"}
 On observe que toutes les variables ne sont pas renseignées avec la même complétude. Certaines sont faciles à contraindre, comme `country` ou `continent`. D'autres, plus précises, sont plus difficiles à rapporter, comme `landslide_distance_m` ou `max_inundation_distance_m`. Si le but de la recherche est de développer un modèle pouvant capturer et décrire les relations entre toutes les variables, celles avec un grand nombre de valeurs manquantes devraient sûrement être omises...
-
 :::
 
+### Sélectionner les variables utiles
 
+Le catalogue contient davantage de colonnes que nécessaire pour notre première exploration. En sélectionner quelques-unes facilite leur contextualisation dans la question à investiguer.
 
-### 2. Sélectionner les variables utiles
+::: {#exr-w3-selection .question title="Construire un sous-tableau lisible"}
 
-Le catalogue contient davantage de colonnes que nécessaire pour notre première exploration. En sélectionner quelques-unes ne crée pas de nouvelles données: cela matérialise les variables jugées pertinentes pour la question.
-
-::: question
-### Construire un sous-tableau lisible
-
-À partir de la liste `colonnes`, créez un nouveau `DataFrame` nommé `dfs`, puis affichez ses dix premières lignes.
+À partir de la liste `colonnes`, créez un nouveau `DataFrame` nommé `dfs`, puis affichez ses dix premières lignes. La sélection des colonnes a été vue en [semaine 2 @sec-selection-colonnes]. [`head()`](doc_pandas.qmd#pandas-head) contrôle le résultat.
 
 ```{python}
 colonnes = [  # <1>
@@ -120,7 +110,10 @@ colonnes = [  # <1>
 1.  Définit explicitement les variables jugées utiles pour l'investigation.
 :::
 
-::: answer
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-selection .answer title="Réponse"}
+Retour à la @exr-w3-selection
+
 ```{python}
 #| lst-label: lst-w3-selection
 #| lst-cap: "Sélectionner les variables utiles à la première exploration."
@@ -132,20 +125,23 @@ dfs.head(10)        # <2>
 1.  Crée un sous-tableau contenant uniquement les colonnes choisies.
 2.  Contrôle les dix premières observations du résultat.
 :::
+::::
 
-### 3. Identifier l’unité d’analyse
+### Identifier l’unité d’analyse {#sec-w3-unite}
 
 Le catalogue contient une ligne par glissement, mais **plusieurs glissements peuvent être associés au même tsunami**. Une fréquence calculée par ligne, par glissement ou par tsunami répond donc à trois questions différentes.
 
-[`nunique()`](doc_pandas.qmd#pandas-nunique) compte le nombre de valeurs distinctes d’une colonne, alors que `len()` compte les lignes.
+[`nunique()`](doc_pandas.qmd#pandas-nunique) compte le nombre de valeurs distinctes d’une colonne, alors que [`len()`](doc_pandas.qmd#python-len) compte les lignes. [`print()`](doc_pandas.qmd#python-print) permet d’afficher chaque quantité avec une étiquette explicite.
 
-::: question
-### Compter les objets distincts
+::: {#exr-w3-objets .question title="Compter les objets distincts"}
 
 Comparez le nombre de lignes, de `landslide_id` distincts et de `tsunami_id` distincts. Expliquez pourquoi ces trois nombres ne sont pas identiques.
 :::
 
-::: answer
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-objets .answer title="Réponse"}
+Retour à la @exr-w3-objets
+
 ```{python}
 #| lst-label: lst-w3-unites
 #| lst-cap: "Distinguer les lignes, les glissements et les tsunamis."
@@ -161,14 +157,17 @@ print("Tsunamis uniques :", df["tsunami_id"].nunique())       # <3>
 
 La différence entre les nombres de glissements et de tsunamis révèle les événements associés à plusieurs mouvements de masse. Elle détermine quelles lignes peuvent être considérées comme indépendantes pour une question donnée.
 :::
+::::
 
-::: question
-### Quels tsunamis ont été causés par plusieurs glissements?
+::: {#exr-w3-multiples .question title="Quels tsunamis ont été causés par plusieurs glissements?"}
 
-Filtrez les lignes pour lesquelles `is_multiple_landslide_tsunami` vaut `True`, puis comptez les `tsunami_id` distincts. Pourquoi faut-il compter les identifiants plutôt que les lignes ?
+Filtrez les lignes pour lesquelles `is_multiple_landslide_tsunami` vaut `True` (@sec-filtrer), puis comptez les `tsunami_id` distincts. Pourquoi faut-il compter les identifiants plutôt que les lignes ?
 :::
 
-::: answer
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-multiples .answer title="Réponse"}
+Retour à la @exr-w3-multiples
+
 ```{python}
 #| lst-label: lst-w3-multiples
 #| lst-cap: "Compter les tsunamis associés à plusieurs glissements."
@@ -182,35 +181,65 @@ multiples["tsunami_id"].nunique()                    # <2>
 
 Chaque tsunami multiple apparaît sur plusieurs lignes. Compter ces lignes compterait certains événements plusieurs fois.
 :::
+::::
 
-::: {.callout-tip }
+::: {#exr-w3-unite-analyse .question title="Choisir l’unité qui répond à la question"}
+Vous voulez estimer la proportion de **tsunamis** ayant atteint une hauteur d’eau supérieure à 10 m. Quelle table faut-il utiliser ?
 
-## Raisonnement scientifique
+```{python}
+#| echo: false
+longmcq({
+    "Le catalogue complet, car davantage de lignes améliore toujours l’estimation": 0,
+    "Une table contenant un seul enregistrement par tsunami": 1,
+    "Uniquement les lignes dont le volume du glissement est renseigné": 0,
+    "Une table contenant un seul enregistrement par pays": 0,
+})
+```
+:::
 
+::: {#tip-semaine-03-raisonnement-scientifique-2 .callout-tip title="Raisonnement scientifique"}
 Les propriétés d’un tsunami multiple ne doivent pas être attribuées arbitrairement à un seul glissement. Le choix de l’unité d’analyse doit suivre la question : mécanisme du glissement, caractéristiques du tsunami ou événement historique.
 :::
 
-### 4. Examiner les catégories documentées
+### Examiner les catégories documentées {#sec-w3-categories}
 
-[`value_counts()`](doc_pandas.qmd#pandas-value-counts) compte les occurrences de chaque catégorie. L’argument `dropna=False` conserve les valeurs manquantes dans le comptage.
+Combien de catégories sont représentées dans une colonne? @lst-w3-statuts illustre ce processus en comptant le nombre de catégories contenues dans la colonne `status_clean`. Notez qu'il est possible **d'enchaîner plusieurs** fonctions à la suite. [`value_counts()`](doc_pandas.qmd#pandas-value-counts) compte les occurrences de chaque catégorie. L’argument `dropna=False` conserve les valeurs manquantes dans le comptage. [`reset_index()`](doc_pandas.qmd#pandas-reset-index) replace ensuite les catégories de l’index dans une colonne ordinaire et nomme la colonne d’effectif avec `name="n"`.
 
 ```{python}
 #| lst-label: lst-w3-statuts
 #| lst-cap: "Compter les statuts présents dans le catalogue."
 #| eval: false
 
-df[["status_clean"]].value_counts(dropna=False).reset_index(name="n")  # <1>
+df[["status_clean"]].value_counts(dropna=False)                         # <1>
+df[["status_clean"]].value_counts(dropna=False).reset_index(name="n")   # <2>
 ```
 
-1.  Compte tous les statuts, conserve les valeurs manquantes. `value_counts` retourne le comptage comme index: [`reset_index()`](doc_pandas.qmd#pandas-reset-index) la replace comme une colonne, en spécifiant le nom de la colonne (`n`)
+1.  Compte tous les statuts en conservant les valeurs manquantes. `value_counts` retourne le nombre de valeurs dans l'[index @sec-dataframe].
+2.  Pour extraire les valeurs de l'index dans une colonne plus facile à interroger, on utilise [`reset_index()`](doc_pandas.qmd#pandas-reset-index). L'argument `name` permet d'assigner un nom à la colonne (→ `n`)
 
-::: question
-### Quels types de glissements sont représentés ?
+::: {#tip-semaine-03-argument-3 .callout-tip title="Argument `dropna`"}
+`dropna` est un argument que vous retrouverez dans de nombreuses fonctions `pandas`. Il signifie:
 
-À partir de `landslide_type`, comptez le nombre de types distincts, affichez leur effectif en conservant les valeurs manquantes et identifiez le type le plus documenté.
+-   *drop*: supprimer, abandonner
+-   *na*: *non-available* - ou *pas disponible*
+
+`dropna` contrôle le comportement de la fonction.
+
+-   `dropna=True`: La fonction applique son comportement en ignorant les valeurs non disponibles
+-   `dropna=False`: La fonction les garde.
+
+Dans le cas de @lst-w3-statuts, `dropna=False` permet de quantifier combien de valeurs sont manquantes, ce qui, dans ce cas, révèle que près de 50% des lignes ont une valeur de `status_clean` manquante.
 :::
 
-::: answer
+::: {#exr-w3-types .question title="Quels types de glissements sont représentés ?"}
+
+À partir de la colonne `landslide_type`, comptez le nombre de types distincts, affichez leur effectif en conservant les valeurs manquantes et identifiez le type le plus documenté.
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-types .answer title="Réponse"}
+Retour à la @exr-w3-types
+
 ```{python}
 #| lst-label: lst-w3-types
 #| lst-cap: "Examiner les types de glissements documentés."
@@ -224,43 +253,324 @@ df[["landslide_type"]].value_counts(dropna=False).reset_index(name="n")  # <2>
 
 Ces effectifs décrivent le **catalogue**. Ils ne représentent pas nécessairement les fréquences naturelles : certains événements sont plus faciles à observer, à mesurer ou à publier que d’autres.
 :::
+::::
+
+### Construire deux tables cohérentes {#sec-w3-tables}
+
+Dans `df`, la colonne booléenne `is_valid_entry` identifie les entrées jugées valides et pouvant être utilisées sans retenue dans une analyse. Comme vu en [semaine 2 @sec-filtrer], nous pouvons l'utiliser pour extraire un sous-ensemble de `df` ne contenant que les entrées valide: [`copy()`](doc_pandas.qmd#pandas-copy) isole les lignes valides, et [`len()`](doc_pandas.qmd#python-len) avec [`print()`](doc_pandas.qmd#python-print) affiche l’effet du filtre.
+
+```{python}
+#| lst-label: lst-w3b-valides
+#| lst-cap: "Conserver les glissements valides à partir du catalogue déjà chargé."
+
+ls = df[df["is_valid_entry"]].copy()          # <1>
+
+print("Lignes initiales :", len(df))          # <2>
+print("Glissements valides :", len(ls))       # <2>
+```
+
+1.  Conserve les entrées valides dans une copie indépendante nommée `ls`.
+2.  Compare le nombre d'entrées avant et après cette sélection.
+
+::: {#wrn-semaine-03-pourquoi-utiliser-copy-1 .callout-warning title="Pourquoi utiliser copy() ?"}
+Lorsque l’on prévoit de modifier un sous-ensemble, [`.copy()`](doc_pandas.qmd#pandas-copy) crée un tableau indépendant et évite de modifier involontairement les données d’origine.
+:::
+
+Pour les questions portant sur les tsunamis, nous voulons une seule ligne par `tsunami_id`. [`drop_duplicates()`](doc_pandas.qmd#pandas-drop-duplicates) garde une ligne pour chaque identifiant distinct.
+
+::: {#exr-w3-tsunamis .question title="Construire la table des tsunamis"}
+
+Triez `ls` avec [`sort_values()`](doc_pandas.qmd#pandas-sort-values) (@sec-trier), puis gardez une seule ligne par `tsunami_id` avec [`drop_duplicates()`](doc_pandas.qmd#pandas-drop-duplicates). [`copy()`](doc_pandas.qmd#pandas-copy), [`len()`](doc_pandas.qmd#python-len) et [`print()`](doc_pandas.qmd#python-print) créent un résultat indépendant et en comparent les effectifs. Nommez-le `tsunami`.
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-tsunamis .answer title="Réponse"}
+Retour à la @exr-w3-tsunamis
+
+```{python}
+#| lst-label: lst-w3b-tsunamis
+#| lst-cap: "Créer une table contenant un tsunami valide par ligne."
+
+tsunami = (                                           # <1>
+    ls.sort_values(["tsunami_id", "landslide_id"])  # <2>
+    .drop_duplicates(subset="tsunami_id")            # <3>
+    .copy()                                           # <4>
+)
+
+print("Glissements valides :", len(ls))
+print("Tsunamis valides uniques :", len(tsunami))
+```
+
+1.  Construit progressivement la table `tsunami`.
+2.  Rend explicite la ligne qui sera conservée pour chaque tsunami.
+3.  Ne garde qu’une ligne par identifiant de tsunami.
+4.  Crée un tableau indépendant.
+:::
+::::
+
+::: {#wrn-semaine-03-quelles-variables-conserver-2 .callout-warning title="Quelles variables conserver ?"}
+La table `tsunami` n'a uniquement du sense pour les colonnes dont les valeurs sont identiques dans toutes les lignes associées à un tsunami. Les propriétés propres aux glissements — cause, matériau ou volume — doivent être analysées dans `ls`.
+:::
+
+#### Sauvegarder la table réutilisée {#sec-w3-sauvegarder}
+
+La semaine 4 réutilisera l’ensemble des glissements valides pour étudier plusieurs variables. Plutôt que de répéter le filtre `is_valid_entry`, nous enregistrons donc `ls` avec [`to_csv()`](doc_pandas.qmd#pandas-to-csv). L’argument `index=False` évite d’ajouter au fichier une colonne technique contenant l’index du `DataFrame`.
+
+```{python}
+#| lst-label: lst-w3-sauvegarder-valides
+#| lst-cap: "Enregistrer la table des glissements valides pour la semaine suivante."
+
+ls.to_csv(                                           # <1>
+    "data/Dohmen_et-al_landslides_valid.csv",       # <2>
+    index=False,                                      # <3>
+)
+```
+
+1.  Enregistre la table préparée sans modifier `ls`.
+2.  Donne au fichier un nom qui explicite le critère appliqué.
+3.  N’exporte pas l’index technique de `pandas`.
+
+Nous ne sauvegardons pas `tsunami` ici, car aucune séance suivante ne réutilise cette table. Un fichier intermédiaire n’est utile que s’il évite réellement de répéter une préparation.
+
+### Décrire les catégories dans la bonne table {#sec-w3-groupby}
+
+Le type de plan d’eau décrit le contexte du tsunami : nous le comptons donc dans `tsunami` utilisant la colonne `water_body` (@lst-w3b-plans-eau). La cause décrit le glissement : nous la comptons dans `ls`. [`value_counts()`](doc_pandas.qmd#pandas-value-counts) et [`reset_index()`](doc_pandas.qmd#pandas-reset-index) construisent les effectifs ; [`sum()`](doc_pandas.qmd#pandas-sum) fournit le total et [`round()`](doc_pandas.qmd#pandas-round) (@sec-operations) simplifie les pourcentages affichés.
+
+::: {#tip-semaine-03-essayez-et-experimentez-4 .callout-tip title="Essayez et expérimentez!"}
+Encore une fois, n'imaginez pas écrire la bonne "phrase" du premier coup: essayez les fonctions, expérimentez avec la documentation et analysez le résultat avant de complexifier votre requête.
+:::
+
+```{python}
+#| lst-label: lst-w3b-plans-eau
+#| lst-cap: "Compter les plans d’eau et calculer leur proportion."
+
+eau = tsunami[["water_body"]].value_counts(dropna=False).reset_index(name="n")  # <1>
+eau["pourcentage"] = (100 * eau["n"] / eau["n"].sum()).round(1)                 # <2>
+eau                                                                             # <3>
+```
+
+1.  Compte chaque type de plan d’eau, y compris les valeurs manquantes.
+2.  Convertit les effectifs en pourcentages du total.
+3.  Affiche le tableau construit.
+
+::: {#exr-w3-causes .question title="Quelles causes dominent dans le catalogue ?"}
+
+Reproduisez la logique de @lst-w3b-plans-eau pour `landslide_cause` dans la table `ls`. Créez un tableau `causes` contenant les effectifs et les pourcentages, puis expliquez pourquoi ces pourcentages ne sont pas nécessairement des fréquences naturelles.
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-causes .answer title="Réponse"}
+Retour à la @exr-w3-causes
+
+```{python}
+#| lst-label: lst-w3b-causes
+#| lst-cap: "Compter les causes des glissements valides."
+
+causes = ls[["landslide_cause"]].value_counts(dropna=False).reset_index(name="n")  # <1>
+causes["pourcentage"] = (100 * causes["n"] / causes["n"].sum()).round(1)            # <2>
+causes                                                                                # <3>
+```
+
+1.  Compte les causes dans la table des glissements, qui est la bonne unité d’analyse.
+2.  Calcule leur proportion parmi les glissements retenus.
+3.  Affiche le résultat.
+
+Les proportions décrivent les glissements **documentés et retenus**. Elles reflètent aussi les possibilités d’observation, les sources disponibles et les choix de compilation.
+:::
+::::
+
+### Évaluer la disponibilité des données {#sec-w3-completude}
+
+Avant de conduire une analyse quantitative, il faut mesurer quelles variables sont suffisamment renseignées. [`notna()`](doc_pandas.qmd#pandas-notna) renvoie `True` lorsqu’une valeur est présente. Comme `True` vaut 1 et `False` vaut 0, [`mean()`](doc_pandas.qmd#pandas-mean) donne la fraction de données disponibles. [`sort_values()`](doc_pandas.qmd#pandas-sort-values) et [`round()`](doc_pandas.qmd#pandas-round) servent ensuite à ordonner et présenter les résultats.
+
+```{python}
+#| lst-label: lst-w3b-completude-simple
+#| lst-cap: "Calculer la proportion de hauteurs d’eau disponibles."
+
+ls["max_water_height_m"].notna().mean() * 100  # <1>
+```
+
+1.  Transforme présence/absence en `True`/`False`, puis leur moyenne en pourcentage disponible.
+
+::: {#exr-w3-completude .question title="Comparer la complétude des variables quantitatives"}
+
+Calculez le pourcentage de valeurs disponibles pour les colonnes de `variables`, puis classez-les de la moins complète à la plus complète.
+
+```{python}
+variables = [  # <1>
+    "landslide_height_m", "landslide_distance_m", "landslide_width_m",
+    "landslide_volume_m3", "trigger_magnitude", "max_water_height_m",
+    "max_inundation_distance_m", "fatalities",
+]
+```
+
+1.  Regroupe les variables quantitatives dont la complétude doit être comparée.
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-completude .answer title="Réponse"}
+Retour à la @exr-w3-completude
+
+```{python}
+#| lst-label: lst-w3b-completude
+#| lst-cap: "Classer les variables selon leur pourcentage de valeurs disponibles."
+
+completude = (ls[variables].notna().mean() * 100).sort_values()  # <1>
+completude.round(1)                                              # <2>
+```
+
+1.  Calcule les pourcentages disponibles et les classe par ordre croissant.
+2.  Affiche les résultats avec une décimale.
+
+Une variable peu renseignée réduit l’échantillon utilisable. Une bonne complétude ne garantit toutefois ni la qualité des mesures ni leur représentativité.
+:::
+::::
+
+### Les données manquantes sont-elles distribuées aléatoirement? {#sec-w3-donnees-manquantes}
+
+Identifier si les valeurs manquantes sont distribuées de façon aléatoire ou structurée est important dans le choix des variables utilisables dans un contexte spécifique. Par exemple, certains mécanismes peuvent être plus difficiles à observer ou à mesurer. Nous examinons donc la disponibilité du volume séparément pour chaque cause. [`notna()`](doc_pandas.qmd#pandas-notna) identifie la présence de valeurs valides, [`groupby()`](doc_pandas.qmd#pandas-groupby) forme les groupes, puis [`mean()`](doc_pandas.qmd#pandas-mean), [`mul()`](doc_pandas.qmd#pandas-mul), [`sort_values()`](doc_pandas.qmd#pandas-sort-values) et [`round()`](doc_pandas.qmd#pandas-round) produisent des pourcentages lisibles.
+
+```{python}
+#| lst-label: lst-w3b-volume-cause
+#| lst-cap: "Comparer la disponibilité du volume selon la cause du glissement."
+
+volume_disponible = ls["landslide_volume_m3"].notna()  # <1>
+
+volume_par_cause = (                                      # <2>
+    volume_disponible.groupby(ls["landslide_cause"])     # <3>
+    .mean().mul(100)                                    # <4>
+    .sort_values()                                      # <5>
+)
+
+volume_par_cause.round(1)
+```
+
+1.  Identifie les lignes pour lesquelles la colonne `landslide_volume_m3` possède une valeur disponible. Cela retourne une série booléenne.
+2.  Construit le résumé par enchaînement d’opérations.
+3.  Regroupe les indicateurs de disponibilité selon la cause.
+4.  Convertit les moyennes en pourcentages et les classe.
+5.  Classe les valeurs.
+
+::: {#tip-semaine-03-regrouper-avant-de-calculer-5 .callout-tip title="Regrouper avant de calculer"}
+La méthode [`groupby()`](doc_pandas.qmd#pandas-groupby) sépare les lignes d’un tableau selon les catégories d’une variable. Elle ne produit généralement pas un résultat final à elle seule : elle doit être suivie d’une fonction indiquant l’opération à effectuer dans chaque groupe. Par exemple, pour calculer le volume moyen par cause de glissement :
+
+``` python
+df.groupby("landslide_cause")["landslide_volume_m3"].mean()
+```
+
+Ici, [`groupby()`](doc_pandas.qmd#pandas-groupby) forme les groupes et [`mean()`](doc_pandas.qmd#pandas-mean) calcule une moyenne dans chacun d’eux. On peut également utiliser [`median()`](doc_pandas.qmd#pandas-median), [`size()`](doc_pandas.qmd#pandas-groupby-size), [`sum()`](doc_pandas.qmd#pandas-sum) ou [`agg()`](doc_pandas.qmd#pandas-agg), selon la question scientifique.
+
+> **[`groupby()`](doc_pandas.qmd#pandas-groupby) indique “par quel groupe ?” ; la fonction suivante indique “quel calcul effectuer ?”.**
+:::
+
+::: {#exr-w3-effectifs .question title="Relier complétude et effectif"}
+
+Pourquoi faut-il connaître l’effectif total de chaque cause avant de comparer ces pourcentages ? Ajoutez ce comptage avec [`groupby()`](doc_pandas.qmd#pandas-groupby) et [`size()`](doc_pandas.qmd#pandas-groupby-size), réunissez les séries dans un [`pd.DataFrame()`](doc_pandas.qmd#pandas-dataframe), puis utilisez [`sort_values()`](doc_pandas.qmd#pandas-sort-values).
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-effectifs .answer title="Réponse"}
+Retour à la @exr-w3-effectifs
+
+```{python}
+#| lst-label: lst-w3b-effectifs-completude
+#| lst-cap: "Relier la complétude du volume à l’effectif des groupes."
+
+effectif_par_cause = ls.groupby("landslide_cause").size()  # <1>
+
+pd.DataFrame({                                              # <2>
+    "n_glissements": effectif_par_cause,
+    "volume_disponible_pct": volume_par_cause,
+}).sort_values("volume_disponible_pct")
+```
+
+1.  Compte tous les glissements de chaque cause.
+2.  Réunit effectif et complétude dans un même tableau comparable.
+
+Un pourcentage calculé sur quelques glissements est très sensible à une seule observation. Effectif et complétude doivent être interprétés ensemble.
+:::
+::::
+
+::: {#nte-semaine-03-consequence-scientifique-1 .callout-note title="Conséquence scientifique"}
+Si le volume est mieux renseigné pour certaines causes, l’échantillon des volumes peut modifier la composition du catalogue. Comparer ensuite les causes sans documenter cette sélection risquerait de confondre différences naturelles et différences de documentation.
+:::
+
+### Construire l’échantillon des semaines suivantes {#sec-w3-echantillon}
+
+Nous étudierons la distribution des volumes. Une valeur absente ne peut pas être représentée, et une valeur nulle ou négative est incompatible avec l’échelle logarithmique utilisée en semaine 4.
+
+::: {#exr-w3-echantillon .question title="Préparer une série de volumes analysables"}
+
+À partir de `ls`, sélectionnez `landslide_volume_m3`, retirez les valeurs absentes avec [`dropna()`](doc_pandas.qmd#pandas-dropna), puis conservez uniquement les volumes strictement positifs. Utilisez [`len()`](doc_pandas.qmd#python-len) et [`print()`](doc_pandas.qmd#python-print) pour afficher le nombre de valeurs retenues et exclues.
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-echantillon .answer title="Réponse"}
+Retour à la @exr-w3-echantillon
+
+```{python}
+#| lst-label: lst-w3b-echantillon-volume
+#| lst-cap: "Construire la série de volumes analysée pendant la séance suivante."
+
+volume = ls["landslide_volume_m3"].dropna()  # <1>
+volume = volume[volume > 0]                  # <2>
+
+print("Volumes analysables :", len(volume))       # <3>
+print("Lignes exclues :", len(ls) - len(volume))  # <3>
+```
+
+1.  Retire les volumes absents.
+2.  Conserve les valeurs compatibles avec une quantité physique positive et une échelle logarithmique.
+3.  Documente le nombre d’observations retenues et exclues.
+
+L’échantillon représente uniquement les glissements valides dont le volume est renseigné et strictement positif. Cette définition devra accompagner toutes les figures et statistiques suivantes.
+:::
+::::
 
 ### Investigation finale
 
-::: question
-Choisissez `country`, `water_body` ou `landslide_cause`. Formulez d’abord une question qui précise si vous comptez des lignes, des glissements ou des tsunamis. Produisez ensuite le comptage correspondant et rédigez trois phrases : une question, une observation et une limite d’interprétation.
+::: {#exr-w3-investigation .question title="Investigation finale"}
 
-Par exemple, pour l'exemple donné dans @lst-w3-types, cela pourrait être:
-
-- **Question**: Quels types de glissement de terrains provoquent des tsunamis?
-- **Observation**: Les glissements suivis des chutes sont les plus fréquents. Les basculements/rotations sont les moins fréquents.
-- **Limite**: Près de 50% des entrées n'ont pas un type de glissement de terrain associé. Un catalogue ne représente qu'un échantillon limité de toutes les observations: nous ne sommes, à ce point, pas sur que le catalogue soit complet.
+Choisissez une autre variable quantitative du catalogue. Construisez son échantillon analysable, annoncez chaque exclusion et calculez la proportion des glissements valides finalement conservée. Votre décision sur les valeurs admissibles doit être justifiée par l’unité et la signification de la variable.
 :::
 
-::: answer
-Il n’existe pas une réponse unique. La correction doit vérifier que l’unité annoncée correspond au code et que la conclusion distingue la composition du catalogue de la fréquence naturelle du phénomène.
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w3-investigation .answer title="Réponse"}
+Retour à la @exr-w3-investigation
+
+La correction doit vérifier que les critères ne sont pas choisis après observation du résultat, que le dénominateur est explicite et que la conclusion porte uniquement sur l’échantillon construit.
 :::
+::::
+
+## Questions de recherche supplémentaires {#sec-w3-questions-supplementaires}
+
+1. La proportion de volumes documentés varie-t-elle selon la cause du glissement ?
+2. Les tsunamis associés à plusieurs glissements sont-ils concentrés dans certains types de plans d’eau ?
+3. La période de l’événement influence-t-elle la complétude des variables quantitatives ?
+4. Quelles conclusions changeraient si l’unité d’analyse était le tsunami plutôt que le glissement ?
 
 ## Conclusion
 
 ### Synthèse scientifique
 
-1.  La taille d’un tableau ne donne pas automatiquement le nombre de phénomènes indépendants.
-2.  Une sélection de colonnes explicite les variables mobilisées par la question.
-3.  `len()` compte des lignes ; `nunique()` compte des identifiants distincts ; `value_counts()` décrit des catégories.
-4.  Les fréquences observées décrivent d’abord la couverture du catalogue.
+1.  La taille d’un tableau compte des lignes, pas nécessairement des phénomènes indépendants.
+2.  Les identifiants permettent de relier chaque ligne à l’objet scientifique réellement étudié.
+3.  Les exclusions, doublons et valeurs manquantes définissent la portée de l’échantillon.
+4.  La complétude d’une variable doit être évaluée avant de formuler une question qui en dépend.
+5.  Un échantillon analysable est le résultat documenté d’une suite de décisions scientifiques.
 
 ### Conclusion de la question fil rouge
 
-Une ligne représente ici un glissement documenté, alors qu’un tsunami peut être relié à plusieurs lignes. Toute analyse doit donc annoncer son unité avant de compter. La semaine suivante utilisera cette structure pour construire deux tables cohérentes et évaluer quelles variables sont suffisamment renseignées.
+Le catalogue contient des informations à plusieurs niveaux : une ligne décrit un glissement, tandis qu’un tsunami peut être associé à plusieurs glissements. Après avoir rendu cette structure explicite, contrôlé les entrées et évalué les valeurs manquantes, nous pouvons construire une série de volumes positifs documentés. La prochaine séance demandera ce que sa distribution révèle et comment la résumer sans masquer son asymétrie.
 
 ### Aide-mémoire
 
 | Besoin scientifique | Code simple |
 |------------------------------------|------------------------------------|
-| charger un fichier | [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) |
-| compter les lignes | `len(df)` |
-| compter les valeurs distinctes | [`s.nunique()`](doc_pandas.qmd#pandas-nunique) |
-| compter les catégories | [`s.value_counts()`](doc_pandas.qmd#pandas-value-counts) |
-| conserver une condition | `df[df["condition"]]` |
-| sélectionner des colonnes | `df[["colonne_1", "colonne_2"]]` |
+| inspecter un tableau | [`df.head()`](doc_pandas.qmd#pandas-head), [`df.shape`](doc_pandas.qmd#pandas-shape), [`df.info()`](doc_pandas.qmd#pandas-info) |
+| compter des objets distincts | [`s.nunique()`](doc_pandas.qmd#pandas-nunique) |
+| compter des catégories | [`s.value_counts(dropna=False)`](doc_pandas.qmd#pandas-value-counts) |
+| créer une copie indépendante | [`df[condition].copy()`](doc_pandas.qmd#pandas-copy) |
+| conserver une ligne par objet | [`df.drop_duplicates(...)`](doc_pandas.qmd#pandas-drop-duplicates) |
+| retirer les valeurs manquantes | [`s.dropna()`](doc_pandas.qmd#pandas-dropna) |
+| résumer par groupe | [`df.groupby(...)`](doc_pandas.qmd#pandas-groupby) |

@@ -8,7 +8,7 @@ format:
     code-line-numbers: true
 ---
 
-Ce guide présente les commandes Markdown les plus utiles pour structurer clairement un notebook Jupyter. Vous pouvez aussi consulter directement le [tableau de référence rapide](#tableau-reference-rapide).
+Ce guide présente les commandes Markdown les plus utiles pour structurer clairement un notebook Jupyter. Vous pouvez aussi consulter directement le [tableau de référence rapide @sec-tableau-reference-rapide].
 
 ---
 
@@ -223,7 +223,7 @@ Utilisez le **mode mathématique LaTeX** pour écrire proprement les indices et 
 
 ---
 
-## Tableau de référence rapide {#tableau-reference-rapide}
+## Tableau de référence rapide {#sec-tableau-reference-rapide}
 
 | Élément | Syntaxe Markdown | Exemple |
 |---------|------------------|---------|

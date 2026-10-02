@@ -1,291 +1,346 @@
 ---
-title: "Estimer et tester une différence"
+title: "Diagnostiquer et évaluer un modèle"
 draft: true
+answers: true
 ---
 
 ## Introduction
 
-La [semaine 7](semaine_07.qmd) a estimé une différence de 0,77 unité logarithmique entre les moyennes provinciales de $\log_{10}(Ba/Nb)$. Cette valeur décrit exactement les provinces disponibles. Elle ne sera toutefois pas identique si un autre ensemble de provinces est observé.
+La [semaine 7 @sec-w7-modele] a ajusté une droite reliant porosité et log-perméabilité. Une équation, une petite valeur $p$ ou un $R^2$ élevé ne suffisent pourtant pas à valider un modèle. Les erreurs du modèle doivent encore être examinées : leur structure indique si la droite simplifie raisonnablement les données ou si elle masque un mécanisme important.
 
-L’inférence statistique relie cette différence d’échantillon à une différence de population. Nous quantifierons d’abord la précision de l’estimation, puis demanderons si les données restent compatibles avec des moyennes de population égales. Le code demeure simple ; l’essentiel est de distinguer **variabilité des provinces**, **incertitude sur la différence**, **test d’une valeur hypothétique** et **intervalle des amplitudes plausibles**.
+Les **résidus** ne sont donc pas des déchets à éliminer. Dans ce jeu de grès, ils représentent la part de log-perméabilité que la porosité seule ne décrit pas. Ils peuvent révéler une non-linéarité, une dispersion changeante, un effet de groupe, une mesure inhabituelle ou des propriétés physiques absentes telles que la taille et la connectivité des goulots de pores.
 
 ### Question fil rouge
 
-> Avec quelle précision la différence moyenne de $\log_{10}(Ba/Nb)$ est-elle estimée, et les données sont-elles compatibles avec l’égalité des moyennes de population ?
+> La relation porosité–perméabilité est-elle suffisamment stable pour résumer ces échantillons, et quelles observations ou structures limitent son interprétation ?
 
-### Progression de la séance
-
-1. reconstruire exactement les deux échantillons ;
-2. calculer l’erreur-type de leur différence ;
-3. formuler $H_0$ et $H_1$ ;
-4. appliquer et interpréter le test de Welch ;
-5. construire l’intervalle de confiance de la différence.
-
-### Fonction nouvelle
-
-[`stats.ttest_ind()`](doc_numpy_scipy.qmd#scipy-ttest-ind) calcule le test de Welch. La méthode `confidence_interval()` appliquée au résultat fournit l’intervalle de confiance correspondant.
 
 ## Exercise
 
-### 1. Reconstruire l’estimation
+### Reconstruire exactement le modèle évalué {#sec-w8-reproduire}
 
-Une analyse reproductible doit retrouver le même échantillon et la même différence que la semaine précédente.
+Un diagnostic doit porter sur le même échantillon, la même transformation et la même équation que le modèle original. Modifier silencieusement l’une de ces étapes empêcherait de relier les erreurs aux résultats de la [semaine 7 @sec-w7-pente]. Nous réutilisons donc [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees), [`loc[]`](doc_pandas.qmd#pandas-loc) (@sec-loc-iloc), [`copy()`](doc_pandas.qmd#pandas-copy) (@sec-w3-tables) et [`np.log10()`](doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) tels qu’ils ont été documentés dans la [préparation du modèle @sec-w7-modele], puis [`smf.ols()`](doc_statsmodels.qmd#statsmodels-ols) (@sec-w7-modele) ajuste la même formule.
 
 ```{python}
-#| lst-label: lst-w8-preparation
-#| lst-cap: "Reconstruire les deux échantillons et leur différence moyenne."
+#| lst-label: lst-w8-modele
+#| lst-cap: "Reproduire le modèle porosité–log-perméabilité."
 
-import pandas as pd        # <1>
-import numpy as np         # <1>
-from scipy import stats    # <1>
+import pandas as pd                         # <1>
+import numpy as np                          # <1>
+import matplotlib.pyplot as plt            # <1>
+import seaborn as sns                       # <1>
+import statsmodels.formula.api as smf       # <1>
 
-df = pd.read_csv("data/georoc_provinces.csv")  # <2>
-contextes = ["Marge convergente", "Île océanique"]
-
-comparaison = (                                  # <3>
-    df[df["contexte"].isin(contextes)]
-    .dropna(subset=["Ba_Nb"])
-    .copy()
-)
-comparaison["log_Ba_Nb"] = np.log10(comparaison["Ba_Nb"])  # <4>
-
-marges = comparaison.loc[  # <5>
-    comparaison["contexte"] == "Marge convergente", "log_Ba_Nb"
-]
-iles = comparaison.loc[    # <5>
-    comparaison["contexte"] == "Île océanique", "log_Ba_Nb"
-]
-
-diff = marges.mean() - iles.mean()  # <6>
-print(f"Différence observée : {diff:.3f}")
-```
-
-1. Importe les outils nécessaires, dont les fonctions statistiques de SciPy.
-2. Charge les mêmes données que la semaine 7.
-3. Reproduit les critères de sélection annoncés.
-4. Calcule la même variable logarithmique.
-5. Extrait les deux échantillons indépendants.
-6. Retrouve la différence descriptive avant d’estimer son incertitude.
-
-### 2. Estimer l’incertitude de la différence
-
-Si nous répétions un protocole comparable avec d’autres provinces, les deux moyennes d’échantillon pourraient varier. L’erreur-type de chacune est définie dans @eq-w8-se-moyennes.
-
-$$
-SE(\bar{x}_{MC})=\frac{s_{MC}}{\sqrt{n_{MC}}}
-\qquad\text{et}\qquad
-SE(\bar{x}_{IO})=\frac{s_{IO}}{\sqrt{n_{IO}}}.
-$$ {#eq-w8-se-moyennes}
-
-Dans @eq-w8-se-moyennes, $SE(\bar{x})$ est l’erreur-type d’une moyenne ; $s_{MC}$ et $s_{IO}$ sont les écarts-types entre provinces ; $n_{MC}$ et $n_{IO}$ sont les effectifs des deux échantillons.
-
-La différence $\widehat{\Delta}=\bar{x}_{MC}-\bar{x}_{IO}$ varie parce que ses deux composantes peuvent changer. Pour des groupes considérés comme indépendants, son erreur-type est donnée par @eq-w8-se-difference.
-
-$$
-SE_{\widehat{\Delta}}=
-\sqrt{\frac{s_{MC}^2}{n_{MC}}+\frac{s_{IO}^2}{n_{IO}}}.
-$$ {#eq-w8-se-difference}
-
-Dans @eq-w8-se-difference, $SE_{\widehat{\Delta}}$ est l’erreur-type de la différence ; $s^2$ représente la variance entre provinces et $n$ l’effectif de chaque groupe. Cette quantité mesure la précision de la **différence estimée**, pas la variabilité des concentrations individuelles.
-
-::: question
-### Calculer l’erreur-type
-
-Utilisez `var()`, `len()` et `np.sqrt()` pour calculer @eq-w8-se-difference. Interprétez le résultat comme une variation entre répétitions conceptuelles de l’échantillonnage.
-:::
-
-::: answer
-```{python}
-#| lst-label: lst-w8-erreur-type
-#| lst-cap: "Calculer l’erreur-type de la différence de moyennes."
-
-erreur_type = np.sqrt(                  # <1>
-    marges.var() / len(marges)          # <2>
-    + iles.var() / len(iles)            # <2>
+df = pd.read_csv("data/sandstones_norway.csv")  # <2>
+mesures = df.loc[df["permeability_detected"]].copy()  # <3>
+mesures["log10_permeability_md"] = np.log10(          # <4>
+    mesures["permeability_md"]
 )
 
-print(f"Erreur-type de la différence : {erreur_type:.3f}")
+modele = smf.ols(                             # <5>
+    "log10_permeability_md ~ porosity_pct",
+    data=mesures,
+).fit()
+
+mesures["valeur_ajustee"] = modele.fittedvalues  # <6>
+mesures["residu"] = modele.resid                  # <6>
 ```
 
-1. Prend la racine carrée de la variance de la différence.
-2. Additionne les variances estimées des deux moyennes indépendantes.
+1. Importe les mêmes bibliothèques de travail.
+2. Recharge les mêmes données documentées.
+3. Conserve les mêmes 34 perméabilités positives.
+4. Applique la même transformation logarithmique.
+5. Réajuste exactement la même formule.
+6. Stocke les prédictions moyennes et leurs écarts observés.
 
-Si le même protocole était répété avec les mêmes effectifs, les différences estimées varieraient autour de la vraie différence avec un écart-type d’environ 0,056 unité logarithmique.
+::: {#exr-w8-reproduire .question title="Vérifier la reproductibilité du modèle"}
+Comparez la pente et $R^2$ aux résultats des [Listings 2 et 5 de la semaine 7 @sec-w7-pente]. Pourquoi cette vérification précède-t-elle tout diagnostic ?
+
 :::
 
-::: question
-### Raisonner sans recalculer
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w8-reproduire .answer title="Réponse"}
+La pente doit rester proche de 0.180 et $R^2$ de 0.81. Si ces valeurs changent, l’échantillon, la transformation ou la formule n’est plus identique ; les diagnostics ne décriraient alors pas le modèle discuté précédemment.
 
-Comment évoluerait l’erreur-type si les effectifs étaient multipliés par quatre ? Et si les écarts-types doublaient sans changement des effectifs ?
+Retour à la @exr-w8-reproduire
 :::
+::::
 
-::: answer
-Multiplier les effectifs par quatre divise approximativement l’erreur-type par deux. Doubler les écarts-types double l’erreur-type.
-:::
+### Rechercher une structure dans les résidus {#sec-w8-residus}
 
-::: {.callout-warning title="Hypothèses critiques"}
-La formule traite chaque province comme une unité indépendante. L’agrégation réduit la pseudoréplication des analyses d’une même région, mais ne supprime pas toute parenté spatiale ou géologique. GEOROC est en outre une compilation de données publiées, pas un échantillon aléatoire de toutes les provinces terrestres.
-:::
+Le graphique résidus–valeurs ajustées confronte directement les erreurs à la réponse prédite. Pour un modèle linéaire raisonnable, les résidus doivent former un nuage sans courbure systématique autour de zéro et avec une dispersion approximativement stable. Une forme en arc indique une relation moyenne non linéaire ; un entonnoir suggère que la variance des erreurs change avec la prédiction.
 
-### 3. Formuler les hypothèses
+Cette vérification complète deux résultats antérieurs : la [corrélation de Pearson @sec-w6-pearson] mesurait une association globale de $r\approx0.90$, puis la [régression simple @sec-w7-r2] donnait $R^2\approx0.81=r^2$. Ces valeurs élevées ne montrent pas **où** le modèle échoue. Comme elles résument tout l’échantillon par un seul nombre, une courbure locale, une variance croissante ou un groupe systématiquement décalé peuvent rester invisibles. Les résidus replacent donc la qualité globale du modèle dans la structure réelle des erreurs.
 
-Un test d’hypothèse confronte une affirmation précise à la variabilité attendue de l’estimation. Ici, nous distinguons :
-
-> les populations ont la **même moyenne** et la différence observée provient de la variabilité d’échantillonnage ;
-
-de :
-
-> les moyennes des populations **diffèrent** et la différence observée est trop grande pour être expliquée par cette variabilité sous l’égalité des moyennes.
-
-L’hypothèse nulle et l’hypothèse alternative sont définies dans @eq-w8-h0 et @eq-w8-h1.
-
-$$
-H_0:\mu_{MC}=\mu_{IO}.
-$$ {#eq-w8-h0}
-
-Dans @eq-w8-h0, $H_0$ affirme que les moyennes de population de $\log_{10}(Ba/Nb)$ sont égales.
-
-$$
-H_1:\mu_{MC}\ne\mu_{IO}.
-$$ {#eq-w8-h1}
-
-Dans @eq-w8-h1, $H_1$ affirme que ces deux moyennes diffèrent, sans imposer de direction : le test est bilatéral.
-
-::: question
-### Traduire les hypothèses
-
-Reformulez $H_0$ et $H_1$ en une phrase géochimique sans utiliser de symbole mathématique. Sur quelle valeur hypothétique de $\Delta$ le test porte-t-il ?
-:::
-
-::: answer
-$H_0$ affirme que les populations de provinces de marge convergente et d’île océanique ont le même $\log_{10}(Ba/Nb)$ moyen ; $H_1$ affirme que leurs moyennes diffèrent. Sous $H_0$, $\Delta=0$.
-:::
-
-### 4. Appliquer le test de Welch
-
-Le test de Welch [@Welch1947] est adapté à deux groupes indépendants sans supposer que leurs variances sont égales. Il standardise la différence observée par son erreur-type (@eq-w8-t-welch).
-
-$$
-t=\frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}.
-$$ {#eq-w8-t-welch}
-
-Dans @eq-w8-t-welch, $t$ est la statistique de test, $\widehat{\Delta}$ la différence observée et $SE_{\widehat{\Delta}}$ son erreur-type. Sous $H_0$, la différence attendue est zéro : $t$ indique donc combien d’erreurs-types séparent l’observation de cette valeur.
+[`sns.scatterplot()`](doc_visualisation.qmd#seaborn-scatterplot) (@sec-w6-scatterplot) représente les erreurs et [`ax.axhline()`](doc_visualisation.qmd#matplotlib-axhline) marque l’absence d’écart.
 
 ```{python}
-#| lst-label: lst-w8-welch
-#| lst-cap: "Calculer le test bilatéral de Welch."
+#| lst-label: lst-w8-residus
+#| lst-cap: "Examiner les résidus en fonction des valeurs ajustées."
 
-welch = stats.ttest_ind(marges, iles, equal_var=False)  # <1>
-
-print(f"Valeur t : {welch.statistic:.2f}")              # <2>
-print(f"Valeur p : {welch.pvalue:.2e}")                 # <2>
+fig, ax = plt.subplots()                              # <1>
+sns.scatterplot(                                      # <2>
+    data=mesures,
+    x="valeur_ajustee",
+    y="residu",
+    hue="field",
+    s=65,
+    ax=ax,
+)
+ax.axhline(0, color="0.25", linestyle="--")          # <3>
+ax.set_xlabel("Log-perméabilité ajustée")             # <4>
+ax.set_ylabel("Résidu observé − ajusté")              # <4>
+ax.legend(title="Champ", frameon=False)               # <4>
 ```
 
-1. Compare les moyennes sans supposer des variances de population égales.
-2. Extrait la distance standardisée à zéro et sa compatibilité avec $H_0$.
+1. Crée la figure de diagnostic.
+2. Représente chaque erreur et conserve le champ comme information contextuelle.
+3. Marque la valeur attendue en l’absence de biais local.
+4. Nomme les quantités et la catégorie.
 
-La valeur $t\approx13.85$ signifie que la différence observée se trouve à environ 13,85 erreurs-types de zéro. Son signe positif indique que la moyenne des marges convergentes est la plus élevée.
+::: {#exr-w8-structure .question title="Diagnostiquer la forme moyenne et la variance"}
+Voyez-vous une courbure ou un entonnoir suffisamment net pour invalider immédiatement la droite ? Certaines zones du modèle sont-elles moins bien échantillonnées ?
 
-La **valeur $p$** est la probabilité, si $H_0$ et les hypothèses du test sont vraies, d’obtenir une statistique $|t|$ au moins aussi grande que celle calculée avec nos échantillons. Ici, $p\approx1.1\times10^{-17}$ : les données sont très peu compatibles avec l’égalité des moyennes.
-
-::: {.callout-note title="Ce que le test établit"}
-Sous les hypothèses annoncées, les moyennes de population de $\log_{10}(Ba/Nb)$ diffèrent. Le test ne dit ni que toutes les provinces diffèrent, ni que le contexte est la cause unique de la composition, ni quelle amplitude de différence reste compatible avec les données.
 :::
 
-::: {.callout-note collapse="true" title="Comment Welch ajuste les degrés de liberté"}
-Lorsque les effectifs et les variances diffèrent, Welch utilise l’approximation de Welch–Satterthwaite (@eq-w8-degres-liberte).
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w8-structure .answer title="Réponse"}
+Le petit échantillon ne montre pas de structure spectaculaire permettant de rejeter immédiatement la forme linéaire sur l’échelle logarithmique. Les extrémités du domaine contiennent toutefois moins d’observations ; l’absence de motif visible n’y constitue pas une preuve de validité.
 
-$$
-\nu=
-\frac{\left(s_1^2/n_1+s_2^2/n_2\right)^2}
-{\frac{(s_1^2/n_1)^2}{n_1-1}+\frac{(s_2^2/n_2)^2}{n_2-1}}.
-$$ {#eq-w8-degres-liberte}
+Retour à la @exr-w8-structure
+:::
+::::
 
-Dans @eq-w8-degres-liberte, $\nu$ est le nombre de degrés de liberté approximatif ; $s_1^2$ et $s_2^2$ sont les variances et $n_1$ et $n_2$ les effectifs des deux groupes.
+::: {#wrn-semaine-08-hypotheses-utilisees-pour-l-inference-1 .callout-warning title="Hypothèses utilisées pour l’inférence"}
+Les intervalles et tests usuels du modèle supposent notamment une relation moyenne correctement spécifiée, des observations indépendantes et une variance résiduelle approximativement constante. La normalité des résidus concerne surtout la précision des tests et intervalles dans un petit échantillon. Elle ne signifie pas que la porosité ou la perméabilité brute doivent être normales.
 :::
 
-### 5. Construire l’intervalle de confiance
+### Examiner la distribution des erreurs {#sec-w8-distribution}
 
-Le test compare $\Delta$ à une valeur précise : zéro. Il indique que cette valeur est incompatible avec les données, mais ne donne pas directement les amplitudes plausibles de la différence. L’intervalle de confiance à 95 % est défini dans @eq-w8-ic.
+Une distribution très asymétrique ou dominée par quelques erreurs extrêmes peut rendre les intervalles fondés sur un petit échantillon fragiles. L’histogramme décrit la forme ; le graphique quantile–quantile compare les résidus ordonnés aux quantiles d’une distribution normale. [`statsmodels.api.qqplot()`](doc_statsmodels.qmd#statsmodels-residuals) fournit ce second diagnostic.
 
-$$
-IC_{95\%}=\widehat{\Delta}\pm t^*SE_{\widehat{\Delta}}.
-$$ {#eq-w8-ic}
-
-Dans @eq-w8-ic, $IC_{95\%}$ est l’intervalle de confiance de la différence ; $\widehat{\Delta}$ est l’estimation ; $SE_{\widehat{\Delta}}$ son erreur-type ; $t^*$ est la valeur critique de la loi $t$ pour les degrés de liberté du test.
-
-::: question
-### Calculer et interpréter l’intervalle
-
-Utilisez `welch.confidence_interval()` pour calculer les deux bornes. Traduisez-les ensuite en facteurs sur l’échelle originale avec `10 ** borne`.
-:::
-
-::: answer
 ```{python}
-#| lst-label: lst-w8-intervalle
-#| lst-cap: "Calculer l’intervalle à 95 % de la différence moyenne."
+#| lst-label: lst-w8-distribution
+#| lst-cap: "Comparer la distribution des résidus à une référence normale."
 
-intervalle = welch.confidence_interval(confidence_level=0.95)  # <1>
+import statsmodels.api as sm                    # <1>
 
-print(f"Différence : {diff:.2f}")
-print(f"IC à 95 % : [{intervalle.low:.2f}; {intervalle.high:.2f}]")  # <2>
-print(f"Facteurs compatibles : [{10 ** intervalle.low:.1f}; {10 ** intervalle.high:.1f}]")  # <3>
+fig, ax = plt.subplots(1, 2, figsize=(10, 4))   # <2>
+
+sns.histplot(                                   # <3>
+    data=mesures,
+    x="residu",
+    bins=10,
+    ax=ax[0],
+)
+ax[0].axvline(0, color="0.25", linestyle="--")
+ax[0].set_xlabel("Résidu")
+
+sm.qqplot(                                      # <4>
+    mesures["residu"],
+    line="45",
+    ax=ax[1],
+)
+ax[1].set_title("Diagramme quantile–quantile")
 ```
 
-1. Calcule les bornes de l’intervalle associé au test de Welch.
-2. Affiche les amplitudes compatibles sur l’échelle logarithmique.
-3. Retransforme séparément les deux bornes en facteurs multiplicatifs.
+1. Importe les graphiques statistiques de Statsmodels.
+2. Crée deux axes dans une même figure, comme introduit en [semaine 4 @sec-w4-subplots].
+3. Représente la distribution empirique des erreurs.
+4. Compare leurs quantiles à une référence normale.
 
-L’intervalle est entièrement positif. Les différences compatibles avec les données correspondent à un rapport moyen $Ba/Nb$ environ 4,6 à 7,7 fois plus élevé dans les marges convergentes.
+::: {#exr-w8-normalite .question title="Interpréter un diagnostic avec peu d’observations"}
+Les points s’écartent-ils surtout au centre ou dans les extrémités du graphique quantile–quantile ? Pourquoi ne faut-il pas transformer ce diagnostic en verdict binaire « normal / non normal » ?
+
 :::
 
-Si la procédure complète était répétée un grand nombre de fois, 95 % des intervalles ainsi construits contiendraient la vraie différence. Cela ne signifie pas que 95 % des provinces se trouvent entre les deux bornes : l’intervalle porte sur la **différence des moyennes**.
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w8-normalite .answer title="Réponse"}
+Les écarts éventuels se lisent surtout dans les queues, où quelques observations suffisent à déplacer les points. Avec 34 valeurs, le graphique a lui-même une forte incertitude. Il sert à repérer une incompatibilité manifeste, pas à prouver que la distribution réelle est exactement normale.
 
-::: question
-### Relier test et intervalle
+Retour à la @exr-w8-normalite
+:::
+::::
 
-Pourquoi un intervalle à 95 % qui ne contient pas zéro est-il cohérent avec une valeur $p<0.05$ ? Quelle information l’intervalle ajoute-t-il ?
+### Tester l’existence d’une structure géologique résiduelle {#sec-w8-champs}
+
+Si les résidus d’un champ sont systématiquement positifs ou négatifs, la porosité seule n’en capture peut-être pas toutes les propriétés. Un boxplot par champ permet d’explorer cette possibilité. Il faut cependant conserver les limites identifiées en [semaine 6 @sec-w6-groupes] : les champs n’ont ni les mêmes effectifs ni exactement le même domaine de porosité.
+
+```{python}
+#| lst-label: lst-w8-residus-champs
+#| lst-cap: "Comparer les résidus entre champs sans confondre exploration et preuve."
+
+fig, ax = plt.subplots()                               # <1>
+sns.boxplot(                                           # <2>
+    data=mesures,
+    x="field",
+    y="residu",
+    showfliers=False,
+    ax=ax,
+)
+sns.stripplot(                                         # <3>
+    data=mesures,
+    x="field",
+    y="residu",
+    color="0.25",
+    alpha=0.6,
+    ax=ax,
+)
+ax.axhline(0, color="0.25", linestyle="--")           # <4>
+ax.set_xlabel("Champ")                                # <5>
+ax.set_ylabel("Résidu de log-perméabilité")           # <5>
+```
+
+1. Crée la figure.
+2. Résume la position et la dispersion des erreurs par champ.
+3. Montre les observations derrière le résumé.
+4. Marque la valeur prédite sans écart.
+5. Explicite les axes.
+
+::: {#exr-w8-champs .question title="Passer du motif à une hypothèse"}
+Quel champ semble présenter les résidus les plus négatifs ? Formulez une hypothèse physique testable et expliquez pourquoi ce graphique ne suffit pas à l’établir.
+
 :::
 
-::: answer
-Pour un test bilatéral au niveau 5 %, exclure zéro de l’intervalle à 95 % revient à rejeter l’égalité des moyennes. L’intervalle ajoute la direction, l’amplitude et la précision des différences compatibles avec les données.
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w8-champs .answer title="Réponse"}
+Grane présente en moyenne des résidus plus négatifs : à porosité comparable selon le modèle global, ses perméabilités tendent à être plus faibles. Une connectivité différente ou davantage de cimentation serait une hypothèse. Mais le faible effectif et le domaine de porosité propre au champ empêchent de séparer proprement l’effet du champ de celui de l’échantillonnage.
+
+Retour à la @exr-w8-champs
+:::
+::::
+
+### Identifier les observations influentes {#sec-w8-influence}
+
+Une observation peut avoir un grand résidu, une porosité extrême, ou les deux. La **distance de Cook** combine ces informations pour mesurer combien l’ajustement global changerait si l’observation était retirée. Elle sert à prioriser une vérification, jamais à justifier automatiquement une suppression.
+
+[`get_influence().summary_frame()`](doc_statsmodels.qmd#statsmodels-influence) calcule les diagnostics de chaque ligne. Nous retenons ici `cooks_d` et l’associons à l’identifiant de la carotte. [`sort_values()`](doc_pandas.qmd#pandas-sort-values) (@sec-trier) classe les observations, puis [`head()`](doc_pandas.qmd#pandas-head) (@sec-inspecter) conserve les cinq premières.
+
+```{python}
+#| lst-label: lst-w8-cook
+#| lst-cap: "Repérer les observations qui influencent le plus la droite."
+
+influence = modele.get_influence().summary_frame()  # <1>
+
+mesures["cooks_d"] = influence["cooks_d"]         # <2>
+
+influentes = (                                      # <3>
+    mesures[[
+        "sample_id",
+        "field",
+        "porosity_pct",
+        "permeability_md",
+        "residu",
+        "cooks_d",
+    ]]
+    .sort_values("cooks_d", ascending=False)
+    .head(5)
+)
+
+influentes
+```
+
+1. Calcule les mesures d’influence pour toutes les observations du modèle.
+2. Ajoute la distance de Cook au tableau dans le même ordre.
+3. Affiche les cinq échantillons les plus influents avec leur contexte.
+
+::: {#exr-w8-influence .question title="Décider quoi vérifier, pas quoi supprimer"}
+Pour l’observation la plus influente, quelles informations vérifieriez-vous dans les données originales ou les métadonnées avant d’envisager une analyse de sensibilité ?
+
 :::
 
-::: {.callout-note collapse="true" title="Extension : standardiser la taille de la différence"}
-Cohen $d$ exprime la différence en unités d’écart-type groupé [@Cohen1988] (@eq-w8-cohen).
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w8-influence .answer title="Réponse"}
+Il faut vérifier l’identifiant, l’unité, une éventuelle limite de mesure, la transcription, les conditions expérimentales et le contexte pétrophysique. Si la valeur est valide, son influence est un résultat scientifique : elle indique une région du domaine où peu d’échantillons contraignent fortement la droite.
 
-$$
-d=\frac{\bar{x}_{MC}-\bar{x}_{IO}}{s_p}.
-$$ {#eq-w8-cohen}
+Retour à la @exr-w8-influence
+:::
+::::
 
-Dans @eq-w8-cohen, $d$ est la taille d’effet standardisée et $s_p$ l’écart-type groupé. Ce résumé facilite une comparaison entre variables, mais la différence logarithmique et son facteur restent plus directement interprétables géochimiquement. Lorsque les dispersions diffèrent fortement, l’utilisation d’un écart-type commun devient discutable.
+### Quantifier la sensibilité de la conclusion {#sec-w8-sensibilite}
+
+Une analyse de sensibilité ne cherche pas la version donnant le résultat préféré. Elle demande si la conclusion principale dépend d’une seule observation. [`idxmax()`](doc_pandas.qmd#pandas-idxmax) repère l’index de la plus grande distance et [`drop()`](doc_pandas.qmd#pandas-drop) crée le scénario sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et $R^2$ dans un [`DataFrame`](doc_pandas.qmd#pandas-dataframe) (@sec-w3-groupby).
+
+```{python}
+#| lst-label: lst-w8-sensibilite
+#| lst-cap: "Comparer le modèle complet à un ajustement sans l’observation la plus influente."
+
+index_max = mesures["cooks_d"].idxmax()          # <1>
+mesures_sans_max = mesures.drop(index=index_max)  # <2>
+
+modele_sans_max = smf.ols(                        # <3>
+    "log10_permeability_md ~ porosity_pct",
+    data=mesures_sans_max,
+).fit()
+
+sensibilite = pd.DataFrame({                       # <4>
+    "modèle": ["complet", "sans le point le plus influent"],
+    "pente": [
+        modele.params["porosity_pct"],
+        modele_sans_max.params["porosity_pct"],
+    ],
+    "R2": [modele.rsquared, modele_sans_max.rsquared],
+})
+
+sensibilite
+```
+
+1. Repère l’index du diagnostic maximal.
+2. Crée une copie analytique sans cette ligne, sans modifier les données sources.
+3. Réajuste la même équation.
+4. Compare les deux résultats essentiels.
+
+::: {#exr-w8-sensibilite .question title="Évaluer la robustesse de la conclusion"}
+La pente change-t-elle de signe ou d’ordre de grandeur ? Comment rapporter cette analyse sans présenter le second modèle comme automatiquement meilleur ?
+
 :::
 
-### Investigation finale
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w8-sensibilite .answer title="Réponse"}
+La conclusion d’une association positive forte doit rester qualitativement stable si la pente conserve son signe et une amplitude proche. Le second ajustement est un scénario de sensibilité, pas un remplacement : l’observation exclue demeure valide tant qu’aucune erreur n’est démontrée.
 
-::: question
-Rédigez cinq phrases contenant : la population et la variable ; la différence observée ; son erreur-type ; le résultat de Welch ; l’intervalle et une limite pour l’attribution d’un contexte à une province individuelle.
+Retour à la @exr-w8-sensibilite
+:::
+::::
+
+### Formuler le domaine de validité {#sec-w8-validite}
+
+Le diagnostic final consiste à définir où la conclusion s’applique. Le modèle concerne 34 mesures positives, issues de grès de trois champs norvégiens, dans le domaine de porosité réellement observé. Il décrit une association moyenne sur l’échelle logarithmique ; il ne représente explicitement ni les valeurs sous la limite de détection, ni la connectivité des pores, ni tous les bassins sédimentaires.
+
+::: {#exr-w8-conclusion .question title="Rédiger une conclusion scientifique complète"}
+Rédigez trois phrases contenant : (1) le résultat quantitatif principal, (2) son interprétation mécanistique prudente, et (3) une limite déterminée par les diagnostics.
+
 :::
 
-::: answer
-Les provinces de marge convergente et d’île océanique de la compilation GEOROC ont été comparées pour leur valeur médiane de $\log_{10}(Ba/Nb)$. La moyenne des marges convergentes est supérieure d’environ 0,77 unité logarithmique. L’erreur-type de cette différence est d’environ 0,056. Le test de Welch indique que les données sont très peu compatibles avec l’égalité des moyennes, et l’intervalle à 95 %, $[0.66;0.89]$, situe l’amplitude plausible de la différence. Le chevauchement observé empêche néanmoins de déduire sans ambiguïté le contexte de toute province à partir de $Ba/Nb$ seul.
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w8-conclusion .answer title="Réponse"}
+Dans les 34 mesures positives, un point de pourcentage de porosité supplémentaire est associé à une perméabilité moyenne environ 1.5 fois plus élevée. Cette relation est cohérente avec le rôle de l’espace poreux, mais sa dispersion montre que la connectivité et la géométrie des pores restent importantes. Les diagnostics ne révèlent pas d’échec manifeste de la forme log-linéaire, mais le petit effectif, les différences entre champs et les mesures non détectées limitent sa généralisation.
+
+Retour à la @exr-w8-conclusion
 :::
+::::
+
+## Questions de recherche supplémentaires {#sec-w8-questions-supplementaires}
+
+1. Une variable décrivant la minéralogie réduit-elle la structure des résidus entre champs ?
+2. Comment un modèle pour données censurées modifierait-il l’analyse des quatre perméabilités codées zéro ?
+3. La relation log-linéaire conserve-t-elle la même pente dans un jeu de grès provenant d’un autre bassin ?
+4. Quelles nouvelles mesures de géométrie des pores permettraient de tester l’interprétation donnée aux résidus ?
 
 ## Conclusion
 
-### Synthèse scientifique
+Cette séance a déplacé l’attention du résultat vers les conditions qui le rendent crédible. Les résidus ont permis d’examiner la forme moyenne, la dispersion et les différences entre champs ; la distance de Cook a identifié les observations à vérifier ; l’analyse de sensibilité a évalué la dépendance de la pente à un seul point.
 
-1. L’écart-type décrit les provinces ; l’erreur-type décrit la précision d’une estimation.
-2. Welch teste si les données sont compatibles avec $\Delta=0$ sans supposer des variances égales.
-3. La valeur $t$ est une distance standardisée à zéro ; la valeur $p$ mesure la compatibilité avec $H_0$.
-4. L’intervalle de confiance donne les amplitudes de différence compatibles avec les données.
-5. Aucun de ces résultats ne supprime les limites de représentativité de GEOROC.
+Le modèle reste utile précisément parce que ses limites sont explicites. Il résume une relation porosité–perméabilité forte dans le domaine observé, tout en montrant où des variables supplémentaires et de nouvelles données seraient nécessaires. Les [questions supplémentaires des semaines 6 à 8 @sec-w6-questions-supplementaires] peuvent désormais servir de départ à une analyse plus autonome.
 
 ### Aide-mémoire
 
 | Besoin scientifique | Code simple |
 |---|---|
-| calculer l’erreur-type | [`np.sqrt()`](doc_numpy_scipy.qmd#numpy-sqrt) |
-| appliquer Welch | [`stats.ttest_ind(x, y, equal_var=False)`](doc_numpy_scipy.qmd#scipy-ttest-ind) |
-| obtenir l’intervalle | `test.confidence_interval()` |
-| traduire une différence logarithmique | `10 ** difference` |
+| calculer valeurs ajustées et résidus | `modele.fittedvalues`, `modele.resid` |
+| [chercher une structure dans les erreurs](doc_visualisation.qmd#seaborn-scatterplot) | `sns.scatterplot(x=ajustee, y=residu)` |
+| [comparer les résidus à une référence normale](doc_statsmodels.qmd#statsmodels-residuals) | `sm.qqplot(residus, line="45")` |
+| [comparer les erreurs entre groupes](doc_visualisation.qmd#seaborn-boxplot) | `sns.boxplot(data=df, x="groupe", y="residu")` |
+| [calculer les diagnostics d’influence](doc_statsmodels.qmd#statsmodels-influence) | `modele.get_influence().summary_frame()` |
+| [identifier la distance de Cook maximale](doc_pandas.qmd#pandas-idxmax) | `df["cooks_d"].idxmax()` |
+| tester la sensibilité à une observation | réajuster la même formule sans cette ligne |

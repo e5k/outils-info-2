@@ -1,11 +1,10 @@
 ---
-title: "Documentation NumPy et SciPy simplifiée"
+title: "NumPy et SciPy"
 lang: fr
 format:
   html:
     toc: true
     number-sections: false
-    code-annotations: below
 execute:
   eval: false
 jupyter: python3
@@ -20,13 +19,35 @@ from scipy import stats
 
 ## NumPy
 
+### `np.abs()` {#numpy-abs}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.absolute.html)
+
+**Objectif** : calculer la valeur absolue de chaque valeur numérique.
+
+**Arguments principaux** :
+
+- `x` (`Series` ou tableau numérique) : valeurs dont le signe doit être supprimé.
+
+**Exemple** :
+
+```{python}
+distance_equateur = np.abs(df["Latitude"])  # <1>
+```
+
+1. Convertir les latitudes nord et sud en distances angulaires non signées à l’équateur.
+
+**À retenir** : la valeur absolue supprime le signe. Elle convient lorsque seule l’amplitude compte, mais pas lorsque la direction nord–sud porte une information scientifique.
+
 ### `np.log10()` {#numpy-log10}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.log10.html)
 
 **Objectif** : calculer le logarithme décimal de valeurs positives.
 
-**Arguments principaux** : un nombre, une série ou un tableau.
+**Arguments principaux** :
+
+- `x` (`Series` ou tableau numérique) : valeurs strictement positives à transformer en logarithmes décimaux.
 
 **Exemple** :
 
@@ -44,7 +65,11 @@ df["log_aire"] = np.log10(df["aire"])  # <1>
 
 **Objectif** : créer des valeurs régulièrement espacées dans un intervalle.
 
-**Arguments principaux** : `start`, `stop`, `num`.
+**Arguments principaux** :
+
+- `start` (`float`) : première valeur de l’intervalle ;
+- `stop` (`float`) : dernière valeur de l’intervalle ;
+- `num` (`int`) : nombre total de valeurs régulièrement espacées à créer.
 
 **Exemple** :
 
@@ -62,7 +87,9 @@ grille = np.linspace(aire.min(), aire.max(), 200)  # <1>
 
 **Objectif** : assembler plusieurs vecteurs en colonnes d’une matrice.
 
-**Arguments principaux** : une séquence de vecteurs de même longueur.
+**Arguments principaux** :
+
+- `tup` (`list` de `Series` ou de tableaux numériques) : vecteurs de même longueur à assembler en colonnes.
 
 **Exemple** :
 
@@ -80,7 +107,11 @@ X = np.column_stack([np.ones(len(df)), df["log_aire"], df["log_relief"]])  # <1>
 
 **Objectif** : estimer les coefficients minimisant les résidus carrés de $X\beta\approx y$.
 
-**Arguments principaux** : `a=X`, `b=y`, `rcond=None`.
+**Arguments principaux** :
+
+- `a` (`ndarray` à deux dimensions) : matrice `X` contenant une ligne par observation et une colonne par coefficient ;
+- `b` (`Series` ou tableau numérique) : vecteur réponse `y` ayant une valeur par observation ;
+- `rcond` (`None`) : seuil utilisé pour ignorer les valeurs singulières très faibles ; `None` conserve le réglage recommandé.
 
 **Exemple** :
 
@@ -98,7 +129,11 @@ coefficients = np.linalg.lstsq(X, y, rcond=None)[0]  # <1>
 
 **Objectif** : ajuster un polynôme par moindres carrés.
 
-**Arguments principaux** : `x`, `y`, `deg`.
+**Arguments principaux** :
+
+- `x` (`Series` ou tableau numérique) : valeurs du prédicteur ;
+- `y` (`Series` ou tableau numérique) : valeurs de la réponse associées à `x` ;
+- `deg` (`int`) : degré du polynôme, par exemple `2` pour une relation quadratique.
 
 **Exemple** :
 
@@ -116,7 +151,10 @@ coefficients = np.polyfit(aire, magnitude, deg=2)  # <1>
 
 **Objectif** : évaluer un polynôme déjà ajusté.
 
-**Arguments principaux** : coefficients, valeurs de `x`.
+**Arguments principaux** :
+
+- `p` (`ndarray`) : coefficients du polynôme, généralement produits par `np.polyfit()` ;
+- `x` (`Series` ou tableau numérique) : valeurs auxquelles évaluer le polynôme.
 
 **Exemple** :
 
@@ -134,7 +172,10 @@ prediction = np.polyval(coefficients, aire_test)  # <1>
 
 **Objectif** : calculer une moyenne arithmétique.
 
-**Arguments principaux** : tableau, éventuellement `axis`.
+**Arguments principaux** :
+
+- `a` (`Series` ou tableau numérique) : valeurs dont calculer la moyenne ;
+- `axis` (`int` ou `None`) : dimension le long de laquelle calculer la moyenne ; `None` utilise toutes les valeurs.
 
 **Exemple** :
 
@@ -152,7 +193,9 @@ rmse = np.sqrt(np.mean((observe - predit) ** 2))  # <1>
 
 **Objectif** : calculer la racine carrée de nombres non négatifs.
 
-**Arguments principaux** : un nombre, une série ou un tableau.
+**Arguments principaux** :
+
+- `x` (`Series` ou tableau numérique) : valeurs non négatives dont calculer la racine carrée.
 
 **Exemple** :
 
@@ -164,6 +207,28 @@ erreur_type = np.sqrt(variance_a / n_a + variance_b / n_b)  # <1>
 
 **À retenir** : vérifiez le sens scientifique de la quantité placée sous la racine ; une formule correcte syntaxiquement peut combiner des grandeurs incompatibles.
 
+### `np.where()` {#numpy-where}
+
+[Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
+
+**Objectif** : choisir une valeur lorsque la condition est vraie et une autre lorsqu’elle est fausse.
+
+**Arguments principaux** :
+
+- `condition` (`Series` ou tableau de booléens) : règle évaluée pour chaque observation ;
+- `x` (`str`, nombre ou tableau) : valeur choisie lorsque la condition est vraie ;
+- `y` (`str`, nombre ou tableau) : valeur choisie lorsque la condition est fausse.
+
+**Exemple** :
+
+```{python}
+df["classe"] = np.where(df["rapport"] >= seuil, "au-dessus", "en dessous")  # <1>
+```
+
+1. Traduire une comparaison numérique en deux catégories explicites.
+
+**À retenir** : le seuil doit être justifié scientifiquement ; `np.where()` applique la règle mais ne la valide pas.
+
 ## SciPy — `stats`
 
 ### `stats.pearsonr()` {#scipy-pearsonr}
@@ -172,7 +237,10 @@ erreur_type = np.sqrt(variance_a / n_a + variance_b / n_b)  # <1>
 
 **Objectif** : calculer la corrélation linéaire de Pearson et tester une corrélation nulle.
 
-**Arguments principaux** : deux vecteurs de même longueur.
+**Arguments principaux** :
+
+- `x` (`Series` ou tableau numérique) : valeurs de la première variable ;
+- `y` (`Series` ou tableau numérique) : valeurs de la seconde variable, dans le même ordre et de même longueur que `x`.
 
 **Exemple** :
 
@@ -190,7 +258,11 @@ resultat = stats.pearsonr(df["aire"], df["magnitude"])  # <1>
 
 **Objectif** : calculer une corrélation monotone fondée sur les rangs.
 
-**Arguments principaux** : deux vecteurs de même longueur ; `nan_policy` si nécessaire.
+**Arguments principaux** :
+
+- `a` (`Series` ou tableau numérique) : valeurs de la première variable ;
+- `b` (`Series` ou tableau numérique) : valeurs de la seconde variable, dans le même ordre et de même longueur que `a` ;
+- `nan_policy` (`str`) : traitement des valeurs manquantes ; `"omit"` les exclut du calcul.
 
 **Exemple** :
 
@@ -208,7 +280,10 @@ resultat = stats.spearmanr(df["aire"], df["magnitude"])  # <1>
 
 **Objectif** : ajuster une régression linéaire simple.
 
-**Arguments principaux** : `x`, `y`.
+**Arguments principaux** :
+
+- `x` (`Series` ou tableau numérique) : valeurs du prédicteur ;
+- `y` (`Series` ou tableau numérique) : valeurs de la réponse associées à `x`.
 
 **Exemple** :
 
@@ -226,19 +301,33 @@ modele = stats.linregress(df["log_aire"], df["log_magnitude"])  # <1>
 
 **Objectif** : comparer les moyennes de deux groupes indépendants.
 
-**Arguments principaux** : les deux groupes ; `equal_var=False` pour le test de Welch.
+**Arguments principaux** :
+
+- `a` (`Series` ou tableau numérique) : observations du premier groupe ;
+- `b` (`Series` ou tableau numérique) : observations indépendantes du second groupe ;
+- `equal_var` (`bool`) : `True` applique le test de Student avec une variance commune ; `False` applique le test de Welch sans imposer cette égalité ;
+- `confidence_level` (`float`) : niveau transmis ensuite à `confidence_interval()`, sous forme de proportion, par exemple `0.95` pour un intervalle à 95 %.
 
 **Exemple** :
 
 ```{python}
-test = stats.ttest_ind(groupe_a, groupe_b, equal_var=False)  # <1>
-intervalle = test.confidence_interval()                      # <2>
+test = stats.ttest_ind(groupe_a, groupe_b, equal_var=False)       # <1>
+
+t = test.statistic                                               # <2>
+p = test.pvalue                                                  # <3>
+
+intervalle = test.confidence_interval(confidence_level=0.95)     # <4>
+borne_basse = intervalle.low                                     # <5>
+borne_haute = intervalle.high                                    # <5>
 ```
 
-1. Utiliser Welch lorsque les variances ou effectifs peuvent différer.
-2. Estimer l’intervalle de confiance de la différence `groupe_a - groupe_b`.
+1. Utiliser Welch lorsque les variances ou effectifs peuvent différer ; le test de Student classique suppose une même variance dans les deux populations.
+2. Accéder à la statistique $t$ avec l’attribut `.statistic`.
+3. Accéder à la valeur $p$ avec l’attribut `.pvalue`.
+4. Calculer ici l’intervalle de confiance à 95 % de la différence moyenne `groupe_a - groupe_b`.
+5. Accéder aux bornes inférieure et supérieure avec les attributs `.low` et `.high`.
 
-**À retenir** : formulez les groupes et l’hypothèse avant de voir la valeur $p$ ; rapportez aussi la différence dans les unités originales et les distributions.
+**À retenir** : l’ordre des groupes détermine le signe de $t$ et de l’intervalle, car SciPy calcule `groupe_a - groupe_b`. Le test porte sur une différence de moyennes de population. Formulez les groupes et l’hypothèse avant de voir la valeur $p$ ; rapportez aussi l’amplitude de la différence, son intervalle de confiance et les distributions.
 
 ### `stats.t.ppf()` {#scipy-t-ppf}
 
@@ -248,8 +337,8 @@ intervalle = test.confidence_interval()                      # <2>
 
 **Arguments principaux** :
 
-- `q` : probabilité cumulée, par exemple `0.975` ;
-- `df` : degrés de liberté.
+- `q` (`float`) : probabilité cumulée comprise entre `0` et `1`, par exemple `0.975` ;
+- `df` (`float`) : nombre de degrés de liberté de la loi $t$.
 
 **Exemple** :
 

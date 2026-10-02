@@ -242,7 +242,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
     </div>
 </div>
 
-  <p class="date">18 septembre 2026</p>
+  <p class="date">9 octobre 2026</p>
 </section>
 <section id="httpse5k.github.iooutils-info-2" class="title-slide slide level1 center">
 <h1>https://e5k.github.io/outils-info-2/</h1>
@@ -639,17 +639,17 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <td>Lire et interroger avec <code>pandas</code></td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">3–6</td>
+<td style="text-align: right;">3–4</td>
 <td>Tsunamis</td>
 <td>Construire et décrire un échantillon</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">7–11</td>
+<td style="text-align: right;">5–8</td>
 <td>Géochimie</td>
 <td>Comparer et quantifier des relations</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">12–14</td>
+<td style="text-align: right;">9–11</td>
 <td>Données choisies par l’étudiant·e</td>
 <td>Projet et communication</td>
 </tr>
@@ -658,7 +658,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <p><span style="font-size: 0.5em;"></span></p>
 <ul>
 <li>Exploration de jeux de données divers</li>
-<li>Semaine 12-14 → <span class="alert">travail personnel</span></li>
+<li>Semaines 9–11 → <span class="alert">travail personnel</span></li>
 </ul>
 <aside class="notes">
 <p>Montrer que les fonctions Python changent, mais que le raisonnement reste stable : question, données, méthode, résultat, discussion.</p>
@@ -739,12 +739,12 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <li>Même raisonnement scientifique</li>
 <li>Figures lisibles</li>
 <li>Conclusion défendable</li>
-<li>Semaine 13 → 11 décembre</li>
+<li>Semaine 10 → 11 décembre</li>
 </ul>
 </div></div>
 </div>
 <aside class="notes">
-<p>Semaine 12 : travail accompagné sur le projet. Semaine 14 : synthèse et questions.</p>
+<p>Semaine 9 : travail accompagné sur le projet. Semaine 11 : synthèse et questions.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1124,8 +1124,8 @@ Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter 
 <h2>A vous!</h2>
 <p><span style="font-size: 0.5em;">&nbsp;</span></p>
 <ol type="1">
-<li>(Re-) lisez l’<a href="../introduction.html">introduction</a> à un moment ou un autre</li>
-<li><strong>Suivez méthodiquement</strong> le <a href="../intro_python.html">guide d’installation</a></li>
+<li>(Re-) lisez l’<a href="../course/semaine_01_intro.html">introduction</a> à un moment ou un autre</li>
+<li><strong>Suivez méthodiquement</strong> le <a href="../course/semaine_01.html">guide d’installation</a></li>
 <li>Lisez l’introduction à <a href="../intro_jupyter.html">Jupyter</a> et <a href="../intro_markdown.html">Markdown</a></li>
 </ol>
 </section>
@@ -1550,6 +1550,158 @@ Trauth MH (2022) <a href="https://doi.org/10.1007/978-3-031-07719-7">Python <spa
             }
           });
         }
+            let selectedAnnoteEl;
+            const selectorForAnnotation = ( cell, annotation) => {
+              let cellAttr = 'data-code-cell="' + cell + '"';
+              let lineAttr = 'data-code-annotation="' +  annotation + '"';
+              const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+              return selector;
+            }
+            const selectCodeLines = (annoteEl) => {
+              const doc = window.document;
+              const targetCell = annoteEl.getAttribute("data-target-cell");
+              const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+              const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+              const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+              const lineIds = lines.map((line) => {
+                return targetCell + "-" + line;
+              })
+              let top = null;
+              let height = null;
+              let parent = null;
+              if (lineIds.length > 0) {
+                  //compute the position of the single el (top and bottom and make a div)
+                  const el = window.document.getElementById(lineIds[0]);
+                  top = el.offsetTop;
+                  height = el.offsetHeight;
+                  parent = el.parentElement.parentElement;
+                if (lineIds.length > 1) {
+                  const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+                  const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+                  height = bottom - top;
+                }
+                if (top !== null && height !== null && parent !== null) {
+                  // cook up a div (if necessary) and position it 
+                  let div = window.document.getElementById("code-annotation-line-highlight");
+                  if (div === null) {
+                    div = window.document.createElement("div");
+                    div.setAttribute("id", "code-annotation-line-highlight");
+                    div.style.position = 'absolute';
+                    parent.appendChild(div);
+                  }
+                  div.style.top = top - 2 + "px";
+                  div.style.height = height + 4 + "px";
+                  div.style.left = 0;
+                  let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+                  if (gutterDiv === null) {
+                    gutterDiv = window.document.createElement("div");
+                    gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                    gutterDiv.style.position = 'absolute';
+                    const codeCell = window.document.getElementById(targetCell);
+                    const gutter = codeCell.querySelector('.code-annotation-gutter');
+                    gutter.appendChild(gutterDiv);
+                  }
+                  gutterDiv.style.top = top - 2 + "px";
+                  gutterDiv.style.height = height + 4 + "px";
+                }
+                selectedAnnoteEl = annoteEl;
+              }
+            };
+            const unselectCodeLines = () => {
+              const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+              elementsIds.forEach((elId) => {
+                const div = window.document.getElementById(elId);
+                if (div) {
+                  div.remove();
+                }
+              });
+              selectedAnnoteEl = undefined;
+            };
+              // Handle positioning of the toggle
+          window.addEventListener(
+            "resize",
+            throttle(() => {
+              elRect = undefined;
+              if (selectedAnnoteEl) {
+                selectCodeLines(selectedAnnoteEl);
+              }
+            }, 10)
+          );
+          function throttle(fn, ms) {
+          let throttle = false;
+          let timer;
+            return (...args) => {
+              if(!throttle) { // first call gets through
+                  fn.apply(this, args);
+                  throttle = true;
+              } else { // all the others get throttled
+                  if(timer) clearTimeout(timer); // cancel #2
+                  timer = setTimeout(() => {
+                    fn.apply(this, args);
+                    timer = throttle = false;
+                  }, ms);
+              }
+            };
+          }
+            const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+            for (let i=0; i<annoteTargets.length; i++) {
+              const annoteTarget = annoteTargets[i];
+              const targetCell = annoteTarget.getAttribute("data-target-cell");
+              const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+              const contentFn = () => {
+                const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+                if (content) {
+                  const tipContent = content.cloneNode(true);
+                  tipContent.classList.add("code-annotation-tip-content");
+                  return tipContent.outerHTML;
+                }
+              }
+              const config = {
+                allowHTML: true,
+                content: contentFn,
+                onShow: (instance) => {
+                  selectCodeLines(instance.reference);
+                  instance.reference.classList.add('code-annotation-active');
+                  window.tippy.hideAll();
+                },
+                onHide: (instance) => {
+                  unselectCodeLines();
+                  instance.reference.classList.remove('code-annotation-active');
+                },
+                maxWidth: 300,
+                delay: [50, 0],
+                duration: [200, 0],
+                offset: [5, 10],
+                arrow: true,
+                appendTo: function(el) {
+                  return el.parentElement.parentElement.parentElement;
+                },
+                interactive: true,
+                interactiveBorder: 10,
+                theme: 'light-border',
+                placement: 'right',
+                popperOptions: {
+                  modifiers: [
+                  {
+                    name: 'flip',
+                    options: {
+                      flipVariations: false, // true by default
+                      allowedAutoPlacements: ['right'],
+                      fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                    },
+                  },
+                  {
+                    name: 'preventOverflow',
+                    options: {
+                      mainAxis: false,
+                      altAxis: false
+                    }
+                  }
+                  ]        
+                }      
+              };
+              window.tippy(annoteTarget, config); 
+            }
         const findCites = (el) => {
           const parentEl = el.parentElement;
           if (parentEl) {

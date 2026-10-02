@@ -1,284 +1,440 @@
 ---
-title: "Décrire une distribution"
+title: "Visualiser et quantifier une association"
 draft: true
+answers: true
 ---
-
-```{python}
-#| echo: false
-#| eval: true
-
-from pywebexercises.exercises import longmcq, mcq, torf
-```
 
 ## Introduction
 
-La [semaine 5](semaine_05.qmd) a montré qu’une même variable peut raconter des histoires différentes selon la représentation choisie. L’histogramme des volumes révèle une distribution fortement asymétrique : quelques glissements très volumineux étirent l’échelle, tandis que la majorité des observations couvre plusieurs ordres de grandeur.
+Le [premier bloc](semaine_03-05_intro.qmd) étudiait une variable à la fois. Nous ouvrons maintenant le bloc de [statistiques bivariées](semaine_06-08_intro.qmd): la question n’est plus seulement «comment une propriété est-elle distribuée ?», mais «comment deux propriétés varient-elles ensemble ?». Pour ce bloc, nous utiliserons 38 échantillons de grès provenant de trois champs du plateau continental norvégien [@Qin2022]. La [page de préparation des données](../appendices/data_sandstones.qmd) documente la source, les unités et chaque transformation. Plusieurs propriétés seront au centre du raisonnement scientifique:
 
-Nous voulons maintenant traduire cette structure visuelle en quelques nombres interprétables. La difficulté n’est pas de calculer le plus de statistiques possible, mais de choisir celles qui décrivent honnêtement l’échantillon.
+-   la **porosité**, proportion du volume total occupée par les pores ;
+-   la **perméabilité**, capacité de la roche à transmettre un fluide à travers un réseau de pores connectés;
+-   la **densité;**
+-   le **module d’incompressibilité des grains** mesure la résistance de la fraction solide de la roche à une compression uniforme. Il relie l’augmentation de pression à la diminution relative du volume: une valeur élevée indique que les constituants solides se compriment peu.
+
+Cette semaine vous confrontera à un nouveau jeu de données que vous devez **explorer**. Cette phase d'exploration initiale passe par une **description** de chaque variable ([Semaine 4](semaine_04.qmd)) et une **représentation graphique**, après quoi nous quantifirons des **corrélations** entre paires de variables. Il est important de se rappeler qu'une corrélation n'est pas une **causalité**. Un example notoire est la corrélation entre le nombre de vente de glaces et les noyades ou la corrélation entre le syndrome de la vache folle et le résultat du vote sur le Brexit (@fig-corr). L'objectif de ce cours est donc **d'itentifier quelles variables présentent une corrélation** afin d'étudier, de modéliser et, peut-être, contraindre leur causalité physique.
+
+![Corrélation entre le syndrome de la vache folle et le vote du Brexit (Source inconnue).](img/madcow.jpeg){#fig-corr fig-align="center" width="75%"}
 
 ### Question fil rouge
 
-> Comment résumer une distribution sans masquer sa structure, ses valeurs inhabituelles et les limites de l’échantillon ?
-
-Une distribution possède trois propriétés complémentaires :
-
-- la **position** : où se trouvent les valeurs centrales ?
-- la **dispersion** : à quel point les observations sont-elles étalées ?
-- l’**asymétrie** : les deux côtés de la distribution ont-ils une forme comparable ?
-
-Deux distributions peuvent partager le même centre et avoir des dispersions différentes. Une seule statistique ne décrit donc pas toute leur structure.
-
-```{python}
-#| lst-label: lst-w6-preparation
-#| lst-cap: "Reconstruire l’échantillon des volumes positifs documentés."
-
-import pandas as pd               # <1>
-import matplotlib.pyplot as plt  # <1>
-import seaborn as sns             # <1>
-
-df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <2>
-df = df[df["is_valid_entry"]].copy()                       # <3>
-
-volume = df["landslide_volume_m3"].dropna()  # <4>
-volume = volume[volume > 0]                  # <4>
-```
-
-1. Importe les bibliothèques nécessaires.
-2. Charge le catalogue.
-3. Conserve uniquement les entrées valides.
-4. Reconstruit l’échantillon de volumes positifs documentés.
-
-### Fonctions nouvelles
-
-Nous utiliserons [`mean()`](doc_pandas.qmd#pandas-mean), [`median()`](doc_pandas.qmd#pandas-median), [`std()`](doc_pandas.qmd#pandas-std) et [`quantile()`](doc_pandas.qmd#pandas-quantile), puis nous relierons les quartiles à [`sns.boxplot()`](doc_visualisation.qmd#seaborn-boxplot).
+> Comment explorer un jeu de données multivarié et identifier les corrélations entre paires de variables.
 
 ## Exercise
 
-### 1. Mesurer la position : moyenne et médiane
+### Charger les données {#sec-w6-question}
 
-La **moyenne** est définie par @eq-w6-moyenne.
+Commencez par:
+
+-   Importer les différentes bibliothèques: `pandas`, `numpy`, `matplotlib.pyplot`, `seaborn` et le module `stats` de `scipy` (@sec-w5-echantillons)
+-   Chargez le fichier `"data/sandstones_norway.csv"` dans une variable nommée `df`
+-   Afficher les premières lignes pour les colonnes suivantes: `"sample_id","field","porosity_pct","permeability_md"` (@sec-inspecter-head; @sec-selection-colonnes)
+-   Sélectionnez les colonnes `"porosity_pct","permeability_md"` et utilisez [`describe()`](doc_pandas.qmd#pandas-describe) pour afficher un aperçu rapide des distributions
+-   Affichez les histogrammes des deux distributions (@sec-w4-distribution)
+
+```{python}
+#| lst-label: lst-w6-charger
+#| lst-cap: "Charger les propriétés des grès et inspecter les variables principales."
+#| code-fold: true
+#| code-summary: "Afficher le code"
+
+import pandas as pd                 # <1>
+import numpy as np                  # <1>
+import matplotlib.pyplot as plt    # <1>
+import seaborn as sns               # <1>
+from scipy import stats             # <1>
+
+df = pd.read_csv("data/sandstones_norway.csv")  # <2>
+
+df[["sample_id","field","porosity_pct","permeability_md"]].head()     # <3>
+
+df[["porosity_pct", "permeability_md"]].describe()  # <4>
+
+fig, ax = plt.subplots(1,2, figsize=(6,3))  # <5>
+sns.histplot(data=df[["porosity_pct",]], ax=ax[0])  # <5>
+sns.histplot(data=df[["permeability_md"]], ax=ax[1])    # <5>
+ax[0].set_xlabel('Porosity (%)')    # <5>
+ax[1].set_xlabel('Permeability (mD)')   # <5>
+plt.tight_layout()  # <5>
+```
+
+1.  Importe les bibliothèques utilisées dans la séance.
+2.  Charge le tableau préparé à partir des fichiers originaux.
+3.  Vérifie l’identifiant, le contexte géographique et les deux propriétés.
+4.  Contrôle leurs ordres de grandeur et leurs étendues.
+5.  Affiche des histogrammes
+
+::: {#exr-w6-unites .question title="Observez les données"}
+1.  Décrivez la distribution de porosité et perméabilité en utilisant le résultat de [`describe()`](doc_pandas.qmd#pandas-describe) et des histogrammes
+2.  Quelle association attendez-vous entre porosité et perméabilité ?
+3.  Donnez aussi une raison physique pour laquelle deux échantillons de même porosité pourraient avoir des perméabilités différentes.
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w6-unites .answer title="Réponse"}
+1.  La porosité semble symétrique. La perméabilité semble asymétrique et décalée vers la gauche. Que signifie une quantité plus importante de valeurs faibles qu'élevées?
+2.  On attend généralement une association positive : davantage d’espace poreux peut faciliter l’écoulement.
+3.  Deux roches de même porosité peuvent différer si leurs pores ne sont pas aussi bien connectés, si leurs goulots sont de tailles différentes ou si des argiles obstruent une partie du réseau.
+
+Retour à la @exr-w6-unites
+:::
+::::
+
+### Représentation graphique {#sec-w6-scatterplot}
+
+Une façon rapide de représenter la relation entre deux variable est un nuage de points. [`sns.scatterplot()`](doc_visualisation.qmd#seaborn-scatterplot) représente chaque paire $(x,y)$. La documentation montre qu'il est possible d'ajouter des variables supplémentaires à la couleur, la taille ou la forme des points.
+
+Affichez un nuage de points ou:
+
+-   L'axe des `x` représente la porosité
+-   L'axe des `y` représente la perméabilité
+-   La couleur (`hue`) représente le champ d’origine comme troisième dimension visuelle.
+
+```{python}
+#| lst-label: lst-w6-scatter-brut
+#| lst-cap: "Représenter la perméabilité en fonction de la porosité."
+#| code-fold: true
+#| code-summary: "Afficher le code"
+
+fig, ax = plt.subplots()                              # <1>
+sns.scatterplot(                                      # <2>
+    data=df,
+    x="porosity_pct",
+    y="permeability_md",
+    hue="field",
+    s=65,
+    ax=ax,
+)
+ax.set_xlabel("Porosité (%)")                        # <3>
+ax.set_ylabel("Perméabilité (mD)")                   # <3>
+ax.legend(title="Champ", frameon=False)              # <4>
+```
+
+1.  Crée une figure et un axe.
+2.  Place la porosité en abscisse, la perméabilité en ordonnée et distingue les champs.
+3.  Indique les grandeurs et leurs unités.
+4.  Identifie la variable catégorielle utilisée comme couleur.
+
+::: {#exr-w6-scatter .question title="Lire la structure avant le coefficient"}
+Décrivez la direction, la forme et la dispersion du nuage. La relation paraît-elle linéaire sur l’échelle brute ? Les champs occupent-ils exactement le même domaine de porosité ?
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w6-scatter .answer title="Réponse"}
+La perméabilité augmente globalement avec la porosité, mais les grandes valeurs étirent fortement l’axe vertical et la dispersion croît. La relation n’est pas droite sur l’échelle brute. Les champs ne couvrent pas exactement les mêmes valeurs : la couleur doit donc servir à examiner **un éventuel effet de structure**, pas à comparer naïvement trois groupes équivalents.
+
+Retour à la @exr-w6-scatter
+:::
+::::
+
+Toutes ces premières analyses tendent à démontrer que la perméabilité varie sur plusieurs ordres de grandeur. Comme pour les volumes en [semaine 5 @sec-w5-distributions], [`np.log10()`](doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) transforme un facteur 10 en une différence de 1 et rend la relation plus proche d’une droite.
+
+Quatre valeurs ont des perméabilités nulles dans le fichier de données. Or, comme $\log_{10}(0)$ n’est pas défini, nous devons d'abord créer un sous-ensemble des données qui exclue les valeurs nulles
+
+-   Filtrez les lignes ayant une perméabilité non-nulle (@sec-filtrer). Sauvez le résultat sous une variable nommée `mesures`. N'oubliez pas d'en sauver une copie au risque d'altérer les données initiales (@wrn-semaine-03-pourquoi-utiliser-copy-1)!
+-   Ajoutez une nouvelle colonne `log10_permeability_md` à la variable `mesures` (@sec-w5-distributions)
+-   Affichez le nouveau nuage de point
+
+```{python}
+#| lst-label: lst-w6-log
+#| lst-cap: "Construire l’échantillon des perméabilités positives et les transformer."
+#| code-fold: true
+#| code-summary: "Afficher le code"
+
+mesures = df[df["permeability_md"]>0].copy() # <1>
+
+mesures["log10_permeability_md"] = np.log10(mesures["permeability_md"]) # <2>
+
+fig, ax = plt.subplots()                       # <3>
+sns.scatterplot(                               # <4>
+    data=mesures,
+    x="porosity_pct",
+    y="log10_permeability_md",
+    hue="field",
+    s=65,
+    ax=ax,
+)
+ax.set_xlabel("Porosité (%)")                 # <5>
+ax.set_ylabel("log₁₀[perméabilité (mD)]")         # <5>
+```
+
+1.  Conserve les mesures strictement positives signalées dans la préparation.
+2.  Transforme la perméabilité en ordre de grandeur décimal.
+3.  Crée la figure.
+4.  Représente la relation sur l’échelle adaptée.
+5.  Signale la transformation dans l’étiquette.
+
+::: {#exr-w6-log .question title="Comparer les deux échelles"}
+Qu’est-ce que la transformation change dans la forme et la dispersion du nuage ?
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w6-log .answer title="Réponse"}
+La relation devient approximativement rectiligne et les grandes perméabilités ne dominent plus la figure. Les quatre échantillons restent dans le jeu géologique ; ils sont exclus de cette analyse parce que leur valeur logarithmique est indéfinie. Cette restriction doit accompagner toute conclusion.
+
+Retour à la @exr-w6-log
+:::
+::::
+
+### Étendre l’exploration à plusieurs propriétés {#sec-w6-matrice}
+
+Les deux sections précédentes vous ont fait pratiquer les concepts appris durant les semaines précédentes. Mais la beauté des bibliothèques open-source disponible en Python est... que beaucoup de fonctions existent pour faciliter tout cela! Cela revient au parallèle entre language de programmation et langue naturelle que nous avons fait dans [l'introduction](semaine_01_intro.qmd): plus vous apprendrez du vocabulaire, plus vous vous exprimerez de façon efficace.
+
+La fonction [`sns.pairplot()`](doc_visualisation.qmd#seaborn-pairplot) combine distributions univariées sur la diagonale et nuages de points hors diagonale pour toutes les variables spécifiées, ce qui en fait un outil utile dans l'exploration initiale des données. 
+
+
+::: {#exr-w6-matrice .question title="Transformer un motif en question scientifique"}
+
+- Créez une nouvelle liste (@sec-selection-colonnes) contenant les colonnes suivantes: "porosity_pct", "log10_permeability_md", "bulk_density_g_cm3", "grain_bulk_modulus_gpa".
+- Utilisez [`sns.pairplot()`](doc_visualisation.qmd#seaborn-pairplot). Consultez la documentation pour:
+  - Utiliser la variable `mesures` comme données (@lst-w6-log)
+  - Utiliser la liste de colonnes que vous venez de créer
+  - Utiliser la colonne `field` pour controller la couleur des points
+- Utilisez aussi `corner=True` et `diag_kind="hist"`
+- Choisissez une association autre que porosité–perméabilité. Formulez une explication physique possible et au moins une explication alternative ou un facteur de confusion.
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w6-matrice .answer title="Réponse"}
+
+
+```{python}
+#| lst-label: lst-w6-pairplot
+#| lst-cap: "Explorer plusieurs associations."
+
+variables = [                                # <1>
+    "porosity_pct",
+    "log10_permeability_md",
+    "bulk_density_g_cm3",
+    "grain_bulk_modulus_gpa",
+]
+
+sns.pairplot(                                # <2>
+    data=mesures,
+    vars=variables,
+    hue="field",
+    corner=True,
+    diag_kind="hist",
+)
+```
+
+1.  Sélectionne quatre propriétés interprétables avec leurs unités documentées.
+2.  Affiche chaque distribution et chaque paire une seule fois, en conservant le champ comme contexte.
+
+
+
+Exemple : la densité volumique tend à diminuer lorsque la porosité augmente, car les pores remplacent une partie du volume minéral. Mais une différence de densité des grains entre lithologies peut aussi déplacer cette relation. Il faudrait donc examiner `grain_density_g_cm3` avant d’attribuer toute la variation à la porosité.
+
+Retour à la @exr-w6-matrice
+:::
+::::
+
+### Mesurer l’association entre deux variables
+
+@lst-w6-scatter-brut, @lst-w6-log et @lst-w6-pairplot semblent démontrer - au moins visuellement - l'existence d'une possible relation entre porosité et perméabilité:
+
+-   Quand la perméabilité est transformée en logarithme, une **relation linéaire** (→ une droite) semble émerger;
+-   Quand la perméabilité est préservée en mD, une relation reste visible, mais elle est plus compliquée.
+
+Cette section visite deux méthodes pour estimer la **corrélation** entre deux variables. Nous ne nous limiterons pas à quantifier le degré de corrélation; nous réappliquerons aussi les tests d'hypothèses vus en Semaine 5 (@sec-w5-welch) pour quantifier une probabilité associée à cette corrélation.
+
+#### Coefficient de Pearson {#sec-w6-pearson}
+
+Le coefficient de Pearson mesure la force et le sens d’une **relation linéaire**. Ici, il est calculé à partir de *l’échantillon* (@imp-sample-pop): il divise la covariance empirique de (X) et (Y) par leurs écarts-types empiriques (@sec-w4-disp).
 
 $$
-\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
-$$ {#eq-w6-moyenne}
+\begin{aligned}
+r
+&= \frac{Cov(X,Y)}{s_Xs_Y} \\[4pt]
+&= \frac{
+\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+}{
+\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2}
+\sqrt{\sum_{i=1}^{n}(y_i-\bar{y})^2}
+}.
+\end{aligned}
+$$ {#eq-w6-pearson}
 
-Dans @eq-w6-moyenne, $x_i$ est le volume de l’observation $i$, $n$ est le nombre de volumes analysés et $\bar{x}$ est leur moyenne.
+où $Cov(X,Y)$ est la covariance, $s_x$ et $s_y$ sont les écarts-types, $n$ est le nombre de paires, $x_i$ et $y_i$ les observations, et $\bar{x}$ et $\bar{y}$ leurs moyennes. $r$ varie entre $-1$ et $1$ ; son signe donne la direction et sa valeur absolue la proximité avec une droite. L'équivalent de $r$ dans la *population* est $\rho$.
 
-La **médiane** partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes ; la médiane dépend principalement de leur ordre.
+::: {#nte-covariance .callout-note title="Qu'est-ce que la covariance?" collapse="true"}
+La *covariance* mesure la tendance conjointe de deux variables géologiques à varier dans le même sens (positive) ou en sens opposé (négative), comme la porosité et la perméabilité d'un réservoir. Cependant, sa valeur brute est inexploitable car elle dépend entièrement des unités de mesure (par exemple, des millidarcys pour la perméabilité contre des pourcents pour la porosité). Un chiffre brut est donc impossible à interpréter, car changer d'échelle modifierait ce résultat sans altérer la réalité physique du terrain. Pour corriger cela, on normalise la covariance en la divisant par le produit des écarts-types des deux variables. Cette opération annule les unités et ramène le résultat sur une échelle universelle de -1 à +1 (le coefficient de Pearson), permettant d'évaluer objectivement la force du lien entre les propriétés du sous-sol.
+:::
 
+La fonction [`stats.pearsonr()`](doc_numpy_scipy.qmd#scipy-pearsonr) calcule $r$ et teste l’hypothèse $H_0:\rho=0$, où $\rho$ est la corrélation linéaire dans la population dont proviennent les échantillons. La valeur $p$ répond à la question suivante: si $\rho=0$ (→ no corrélation, $H_0$ est vrai), quelle est la probabilité d’obtenir, par variabilité d’échantillonnage (→ par hasard), un coefficient $|r|$ au moins aussi éloigné de zéro que celui observé ?
+
+Si le résultat de [`stats.pearsonr()`](doc_numpy_scipy.qmd#scipy-pearsonr) est une variable nommée `pearson`: `person.statistic` retourne la valeur $r$, et `person.pvalue` retourne la valeur $p$.
+
+<!-- Ici, $p\approx4\times10^{-13}$ indique qu’un coefficient de cette amplitude serait extrêmement improbable sous $H_0$. Cette valeur ne donne pas la probabilité que $H_0$ soit vraie et ne démontre pas que la porosité est l’unique cause de la perméabilité. -->
+
+::: {#exr-w6-pearson .question title="Calculer et interpréter Pearson"}
+-   Calculez le coefficient de Pearson sur la *porosité* et la *perméabilité*. Quelle mesure de *perméabilité* devez-vous utiliser? La normale ou la logarithmique?
+-   Interprétez le signe et l’amplitude de $r$.
+-   Que permet d’ajouter la valeur $p$?
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w6-pearson .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w6-position
-#| lst-cap: "Comparer la moyenne et la médiane des volumes documentés."
+#| lst-label: lst-w6-pearson
+#| lst-cap: "Calculer la corrélation linéaire entre porosité et log-perméabilité."
 
-moyenne = volume.mean()    # <1>
-mediane = volume.median()  # <2>
+pearson = stats.pearsonr(                 # <1>
+    mesures["porosity_pct"],
+    mesures["log10_permeability_md"],
+)
 
-print(f"Moyenne : {moyenne:.2e} m³")  # <3>
-print(f"Médiane : {mediane:.2e} m³")  # <3>
+print(f"r de Pearson = {pearson.statistic:.2f}")  # <2>
+print(f"p = {pearson.pvalue:.3g}")                # <2>
 ```
 
-1. Calcule le centre en tenant compte de la distance de chaque valeur.
-2. Calcule le centre à partir de l’ordre des valeurs.
-3. Affiche les résultats en notation scientifique avec leur unité.
+1.  Calcule le coefficient à partir des 34 paires disponibles.
+2.  Affiche la force de l’association et le test d’une corrélation nulle.
 
-::: question
-### Choisir une valeur typique
+$r\approx0.90$ indique une association linéaire positive forte entre porosité et log-perméabilité dans les 34 mesures positives. Sous l’hypothèse d’une corrélation de population nulle, obtenir un coefficient au moins aussi extrême serait exceptionnel : $p\approx4\times10^{-13}$. Cette valeur rend $H_0$ peu compatible avec les données et les hypothèses du test.
 
-1. Calculez `moyenne / mediane`.
-2. Replacez les deux valeurs sur l’histogramme logarithmique avec `ax.axvline()`.
-3. Quelle statistique décrit le mieux le volume typique de la majorité des glissements documentés ?
+Retour à la @exr-w6-pearson
+:::
+::::
+
+::: {#wrn-semaine-06-quand-pearson-convient-il-1 .callout-warning title="Quand Pearson convient-il ?"}
+Pearson résume une relation linéaire entre paires indépendantes. Il est sensible aux observations extremes et peut être faible devant une relation forte mais courbe.
 :::
 
-::: answer
+#### Coefficient de Spearman {#sec-w6-spearman}
+
+Le coefficient de Spearman remplace les valeurs par leurs **rangs** - la plus petite reçoit le rang 1, la suivante le rang 2, puis calcule leur corrélation. Il mesure donc une association monotone : lorsque $X$ augmente, $Y$ tend à augmenter ou diminuer, **sans exiger une droite** ni préserver les distances entre valeurs. [`stats.spearmanr()`](doc_numpy_scipy.qmd#scipy-spearmanr) est moins sensible aux valeurs extrêmes que Pearson.
+
+::: {#exr-w6-spearman .question title="Calculer et interpréter Spearman"}
+Pourquoi peut-on calculer Spearman sur la perméabilité brute alors que Pearson a été calculé sur son logarithme ? Que suggère la proximité des deux coefficients ?
+
+-   Calculez le coefficient de Spearman sur la *porosité* et la *perméabilité*. Quelle mesure de *perméabilité* devez ou pouvez-vous utiliser? Quelle serait la différence entre les valeurs normales ou logarithmiques?
+-   Interprétez le signe et l’amplitude de $r$ et $p$
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w6-spearman .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w6-centres-figure
-#| lst-cap: "Replacer la moyenne et la médiane sur la distribution."
+#| lst-label: lst-w6-spearman
+#| lst-cap: "Calculer la corrélation de Spearman."
 
-print("Rapport moyenne/médiane :", round(moyenne / mediane, 1))  # <1>
+spearman = stats.spearmanr(               # <1>
+    mesures["porosity_pct"],
+    mesures["permeability_md"],
+)
 
-fig, ax = plt.subplots()                                       # <2>
-sns.histplot(x=volume, bins=30, log_scale=True, ax=ax)        # <3>
-ax.axvline(moyenne, color="tab:red", linestyle="--", label="Moyenne")  # <4>
-ax.axvline(mediane, color="tab:blue", label="Médiane")      # <4>
-ax.set_xlabel("Volume (m³, échelle logarithmique)")
-ax.set_ylabel("Nombre de glissements")
-ax.legend(frameon=False)                                      # <5>
+print(f"r de Spearman = {spearman.statistic:.2f}")  # <2>
+print(f"p = {spearman.pvalue:.3g}")                # <2>
 ```
 
-1. Quantifie l’écart relatif entre les deux mesures de position.
-2. Crée la figure.
-3. Replace les observations sur leur échelle logarithmique.
-4. Superpose les deux centres à la distribution.
-5. Identifie les lignes dans une légende.
+1.  Calcule l’association entre les rangs de porosité et de perméabilité brute.
+2.  Affiche la force de l’association et le test d’une corrélation nulle.
 
-La médiane décrit mieux la position de la majorité des observations. La longue queue de volumes élevés déplace fortement la moyenne.
+Le logarithme conserve l’ordre des valeurs positives ; leurs rangs ne changent donc pas. Spearman est identique avant et après cette transformation monotone. La proximité des deux coefficients suggère que l’association est à la fois monotone et approximativement linéaire sur l’échelle logarithmique.
+
+Retour à la @exr-w6-spearman
+:::
+::::
+
+### Résumer l'exploration avec une matrice de corrélation {#sec-w6-heatmap}
+
+Nous avons calculé les coefficients pour une seule paire de variables. La méthode [`corr()`](doc_pandas.qmd#pandas-corr) étend le calcul à toutes les paires de variables numériques. Par défaut, elle calcule le coefficient de Pearson. La matrice obtenue constitue un outil d'exploration : elle aide à repérer les relations qui méritent un examen plus approfondi, mais elle ne suffit pas à établir leur mécanisme.
+
+Une matrice numérique peut être difficile à lire. [`sns.heatmap()`](doc_visualisation.qmd#seaborn-heatmap) associe chaque coefficient à une couleur. Les arguments `vmin=-1` et `vmax=1` imposent la même échelle à toutes les cellules, tandis que `annot=True` affiche les valeurs numériques.
+
+::: {#exr-w6-heatmap .question title="Construire et interpréter une matrice de corrélation"}
+-   Utilisez `mesures[variables]` et [`corr()`](doc_pandas.qmd#pandas-corr) pour calculer la matrice de corrélation. Sauvez le résultat sous une variable nommée `correlations`.
+-   Représentez cette matrice avec [`sns.heatmap()`](doc_visualisation.qmd#seaborn-heatmap).
+-   Après porosité–perméabilité, quelles sont les associations les plus fortes ? Leur signe est-il cohérent avec les graphiques de @lst-w6-pairplot ?
 :::
 
-::: {.callout-note title="Interprétation scientifique"}
-L’écart entre moyenne et médiane n’est pas un défaut à corriger : il confirme l’asymétrie du catalogue et montre pourquoi le choix du résumé modifie la notion de « volume typique ».
-:::
-
-### 2. Mesurer la dispersion
-
-L’**étendue** dépend uniquement des valeurs minimale et maximale (@eq-w6-etendue).
-
-$$
-R=x_{\max}-x_{\min}.
-$$ {#eq-w6-etendue}
-
-Dans @eq-w6-etendue, $x_{\min}$ et $x_{\max}$ sont les plus petit et plus grand volumes observés ; $R$ est leur étendue.
-
-L’**écart-type empirique** mesure les distances à la moyenne (@eq-w6-ecart-type).
-
-$$
-s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
-$$ {#eq-w6-ecart-type}
-
-Dans @eq-w6-ecart-type, $x_i$ est l’observation $i$, $\bar{x}$ la moyenne, $n$ l’effectif et $s$ l’écart-type. Contrairement à la variance, $s$ conserve l’unité de la variable, ici le m³.
-
-::: question
-### Calculer les résumés classiques
-
-Calculez le minimum, le maximum, l’étendue et l’écart-type des volumes. Quelle mesure dépend seulement de deux observations ? Pourquoi ces résumés sont-ils sensibles à la longue queue de la distribution ?
-:::
-
-::: answer
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w6-heatmap .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w6-dispersion
-#| lst-cap: "Calculer l’étendue et l’écart-type des volumes."
+#| lst-label: lst-w6-heatmap
+#| lst-cap: "Représenter les corrélations entre plusieurs propriétés des grès."
 
-minimum = volume.min()                 # <1>
-maximum = volume.max()                 # <1>
-etendue = maximum - minimum            # <2>
-ecart_type = volume.std()              # <3>
+correlations = mesures[variables].corr()  # <1>
 
-print("Minimum :", minimum)
-print("Maximum :", maximum)
-print("Étendue :", etendue)
-print("Écart-type :", ecart_type)
+fig, ax = plt.subplots()                  # <2>
+sns.heatmap(                              # <3>
+    correlations,
+    annot=True,
+    vmin=-1,
+    vmax=1,
+    cmap="vlag",
+    ax=ax,
+)
 ```
 
-1. Repère les deux extrêmes observés.
-2. Calcule la distance entre ces extrêmes.
-3. Mesure l’écart typique des observations autour de leur moyenne.
+1.  Calcule le coefficient de Pearson pour chaque paire de variables.
+2.  Crée une figure et un axe.
+3.  Représente les coefficients sur une échelle commune allant de $-1$ à $1$.
 
-L’étendue ne dépend que du minimum et du maximum. L’écart-type utilise toutes les observations, mais les grands écarts à la moyenne sont élevés au carré : les volumes extrêmes pèsent donc fortement dans son calcul.
+La porosité et la densité volumique présentent une très forte corrélation négative : une augmentation de la fraction occupée par les pores réduit la proportion de matière solide par unité de volume. La porosité et le module d'incompressibilité des grains présentent aussi une corrélation négative. Ce second motif ne démontre cependant pas un mécanisme direct : il pourrait également refléter des différences de composition ou de provenance entre les échantillons.
+
+Retour à la @exr-w6-heatmap
 :::
+::::
 
-### 3. Utiliser les quartiles et l’IQR
+### Séparer association globale et structure des groupes {#sec-w6-groupes}
 
-Un **percentile** est une valeur sous laquelle se trouve une proportion donnée de l’échantillon. $Q_1$, $Q_2$ et $Q_3$ sont respectivement les 25e, 50e et 75e percentiles. L’intervalle interquartile mesure l’étendue de la moitié centrale (@eq-w6-iqr).
-
-$$
-IQR=Q_3-Q_1.
-$$ {#eq-w6-iqr}
-
-Dans @eq-w6-iqr, $Q_1$ est le premier quartile, $Q_3$ le troisième quartile et $IQR$ leur différence.
+Les champs indiquent la provenance des échantillons, pas une expérience contrôlée. Une corrélation globale peut combiner une relation à l’intérieur des champs et des différences entre champs. [`sns.lmplot()`](doc_visualisation.qmd#seaborn-lmplot) permet ici de juxtaposer les nuages et une tendance visuelle, sans encore interpréter les droites comme des modèles validés.
 
 ```{python}
-#| lst-label: lst-w6-quartiles
-#| lst-cap: "Calculer les quartiles et l’IQR des volumes."
+#| lst-label: lst-w6-groupes
+#| lst-cap: "Examiner la relation séparément dans chaque champ."
 
-quartiles = volume.quantile([0.25, 0.50, 0.75])  # <1>
-q1 = quartiles.loc[0.25]                         # <2>
-q2 = quartiles.loc[0.50]                         # <2>
-q3 = quartiles.loc[0.75]                         # <2>
-iqr = q3 - q1                                    # <3>
-
-print(quartiles)
-print("IQR :", iqr)
+sns.lmplot(                                  # <1>
+    data=mesures,
+    x="porosity_pct",
+    y="log10_permeability_md",
+    col="field",
+    hue="field",
+    height=3.4,
+    aspect=0.9,
+    ci=None,
+)
 ```
 
-1. Calcule simultanément les trois quartiles.
-2. Extrait chaque valeur par son indice de quantile.
-3. Calcule la largeur de la moitié centrale de la distribution.
+1.  Crée un panneau par champ et ajoute une droite descriptive sans intervalle.
 
-La médiane et l’IQR décrivent la position et la dispersion centrale sans dépendre directement des observations les plus extrêmes. Ils sont particulièrement utiles pour cette distribution asymétrique.
-
-::: question
-### Transférer le calcul aux hauteurs d’eau
-
-Construisez une série `hauteur` à partir de `max_water_height_m`, sans valeur manquante et avec des valeurs strictement positives. Calculez sa moyenne, sa médiane, son écart-type et son IQR. Les deux mesures de position racontent-elles la même histoire ?
+::: {#exr-w6-groupes .question title="Évaluer ce que les groupes permettent"}
+Les trois panneaux couvrent-ils la même étendue de porosité et contiennent-ils assez d’échantillons pour comparer solidement leurs pentes ? Quelle conclusion prudente peut-on néanmoins conserver ?
 :::
 
-::: answer
-```{python}
-#| lst-label: lst-w6-hauteurs
-#| lst-cap: "Décrire la position et la dispersion des hauteurs positives."
+:::: {.content-visible when-meta="answers"}
+::: {#sol-w6-groupes .answer title="Réponse"}
+Non. Les étendues et effectifs diffèrent, en particulier pour Grane. Une comparaison formelle des pentes serait fragile. On peut néanmoins vérifier que l’association positive globale n’est pas uniquement créée par un seul amas totalement séparé ; la quantification principale reste celle des 34 échantillons réunis.
 
-hauteur = df["max_water_height_m"].dropna()  # <1>
-hauteur = hauteur[hauteur > 0]               # <1>
-
-resume_hauteur = pd.Series({                  # <2>
-    "n": len(hauteur),
-    "moyenne": hauteur.mean(),
-    "mediane": hauteur.median(),
-    "ecart_type": hauteur.std(),
-    "IQR": hauteur.quantile(0.75) - hauteur.quantile(0.25),
-})
-resume_hauteur                                # <3>
-```
-
-1. Construit l’échantillon des hauteurs positives documentées.
-2. Réunit position, dispersion et effectif dans une même série nommée.
-3. Affiche ce résumé.
+Retour à la @exr-w6-groupes
 :::
+::::
 
-### 4. Lire un boxplot
+## Questions de recherche supplémentaires {#sec-w6-questions-supplementaires}
 
-Un boxplot traduit les quartiles en une figure compacte : la ligne centrale représente la médiane, les bords de la boîte $Q_1$ et $Q_3$, et sa longueur l’IQR. Les moustaches atteignent généralement les dernières observations situées à moins de $1.5\times IQR$ de la boîte.
-
-![Composantes d’un boxplot pour des distributions asymétrique et symétrique.](img/fig-boxplot.png){#fig-w6-boxplot width="80%"}
-
-```{python}
-#| lst-label: lst-w6-boxplot
-#| lst-cap: "Relier le boxplot aux quartiles des volumes."
-
-fig, ax = plt.subplots()                                      # <1>
-sns.boxplot(x=volume, ax=ax)                                 # <2>
-ax.set_xscale("log")                                        # <3>
-ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <4>
-```
-
-1. Crée l’axe.
-2. Traduit les quartiles et observations éloignées en boxplot.
-3. Adapte l’échelle aux ordres de grandeur des volumes.
-4. Nomme la variable et son unité.
-
-::: {.callout-warning title="Une observation inhabituelle n’est pas nécessairement une erreur"}
-Dans un catalogue de risques naturels, les événements rares peuvent être scientifiquement essentiels. Le boxplot signale une observation éloignée du centre ; il ne décide pas si elle est fausse, incomparable ou importante.
-:::
-
-### Investigation finale
-
-::: question
-Choisissez `landslide_distance_m`, `max_water_height_m` ou `fatalities`. Construisez un échantillon justifié, représentez sa distribution et calculez un résumé de position et un résumé de dispersion. Votre conclusion doit expliquer pourquoi ces deux statistiques conviennent à la forme observée.
-:::
-
-::: answer
-La correction doit évaluer la cohérence entre l’échantillon, la figure et les statistiques choisies. Une moyenne et un écart-type ne sont pas automatiquement faux pour une distribution asymétrique, mais leur sensibilité aux extrêmes doit être reconnue.
-:::
+1.  La densité des grains explique-t-elle une partie des écarts à la relation porosité–perméabilité ?
+2.  Le module d’incompressibilité des grains est-il associé à leur densité, et cette association est-elle la même dans les trois champs ?
+3.  Les quatre perméabilités sous la limite de détection se concentrent-elles dans un domaine particulier de porosité ?
+4.  Une corrélation calculée séparément dans chaque champ conserve-t-elle le même signe que la corrélation globale ?
 
 ## Conclusion
 
-### Synthèse scientifique
+La figure a précédé le coefficient et a déterminé l’échelle pertinente. Pearson a quantifié une association linéaire forte entre porosité et log-perméabilité ; Spearman a confirmé que l’ordre des échantillons est également fortement monotone. Ces résultats sont cohérents avec le rôle du réseau poreux, mais la dispersion rappelle que la porosité ne décrit pas sa connectivité complète.
 
-1. Position, dispersion et asymétrie sont des propriétés différentes.
-2. La moyenne et l’écart-type utilisent les distances entre valeurs et sont sensibles aux extrêmes.
-3. La médiane est le 50e percentile ; l’IQR contient la moitié centrale des observations.
-4. Un boxplot visualise ces quantiles, mais n’identifie pas automatiquement les erreurs.
-
-### Conclusion de la question fil rouge
-
-Les volumes documentés sont fortement asymétriques. La médiane et l’IQR décrivent mieux le centre et la dispersion de la majorité des cas que la moyenne et l’écart-type seuls. Une description scientifique solide associe néanmoins plusieurs résumés à la distribution complète plutôt que de chercher un unique « bon » nombre.
+Une corrélation résume une association symétrique ; elle ne fournit ni équation de prédiction ni intervalle pour un nouvel échantillon. La [semaine 7 @sec-w7-modele] introduira la régression linéaire pour répondre à ces deux besoins.
 
 ### Aide-mémoire
 
 | Besoin scientifique | Code simple |
-|---|---|
-| calculer la moyenne | [`s.mean()`](doc_pandas.qmd#pandas-mean) |
-| calculer la médiane | [`s.median()`](doc_pandas.qmd#pandas-median) |
-| calculer l’écart-type | [`s.std()`](doc_pandas.qmd#pandas-std) |
-| calculer les quartiles | [`s.quantile([0.25, 0.50, 0.75])`](doc_pandas.qmd#pandas-quantile) |
-| calculer l’IQR | `s.quantile(0.75) - s.quantile(0.25)` |
-| représenter un boxplot | [`sns.boxplot(x=s)`](doc_visualisation.qmd#seaborn-boxplot) |
+|------------------------------------|------------------------------------|
+| [représenter deux variables continues](doc_visualisation.qmd#seaborn-scatterplot) | `sns.scatterplot(data=df, x="x", y="y")` |
+| [distinguer un contexte catégoriel](doc_visualisation.qmd#seaborn-scatterplot) | `sns.scatterplot(..., hue="field")` |
+| [transformer une variable couvrant plusieurs ordres de grandeur](doc_numpy_scipy.qmd#numpy-log10) | `df["log_y"] = np.log10(df["y"])` |
+| [mesurer une association linéaire](doc_numpy_scipy.qmd#scipy-pearsonr) | `stats.pearsonr(x, y)` |
+| [mesurer une association monotone par les rangs](doc_numpy_scipy.qmd#scipy-spearmanr) | `stats.spearmanr(x, y)` |
+| [explorer plusieurs paires de variables](doc_visualisation.qmd#seaborn-pairplot) | `sns.pairplot(data=df, vars=variables)` |
+| [calculer une matrice de corrélation](doc_pandas.qmd#pandas-corr) | `df[variables].corr()` |
+| [représenter une matrice de corrélation](doc_visualisation.qmd#seaborn-heatmap) | `sns.heatmap(correlations, annot=True)` |
+| [comparer visuellement plusieurs groupes](doc_visualisation.qmd#seaborn-lmplot) | `sns.lmplot(..., col="field")` |

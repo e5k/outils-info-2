@@ -1,0 +1,151 @@
+event_id,landslide_cause,landslide_volume_m3
+SYN-V001,volcanic activity,172099
+SYN-V002,volcanic activity,11762778
+SYN-V003,volcanic activity,65310112
+SYN-V004,volcanic activity,14719095
+SYN-V005,volcanic activity,89149370
+SYN-V006,volcanic activity,16010656673
+SYN-V007,volcanic activity,236208
+SYN-V008,volcanic activity,109652938
+SYN-V009,volcanic activity,146978
+SYN-V010,volcanic activity,23884659
+SYN-V011,volcanic activity,2730938
+SYN-V012,volcanic activity,285847799
+SYN-V013,volcanic activity,1131597
+SYN-V014,volcanic activity,37277134
+SYN-V015,volcanic activity,405828
+SYN-V016,volcanic activity,42165
+SYN-V017,volcanic activity,30075118
+SYN-V018,volcanic activity,806525776
+SYN-V019,volcanic activity,37337701
+SYN-V020,volcanic activity,789983
+SYN-V021,volcanic activity,19732408
+SYN-V022,volcanic activity,69805906
+SYN-V023,volcanic activity,204361570
+SYN-V024,volcanic activity,533148
+SYN-V025,volcanic activity,58332063
+SYN-V026,volcanic activity,24351295
+SYN-V027,volcanic activity,9211777
+SYN-V028,volcanic activity,10339505
+SYN-V029,volcanic activity,1789885
+SYN-V030,volcanic activity,2076896
+SYN-V031,volcanic activity,291296749
+SYN-V032,volcanic activity,19262931
+SYN-V033,volcanic activity,2953709
+SYN-V034,volcanic activity,18156
+SYN-V035,volcanic activity,1085875
+SYN-V036,volcanic activity,2779329
+SYN-V037,volcanic activity,387755
+SYN-V038,volcanic activity,344064
+SYN-V039,volcanic activity,81019926
+SYN-V040,volcanic activity,5346425
+SYN-V041,volcanic activity,134997
+SYN-V042,volcanic activity,339885
+SYN-V043,volcanic activity,4681631
+SYN-V044,volcanic activity,168378869
+SYN-V045,volcanic activity,220267
+SYN-V046,volcanic activity,561207263
+SYN-V047,volcanic activity,2910330
+SYN-V048,volcanic activity,131156
+SYN-V049,volcanic activity,36677459
+SYN-V050,volcanic activity,380891350
+SYN-V051,volcanic activity,5701846
+SYN-V052,volcanic activity,51724720
+SYN-V053,volcanic activity,4470125
+SYN-V054,volcanic activity,9725768
+SYN-V055,volcanic activity,679138192
+SYN-V056,volcanic activity,96686330
+SYN-V057,volcanic activity,475487
+SYN-V058,volcanic activity,12011294798
+SYN-V059,volcanic activity,752808
+SYN-V060,volcanic activity,85687544
+SYN-P001,precipitation,4204881
+SYN-P002,precipitation,1758381
+SYN-P003,precipitation,2701598
+SYN-P004,precipitation,1561443
+SYN-P005,precipitation,6983752
+SYN-P006,precipitation,686933
+SYN-P007,precipitation,344193
+SYN-P008,precipitation,4063724
+SYN-P009,precipitation,26872410
+SYN-P010,precipitation,1626229
+SYN-P011,precipitation,25536177
+SYN-P012,precipitation,1748470
+SYN-P013,precipitation,20521420
+SYN-P014,precipitation,8437551
+SYN-P015,precipitation,4362867
+SYN-P016,precipitation,8112370
+SYN-P017,precipitation,570176
+SYN-P018,precipitation,2310704
+SYN-P019,precipitation,190169
+SYN-P020,precipitation,139021
+SYN-P021,precipitation,7893027
+SYN-P022,precipitation,1596269
+SYN-P023,precipitation,8988013
+SYN-P024,precipitation,2427513
+SYN-P025,precipitation,627364
+SYN-P026,precipitation,151809805
+SYN-P027,precipitation,15671154
+SYN-P028,precipitation,2578970
+SYN-P029,precipitation,2062802
+SYN-P030,precipitation,23672590
+SYN-P031,precipitation,1232484
+SYN-P032,precipitation,19541910
+SYN-P033,precipitation,5314880
+SYN-P034,precipitation,275939
+SYN-P035,precipitation,6068893
+SYN-P036,precipitation,10624231
+SYN-P037,precipitation,4520627
+SYN-P038,precipitation,8445677
+SYN-P039,precipitation,15617306
+SYN-P040,precipitation,956459
+SYN-P041,precipitation,58217231
+SYN-P042,precipitation,2541261
+SYN-P043,precipitation,6949543
+SYN-P044,precipitation,187469
+SYN-P045,precipitation,9054833
+SYN-P046,precipitation,5877791
+SYN-P047,precipitation,832989
+SYN-P048,precipitation,5544335
+SYN-P049,precipitation,4250967
+SYN-P050,precipitation,8931976
+SYN-P051,precipitation,5824618
+SYN-P052,precipitation,870288
+SYN-P053,precipitation,2166069
+SYN-P054,precipitation,156993
+SYN-P055,precipitation,2060397
+SYN-P056,precipitation,922113
+SYN-P057,precipitation,9879740
+SYN-P058,precipitation,14882407
+SYN-P059,precipitation,5210162
+SYN-P060,precipitation,124815
+SYN-P061,precipitation,4351361
+SYN-P062,precipitation,381772
+SYN-P063,precipitation,3842470
+SYN-P064,precipitation,2528558
+SYN-P065,precipitation,390063
+SYN-P066,precipitation,276812
+SYN-P067,precipitation,7000410
+SYN-P068,precipitation,47626263
+SYN-P069,precipitation,1852584
+SYN-P070,precipitation,3248655
+SYN-P071,precipitation,878193
+SYN-P072,precipitation,1331351
+SYN-P073,precipitation,163184
+SYN-P074,precipitation,2258607
+SYN-P075,precipitation,2652316
+SYN-P076,precipitation,1257956
+SYN-P077,precipitation,2342111
+SYN-P078,precipitation,1169400
+SYN-P079,precipitation,14770406
+SYN-P080,precipitation,1780157
+SYN-P081,precipitation,2959324
+SYN-P082,precipitation,8406395
+SYN-P083,precipitation,2652271
+SYN-P084,precipitation,3652987
+SYN-P085,precipitation,129871
+SYN-P086,precipitation,1374716
+SYN-P087,precipitation,35028648
+SYN-P088,precipitation,3580103
+SYN-P089,precipitation,9237654
+SYN-P090,precipitation,3593477

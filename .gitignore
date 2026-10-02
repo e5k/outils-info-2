@@ -6,9 +6,13 @@
 /.quarto/
 .quarto/
 /_site/
+/_book/
 **/bkp/
+/backup_*/
 /exam/
-/scripts/
+/scripts/*
+!/scripts/prepare_georoc.py
+data_raw/
 .Rproj.user
 .Rhistory
 
@@ -51,4 +55,3 @@ _site/
 
 # movies
 *.mov
-

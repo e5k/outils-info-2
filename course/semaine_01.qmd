@@ -4,7 +4,7 @@ title: "Installer et configurer Python"
 
 L'objectif est de vous guider pas à pas pour installer et configurer Python sur votre ordinateur personnel. La configuration d'un environnement de travail propre vous évitera des heures de frustration.
 
-## Configurer Python et VS Code
+## Configurer Python
 
 ### Pourquoi utiliser un "environnement virtuel" (Conda) ?
 
@@ -15,7 +15,7 @@ Chaque ordinateur vient avec Python installé sur son système d'exploitation. O
 
 On utilise ici un gestionnaire d'environnements qui s'appelle `miniconda`, et qu'on installe ci-dessous.
 
-### Étape 1 : Installation de Miniconda
+### Installation de Miniconda
 
 Nous allons utiliser **Miniconda**, un gestionnaire d'environnements standard dans le domaine des géosciences et data science.
 
@@ -23,13 +23,11 @@ Nous allons utiliser **Miniconda**, un gestionnaire d'environnements standard da
 2.  Lancez l'installateur et sélectionnez l'option **« Just me »** (Pour moi uniquement).
 3.  Cochez la case **« Register Miniconda as my default Python »** (ou "Enregistrer Miniconda comme Python par défaut", selon la langue de votre installateur).
 
-::: callout-important
-## Important pour Windows
-
+::: {#imp-intro-python-important-pour-windows-1 .callout-important title="Important pour Windows"}
 Si une option vous demande d'ajouter Miniconda aux variables d'environnement ("Add to PATH"), laissez cette case **décochée**. Nous utiliserons l'invite de commande dédiée pour éviter les conflits système.
 :::
 
-### Étape 2 : Initialisation du terminal
+### Initialisation du terminal
 
 Une fois l'installation terminée, il faut dire à votre ordinateur comment utiliser `conda`. La procédure diffère légèrement selon votre système d'exploitation.
 
@@ -57,11 +55,11 @@ Une fois l'installation terminée, il faut dire à votre ordinateur comment util
 
 -   Fermez complètement le Terminal, puis rouvrez-le.
 
-### Étape 3 : Création de l'environnement de travail
+### Création de l'environnement de travail
 
 Nous allons maintenant créer notre "atelier" dédié à ce cours, que nous nommerons `outils-info`. Nous utiliserons Python 3.10, qui est la version la plus stable et la mieux prise en charge par l'ensemble des bibliothèques scientifiques actuelles.
 
-Dans votre terminal (Anaconda Prompt ou Terminal), exécutez les commandes suivantes une par une :
+Dans votre terminal (Anaconda Prompt pour windows, Terminal pour macOS), exécutez les commandes suivantes une par une :
 
 1.  **Créer l'environnement** :
 
@@ -75,27 +73,20 @@ Dans votre terminal (Anaconda Prompt ou Terminal), exécutez les commandes suiva
     conda activate outils-info
     ```
 
-::: callout-warning
-## Terms of services
-
+::: {#wrn-intro-python-terms-of-services-1 .callout-warning title="Terms of services"}
 Si une erreur de type `Terms of Service have not been accepted` apparaît, entrez les commandes suivantes:
 
 ``` bash
 conda tos view
-```
-
-``` bash
 conda tos accept
 ```
 :::
 
-::: callout-tip
-## Indicateur de réussite
-
+::: {#tip-intro-python-indicateur-de-reussite-1 .callout-tip title="Indicateur de réussite"}
 Vous devriez voir `(outils-info)` apparaître au début de votre ligne de commande, ce qui confirme que vous êtes bien dans votre atelier isolé.
 :::
 
-### Étape 4 : Installation des bibliothèques scientifiques
+### Installation des bibliothèques
 
 Maintenant que nous sommes dans l'environnement, nous allons installer les outils que nous utiliserons tout au long du semestre. Nous utilisons le canal `conda-forge` - qui spécifie que nous installerons les librairies depuis une communauté spécifique.
 
@@ -105,36 +96,34 @@ Exécutez cette commande (cela peut prendre quelques minutes selon votre connexi
 conda install -c conda-forge pandas matplotlib numpy seaborn scikit-learn jupyter jupyterlab ipykernel -y
 ```
 
-### Étape 5 : Configuration de Visual Studio Code (VS Code) pour les Notebooks
+## Configuration de VS Code
 
 Visual Studio Code (VS Code) est l'éditeur de code que nous recommandons pour ce cours, notamment pour son support des Notebooks Jupyter (`.ipynb`).
 
 1.  **Crééez un dossier pour le cours**
     -   Sur votre ordinateur, créez un nouveau dossier pour ce cours
     -   Dans ce dossier, créez un sous-dossier nommé `data`. Nous y ajouterons les données au fur et à mesure des semaines
-2.  **Téléchargez et installez** [Visual Studio Code](https://code.visualstudio.com/) si ce n'est pas déjà fait.
+2.  **Téléchargez et installez** [Visual Studio Code](https://code.visualstudio.com/)
 3.  Ouvrez VS Code.
-4.  Allez dans l'onglet **Extensions** (icône en forme de carrés sur la barre latérale gauche; `A` dans @fig-vscode ou raccourci `Ctrl+Shift+X` / `Cmd+Shift+X`).
+4.  Allez dans l'onglet **Extensions** (icône en forme de carrés sur la barre latérale gauche; `A` dans @fig-python-vscode ou raccourci `Ctrl+Shift+X` / `Cmd+Shift+X`).
 5.  Recherchez et installez les trois extensions suivantes (publiées par Microsoft) :
     -   **Python**
     -   **Jupyter**
     -   **Data Wrangler**
 6.  **Ajouter votre dossier du cours**
-    -   Ouvrez le dossier du cours créé en 1) dans VS Code (`File` \> `Open Folder`). Il devrait maintenant apparaître dans le navigateur de fichier (premier icône sur la barre latérale gauche; `B` dans @fig-vscode ou raccourci `Ctrl+Shift+E` / `Cmd+Shift+E`).
+    -   Ouvrez le dossier du cours créé en 1) dans VS Code (`File` \> `Open Folder`). Il devrait maintenant apparaître dans le navigateur de fichier (premier icône sur la barre latérale gauche; `B` dans @fig-python-vscode ou raccourci `Ctrl+Shift+E` / `Cmd+Shift+E`).
     -   Sauvez votre "Workspace" VS Code (`File` \> `Save workspace as`)
 
-::: {#tip-cmd .callout-tip}
-## Palette de commande
-
+::: {#tip-cmd .callout-tip title="Palette de commande"}
 Utiliser la **palette de commande** vous fera gagner un temps fou! Pour l'ouvrir, tapez:
 
 -   `Ctrl+Shift+P` sur Windows/Linux
 -   `Cmd+Shift+P` sur macOS
 :::
 
-![Fenêtre Jupyter Notebook dans VS Code](img/vscode.png){#fig-vscode}
+![Fenêtre Jupyter Notebook dans VS Code](../img/vscode.png){#fig-python-vscode}
 
-### Étape 6 : Premier test avec un Notebook Jupyter
+### Premier test avec un Notebook Jupyter
 
 Vérifions que tout fonctionne correctement en créant notre premier notebook.
 
@@ -160,12 +149,12 @@ Vérifions que tout fonctionne correctement en créant notre premier notebook.
     plt.show()
     ```
 
-3.  **Exécutez la cellule** en cliquant sur la petite flèche "Play" (▶) située à gauche de la cellule (`C` dans @fig-vscode), ou en utilisant le raccourci clavier `Shift + Entrée`.
+3.  **Exécutez la cellule** en cliquant sur la petite flèche "Play" (▶) située à gauche de la cellule (`C` dans @fig-python-vscode), ou en utilisant le raccourci clavier `Shift + Entrée`.
 
 4.  Si besoin, choisissez l'environment **`outils-info`** (il devrait indiquer quelque chose comme `Python 3.10.x ('outils-info': conda)`), soit:
 
     -   Si il est automatiquement demandé
-    -   Ou en le choisissant manuellement (`ENV` dans @fig-vscode)
+    -   Ou en le choisissant manuellement (`ENV` dans @fig-python-vscode)
 
 5.  Si le message de félicitations s'affiche sous la cellule et qu'un graphique à barres apparaît, **vous êtes prêt pour le cours !**
 
@@ -176,6 +165,67 @@ Vérifions que tout fonctionne correctement en créant notre premier notebook.
    - Dans la liste qui apparaît, choisissez l'interpréteur qui contient **`outils-info`** (il devrait indiquer quelque chose comme `Python 3.10.x ('outils-info': conda)`).
  -->
 ```
+
+## Introduction aux Jupyter notebooks
+
+
+Un notebook Jupyter est un moyen d'executer des fragments de code de façon interactive et de les documenter en [markdown](../intro_markdown.qmd). Nous utiliserons cette approche dans ce cours et, au besoin, pourrons discuter d'alternatives. L'important ici est d'apprendre à **documenter** vos notebooks: voyez-les comme un journal que vous tiendriez pour garder le fil de votre recherche.
+
+Pour créer un nouveau notebook dans VS Code, ouvrez la palette de commande  (@tip-cmd) et tapez "jupyter". Sélectionnez l'entrée la plus proche de `Créer un Jupyter Notebook`. @fig-python-vscode illustre ce à quoi un notebook ressemble dans VS Code et identifie quelques fonctions utiles:
+
+-   `I`: Ajouter une cellule de code
+-   `II`: Ajouter une cellule de [markdown](../intro_markdown.qmd) - super utile pour **documenter** votre recherche
+-   `III`: Redémarrer le *kernel* Python - en d'autre terme, redémarrer votre session en effaçant tous les calculs déjà effectués. Cela n'efface pas le code, juste la mémoire utilisée
+-   `IV`: Efface tout les outputs du code
+-   `V` & `VI`: Quelques options pour explorer les variables créées par notre code
+
+
+### Comment utiliser un notebook?
+
+Le Notebook Jupyter (fichiers `.ipynb`) est l'outil de prédilection pour l'exploration de données et l'analyse en géosciences. Un notebook est un **document interactif** qui permet de mélanger du code exécutable, des visualisations graphiques et du texte explicatif dans un seul et même fichier.
+
+Voici les concepts fondamentaux à maîtriser pour bien l'utiliser :
+
+#### Les deux types de cellules
+
+Un notebook est découpé en blocs appelés "cellules". Il en existe deux principaux :
+
+-  **Cellules de Code** (`I` dans @fig-python-vscode): Elles contiennent du code Python. Lorsque vous les exécutez, le résultat (texte, tableau ou graphique) s'affiche immédiatement en dessous.
+-  **Cellules de Markdown** (`II` dans @fig-python-vscode): Elles contiennent du texte formaté (titres, listes, explications, équations LaTeX). Pour les éditer, double-cliquez simplement dessus.
+
+#### Le fonctionnement du "Kernel" (Noyau)
+
+Le *kernel* est le moteur Python qui tourne en arrière-plan. Il conserve en mémoire toutes les variables et fonctions que vous avez définies. Le kernel est associé à l'environnement Python que l'on utilise (`ENV` dans @fig-python-vscode).
+
+**En cas de comportement étrange** : Si vos résultats ne correspondent pas à votre code, le kernel est peut-être dans un état incohérent et doit être redémarré. Cliquez sur le bouton "Restart" (↻) en haut de la fenêtre (`III` & `IV` dans @fig-python-vscode), puis réexécutez toutes les cellules dans l'ordre (menu : *Run* \> *Run All*).
+
+::: {#imp-intro-jupyter-regle-d-or-1 .callout-important title="Règle d'or"}
+
+**L'ordre** dans lequel vous exécutez les cellules est crucial. Si vous modifiez une variable dans une cellule située en haut du notebook, vous **devez** réexécuter cette cellule pour que le kernel mette à jour sa mémoire. Sinon, les cellules en aval utiliseront l'ancienne valeur.
+:::
+
+### Raccourcis clavier essentiels {#sec-shortcuts}
+
+Pour gagner en efficacité, utilisez ces raccourcis (en vous assurant que la cellule est en "mode commande", c'est-à-dire avec une bordure bleue et sans curseur de texte clignotant) :
+
+-   `Shift + Entrée` : Exécute la cellule actuelle et passe à la suivante.
+-   `A` (*Above*) : Insère une nouvelle cellule vide **au-dessus**.
+-   `B` (*Below*) : Insère une nouvelle cellule vide **en dessous**.
+-   `M` : Transforme la cellule actuelle en cellule **Markdown**.
+-   `Y` : Transforme la cellule actuelle en cellule de **Code** (Python).
+-   `D, D` (appuyer deux fois sur D) : Supprime la cellule actuelle.
+
+## Bonnes pratiques pour ce cours {#sec-good-practices}
+
+1.  Explorer un fragment de code dans une cellule. Une fois que la cellule marche et que vous êtes satisfait-es du résultat, passez à la suivante. **Expérimentez!** Comme avec une nouvelle langue qu'on apprendrait, on ne formule pas une phrase parfaîte dès le début. Essayez des fonctions simples et analysez leurs résultats avant d'essayer d'exprimer des phrases plus compliquées.
+2.  **Commentez votre raisonnement** : Utilisez abondamment les cellules [Markdown](../intro_markdown.qmd) pour expliquer *pourquoi* vous écrivez tel bout de code. *Un bon notebook se lit comme un rapport scientifique*.
+3.  **Sauvegardez souvent** : `Ctrl + S` (ou `Cmd + S` sur Mac).
+
+::: callout-tip
+**Astuce** : Pour transformer une liste de chiffres brute en un récit scientifique clair, imaginez que votre notebook est destiné à être lu par un collègue qui ne connaît pas votre jeu de données. Le texte (Markdown) est aussi important que le code !
+:::
+
+
 
 ## Commandes utiles à retenir
 
@@ -194,7 +244,7 @@ Vérifions que tout fonctionne correctement en créant notre premier notebook.
 
 ### Gestion des environnements Conda (à taper dans le Terminal / Anaconda Prompt)
 
--   **Activer l'environnement** (à faire à chaque fois que vous ouvrez un nouveau terminal pour travailler sur ce cours) :
+-   **Activer l'environnement**: Cela doit être fait avant d'installer de nouvelles bibliothèques
 
     ``` bash
     conda activate outils-info

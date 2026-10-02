@@ -1,5 +1,5 @@
 ---
-title: "Catalogue de volcans du Global Volcanism Program"
+title: "Semaine 2 — Lire et interroger des données"
 lang: fr
 format:
   html:
@@ -7,9 +7,7 @@ format:
     number-sections: false
 ---
 
-## Pourquoi étudier ce catalogue ?
-
-La semaine 2 utilise le catalogue du [Global Volcanism Program](https://volcano.si.edu) (GVP) du *Smithsonian Institution* [@Simkin2010]. Le GVP rassemble et organise des informations sur les volcans et leurs éruptions afin de documenter le volcanisme à l’échelle mondiale.
+La semaine 2 utilise le catalogue du [Global Volcanism Program](https://volcano.si.edu) (GVP) du *Smithsonian Institution* [@Simkin2010]. Le GVP rassemble et organise des informations sur les volcans et leurs éruptions afin de documenter le volcanisme à l’échelle mondiale. La sélection et la provenance du fichier distribué sont documentées dans la [page de préparation](../appendices/data_volcano.qmd).
 
 Le fichier utilisé ici conserve uniquement les volcans dont l’année numérique de la dernière éruption connue est supérieure ou égale à l'an 0. Nous allons explorer des questions simples avec `pandas` : où se trouvent les volcans répertoriés, quels types d’édifices sont décrits, quelles altitudes atteignent leurs sommets etc ?
 
@@ -58,4 +56,4 @@ Le nombre de volcans recensés dans une région dépend à la fois du volcanisme
 
 : Description des colonnes du catalogue de volcans du Global Volcanism Program. {#tbl-gvp-colonnes}
 
-Le fichier contient 678 volcans (*= lignes*) et 14 variables (=colonnes). Le CSV possède également une première colonne technique issue de l’index lors de l’export. Les valeurs manquantes se trouvent dans `Dominant Rock Type` et `Tectonic Setting`. `Last Known Eruption` ne contient ici ni valeur BCE ni `Unknown`, conséquence directe du filtre appliqué avant le cours.
+Le fichier contient 678 volcans (*= lignes*) et 14 variables (=colonnes). Les valeurs manquantes se trouvent dans `Dominant Rock Type` et `Tectonic Setting`. `Last Known Eruption` ne contient ici ni valeur BCE ni `Unknown`, conséquence directe du filtre appliqué avant le cours.
