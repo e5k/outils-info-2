@@ -7,9 +7,10 @@ lang: fr
 
 # https://e5k.github.io/outils-info-2/
 
+# {background-image="img/semaine_01/ethics.jpeg" background-size="cover" .no-title}
 
 
-# Pourquoi programmer ? {background-color="#2F4647"}
+# Pourquoi programmer? {background-color="#2F4647"}
 
 ::: {.notes}
 Poser la question
@@ -21,6 +22,8 @@ Poser la question
 
 ## Le déluge de données
 
+<span style="font-size: 0.5em;">&nbsp;</span>
+
 | Infrastructure | Ordre de grandeur | Contenu |
 |---|---:|---|
 | [PANGAEA](https://www.pangaea.de/) | ~447 000 jeux | Géologie marine, géochimie, paléoclimat |
@@ -31,7 +34,7 @@ Poser la question
 <span style="font-size: 0.5em;">&nbsp;</span>
 
 
-→ Le problème n'est plus de **trouver des données** mais de savoir **les valider** et **les exploiter**. 
+Le problème n'est plus de **trouver des données** mais de savoir **y accéder**, **les valider** et **les exploiter**. 
 
 
 ::: {.notes}
@@ -39,11 +42,11 @@ Poser la question
 Jusqu'a présent en Géologie code = modélisation numérique → ecosysteme pour accedér, traiter, analyser les données
 
 
-Croissance ds données exponentielle → pas seulement de nouveaux instruments, aussi politiques de recherche ouverte :
+Croissance ds données exponentielle → pas seulement de nouveaux instruments, aussi politiques de recherche ouverte:
 
-- FAIR encouragent des données faciles à trouver, accessibles, interopérables et réutilisables ;
-- les agences de financement demandent un plan de gestion des données ;
-- les revues exigent de plus en plus que les données associées aux publications soient accessibles ;
+- FAIR encouragent des données faciles à trouver, accessibles, interopérables et réutilisables;
+- les agences de financement demandent un plan de gestion des données;
+- les revues exigent de plus en plus que les données associées aux publications soient accessibles;
 - les infrastructures publiques assurent la conservation à long terme.
 
 :::
@@ -51,70 +54,80 @@ Croissance ds données exponentielle → pas seulement de nouveaux instruments, 
 
 ## Des données à la décision
 
-![Données, information, connaissance et décision](img/semaine_01/dikw.png){width=92% .lightbox}
+![](img/semaine_01/dikw.png){width=92% .lightbox}
+
+
 
 :::: {.columns}
 ::: {.column width="52%"}
 
-1. **Données** : observations brutes
-2. **Information** : données organisées et contextualisées
+1. **Données**: observations brutes
+2. **Information**: données organisées et contextualisées
 
 
 :::
 ::: {.column width="48%"}
 
 
-3. **Connaissance** : relations ou mécanismes interprétés
-4. **Décision** : action fondée sur les résultats et leurs incertitudes
+3. **Connaissance**: relations ou mécanismes interprétés
+4. **Sagesse**: prise de décision
 
 :::
 ::::
 
 ::: {.notes}
-Le passage d’un niveau au suivant n’est jamais automatique. Une question claire et un jugement critique restent nécessaires.
+
+1. les données sont des faits bruts, non organisés et dépourvus de contexte. 
+2. Lorsqu'elles sont structurées, traitées et dotées de sens, ces données deviennent de l'information, capable de répondre à des questions simples comme « qui », « quoi » ou « quand ». 
+3. Cette information, une fois assimilée, interprétée et enrichie par l'expérience et l'apprentissage, se mue en connaissance, permettant de comprendre le « comment », d'identifier des modèles et d'agir de manière efficace. 
+4. Au sommet, la sagesse représente l'évaluation éthique et prospective de cette connaissance, répondant au « pourquoi » et guidant la prise de décision éclairée dans une perspective à long terme.
+
 :::
 
+
+## Recherche scientifique
+
+- **Approche déductive**: [l’hypothèse précède les données]{.alert}. Une théorie ou un mécanisme conduit à une prédiction qui est ensuite confrontée aux observations.
+
+<span style="font-size: 0.5em;"></span>
+
+- **Approche inductive**: [les données précèdent l’hypothèse]{.alert}. L’exploration des observations permet d’identifier des régularités à partir desquelles une explication générale est proposée.
+
+<span style="font-size: 0.5em;"></span>
+
+- **Approche abductive**: [observations et hypothèses évoluent ensemble]{.alert}. Un résultat surprenant conduit à proposer l’explication la plus plausible, puis à rechercher de nouvelles observations permettant de l’évaluer.
 
 ## Une analyse reproductible
 
-Entre une observation brute et une conclusion, il faut :
+<span style="font-size: 0.5em;"></span>
 
-:::: {.columns}
-::: {.column width="48%"}
+Entre une observation brute et une conclusion, il faut:
 
-- sélectionner les observations utiles
-- contrôler qualité et unités
-- calculer des indicateurs
+<span style="font-size: 0.5em;"></span>
 
-:::
-::: {.column width="4%"}
-:::
-::: {.column width="48%"}
+- **[Traiter]{.alert} les données**: sélectionner les observations utiles, contrôler qualité et unités;
+<span style="font-size: 0.5em;">&nbsp;</span>
 
-- produire des figures
-- vérifier la robustesse
-- documenter l’interprétation
+- **[Analyser]{.alert} les données**: analyses statistiques et numériques;
+<span style="font-size: 0.5em;">&nbsp;</span>
 
-:::
-::::
+- **[Valider]{.alert} les données**: vérifier la robustesse, assurer reproductibilité et transparence;
+<span style="font-size: 0.5em;">&nbsp;</span>
 
+- **[Communiquer]{.alert} les résultats**: visualisation, documenter l'interpretation;
 
+<span style="font-size: 0.5em;"></span>
 
 ::: {.callout-tip}
 
-Aujourd'hui la science doit etre reproductible
-
-
-Le code conserve une [trace explicite]{.alert} de ces choix et permet de répéter l’analyse lorsque les données changent.
-
+Un bon code conserve une [trace explicite]{.alert} de ces choix et permet de répéter l’analyse lorsque les données changent.
 
 :::
-
 
 ::: {.notes}
 
 - Outliers = point valide ou erreur de données?
-- Comparer brièvement une suite d’opérations manuelles à un script relisible et réexécutable.
+- Comparer excel à un script
 :::
 
 ## Visualisation de données
@@ -129,6 +142,8 @@ Le code conserve une [trace explicite]{.alert} de ces choix et permet de répét
 
 
 ## Python et son écosystème
+
+<span style="font-size: 0.5em;"></span>
 
 ### Le langage
 
@@ -154,10 +169,11 @@ Le code conserve une [trace explicite]{.alert} de ces choix et permet de répét
 ::: {.fragment }
 ### Les bibliothèques (= *Libraries*)
 
-- `pandas` : données tabulaires
-- `NumPy` et `SciPy` : calcul et statistiques
-- `Matplotlib` et `seaborn` : figures
-- `xarray`, `GeoPandas`, `rasterio` : géodonnées
+- `pandas`: données tabulaires
+- `NumPy` et `SciPy`: calcul et statistiques
+- `Matplotlib` et `seaborn`: figures
+- `statsmodels`: inference statistique
+- `xarray`, `GeoPandas`, `rasterio`: géodonnées
 
 :::
 
@@ -198,7 +214,7 @@ Python contrôle la grammaire du code. Il ne contrôle pas la [pertinence scient
 
 
 ::: {.notes}
-Lire l’instruction à voix haute : trier le tableau selon l’altitude, de la plus grande à la plus petite.
+Lire l’instruction à voix haute: trier le tableau selon l’altitude, de la plus grande à la plus petite.
 :::
 
 
@@ -211,18 +227,18 @@ Lire l’instruction à voix haute : trier le tableau selon l’altitude, de la 
 
 ### Développer une autonomie scientifique
 
-
-- Formuler une **question de recherche**
-- Choisir les données pertinentes
+- Formuler une **question de recherche** et avoir les outils pour y répondre
+- Choisir les données pertinentes et les préparer
 - Produire un résultat vérifiable
 - Interpréter ses limites
 
+<span style="font-size: 0.5em;"></span>
 
-**Buts**: 
+### Développer une pensée statistique
 
-- Savoir poser une [question scientifique]{.alert} et avoir les outils pour y répondre (= [Python]{.alert})
-- Un maximum de [raisonnement scientifique]{.alert} avec le code le plus simple possible.
-
+- Décrire et visualiser les données (stats [uni]{.alert} et [bivariées]{.alert})
+- Tester des hypothèses
+- Inferrer les propriétés d'une [population]{.alert} d'un [échantillon]{.alert}
 
 
 
@@ -246,6 +262,7 @@ Présenter le code comme un moyen de formaliser une démarche scientifique, et n
 - Vendredi, 13h15–15h00
 - Salle 0013, Sciences III
 - Introduction + exercice guidé
+- Assistante: [Ana Gonzalez]{.alert}
 
 :::
 ::: {.column width="4%"}
@@ -268,20 +285,18 @@ Présenter le code comme un moyen de formaliser une démarche scientifique, et n
 ::: {.column width="48%"}
 
 - Autonomie augmente au fil du semestre
-- Exercices ≠ liste de commandes → avancer l’argument scientifique
+- Exercices → avancer l’argument scientifique
 
 :::
 ::: {.column width="4%"}
 :::
 ::: {.column width="48%"}
 ::: {style="width:100%; display:flex; justify-content:center; text-align: center"}
-![](img/semaine_01/hypothesis.png){width=60% .img-up-0 .lightbox}
+![](img/semaine_01/hypothesis.png){width=60% .img-up-50 .lightbox}
 :::
 :::
 :::: 
 <!-- END COL -->
-
-
 
 
 ::: {.notes}
@@ -296,36 +311,43 @@ Montrer le site.
 
 <span style="font-size: 0.5em;">&nbsp;</span>
 
-| Semaines | Données | Compétence principale |
+| Semaines | Données | Objectif |
 |---:|---|---|
 | 1 | Installation et premiers exemples | Environnement de travail |
-| 2 | Volcans | Lire et interroger avec `pandas` |
-| 3–4 | Tsunamis | Construire et décrire un échantillon |
-| 5–8 | Géochimie | Comparer et quantifier des relations |
-| 9–11 | Données choisies par l’étudiant·e | Projet et communication |
+| 2 | Volcans | Interroger des données |
+| 3–5 | Tsunamis | Décrire et visualiser un échantillon |
+| 6–8 | Pétrophysique | Comparer et quantifier des relations |
+| 9–11 | Recherche personnelle | Projet et communication |
 
-<span style="font-size: 0.5em;"></span>
+<span style="font-size: 0.5em;">&nbsp;</span>
 
-- Exploration de jeux de données divers
-- Semaines 9–11 → [travail personnel]{.alert}
+Travail accompli ce semestre = **pré-requis** pour [Analyse spatiale]{.alert} (printemps) et [travail de bachelor]{.alert}
 
 
 ::: {.notes}
-Montrer que les fonctions Python changent, mais que le raisonnement reste stable : question, données, méthode, résultat, discussion.
+Montrer que les fonctions Python changent, mais que le raisonnement reste stable: question, données, méthode, résultat, discussion.
 :::
 
 
 
 ## Structure d’une séance
 
-- [Introduction]{.alert}: Contexte scientifique, données, théorie et nouvelles fonctions
-- [Exercise]{.alert}: 
-    - Exploration initiale + question de recherche
-    - Développement de code 
-- [Fin du cours]{.alert}:
-    - Réflexion sur limites / prochaines étapes
-    - Identification de questions supplémentaires 
+<span style="font-size: 0.5em;"></span>
 
+### Introduction
+
+- Contexte scientifique, données, théorie et nouvelles fonctions
+ 
+### Exercise
+
+- Exploration initiale + question de recherche
+- Développement de code autonome
+
+### Fin du cours
+
+- Réflexion sur limites / prochaines étapes
+- Identification de questions supplémentaires 
+- Publication des réponses + notebook corrigé
 
 
 ::: {.notes}
@@ -334,6 +356,8 @@ Les exercices ne constituent pas une liste de commandes. Chaque partie doit fair
 
 
 ## Resources
+
+<span style="font-size: 0.5em;"></span>
 
 ### Livres
 
@@ -344,28 +368,33 @@ Les exercices ne constituent pas une liste de commandes. Chaque partie doit fair
 
 ### Cheat sheets
 
-→ Voir site
+- PDF résumant les fonctions les plus utilisées pour chaque bibliothèque
 
 <span style="font-size: 0.5em;"></span>
 
 ### Documentation
 
-→ Documentation simplifiée
+- Documentation simplifiée pour chaque bibliothèque
 
 
 ## Examen
 
+<span style="font-size: 0.5em;"></span>
 
-**Objectif**: Par groupe de 2, identifier une question de recherche, trouver un jeu de données, réaliser une analyse
+### Format
+
+Par groupe de 2, identifier une question de recherche, trouver un jeu de données, réaliser une analyse, écrire un **rapport** sous forme d'un notebook et **présentation** à la classe.
 
 ::: {.fragment }
 
-**Note**: Repose à parts égales sur :
+<span style="font-size: 0.5em;"></span>
+
+### Evaluation
 
 :::: {.columns}
 ::: {.column width="48%"}
 
-### Notebook
+**Notebook**
 
 - Question et données
 - Méthode reproductible
@@ -377,7 +406,7 @@ Les exercices ne constituent pas une liste de commandes. Chaque partie doit fair
 :::
 ::: {.column width="48%"}
 
-### Présentation 
+**Présentation** 
 
 - Même raisonnement scientifique
 - Figures lisibles
@@ -393,14 +422,16 @@ Les exercices ne constituent pas une liste de commandes. Chaque partie doit fair
 
 
 ::: {.notes}
-Semaine 9 : travail accompagné sur le projet. Semaine 11 : synthèse et questions.
+Semaine 9: travail accompagné sur le projet. Semaine 11: synthèse et questions.
 :::
 
 
 
 ## Usage des LLM
 
-Un LLM peut faire gagner du temps si vous pouvez :
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+Un LLM peut faire gagner du temps si vous pouvez:
 
 - Lire et expliquer le code proposé
 - Identifier les fonctions et leurs arguments
@@ -475,7 +506,7 @@ Exécute et documente l’analyse dans un notebook.
 ::::
 
 ::: {.notes}
-Utiliser l’analogie de l’atelier isolé : chaque projet possède ses outils sans modifier le Python du système.
+Utiliser l’analogie de l’atelier isolé: chaque projet possède ses outils sans modifier le Python du système.
 :::
 <!-- 
 
@@ -488,14 +519,14 @@ conda install -c conda-forge pandas matplotlib numpy \
     seaborn scikit-learn jupyter jupyterlab ipykernel -y
 ```
 
-Dans VS Code :
+Dans VS Code:
 
 1. installer les extensions **Python**, **Jupyter** et **Data Wrangler**
 2. ouvrir le dossier du cours
 3. sélectionner l’environnement `outils-info`
 
 ::: {.notes}
-Durée indicative : 2 min. Windows : utiliser Anaconda Prompt et ne pas ajouter Miniconda manuellement au PATH. macOS/Linux : initialiser Conda dans le terminal avec conda init.
+Durée indicative: 2 min. Windows: utiliser Anaconda Prompt et ne pas ajouter Miniconda manuellement au PATH. macOS/Linux: initialiser Conda dans le terminal avec conda init.
 ::: -->
 
 
@@ -527,6 +558,7 @@ Montrer les repères sur la capture. Vérifier en priorité le nom de l’enviro
 
 ## Deux types de cellules
 
+<span style="font-size: 0.5em;">&nbsp;</span>
 
 ### Code
 
@@ -564,9 +596,7 @@ Un bon notebook alterne le raisonnement en Markdown et les opérations nécessai
 - [x] Exécuter une cellule après chaque modification
 - [x] Expliquer en Markdown pourquoi chaque analyse est réalisée
 - [x] Conserver les sorties nécessaires à l’interprétation
-- [x] Avant de partager : **Restart Kernel**, puis **Run All**
-
-::: {.fragment}
+- [x] Avant de partager: **Restart Kernel**, puis **Run All**
 
 
 ::: {.callout-important}
@@ -575,8 +605,6 @@ Un notebook fiable doit produire le même résultat lorsqu’une autre personne 
 
 :::
 
-
-:::
 
 ::: {.notes}
 Cette règle sera utilisée pendant tout le cours et pour évaluer le notebook final.
@@ -647,8 +675,8 @@ Renvoyer au guide Markdown du site pour la syntaxe complète. Insister sur la do
 
 ## Raccourcis essentiels
 
+<span style="font-size: 0.5em;">&nbsp;</span>
 
-<span style="font-size: 0.5em;"></span>
 
 | Action | macOS | Windows / Linux |
 |---|---|---|
@@ -657,28 +685,10 @@ Renvoyer au guide Markdown du site pour la syntaxe complète. Insister sur la do
 | Palette de commande | `Cmd + Shift + P` | `Ctrl + Shift + P` |
 | Sauvegarder | `Cmd + S` | `Ctrl + S` |
 
-<span style="font-size: 0.5em;"></span>
-
-En mode commande : `A` ajoute une cellule au-dessus, `B` en dessous, `M` choisit Markdown et `Y` choisit Code.
-
 ::: {.notes}
 Ne pas demander de mémoriser tous les raccourcis. Shift + Entrée, sauvegarder et sélectionner le kernel suffisent pour commencer.
 :::
 
-
-## Prêt·e pour la suite
-
-Avant la semaine 2 :
-
-- l’environnement `outils-info` s’active dans le terminal
-- VS Code ouvre le dossier du cours
-- le notebook utilise le bon kernel
-- une cellule Python s’exécute
-- une cellule Markdown documente le résultat
-
-::: {.fragment}
-La semaine 2 utilisera un catalogue réel de volcans pour apprendre à lire et interroger des données avec `pandas`.
-:::
 
 ## A vous!
 
@@ -688,5 +698,10 @@ La semaine 2 utilisera un catalogue réel de volcans pour apprendre à lire et i
 2. **Suivez méthodiquement** le [guide d'installation](../course/semaine_01.html)
 3. Lisez l'introduction à [Jupyter](../course/semaine_01.html#sec-jupyter-notebooks) et [Markdown](../appendices/intro_markdown.html)
 
+## Tip
+
+- `Cmd + Shift + P` | `Ctrl + Shift + P`: Open web browser
+- Entrez https://e5k.github.io/outils-info-2/course/semaine_01_intro.html
+- Cliquez sur le tab `Browser` et bougez-le sur la droite de l'écran pour avoir instructions et notebook sur un même écran
 
 ## References

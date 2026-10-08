@@ -50,6 +50,7 @@ ENV/
 # Quarto caches and generated files
 **/*.quarto_ipynb
 **/.quarto-cache/
+slides/*.pdf
 
 # movies
 *.mov

@@ -1,3 +1,7 @@
+"""Build every artifact required before publishing the Quarto book."""
+
+from __future__ import annotations
+
 import os
 import subprocess
 import sys
@@ -5,105 +9,90 @@ from pathlib import Path
 
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
-SLIDES_DIR = PROJECT_DIR / "slides"
-BOOK_SLIDES_DIR = PROJECT_DIR / "_book" / "slides"
-
-
-def compress_pdf(pdf_file, dpi=150):
-    temp_file = f"{pdf_file}.tmp"
-    cmd = [
-        "gs",
-        "-sDEVICE=pdfwrite",
-        "-dPDFSETTINGS=/ebook",
-        f"-r{dpi}",
-        "-dNOPAUSE",
-        "-dQUIET",
-        "-dBATCH",
-        "-dDetectDuplicateImages",
-        "-o",
-        temp_file,
-        pdf_file,
-    ]
-    try:
-        subprocess.run(cmd, check=True)
-        os.rename(temp_file, pdf_file)
-        print(f"PDF compressed to {dpi} dpi.")
-    except subprocess.CalledProcessError as e:
-        print(f"Compression error: {e}")
-        if os.path.exists(temp_file):
-            os.remove(temp_file)
-
-
-def run_decktape(slide_stem):
-    html_file = BOOK_SLIDES_DIR / f"{slide_stem}.html"
-    pdf_file = BOOK_SLIDES_DIR / f"{slide_stem}.pdf"
-    cmd = [
-        "decktape",
-        "reveal",
-        "--fragments",
-        str(html_file),
-        str(pdf_file),
-    ]
-    try:
-        subprocess.run(cmd, check=True, cwd=PROJECT_DIR)
-        print(f"PDF generated: {pdf_file.relative_to(PROJECT_DIR)}")
-        compress_pdf(pdf_file, dpi=150)
-    except subprocess.CalledProcessError as e:
-        print(f"Error: {e}")
-
-
-def process_slide(slide_file):
-    relative_file = slide_file.relative_to(PROJECT_DIR)
-    print(f"Rendering {relative_file}...")
-    result = subprocess.run(
-        ["quarto", "render", str(relative_file)],
-        cwd=PROJECT_DIR,
-    )
-
-    if result.returncode != 0:
-        print(f"Render failed: {relative_file}")
-        return False
-
-    return True
-
-
-def find_slides(selectors):
-    slide_files = sorted(SLIDES_DIR.glob("*.qmd"))
-    if not selectors:
-        return slide_files
-
-    requested = {Path(selector).stem for selector in selectors}
-    selected = [slide for slide in slide_files if slide.stem in requested]
-    found = {slide.stem for slide in selected}
-    missing = sorted(requested - found)
-
-    if missing:
-        available = ", ".join(slide.stem for slide in slide_files)
-        raise SystemExit(
-            f"Unknown presentation(s): {', '.join(missing)}. "
-            f"Available presentations: {available}"
-        )
-
-    return selected
-
-
-args = sys.argv[1:]
-generate_pdf = "--no-pdf" not in args
-selectors = [arg for arg in args if arg != "--no-pdf"]
-
-# Render the presentations first so the book can copy their latest HTML,
-# JavaScript, CSS and image resources into _book/.
-slide_files = find_slides(selectors)
-rendered_slides = [slide for slide in slide_files if process_slide(slide)]
-
-# Copy the freshly rendered presentations and render the complete book without
-# cleaning the output directory.
-subprocess.run(
-    ["quarto", "render", "--no-clean"],
-    cwd=PROJECT_DIR,
-    check=True,
+SCRIPTS_DIR = PROJECT_DIR / "scripts"
+RENDER_ENV = os.environ.copy()
+PYTHON_BIN_DIR = str(Path(sys.executable).resolve().parent)
+RENDER_ENV["PATH"] = os.pathsep.join(
+    [PYTHON_BIN_DIR, RENDER_ENV.get("PATH", "")]
 )
 
-if generate_pdf:
-    for slide_file in rendered_slides:
-        run_decktape(slide_file.stem)
+
+def run_script(script_name: str, arguments: list[str] | None = None) -> None:
+    """Run one build script with the current Python interpreter."""
+    command = [sys.executable, str(SCRIPTS_DIR / script_name)]
+    if arguments:
+        command.extend(arguments)
+
+    subprocess.run(
+        command,
+        cwd=PROJECT_DIR,
+        check=True,
+        env=RENDER_ENV,
+    )
+
+
+def render_book() -> None:
+    """Render the complete book after all downloadable resources exist."""
+    subprocess.run(
+        ["quarto", "render"],
+        cwd=PROJECT_DIR,
+        check=True,
+        env=RENDER_ENV,
+    )
+
+
+def confirm_publish() -> bool:
+    """Ask whether the completed book should be published to GitHub Pages."""
+    try:
+        response = input(
+            "\nPublish the website to GitHub Pages now? [y/N] "
+        )
+    except EOFError:
+        return False
+
+    return response.strip().lower() in {"y", "yes", "o", "oui"}
+
+
+def publish_book() -> None:
+    """Publish the already rendered book without rebuilding it."""
+    subprocess.run(
+        ["quarto", "publish", "gh-pages", "--no-render"],
+        cwd=PROJECT_DIR,
+        check=True,
+        env=RENDER_ENV,
+    )
+
+
+def main(args: list[str] | None = None) -> None:
+    """Render slides, notebooks and finally the complete book."""
+    if args is None:
+        args = sys.argv[1:]
+
+    week_selectors = [argument for argument in args if not argument.startswith("--")]
+
+    print("\n[1/3] Rendering presentations...")
+    run_script("render_slides.py", args)
+
+    print("\n[2/3] Rendering notebooks...")
+    run_script("render_notebooks.py", week_selectors)
+
+    print("\n[3/3] Rendering the book...")
+    render_book()
+
+    print("\nBuild complete.")
+
+    if confirm_publish():
+        print("\nPublishing to GitHub Pages...")
+        publish_book()
+        print("\nPublication complete.")
+    else:
+        print("Publication skipped.")
+        print("Publish later with:")
+        print("quarto publish gh-pages --no-render")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        raise SystemExit(error.returncode) from error

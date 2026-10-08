@@ -10,7 +10,7 @@ execute:
 jupyter: python3
 ---
 
-NumPy fournit les tableaux et calculs numériques ; SciPy ajoute des méthodes scientifiques et statistiques. Dans le cours :
+NumPy fournit les tableaux et calculs numériques; SciPy ajoute des méthodes scientifiques et statistiques. Dans le cours:
 
 ```python
 import numpy as np
@@ -23,13 +23,13 @@ from scipy import stats
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.absolute.html)
 
-**Objectif** : calculer la valeur absolue de chaque valeur numérique.
+**Objectif**: calculer la valeur absolue de chaque valeur numérique.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `x` (`Series` ou tableau numérique) : valeurs dont le signe doit être supprimé.
+- `x` (`Series` ou tableau numérique): valeurs dont le signe doit être supprimé.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 distance_equateur = np.abs(df["Latitude"])  # <1>
@@ -37,19 +37,19 @@ distance_equateur = np.abs(df["Latitude"])  # <1>
 
 1. Convertir les latitudes nord et sud en distances angulaires non signées à l’équateur.
 
-**À retenir** : la valeur absolue supprime le signe. Elle convient lorsque seule l’amplitude compte, mais pas lorsque la direction nord–sud porte une information scientifique.
+**À retenir**: la valeur absolue supprime le signe. Elle convient lorsque seule l’amplitude compte, mais pas lorsque la direction nord–sud porte une information scientifique.
 
 ### `np.log10()` {#numpy-log10}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.log10.html)
 
-**Objectif** : calculer le logarithme décimal de valeurs positives.
+**Objectif**: calculer le logarithme décimal de valeurs positives.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `x` (`Series` ou tableau numérique) : valeurs strictement positives à transformer en logarithmes décimaux.
+- `x` (`Series` ou tableau numérique): valeurs strictement positives à transformer en logarithmes décimaux.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 df["log_aire"] = np.log10(df["aire"])  # <1>
@@ -57,21 +57,21 @@ df["log_aire"] = np.log10(df["aire"])  # <1>
 
 1. Transformer les rapports multiplicatifs en différences additives.
 
-**À retenir** : zéro et les valeurs négatives ne sont pas définis sur cette échelle ; ne les supprimez pas sans justification scientifique.
+**À retenir**: zéro et les valeurs négatives ne sont pas définis sur cette échelle; ne les supprimez pas sans justification scientifique.
 
 ### `np.linspace()` {#numpy-linspace}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.linspace.html)
 
-**Objectif** : créer des valeurs régulièrement espacées dans un intervalle.
+**Objectif**: créer des valeurs régulièrement espacées dans un intervalle.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `start` (`float`) : première valeur de l’intervalle ;
-- `stop` (`float`) : dernière valeur de l’intervalle ;
-- `num` (`int`) : nombre total de valeurs régulièrement espacées à créer.
+- `start` (`float`): première valeur de l’intervalle;
+- `stop` (`float`): dernière valeur de l’intervalle;
+- `num` (`int`): nombre total de valeurs régulièrement espacées à créer.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 grille = np.linspace(aire.min(), aire.max(), 200)  # <1>
@@ -79,19 +79,19 @@ grille = np.linspace(aire.min(), aire.max(), 200)  # <1>
 
 1. Créer une grille lisse limitée au domaine observé.
 
-**À retenir** : une grille sert à tracer le modèle ; elle ne crée pas de nouvelles observations.
+**À retenir**: une grille sert à tracer le modèle; elle ne crée pas de nouvelles observations.
 
 ### `np.column_stack()` {#numpy-column-stack}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.column_stack.html)
 
-**Objectif** : assembler plusieurs vecteurs en colonnes d’une matrice.
+**Objectif**: assembler plusieurs vecteurs en colonnes d’une matrice.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `tup` (`list` de `Series` ou de tableaux numériques) : vecteurs de même longueur à assembler en colonnes.
+- `tup` (`list` de `Series` ou de tableaux numériques): vecteurs de même longueur à assembler en colonnes.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 X = np.column_stack([np.ones(len(df)), df["log_aire"], df["log_relief"]])  # <1>
@@ -99,21 +99,21 @@ X = np.column_stack([np.ones(len(df)), df["log_aire"], df["log_relief"]])  # <1>
 
 1. Construire l’intercept et les deux prédicteurs d’une régression multiple.
 
-**À retenir** : chaque ligne de `X` doit correspondre à la même observation que la ligne de `y`.
+**À retenir**: chaque ligne de `X` doit correspondre à la même observation que la ligne de `y`.
 
 ### `np.linalg.lstsq()` {#numpy-lstsq}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html)
 
-**Objectif** : estimer les coefficients minimisant les résidus carrés de $X\beta\approx y$.
+**Objectif**: estimer les coefficients minimisant les résidus carrés de $X\beta\approx y$.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `a` (`ndarray` à deux dimensions) : matrice `X` contenant une ligne par observation et une colonne par coefficient ;
-- `b` (`Series` ou tableau numérique) : vecteur réponse `y` ayant une valeur par observation ;
-- `rcond` (`None`) : seuil utilisé pour ignorer les valeurs singulières très faibles ; `None` conserve le réglage recommandé.
+- `a` (`ndarray` à deux dimensions): matrice `X` contenant une ligne par observation et une colonne par coefficient;
+- `b` (`Series` ou tableau numérique): vecteur réponse `y` ayant une valeur par observation;
+- `rcond` (`None`): seuil utilisé pour ignorer les valeurs singulières très faibles; `None` conserve le réglage recommandé.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 coefficients = np.linalg.lstsq(X, y, rcond=None)[0]  # <1>
@@ -121,21 +121,21 @@ coefficients = np.linalg.lstsq(X, y, rcond=None)[0]  # <1>
 
 1. Conserver le premier résultat, qui contient les coefficients.
 
-**À retenir** : cette fonction estime le modèle, mais ne fournit pas à elle seule intervalles, tests ou diagnostics.
+**À retenir**: cette fonction estime le modèle, mais ne fournit pas à elle seule intervalles, tests ou diagnostics.
 
 ### `np.polyfit()` {#numpy-polyfit}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html)
 
-**Objectif** : ajuster un polynôme par moindres carrés.
+**Objectif**: ajuster un polynôme par moindres carrés.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `x` (`Series` ou tableau numérique) : valeurs du prédicteur ;
-- `y` (`Series` ou tableau numérique) : valeurs de la réponse associées à `x` ;
-- `deg` (`int`) : degré du polynôme, par exemple `2` pour une relation quadratique.
+- `x` (`Series` ou tableau numérique): valeurs du prédicteur;
+- `y` (`Series` ou tableau numérique): valeurs de la réponse associées à `x`;
+- `deg` (`int`): degré du polynôme, par exemple `2` pour une relation quadratique.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 coefficients = np.polyfit(aire, magnitude, deg=2)  # <1>
@@ -143,20 +143,20 @@ coefficients = np.polyfit(aire, magnitude, deg=2)  # <1>
 
 1. Estimer les coefficients de $\beta_2x^2+\beta_1x+\beta_0$.
 
-**À retenir** : un degré plus élevé améliore presque toujours l’ajustement interne et augmente le risque de surajustement.
+**À retenir**: un degré plus élevé améliore presque toujours l’ajustement interne et augmente le risque de surajustement.
 
 ### `np.polyval()` {#numpy-polyval}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.polyval.html)
 
-**Objectif** : évaluer un polynôme déjà ajusté.
+**Objectif**: évaluer un polynôme déjà ajusté.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `p` (`ndarray`) : coefficients du polynôme, généralement produits par `np.polyfit()` ;
-- `x` (`Series` ou tableau numérique) : valeurs auxquelles évaluer le polynôme.
+- `p` (`ndarray`): coefficients du polynôme, généralement produits par `np.polyfit()`;
+- `x` (`Series` ou tableau numérique): valeurs auxquelles évaluer le polynôme.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 prediction = np.polyval(coefficients, aire_test)  # <1>
@@ -164,20 +164,20 @@ prediction = np.polyval(coefficients, aire_test)  # <1>
 
 1. Produire des prédictions sans réestimer les coefficients.
 
-**À retenir** : utilisez les coefficients d’apprentissage pour prédire le test.
+**À retenir**: utilisez les coefficients d’apprentissage pour prédire le test.
 
 ### `np.mean()` {#numpy-mean}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.mean.html)
 
-**Objectif** : calculer une moyenne arithmétique.
+**Objectif**: calculer une moyenne arithmétique.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `a` (`Series` ou tableau numérique) : valeurs dont calculer la moyenne ;
-- `axis` (`int` ou `None`) : dimension le long de laquelle calculer la moyenne ; `None` utilise toutes les valeurs.
+- `a` (`Series` ou tableau numérique): valeurs dont calculer la moyenne;
+- `axis` (`int` ou `None`): dimension le long de laquelle calculer la moyenne; `None` utilise toutes les valeurs.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 rmse = np.sqrt(np.mean((observe - predit) ** 2))  # <1>
@@ -185,19 +185,19 @@ rmse = np.sqrt(np.mean((observe - predit) ** 2))  # <1>
 
 1. Calculer la racine de l’erreur quadratique moyenne.
 
-**À retenir** : la RMSE dépend de l’échelle de la variable et pénalise fortement les grands écarts.
+**À retenir**: la RMSE dépend de l’échelle de la variable et pénalise fortement les grands écarts.
 
 ### `np.sqrt()` {#numpy-sqrt}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.sqrt.html)
 
-**Objectif** : calculer la racine carrée de nombres non négatifs.
+**Objectif**: calculer la racine carrée de nombres non négatifs.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `x` (`Series` ou tableau numérique) : valeurs non négatives dont calculer la racine carrée.
+- `x` (`Series` ou tableau numérique): valeurs non négatives dont calculer la racine carrée.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 erreur_type = np.sqrt(variance_a / n_a + variance_b / n_b)  # <1>
@@ -205,21 +205,21 @@ erreur_type = np.sqrt(variance_a / n_a + variance_b / n_b)  # <1>
 
 1. Calculer l’erreur-type d’une différence de moyennes indépendantes.
 
-**À retenir** : vérifiez le sens scientifique de la quantité placée sous la racine ; une formule correcte syntaxiquement peut combiner des grandeurs incompatibles.
+**À retenir**: vérifiez le sens scientifique de la quantité placée sous la racine; une formule correcte syntaxiquement peut combiner des grandeurs incompatibles.
 
 ### `np.where()` {#numpy-where}
 
 [Documentation officielle](https://numpy.org/doc/stable/reference/generated/numpy.where.html)
 
-**Objectif** : choisir une valeur lorsque la condition est vraie et une autre lorsqu’elle est fausse.
+**Objectif**: choisir une valeur lorsque la condition est vraie et une autre lorsqu’elle est fausse.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `condition` (`Series` ou tableau de booléens) : règle évaluée pour chaque observation ;
-- `x` (`str`, nombre ou tableau) : valeur choisie lorsque la condition est vraie ;
-- `y` (`str`, nombre ou tableau) : valeur choisie lorsque la condition est fausse.
+- `condition` (`Series` ou tableau de booléens): règle évaluée pour chaque observation;
+- `x` (`str`, nombre ou tableau): valeur choisie lorsque la condition est vraie;
+- `y` (`str`, nombre ou tableau): valeur choisie lorsque la condition est fausse.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 df["classe"] = np.where(df["rapport"] >= seuil, "au-dessus", "en dessous")  # <1>
@@ -227,7 +227,7 @@ df["classe"] = np.where(df["rapport"] >= seuil, "au-dessus", "en dessous")  # <1
 
 1. Traduire une comparaison numérique en deux catégories explicites.
 
-**À retenir** : le seuil doit être justifié scientifiquement ; `np.where()` applique la règle mais ne la valide pas.
+**À retenir**: le seuil doit être justifié scientifiquement; `np.where()` applique la règle mais ne la valide pas.
 
 ## SciPy — `stats`
 
@@ -235,14 +235,14 @@ df["classe"] = np.where(df["rapport"] >= seuil, "au-dessus", "en dessous")  # <1
 
 [Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html)
 
-**Objectif** : calculer la corrélation linéaire de Pearson et tester une corrélation nulle.
+**Objectif**: calculer la corrélation linéaire de Pearson et tester une corrélation nulle.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `x` (`Series` ou tableau numérique) : valeurs de la première variable ;
-- `y` (`Series` ou tableau numérique) : valeurs de la seconde variable, dans le même ordre et de même longueur que `x`.
+- `x` (`Series` ou tableau numérique): valeurs de la première variable;
+- `y` (`Series` ou tableau numérique): valeurs de la seconde variable, dans le même ordre et de même longueur que `x`.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 resultat = stats.pearsonr(df["aire"], df["magnitude"])  # <1>
@@ -250,21 +250,21 @@ resultat = stats.pearsonr(df["aire"], df["magnitude"])  # <1>
 
 1. Accéder ensuite à `resultat.statistic` et `resultat.pvalue`.
 
-**À retenir** : Pearson résume une relation linéaire ; une petite valeur $p$ ne prouve ni causalité ni importance scientifique.
+**À retenir**: Pearson résume une relation linéaire; une petite valeur $p$ ne prouve ni causalité ni importance scientifique.
 
 ### `stats.spearmanr()` {#scipy-spearmanr}
 
 [Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html)
 
-**Objectif** : calculer une corrélation monotone fondée sur les rangs.
+**Objectif**: calculer une corrélation monotone fondée sur les rangs.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `a` (`Series` ou tableau numérique) : valeurs de la première variable ;
-- `b` (`Series` ou tableau numérique) : valeurs de la seconde variable, dans le même ordre et de même longueur que `a` ;
-- `nan_policy` (`str`) : traitement des valeurs manquantes ; `"omit"` les exclut du calcul.
+- `a` (`Series` ou tableau numérique): valeurs de la première variable;
+- `b` (`Series` ou tableau numérique): valeurs de la seconde variable, dans le même ordre et de même longueur que `a`;
+- `nan_policy` (`str`): traitement des valeurs manquantes; `"omit"` les exclut du calcul.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 resultat = stats.spearmanr(df["aire"], df["magnitude"])  # <1>
@@ -272,20 +272,20 @@ resultat = stats.spearmanr(df["aire"], df["magnitude"])  # <1>
 
 1. Comparer l’ordre relatif des observations plutôt que leurs distances brutes.
 
-**À retenir** : Spearman tolère une courbure monotone, mais reste sensible aux regroupements et à la non-indépendance.
+**À retenir**: Spearman tolère une courbure monotone, mais reste sensible aux regroupements et à la non-indépendance.
 
 ### `stats.linregress()` {#scipy-linregress}
 
 [Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html)
 
-**Objectif** : ajuster une régression linéaire simple.
+**Objectif**: ajuster une régression linéaire simple.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `x` (`Series` ou tableau numérique) : valeurs du prédicteur ;
-- `y` (`Series` ou tableau numérique) : valeurs de la réponse associées à `x`.
+- `x` (`Series` ou tableau numérique): valeurs du prédicteur;
+- `y` (`Series` ou tableau numérique): valeurs de la réponse associées à `x`.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 modele = stats.linregress(df["log_aire"], df["log_magnitude"])  # <1>
@@ -293,22 +293,22 @@ modele = stats.linregress(df["log_aire"], df["log_magnitude"])  # <1>
 
 1. Obtenir `slope`, `intercept`, `rvalue`, `pvalue` et `stderr`.
 
-**À retenir** : examinez aussi la figure et les résidus ; $R^2 = rvalue**2$ pour une régression simple avec intercept.
+**À retenir**: examinez aussi la figure et les résidus; $R^2 = rvalue**2$ pour une régression simple avec intercept.
 
 ### `stats.ttest_ind()` {#scipy-ttest-ind}
 
 [Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind.html)
 
-**Objectif** : comparer les moyennes de deux groupes indépendants.
+**Objectif**: comparer les moyennes de deux groupes indépendants.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `a` (`Series` ou tableau numérique) : observations du premier groupe ;
-- `b` (`Series` ou tableau numérique) : observations indépendantes du second groupe ;
-- `equal_var` (`bool`) : `True` applique le test de Student avec une variance commune ; `False` applique le test de Welch sans imposer cette égalité ;
-- `confidence_level` (`float`) : niveau transmis ensuite à `confidence_interval()`, sous forme de proportion, par exemple `0.95` pour un intervalle à 95 %.
+- `a` (`Series` ou tableau numérique): observations du premier groupe;
+- `b` (`Series` ou tableau numérique): observations indépendantes du second groupe;
+- `equal_var` (`bool`): `True` applique le test de Student avec une variance commune; `False` applique le test de Welch sans imposer cette égalité;
+- `confidence_level` (`float`): niveau transmis ensuite à `confidence_interval()`, sous forme de proportion, par exemple `0.95` pour un intervalle à 95 %.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 test = stats.ttest_ind(groupe_a, groupe_b, equal_var=False)       # <1>
@@ -321,26 +321,26 @@ borne_basse = intervalle.low                                     # <5>
 borne_haute = intervalle.high                                    # <5>
 ```
 
-1. Utiliser Welch lorsque les variances ou effectifs peuvent différer ; le test de Student classique suppose une même variance dans les deux populations.
+1. Utiliser Welch lorsque les variances ou effectifs peuvent différer; le test de Student classique suppose une même variance dans les deux populations.
 2. Accéder à la statistique $t$ avec l’attribut `.statistic`.
 3. Accéder à la valeur $p$ avec l’attribut `.pvalue`.
 4. Calculer ici l’intervalle de confiance à 95 % de la différence moyenne `groupe_a - groupe_b`.
 5. Accéder aux bornes inférieure et supérieure avec les attributs `.low` et `.high`.
 
-**À retenir** : l’ordre des groupes détermine le signe de $t$ et de l’intervalle, car SciPy calcule `groupe_a - groupe_b`. Le test porte sur une différence de moyennes de population. Formulez les groupes et l’hypothèse avant de voir la valeur $p$ ; rapportez aussi l’amplitude de la différence, son intervalle de confiance et les distributions.
+**À retenir**: l’ordre des groupes détermine le signe de $t$ et de l’intervalle, car SciPy calcule `groupe_a - groupe_b`. Le test porte sur une différence de moyennes de population. Formulez les groupes et l’hypothèse avant de voir la valeur $p$; rapportez aussi l’amplitude de la différence, son intervalle de confiance et les distributions.
 
 ### `stats.t.ppf()` {#scipy-t-ppf}
 
 [Documentation officielle](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html)
 
-**Objectif** : obtenir un quantile de la loi $t$ de Student.
+**Objectif**: obtenir un quantile de la loi $t$ de Student.
 
-**Arguments principaux** :
+**Arguments principaux**:
 
-- `q` (`float`) : probabilité cumulée comprise entre `0` et `1`, par exemple `0.975` ;
-- `df` (`float`) : nombre de degrés de liberté de la loi $t$.
+- `q` (`float`): probabilité cumulée comprise entre `0` et `1`, par exemple `0.975`;
+- `df` (`float`): nombre de degrés de liberté de la loi $t$.
 
-**Exemple** :
+**Exemple**:
 
 ```{python}
 valeur_critique = stats.t.ppf(0.975, df=n - 1)  # <1>
@@ -348,4 +348,4 @@ valeur_critique = stats.t.ppf(0.975, df=n - 1)  # <1>
 
 1. Obtenir la valeur critique bilatérale d’un intervalle à 95 %.
 
-**À retenir** : la valeur critique appartient à une formule d’incertitude ; elle ne remplace ni l’estimation ni son erreur-type.
+**À retenir**: la valeur critique appartient à une formule d’incertitude; elle ne remplace ni l’estimation ni son erreur-type.

@@ -8,7 +8,7 @@ format:
     code-line-numbers: true
 ---
 
-Ce guide présente les commandes Markdown les plus utiles pour structurer clairement un notebook Jupyter. Vous pouvez aussi consulter directement le [tableau de référence rapide @sec-tableau-reference-rapide].
+Ce guide présente les commandes Markdown les plus utiles pour structurer clairement un notebook Jupyter. Vous pouvez aussi consulter directement le [tableau de référence rapide @sec-markdown-reference-rapide].
 
 ---
 
@@ -23,7 +23,7 @@ Utilisez `#` pour créer des titres et des niveaux de section.
 #### Titre de niveau 4
 ```
 
-**Résultat :**
+**Résultat:**
 
 # Titre de niveau 1
 
@@ -49,13 +49,13 @@ Utilisez `#` pour créer des titres et des niveaux de section.
 
 ## Liens et images
 
-**Lien :**
+**Lien:**
 
 ```markdown
 [Page d’accueil du cours](../index.qmd)
 ```
 
-**Image :**
+**Image:**
 
 ```markdown
 ![Logo de Python](https://www.python.org/static/community_logos/python-logo.png)
@@ -67,7 +67,7 @@ Le texte placé entre crochets décrit le lien ou l’image. Pour une image, ce 
 
 ## Listes
 
-**Liste non ordonnée :**
+**Liste non ordonnée:**
 
 ```markdown
 - Élément 1
@@ -75,13 +75,13 @@ Le texte placé entre crochets décrit le lien ou l’image. Pour une image, ce 
   - Sous-élément 2.1
 ```
 
-**Résultat :**
+**Résultat:**
 
 - Élément 1
 - Élément 2
   - Sous-élément 2.1
 
-**Liste ordonnée :**
+**Liste ordonnée:**
 
 ```markdown
 1. Première étape
@@ -89,7 +89,7 @@ Le texte placé entre crochets décrit le lien ou l’image. Pour une image, ce 
    1. Sous-étape
 ```
 
-**Résultat :**
+**Résultat:**
 
 1. Première étape
 2. Deuxième étape
@@ -103,7 +103,7 @@ Le texte placé entre crochets décrit le lien ou l’image. Pour une image, ce 
 > Ceci est une citation.
 ```
 
-**Résultat :**
+**Résultat:**
 
 > Ceci est une citation.
 
@@ -111,16 +111,16 @@ Le texte placé entre crochets décrit le lien ou l’image. Pour une image, ce 
 
 ## Blocs de code
 
-Pour afficher plusieurs lignes de code avec une coloration syntaxique :
+Pour afficher plusieurs lignes de code avec une coloration syntaxique:
 
 ````markdown
 ```python
 def saluer(nom):
-    print(f"Bonjour, {nom} !")
+    print(f"Bonjour, {nom}!")
 ```
 ````
 
-**Résultat :**
+**Résultat:**
 
 ```python
 def saluer(nom):
@@ -135,17 +135,17 @@ Dans cet exemple, le code est seulement affiché. Dans un fichier Quarto, une ce
 
 Jupyter et Quarto acceptent la syntaxe [LaTeX](https://pages.uoregon.edu/torrence/391/labs/LaTeX-cheat-sheet.pdf) pour écrire des expressions mathématiques.
 
-**Équation dans une ligne :**
+**Équation dans une ligne:**
 
 ```markdown
 L’énergie est donnée par $E = mc^2$.
 ```
 
-**Résultat :**
+**Résultat:**
 
 L’énergie est donnée par $E = mc^2$.
 
-**Équation centrée sur une ligne séparée :**
+**Équation centrée sur une ligne séparée:**
 
 ```markdown
 $$
@@ -153,7 +153,7 @@ $$
 $$
 ```
 
-**Résultat :**
+**Résultat:**
 
 $$
 \int_a^b f(x)\,dx = F(b) - F(a)
@@ -171,11 +171,11 @@ Utilisez le **mode mathématique LaTeX** pour écrire proprement les indices et 
 - Combinaison : $x_i^2$
 ```
 
-**Résultat :**
+**Résultat:**
 
-- Indice : $H_2O$
-- Exposant : $x^2$
-- Combinaison : $x_i^2$
+- Indice: $H_2O$
+- Exposant: $x^2$
+- Combinaison: $x_i^2$
 
 ---
 
@@ -188,7 +188,7 @@ Utilisez le **mode mathématique LaTeX** pour écrire proprement les indices et 
 | Bob   | 30  | France |
 ```
 
-**Résultat :**
+**Résultat:**
 
 | Nom   | Âge | Pays   |
 |-------|-----|--------|
@@ -203,7 +203,7 @@ Utilisez le **mode mathématique LaTeX** pour écrire proprement les indices et 
 ---
 ```
 
-**Résultat :**
+**Résultat:**
 
 ---
 
@@ -215,7 +215,7 @@ Utilisez le **mode mathématique LaTeX** pour écrire proprement les indices et 
 - [ ] Relire le notebook
 ```
 
-**Résultat :**
+**Résultat:**
 
 - [x] Écrire le résumé
 - [ ] Ajouter les images
@@ -223,7 +223,7 @@ Utilisez le **mode mathématique LaTeX** pour écrire proprement les indices et 
 
 ---
 
-## Tableau de référence rapide {#sec-tableau-reference-rapide}
+## Tableau de référence rapide {#sec-markdown-reference-rapide}
 
 | Élément | Syntaxe Markdown | Exemple |
 |---------|------------------|---------|

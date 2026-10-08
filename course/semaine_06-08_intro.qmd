@@ -3,21 +3,21 @@ title: "Semaines 6–8 — Statistiques bivariées"
 draft: true
 ---
 
-## Pourquoi étudier deux variables ensemble ? {#sec-intro-bivarie-importance}
+## Pourquoi étudier deux variables ensemble? {#sec-bivarie-importance}
 
-Les géosciences cherchent souvent à comprendre comment deux propriétés varient ensemble : la porosité et la perméabilité d’une roche, la profondeur et l’âge d’un sédiment, ou la composition de deux éléments partageant un processus géologique. Les statistiques univariées du [bloc précédent @sec-intro-univarie-importance] décrivent séparément chaque distribution, mais elles ne montrent pas si les grandes valeurs d’une variable sont systématiquement associées aux grandes ou petites valeurs d’une autre.
+Les géosciences cherchent souvent à comprendre comment deux propriétés varient ensemble: la porosité et la perméabilité d’une roche, la profondeur et l’âge d’un sédiment, ou la composition de deux éléments partageant un processus géologique. Les statistiques univariées du [bloc précédent @sec-univarie-importance] décrivent séparément chaque distribution, mais elles ne montrent pas si les grandes valeurs d’une variable sont systématiquement associées aux grandes ou petites valeurs d’une autre.
 
-Petrelli introduit l’analyse bivariée par le nuage de points, puis distingue covariance, corrélation et régression [@Petrelli2021a]. Trauth insiste sur une étape supplémentaire : une droite ajustée ne devient crédible qu’après examen des résidus, de l’incertitude et de la capacité de prédiction [@Trauth2022]. Nous suivrons cette progression sans confondre ses trois objectifs : **observer une association**, **décrire une relation** et **évaluer un modèle**.
+Petrelli introduit l’analyse bivariée par le nuage de points, puis distingue covariance, corrélation et régression [@Petrelli2021a]. Trauth insiste sur une étape supplémentaire: une droite ajustée ne devient crédible qu’après examen des résidus, de l’incertitude et de la capacité de prédiction [@Trauth2022]. Nous suivrons cette progression sans confondre ses trois objectifs: **observer une association**, **décrire une relation** et **évaluer un modèle**.
 
-Le bloc répondra successivement à trois questions :
+Le bloc répondra successivement à trois questions:
 
 1. [Semaine 6](semaine_06.qmd): deux propriétés évoluent-elles ensemble?
 2. [Semaine 7](semaine_07.qmd): de combien la réponse change-t-elle avec le prédicteur?
 3. [Semaine 8](semaine_08.qmd): a relation ajustée est-elle suffisamment crédible pour interpréter ou prédire?
 
-## Données du bloc : propriétés de grès norvégiens {#sec-intro-bivarie-donnees}
+## Données du bloc: propriétés de grès norvégiens {#sec-bivarie-donnees}
 
-Les semaines 6–8 utilisent 38 échantillons de grès provenant des champs de **Grane**, **Kristin** et **Statfjord**, sur le plateau continental norvégien [@Qin2022]. Une ligne correspond à un échantillon. Le fichier contient notamment sa porosité, ses densités, sa perméabilité à l’air, la température de formation et son module d’incompressibilité des grains (@tbl-intro-bivarie-colonnes).
+Les semaines 6–8 utilisent 38 échantillons de grès provenant des champs de **Grane**, **Kristin** et **Statfjord**, sur le plateau continental norvégien [@Qin2022]. Une ligne correspond à un échantillon. Le fichier contient notamment sa porosité, ses densités, sa perméabilité à l’air, la température de formation et son module d’incompressibilité des grains (@tbl-bivarie-colonnes).
 
 Les données proviennent du jeu publié par Qin et Han dans Mendeley Data sous licence CC BY 4.0. Le fichier pédagogique `sandstones_norway.csv` conserve les **38 échantillons et 11 colonnes** utiles, sans agréger les mesures. La [page de préparation](../appendices/data_sandstones.qmd) documente le traitement des données brutes pour produire les données nettoyées utilisées ici.
 
@@ -32,12 +32,14 @@ Les données proviennent du jeu publié par Qin et Han dans Mendeley Data sous l
 | `formation_temperature_c` | `float64` | °C | documenter les conditions expérimentales |
 | `grain_bulk_modulus_gpa`, `grain_bulk_modulus_sd_gpa` | `float64` | GPa | décrire le module des grains et son incertitude |
 
-: Structure du fichier utilisé pendant les semaines 6 à 8. {#tbl-intro-bivarie-colonnes}
+: Structure du fichier utilisé pendant les semaines 6 à 8. {#tbl-bivarie-colonnes}
 
-D'un point de vue physique, nous allons investiguer la structure de la relation entre différent paramètres.  La **porosité** mesure la fraction du volume occupée par des pores. La **perméabilité** mesure la facilité avec laquelle un fluide traverse le réseau de pores connectés. Davantage d’espace poreux peut favoriser la circulation, mais une porosité élevée ne suffit pas : des pores isolés ou reliés par des goulots étroits peuvent conserver une faible perméabilité.
+Le type informatique doit être distingué du rôle scientifique de chaque colonne (@tbl-volcans-types-donnees). `field` définit des groupes, tandis que la porosité, la perméabilité et les propriétés mécaniques mesurent des quantités.
 
-Le **module d’incompressibilité des grains** mesure la résistance de la fraction solide de la roche à une compression uniforme. Il relie l’augmentation de pression à la diminution relative du volume des grains : une valeur élevée indique que les constituants solides se compriment peu. Contrairement à la porosité et à la perméabilité, il dépend principalement de la composition minéralogique des grains et du ciment. Une association avec la porosité peut donc révéler des différences de composition entre les échantillons, mais elle ne signifie pas nécessairement que les pores modifient directement les propriétés élastiques des minéraux.
+D'un point de vue physique, nous allons investiguer la structure de la relation entre différent paramètres.  La **porosité** mesure la fraction du volume occupée par des pores. La **perméabilité** mesure la facilité avec laquelle un fluide traverse le réseau de pores connectés. Davantage d’espace poreux peut favoriser la circulation, mais une porosité élevée ne suffit pas: des pores isolés ou reliés par des goulots étroits peuvent conserver une faible perméabilité.
 
-Ce mécanisme permet de formuler une attente sans garantir le résultat : les échantillons les plus poreux devraient généralement être plus perméables, avec une dispersion reflétant la géométrie du réseau poreux et d’autres propriétés de la roche. Les 38 observations suffisent pour une corrélation et une régression simples, mais pas pour construire des modèles complexes séparés dans chacun des trois champs.
+Le **module d’incompressibilité des grains** mesure la résistance de la fraction solide de la roche à une compression uniforme. Il relie l’augmentation de pression à la diminution relative du volume des grains: une valeur élevée indique que les constituants solides se compriment peu. Contrairement à la porosité et à la perméabilité, il dépend principalement de la composition minéralogique des grains et du ciment. Une association avec la porosité peut donc révéler des différences de composition entre les échantillons, mais elle ne signifie pas nécessairement que les pores modifient directement les propriétés élastiques des minéraux.
 
-Quatre perméabilités sont rapportées comme nulles dans la source. Elles sont conservées et signalées : elles ne peuvent pas être placées sur une échelle logarithmique et ne doivent pas être transformées silencieusement en petites valeurs positives. Les analyses logarithmiques portent donc sur 34 mesures, tandis que le fichier source et les descriptions générales conservent les 38 échantillons.
+Ce mécanisme permet de formuler une attente sans garantir le résultat: les échantillons les plus poreux devraient généralement être plus perméables, avec une dispersion reflétant la géométrie du réseau poreux et d’autres propriétés de la roche. Les 38 observations suffisent pour une corrélation et une régression simples, mais pas pour construire des modèles complexes séparés dans chacun des trois champs.
+
+Quatre perméabilités sont rapportées comme nulles dans la source. Elles sont conservées et signalées: elles ne peuvent pas être placées sur une échelle logarithmique et ne doivent pas être transformées silencieusement en petites valeurs positives. Les analyses logarithmiques portent donc sur 34 mesures, tandis que le fichier source et les descriptions générales conservent les 38 échantillons.

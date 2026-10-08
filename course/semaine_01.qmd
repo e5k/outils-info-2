@@ -6,7 +6,7 @@ L'objectif est de vous guider pas à pas pour installer et configurer Python sur
 
 ## Configurer Python
 
-### Pourquoi utiliser un "environnement virtuel" (Conda) ?
+### Pourquoi utiliser un "environnement virtuel" (Conda)?
 
 Chaque ordinateur vient avec Python installé sur son système d'exploitation. On ne veut néanmoins pas l'utiliser: si l'installation d'une bibliothèque venait à créer un conflit, on pourrait affecter tout le système de notre ordinateur. C'est pour cette raison que nous utilisons des **environnements virtuels**. Chaque environnement constitue une installation de Python unique dans un "atelier" fermé nous permettant d'experimenter aussi librement que l'on désire. Cela présente plusieurs avantages:
 
@@ -23,7 +23,7 @@ Nous allons utiliser **Miniconda**, un gestionnaire d'environnements standard da
 2.  Lancez l'installateur et sélectionnez l'option **« Just me »** (Pour moi uniquement).
 3.  Cochez la case **« Register Miniconda as my default Python »** (ou "Enregistrer Miniconda comme Python par défaut", selon la langue de votre installateur).
 
-::: {#imp-intro-python-important-pour-windows-1 .callout-important title="Important pour Windows"}
+::: {#imp-installation-windows .callout-important title="Important pour Windows"}
 Si une option vous demande d'ajouter Miniconda aux variables d'environnement ("Add to PATH"), laissez cette case **décochée**. Nous utiliserons l'invite de commande dédiée pour éviter les conflits système.
 :::
 
@@ -35,7 +35,7 @@ Une fois l'installation terminée, il faut dire à votre ordinateur comment util
 
 -   Recherchez et ouvrez l'**Anaconda Prompt** (dans le menu Démarrer).
 
--   Tapez la commande suivante et appuyez sur la touche Entrée :
+-   Tapez la commande suivante et appuyez sur la touche Entrée:
 
     ``` bash
     conda init powershell
@@ -47,7 +47,7 @@ Une fois l'installation terminée, il faut dire à votre ordinateur comment util
 
 -   Ouvrez votre application **Terminal**.
 
--   Tapez la commande suivante et appuyez sur la touche Entrée :
+-   Tapez la commande suivante et appuyez sur la touche Entrée:
 
     ``` bash
     conda init
@@ -59,21 +59,21 @@ Une fois l'installation terminée, il faut dire à votre ordinateur comment util
 
 Nous allons maintenant créer notre "atelier" dédié à ce cours, que nous nommerons `outils-info`. Nous utiliserons Python 3.10, qui est la version la plus stable et la mieux prise en charge par l'ensemble des bibliothèques scientifiques actuelles.
 
-Dans votre terminal (Anaconda Prompt pour windows, Terminal pour macOS), exécutez les commandes suivantes une par une :
+Dans votre terminal (Anaconda Prompt pour windows, Terminal pour macOS), exécutez les commandes suivantes une par une:
 
-1.  **Créer l'environnement** :
+1.  **Créer l'environnement**:
 
     ``` bash
     conda create -n outils-info python=3.10 -y
     ```
 
-2.  **Activer l'environnement** :
+2.  **Activer l'environnement**:
 
     ``` bash
     conda activate outils-info
     ```
 
-::: {#wrn-intro-python-terms-of-services-1 .callout-warning title="Terms of services"}
+::: {#wrn-conditions-utilisation .callout-warning title="Terms of services"}
 Si une erreur de type `Terms of Service have not been accepted` apparaît, entrez les commandes suivantes:
 
 ``` bash
@@ -82,7 +82,7 @@ conda tos accept
 ```
 :::
 
-::: {#tip-intro-python-indicateur-de-reussite-1 .callout-tip title="Indicateur de réussite"}
+::: {#tip-verifier-installation .callout-tip title="Indicateur de réussite"}
 Vous devriez voir `(outils-info)` apparaître au début de votre ligne de commande, ce qui confirme que vous êtes bien dans votre atelier isolé.
 :::
 
@@ -90,7 +90,7 @@ Vous devriez voir `(outils-info)` apparaître au début de votre ligne de comman
 
 Maintenant que nous sommes dans l'environnement, nous allons installer les outils que nous utiliserons tout au long du semestre. Nous utilisons le canal `conda-forge` - qui spécifie que nous installerons les librairies depuis une communauté spécifique.
 
-Exécutez cette commande (cela peut prendre quelques minutes selon votre connexion) :
+Exécutez cette commande (cela peut prendre quelques minutes selon votre connexion):
 
 ``` bash
 conda install -c conda-forge pandas matplotlib numpy seaborn scikit-learn jupyter jupyterlab ipykernel -y
@@ -105,31 +105,31 @@ Visual Studio Code (VS Code) est l'éditeur de code que nous recommandons pour c
     -   Dans ce dossier, créez un sous-dossier nommé `data`. Nous y ajouterons les données au fur et à mesure des semaines
 2.  **Téléchargez et installez** [Visual Studio Code](https://code.visualstudio.com/)
 3.  Ouvrez VS Code.
-4.  Allez dans l'onglet **Extensions** (icône en forme de carrés sur la barre latérale gauche; `A` dans @fig-python-vscode ou raccourci `Ctrl+Shift+X` / `Cmd+Shift+X`).
-5.  Recherchez et installez les trois extensions suivantes (publiées par Microsoft) :
+4.  Allez dans l'onglet **Extensions** (icône en forme de carrés sur la barre latérale gauche; `A` dans @fig-jupyter-vscode ou raccourci `Ctrl+Shift+X` / `Cmd+Shift+X`).
+5.  Recherchez et installez les trois extensions suivantes (publiées par Microsoft):
     -   **Python**
     -   **Jupyter**
     -   **Data Wrangler**
 6.  **Ajouter votre dossier du cours**
-    -   Ouvrez le dossier du cours créé en 1) dans VS Code (`File` \> `Open Folder`). Il devrait maintenant apparaître dans le navigateur de fichier (premier icône sur la barre latérale gauche; `B` dans @fig-python-vscode ou raccourci `Ctrl+Shift+E` / `Cmd+Shift+E`).
+    -   Ouvrez le dossier du cours créé en 1) dans VS Code (`File` \> `Open Folder`). Il devrait maintenant apparaître dans le navigateur de fichier (premier icône sur la barre latérale gauche; `B` dans @fig-jupyter-vscode ou raccourci `Ctrl+Shift+E` / `Cmd+Shift+E`).
     -   Sauvez votre "Workspace" VS Code (`File` \> `Save workspace as`)
 
-::: {#tip-cmd .callout-tip title="Palette de commande"}
+::: {#tip-palette-commandes .callout-tip title="Palette de commande"}
 Utiliser la **palette de commande** vous fera gagner un temps fou! Pour l'ouvrir, tapez:
 
 -   `Ctrl+Shift+P` sur Windows/Linux
 -   `Cmd+Shift+P` sur macOS
 :::
 
-![Fenêtre Jupyter Notebook dans VS Code](../img/vscode.png){#fig-python-vscode}
+![Fenêtre Jupyter Notebook dans VS Code](../img/vscode.png){#fig-jupyter-vscode}
 
 ### Premier test avec un Notebook Jupyter
 
 Vérifions que tout fonctionne correctement en créant notre premier notebook.
 
-1.  Dans VS Code, ouvrez la palette de commande (@tip-cmd) et tapez "jupyter". Sélectionnez l'entrée la plus proche de `Créer un Jupyter Notebook`
+1.  Dans VS Code, ouvrez la palette de commande (@tip-palette-commandes) et tapez "jupyter". Sélectionnez l'entrée la plus proche de `Créer un Jupyter Notebook`
 
-2.  Un bloc vide (une "cellule") apparaît. Copiez-collez le code suivant dans cette cellule :
+2.  Un bloc vide (une "cellule") apparaît. Copiez-collez le code suivant dans cette cellule:
 
     ``` python
     import pandas as pd
@@ -149,14 +149,14 @@ Vérifions que tout fonctionne correctement en créant notre premier notebook.
     plt.show()
     ```
 
-3.  **Exécutez la cellule** en cliquant sur la petite flèche "Play" (▶) située à gauche de la cellule (`C` dans @fig-python-vscode), ou en utilisant le raccourci clavier `Shift + Entrée`.
+3.  **Exécutez la cellule** en cliquant sur la petite flèche "Play" (▶) située à gauche de la cellule (`C` dans @fig-jupyter-vscode), ou en utilisant le raccourci clavier `Shift + Entrée`.
 
 4.  Si besoin, choisissez l'environment **`outils-info`** (il devrait indiquer quelque chose comme `Python 3.10.x ('outils-info': conda)`), soit:
 
     -   Si il est automatiquement demandé
-    -   Ou en le choisissant manuellement (`ENV` dans @fig-python-vscode)
+    -   Ou en le choisissant manuellement (`ENV` dans @fig-jupyter-vscode)
 
-5.  Si le message de félicitations s'affiche sous la cellule et qu'un graphique à barres apparaît, **vous êtes prêt pour le cours !**
+5.  Si le message de félicitations s'affiche sous la cellule et qu'un graphique à barres apparaît, **vous êtes prêt pour le cours!**
 
 ```{=html}
 <!-- 6. **Lier VS Code à votre environnement Conda** :
@@ -171,7 +171,7 @@ Vérifions que tout fonctionne correctement en créant notre premier notebook.
 
 Un notebook Jupyter est un moyen d'executer des fragments de code de façon interactive et de les documenter en [markdown](../appendices/intro_markdown.qmd). Nous utiliserons cette approche dans ce cours et, au besoin, pourrons discuter d'alternatives. L'important ici est d'apprendre à **documenter** vos notebooks: voyez-les comme un journal que vous tiendriez pour garder le fil de votre recherche.
 
-Pour créer un nouveau notebook dans VS Code, ouvrez la palette de commande  (@tip-cmd) et tapez "jupyter". Sélectionnez l'entrée la plus proche de `Créer un Jupyter Notebook`. @fig-python-vscode illustre ce à quoi un notebook ressemble dans VS Code et identifie quelques fonctions utiles:
+Pour créer un nouveau notebook dans VS Code, ouvrez la palette de commande  (@tip-palette-commandes) et tapez "jupyter". Sélectionnez l'entrée la plus proche de `Créer un Jupyter Notebook`. @fig-jupyter-vscode illustre ce à quoi un notebook ressemble dans VS Code et identifie quelques fonctions utiles:
 
 -   `I`: Ajouter une cellule de code
 -   `II`: Ajouter une cellule de [markdown](../appendices/intro_markdown.qmd) - super utile pour **documenter** votre recherche
@@ -184,45 +184,45 @@ Pour créer un nouveau notebook dans VS Code, ouvrez la palette de commande  (@t
 
 Le Notebook Jupyter (fichiers `.ipynb`) est l'outil de prédilection pour l'exploration de données et l'analyse en géosciences. Un notebook est un **document interactif** qui permet de mélanger du code exécutable, des visualisations graphiques et du texte explicatif dans un seul et même fichier.
 
-Voici les concepts fondamentaux à maîtriser pour bien l'utiliser :
+Voici les concepts fondamentaux à maîtriser pour bien l'utiliser:
 
 #### Les deux types de cellules
 
-Un notebook est découpé en blocs appelés "cellules". Il en existe deux principaux :
+Un notebook est découpé en blocs appelés "cellules". Il en existe deux principaux:
 
--  **Cellules de Code** (`I` dans @fig-python-vscode): Elles contiennent du code Python. Lorsque vous les exécutez, le résultat (texte, tableau ou graphique) s'affiche immédiatement en dessous.
--  **Cellules de Markdown** (`II` dans @fig-python-vscode): Elles contiennent du texte formaté (titres, listes, explications, équations LaTeX). Pour les éditer, double-cliquez simplement dessus.
+-  **Cellules de Code** (`I` dans @fig-jupyter-vscode): Elles contiennent du code Python. Lorsque vous les exécutez, le résultat (texte, tableau ou graphique) s'affiche immédiatement en dessous.
+-  **Cellules de Markdown** (`II` dans @fig-jupyter-vscode): Elles contiennent du texte formaté (titres, listes, explications, équations LaTeX). Pour les éditer, double-cliquez simplement dessus.
 
 #### Le fonctionnement du "Kernel" (Noyau)
 
-Le *kernel* est le moteur Python qui tourne en arrière-plan. Il conserve en mémoire toutes les variables et fonctions que vous avez définies. Le kernel est associé à l'environnement Python que l'on utilise (`ENV` dans @fig-python-vscode).
+Le *kernel* est le moteur Python qui tourne en arrière-plan. Il conserve en mémoire toutes les variables et fonctions que vous avez définies. Le kernel est associé à l'environnement Python que l'on utilise (`ENV` dans @fig-jupyter-vscode).
 
-**En cas de comportement étrange** : Si vos résultats ne correspondent pas à votre code, le kernel est peut-être dans un état incohérent et doit être redémarré. Cliquez sur le bouton "Restart" (↻) en haut de la fenêtre (`III` & `IV` dans @fig-python-vscode), puis réexécutez toutes les cellules dans l'ordre (menu : *Run* \> *Run All*).
+**En cas de comportement étrange**: Si vos résultats ne correspondent pas à votre code, le kernel est peut-être dans un état incohérent et doit être redémarré. Cliquez sur le bouton "Restart" (↻) en haut de la fenêtre (`III` & `IV` dans @fig-jupyter-vscode), puis réexécutez toutes les cellules dans l'ordre (menu: *Run* \> *Run All*).
 
-::: {#imp-intro-jupyter-regle-d-or-1 .callout-important title="Règle d'or"}
+::: {#imp-jupyter-execution-cellules .callout-important title="Règle d'or"}
 
 **L'ordre** dans lequel vous exécutez les cellules est crucial. Si vous modifiez une variable dans une cellule située en haut du notebook, vous **devez** réexécuter cette cellule pour que le kernel mette à jour sa mémoire. Sinon, les cellules en aval utiliseront l'ancienne valeur.
 :::
 
-### Raccourcis clavier essentiels {#sec-shortcuts}
+### Raccourcis clavier essentiels {#sec-jupyter-raccourcis}
 
-Pour gagner en efficacité, utilisez ces raccourcis (en vous assurant que la cellule est en "mode commande", c'est-à-dire avec une bordure bleue et sans curseur de texte clignotant) :
+Pour gagner en efficacité, utilisez ces raccourcis (en vous assurant que la cellule est en "mode commande", c'est-à-dire avec une bordure bleue et sans curseur de texte clignotant):
 
--   `Shift + Entrée` : Exécute la cellule actuelle et passe à la suivante.
--   `A` (*Above*) : Insère une nouvelle cellule vide **au-dessus**.
--   `B` (*Below*) : Insère une nouvelle cellule vide **en dessous**.
--   `M` : Transforme la cellule actuelle en cellule **Markdown**.
--   `Y` : Transforme la cellule actuelle en cellule de **Code** (Python).
--   `D, D` (appuyer deux fois sur D) : Supprime la cellule actuelle.
+-   `Shift + Entrée`: Exécute la cellule actuelle et passe à la suivante.
+-   `A` (*Above*): Insère une nouvelle cellule vide **au-dessus**.
+-   `B` (*Below*): Insère une nouvelle cellule vide **en dessous**.
+-   `M`: Transforme la cellule actuelle en cellule **Markdown**.
+-   `Y`: Transforme la cellule actuelle en cellule de **Code** (Python).
+-   `D, D` (appuyer deux fois sur D): Supprime la cellule actuelle.
 
-## Bonnes pratiques pour ce cours {#sec-good-practices}
+## Bonnes pratiques pour ce cours {#sec-notebooks-bonnes-pratiques}
 
 1.  Explorer un fragment de code dans une cellule. Une fois que la cellule marche et que vous êtes satisfait-es du résultat, passez à la suivante. **Expérimentez!** Comme avec une nouvelle langue qu'on apprendrait, on ne formule pas une phrase parfaîte dès le début. Essayez des fonctions simples et analysez leurs résultats avant d'essayer d'exprimer des phrases plus compliquées.
-2.  **Commentez votre raisonnement** : Utilisez abondamment les cellules [Markdown](../appendices/intro_markdown.qmd) pour expliquer *pourquoi* vous écrivez tel bout de code. *Un bon notebook se lit comme un rapport scientifique*.
-3.  **Sauvegardez souvent** : `Ctrl + S` (ou `Cmd + S` sur Mac).
+2.  **Commentez votre raisonnement**: Utilisez abondamment les cellules [Markdown](../appendices/intro_markdown.qmd) pour expliquer *pourquoi* vous écrivez tel bout de code. *Un bon notebook se lit comme un rapport scientifique*.
+3.  **Sauvegardez souvent**: `Ctrl + S` (ou `Cmd + S` sur Mac).
 
 ::: callout-tip
-**Astuce** : Pour transformer une liste de chiffres brute en un récit scientifique clair, imaginez que votre notebook est destiné à être lu par un collègue qui ne connaît pas votre jeu de données. Le texte (Markdown) est aussi important que le code !
+**Astuce**: Pour transformer une liste de chiffres brute en un récit scientifique clair, imaginez que votre notebook est destiné à être lu par un collègue qui ne connaît pas votre jeu de données. Le texte (Markdown) est aussi important que le code!
 :::
 
 
@@ -231,16 +231,16 @@ Pour gagner en efficacité, utilisez ces raccourcis (en vous assurant que la cel
 
 ### Raccourcis et commandes VS Code / Jupyter
 
--   **Ouvrir la palette de commande** (pour accéder à toutes les fonctions de VS Code, comme changer l'interpréteur) : `Ctrl + Shift + P` (Windows/Linux) ou `Cmd + Shift + P` (macOS).
--   **Exécuter la cellule actuelle** et passer à la suivante : `Shift + Entrée`
--   **Exécuter la cellule actuelle** et rester dessus : `Ctrl + Entrée` (Windows/Linux) ou `Cmd + Entrée` (macOS).
--   **Insérer une nouvelle cellule** (en mode commande, c'est-à-dire quand la bordure de la cellule est bleue et que vous n'êtes pas en train de taper du texte) :
+-   **Ouvrir la palette de commande** (pour accéder à toutes les fonctions de VS Code, comme changer l'interpréteur): `Ctrl + Shift + P` (Windows/Linux) ou `Cmd + Shift + P` (macOS).
+-   **Exécuter la cellule actuelle** et passer à la suivante: `Shift + Entrée`
+-   **Exécuter la cellule actuelle** et rester dessus: `Ctrl + Entrée` (Windows/Linux) ou `Cmd + Entrée` (macOS).
+-   **Insérer une nouvelle cellule** (en mode commande, c'est-à-dire quand la bordure de la cellule est bleue et que vous n'êtes pas en train de taper du texte):
     -   Appuyez sur `B` pour insérer une cellule **Below** (en dessous).
     -   Appuyez sur `A` pour insérer une cellule **Above** (au-dessus).
--   **Changer le type de cellule** (en mode commande) :
+-   **Changer le type de cellule** (en mode commande):
     -   Appuyez sur `Y` pour passer en mode **Code** (Yellow/Python).
     -   Appuyez sur `M` pour passer en mode **Markdown** (pour écrire du texte formaté, des titres, etc.).
--   **Sélectionner le Kernel (l'interpréteur)** : Cliquez sur le nom de l'environnement (ex: `Python 3.10.x ('outils-info')`) en haut à droite de la fenêtre du notebook pour vous assurer que vous utilisez bien le bon environnement Conda.
+-   **Sélectionner le Kernel (l'interpréteur)**: Cliquez sur le nom de l'environnement (ex: `Python 3.10.x ('outils-info')`) en haut à droite de la fenêtre du notebook pour vous assurer que vous utilisez bien le bon environnement Conda.
 
 ### Gestion des environnements Conda (à taper dans le Terminal / Anaconda Prompt)
 
@@ -250,19 +250,19 @@ Pour gagner en efficacité, utilisez ces raccourcis (en vous assurant que la cel
     conda activate outils-info
     ```
 
--   **Désactiver l'environnement** (pour revenir au système de base) :
+-   **Désactiver l'environnement** (pour revenir au système de base):
 
     ``` bash
     conda deactivate
     ```
 
--   **Lister tous vos environnements** (pour voir ceux que vous avez créés sur votre machine) :
+-   **Lister tous vos environnements** (pour voir ceux que vous avez créés sur votre machine):
 
     ``` bash
     conda env list
     ```
 
--   **Lister les bibliothèques installées** dans l'environnement actif :
+-   **Lister les bibliothèques installées** dans l'environnement actif:
 
     ``` bash
     conda list

@@ -5,20 +5,20 @@ title: "Semaine 1 — Introduction"
 [{{< fa display >}} Présentation HTML](../slides/slides_semaine_01.html){.btn .btn-download target="_blank"}
 [{{< fa file-pdf >}} Présentation PDF](../slides/slides_semaine_01.pdf){.btn .btn-download target="_blank"}
 
-Les géosciences produisent des observations en quantité croissante : mesures instrumentales, analyses géochimiques, images satellitaires, modèles climatiques, catalogues d’événements et archives paléoenvironnementales. Mais accumuler des données ne suffit pas à produire une connaissance scientifique.
+Les géosciences produisent des observations en quantité croissante: mesures instrumentales, analyses géochimiques, images satellitaires, modèles climatiques, catalogues d’événements et archives paléoenvironnementales. Mais accumuler des données ne suffit pas à produire une connaissance scientifique.
 
-> **Question fil rouge : comment transformer une abondance de données en un argument scientifique transparent, reproductible et critiquable ?**
+> **Question fil rouge: comment transformer une abondance de données en un argument scientifique transparent, reproductible et critiquable?**
 
 ## Le déluge de données
 
-Nous vivons dans un environnement où le volume, la diversité et la fréquence d’acquisition des données augmentent rapidement. Cette croissance résulte du développement de nouveaux instruments, de l’amélioration des résolutions et du retraitement des archives historiques. Elle est également amplifiée par les **politiques de science ouverte** :
+Nous vivons dans un environnement où le volume, la diversité et la fréquence d’acquisition des données augmentent rapidement. Cette croissance résulte du développement de nouveaux instruments, de l’amélioration des résolutions et du retraitement des archives historiques. Elle est également amplifiée par les **politiques de science ouverte**:
 
--   les agences de financement demandent un plan de gestion des données ;
--   les revues exigent de plus en plus que les données associées aux publications soient accessibles ;
--   les principes [FAIR](https://www.go-fair.org/fair-principles/) encouragent des données faciles à trouver, accessibles, interopérables et réutilisables ;
+-   les agences de financement demandent un plan de gestion des données;
+-   les revues exigent de plus en plus que les données associées aux publications soient accessibles;
+-   les principes [FAIR](https://www.go-fair.org/fair-principles/) encouragent des données faciles à trouver, accessibles, interopérables et réutilisables;
 -   les infrastructures publiques assurent la conservation à long terme.
 
-@tbl-data1 illustre cette évolution à travers quelques infrastructures de données ouvertes en géosciences.
+@tbl-infrastructures-geosciences illustre cette évolution à travers quelques infrastructures de données ouvertes en géosciences.
 
 | Base de données | Description |
 |:----------------|:-----------------------------------------------------|
@@ -28,40 +28,40 @@ Nous vivons dans un environnement où le volume, la diversité et la fréquence 
 | [**EarthChem**](https://earthchem.org) | EarthChem fédère plusieurs bases de données géochimiques. Les analyses peuvent être recherchées selon leur localisation, leur âge, leur contexte tectonique, leur échantillon ou leur composition. |
 | [**IODP³**](https://iodp3.org/resources/data-samples) | Données et échantillons de forage. Les mesures, images et métadonnées des campagnes de forage océanique deviennent ouvertes après une période normale d’embargo d’un an. Les carottes physiques restent également accessibles dans des dépôts internationaux. |
 
-: Exemples d'infrastructures de données ouvertes en géosciences. {#tbl-data1 .nowrap-first-col}
+: Exemples d'infrastructures de données ouvertes en géosciences. {#tbl-infrastructures-geosciences .nowrap-first-col}
 
-L’avalanche de données est encore plus spectaculaire dans le domaine de l’observation de la Terre et du climat (@tbl-data2). Elle s’explique notamment par :
+L’avalanche de données est encore plus spectaculaire dans le domaine de l’observation de la Terre et du climat (@tbl-infrastructures-observation-terre). Elle s’explique notamment par:
 
--   multiplication des satellites et des instruments → amélioration de la résolution spatiale, temporelle, spectrale ;
--   création de plusieurs produits à partir d’une même observation brute ;
--   retraitement des archives historiques avec de meilleurs algorithmes ;
+-   multiplication des satellites et des instruments → amélioration de la résolution spatiale, temporelle, spectrale;
+-   création de plusieurs produits à partir d’une même observation brute;
+-   retraitement des archives historiques avec de meilleurs algorithmes;
 -   développement de longues séries temporelles climatiques.
 
 | Base de données | Description |
 |:----------------|:-----------------------------------------------------|
 | [**Landsat**](https://www.usgs.gov/landsat-missions/landsat-project-statistics) | L’archive de l’USGS contient plus de **13,8 Po** d’images acquises depuis 1972. Environ **1 To de nouvelles observations** est reçu chaque jour, mais leur transformation en différents produits scientifiques ajoute environ **3 To par jour** à l’archive. |
 | [**Copernicus Sentinel**](https://sentinels.copernicus.eu) | Observation radar, optique et atmosphérique produisent plusieurs téraoctets de données par jour. Ces observations servent notamment au suivi des surfaces, des océans, de l’atmosphère, des glaces et des catastrophes naturelles. L’ancien portail Copernicus avait distribué environ **590 Po de données** à près de **750 000 utilisateurs** avant sa fermeture en 2023. Aujourd'hui, le volume d'acquisition journalier des satellites Sentinel 1 & 2 est de **4.6 To.** |
-| [**NASA EOSDIS**](https://www.earthdata.nasa.gov/about/esdis/eosdis) | EOSDIS rassemble les observations de nombreuses missions de la NASA : atmosphère, océans, cryosphère, biosphère et surfaces continentales. L’arrivée de missions à haute résolution augmente fortement les besoins d’archivage et favorise le déplacement des analyses vers le cloud. |
+| [**NASA EOSDIS**](https://www.earthdata.nasa.gov/about/esdis/eosdis) | EOSDIS rassemble les observations de nombreuses missions de la NASA: atmosphère, océans, cryosphère, biosphère et surfaces continentales. L’arrivée de missions à haute résolution augmente fortement les besoins d’archivage et favorise le déplacement des analyses vers le cloud. |
 | [**ERA5**](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview) | ERA5 combine observations et modèle atmosphérique pour produire une reconstruction horaire du climat. Elle contient plus de **200 variables**, sur une grille globale d’environ **31 km**. ECMWF rapportait environ **5 Po** de données natives et **1 Po** de produits préparés pour leur diffusion. |
 | [**NOAA NCEI**](https://www.ncei.noaa.gov/access/search/index) | Le NCEI fournit un accès libre à des observations météorologiques, océanographiques, côtières et géophysiques mondiales. Ces archives combinent mesures historiques, stations instrumentales, bouées, navires et autres systèmes d’observation. |
 
-: Exemples d'infrastructures de données ouvertes en observation de la Terre. {#tbl-data2 .nowrap-first-col}
+: Exemples d'infrastructures de données ouvertes en observation de la Terre. {#tbl-infrastructures-observation-terre .nowrap-first-col}
 
 L’ouverture des données a profondément modifié les pratiques scientifiques. Par exemple, la gratuité des images Landsat depuis 2008 a multiplié leur téléchargement, tandis que les programmes Copernicus rendent leurs observations librement accessibles. Les archives proposent désormais des API, des services de sous-échantillonnage et des environnements de calcul dans le cloud.
 
-La difficulté ne consiste donc plus seulement à **trouver des données**, mais à déterminer si elles permettent réellement de répondre à la question posée. Cela exige de vérifier :
+La difficulté ne consiste donc plus seulement à **trouver des données**, mais à déterminer si elles permettent réellement de répondre à la question posée. Cela exige de vérifier:
 
--   leur provenance ;
--   leurs unités ;
--   leurs méthodes de mesure ;
--   leur qualité ;
+-   leur provenance;
+-   leurs unités;
+-   leurs méthodes de mesure;
+-   leur qualité;
 -   leur compatibilité.
 
-Cette évolution a également une conséquence informatique : pour les plus grands jeux de données, il devient inefficace de tout télécharger et de tout traiter manuellement. Les analyses se déplacent vers les infrastructures où les données sont stockées et ne sélectionnent que les variables, les périodes et les régions nécessaires à la question scientifique.
+Cette évolution a également une conséquence informatique: pour les plus grands jeux de données, il devient inefficace de tout télécharger et de tout traiter manuellement. Les analyses se déplacent vers les infrastructures où les données sont stockées et ne sélectionnent que les variables, les périodes et les régions nécessaires à la question scientifique.
 
-## Des données à la décision : le paradigme DIKW
+## Des données à la décision: le paradigme DIKW
 
-Le paradigme [**Données–Information–Connaissance–Sagesse**](https://fr.wikipedia.org/wiki/Pyramide_DICS#Critiques) (*Data–Information–Knowledge–Wisdom*, DIKW) décrit différentes étapes permettant de passer de mesures brutes à une décision. Les **données** sont des observations encore peu interprétées : concentrations chimiques, températures, coordonnées ou pixels satellitaires. Elles deviennent de l’**information** lorsqu’elles sont nettoyées, organisées et replacées dans leur contexte (@fig-dikw).
+Le paradigme [**Données–Information–Connaissance–Sagesse**](https://fr.wikipedia.org/wiki/Pyramide_DICS#Critiques) (*Data–Information–Knowledge–Wisdom*, DIKW) décrit différentes étapes permettant de passer de mesures brutes à une décision. Les **données** sont des observations encore peu interprétées: concentrations chimiques, températures, coordonnées ou pixels satellitaires. Elles deviennent de l’**information** lorsqu’elles sont nettoyées, organisées et replacées dans leur contexte (@fig-paradigme-dikw).
 
 Cette information produit de la **connaissance** lorsqu’elle permet d’identifier une relation, de tester une hypothèse ou de comprendre un mécanisme. La **sagesse** désigne enfin l’utilisation critique de cette connaissance pour orienter une décision en tenant compte des incertitudes, des limites des données et des conséquences possibles.
 
@@ -69,65 +69,65 @@ Cette information produit de la **connaissance** lorsqu’elle permet d’identi
 
 Cette transformation n’est pas automatique. Davantage de données ne conduit pas nécessairement à de meilleures connaissances sans question scientifique claire, méthode appropriée et jugement critique.
 
-![Illustration du paradigme Données → Information → Connaissance → Sagesse.](../img/dikw.png){#fig-dikw}
+![Illustration du paradigme Données → Information → Connaissance → Sagesse.](../img/dikw.png){#fig-paradigme-dikw}
 
-::: {#nte-introduction-objectifs-de-developpement-durable-1 .callout-note title="Objectifs de développement durable"}
+::: {#nte-objectifs-developpement-durable .callout-note title="Objectifs de développement durable"}
 
-Un exemple de l'application du DIKW vient des travaux de [Gregory Giuliani](https://www.unige.ch/envirospace/people/giuliani) sur l’indicateur [ODD 15.3.1](https://data.unccd.int/land-degradation), qui mesure la proportion de terres dégradées [@Giuliani2020a]. Les *données* sont des séries d’images satellitaires — notamment Landsat, MODIS ou Sentinel — complétées par des données d’occupation du sol et de carbone organique. Elles deviennent de *l’information* lorsque des traitements permettent de cartographier trois sous-indicateurs : évolution de la productivité végétale, changements d’occupation du sol et évolution du carbone du sol. Ces résultats produisent de la *connaissance* lorsqu’ils sont combinés pour classer chaque pixel comme dégradé, stable ou en amélioration et localiser les changements dans l’espace et le temps. Cette connaissance peut enfin soutenir la *décision* : identifier les zones prioritaires pour la restauration, orienter les politiques d’aménagement et suivre les progrès vers la neutralité en matière de dégradation des terres.
+Un exemple de l'application du DIKW vient des travaux de [Gregory Giuliani](https://www.unige.ch/envirospace/people/giuliani) sur l’indicateur [ODD 15.3.1](https://data.unccd.int/land-degradation), qui mesure la proportion de terres dégradées [@Giuliani2020a]. Les *données* sont des séries d’images satellitaires — notamment Landsat, MODIS ou Sentinel — complétées par des données d’occupation du sol et de carbone organique. Elles deviennent de *l’information* lorsque des traitements permettent de cartographier trois sous-indicateurs: évolution de la productivité végétale, changements d’occupation du sol et évolution du carbone du sol. Ces résultats produisent de la *connaissance* lorsqu’ils sont combinés pour classer chaque pixel comme dégradé, stable ou en amélioration et localiser les changements dans l’espace et le temps. Cette connaissance peut enfin soutenir la *décision*: identifier les zones prioritaires pour la restauration, orienter les politiques d’aménagement et suivre les progrès vers la neutralité en matière de dégradation des terres.
 :::
 
 
-## Pourquoi utiliser un langage de programmation ?
+## Pourquoi utiliser un langage de programmation?
 
-Une façon de décrire l’évolution des sciences est au travers de quatre paradigmes complémentaires : la science **empirique**, fondée sur l’observation et l’expérimentation ; la science **théorique**, qui formalise les phénomènes par des lois et des modèles ; la science **computationnelle**, qui utilise le calcul pour simuler des systèmes complexes ; et la science **intensive en données**, qui recherche des structures dans de grands volumes de données hétérogènes [@Hey2009]. Ces paradigmes ne se remplacent pas. Une recherche en géosciences peut combiner des observations de terrain, un mécanisme théorique, une simulation numérique et l’analyse d’une archive contenant des millions de mesures. Le développement d’une science intensive en données rend cependant indispensables des méthodes permettant de sélectionner, combiner, contrôler, visualiser et analyser ces observations de manière reproductible.
+Une façon de décrire l’évolution des sciences est au travers de quatre paradigmes complémentaires: la science **empirique**, fondée sur l’observation et l’expérimentation; la science **théorique**, qui formalise les phénomènes par des lois et des modèles; la science **computationnelle**, qui utilise le calcul pour simuler des systèmes complexes; et la science **intensive en données**, qui recherche des structures dans de grands volumes de données hétérogènes [@Hey2009]. Ces paradigmes ne se remplacent pas. Une recherche en géosciences peut combiner des observations de terrain, un mécanisme théorique, une simulation numérique et l’analyse d’une archive contenant des millions de mesures. Le développement d’une science intensive en données rend cependant indispensables des méthodes permettant de sélectionner, combiner, contrôler, visualiser et analyser ces observations de manière reproductible.
 
-Entre les données brutes et une conclusion se trouve une succession d’opérations : sélectionner les observations pertinentes, vérifier leur qualité, harmoniser les unités, calculer des indicateurs, produire des figures et tester la robustesse des résultats (@fig-ds). Lorsque le volume et la diversité des données augmentent, effectuer manuellement chacune de ces opérations devient **lent**, **difficile à vérifier** et presque **impossible à reproduire** exactement.
+Entre les données brutes et une conclusion se trouve une succession d’opérations: sélectionner les observations pertinentes, vérifier leur qualité, harmoniser les unités, calculer des indicateurs, produire des figures et tester la robustesse des résultats (@fig-workflow-data-science). Lorsque le volume et la diversité des données augmentent, effectuer manuellement chacune de ces opérations devient **lent**, **difficile à vérifier** et presque **impossible à reproduire** exactement.
 
-![Workflow typique à la "data science" [@wickham2023]](img/data-science.png){#fig-ds fig-alt="alt"}
+![Workflow typique à la "data science" [@wickham2023]](img/data-science.png){#fig-workflow-data-science fig-alt="alt"}
 
 Un langage de programmation permet de transformer ce raisonnement en une suite d’instructions explicites et reproductibles. Le code conserve la trace de chaque choix et peut appliquer le même traitement à dix lignes comme à plusieurs millions d’observations. Il permet également de recommencer l’analyse lorsque les données sont mises à jour, de comparer plusieurs hypothèses et de partager une méthode que d’autres scientifiques peuvent examiner et reproduire.
 
-Le langage de programmation n’est pas une fin en soi. C’est un moyen de formaliser une démarche scientifique :
+Le langage de programmation n’est pas une fin en soi. C’est un moyen de formaliser une démarche scientifique:
 
 > **Question → sélection des données → traitement → résultat → vérification → interprétation**
 
 Dans ce cours, nous chercherons ainsi à obtenir un maximum de raisonnement scientifique avec le code le plus simple possible. Chaque instruction devra répondre à une question identifiable et contribuer au passage des **données** vers l’**information**, puis vers la **connaissance**.
 
-::: {#nte-introduction-trois-approches-de-la-recherche-scientifique-2 .callout-note title="Trois approches de la recherche scientifique"}
+::: {#nte-approches-recherche .callout-note title="Trois approches de la recherche scientifique"}
 
 Les quatre paradigmes décrivent principalement les **moyens employés pour produire des connaissances**. Les approches déductive, inductive et abductive décrivent plutôt la manière dont le raisonnement circule entre données, hypothèses et explications.
 
-- **Approche déductive** : l’hypothèse précède les données. Une théorie ou un mécanisme conduit à une prédiction qui est ensuite confrontée aux observations.
-- **Approche inductive** : les données précèdent l’hypothèse. L’exploration des observations permet d’identifier des régularités à partir desquelles une explication générale est proposée.
-- **Approche abductive** : observations et hypothèses évoluent ensemble. Un résultat surprenant conduit à proposer l’explication la plus plausible, puis à rechercher de nouvelles observations permettant de l’évaluer.
+- **Approche déductive**: l’hypothèse précède les données. Une théorie ou un mécanisme conduit à une prédiction qui est ensuite confrontée aux observations.
+- **Approche inductive**: les données précèdent l’hypothèse. L’exploration des observations permet d’identifier des régularités à partir desquelles une explication générale est proposée.
+- **Approche abductive**: observations et hypothèses évoluent ensemble. Un résultat surprenant conduit à proposer l’explication la plus plausible, puis à rechercher de nouvelles observations permettant de l’évaluer.
 
-En pratique, une recherche combine souvent ces trois approches : l’exploration des données fait émerger une idée, les connaissances scientifiques permettent de proposer un mécanisme, puis une nouvelle analyse met cette hypothèse à l’épreuve.
+En pratique, une recherche combine souvent ces trois approches: l’exploration des données fait émerger une idée, les connaissances scientifiques permettent de proposer un mécanisme, puis une nouvelle analyse met cette hypothèse à l’épreuve.
 
 :::
 
-## Pourquoi Python ?
+## Pourquoi Python?
 
 Plusieurs langages permettent de construire une analyse reproductible. Python est particulièrement adapté aux géosciences parce qu’il est **libre, gratuit et multiplateforme**, que sa syntaxe est relativement lisible et qu’il dispose d’un vaste écosystème scientifique. Il peut être utilisé dans des notebooks interactifs et s’intègre à de nombreux formats, logiciels, bases de données et services en ligne.
 
-Une même analyse peut ainsi évoluer progressivement : commencer avec un fichier CSV, puis intégrer des données spatiales, des images satellitaires ou des modèles numériques sans changer complètement d’environnement. Cette polyvalence repose sur des **bibliothèques**, qui fournissent des outils spécialisés sans qu’il soit nécessaire de les programmer soi-même. Nous utiliserons notamment :
+Une même analyse peut ainsi évoluer progressivement: commencer avec un fichier CSV, puis intégrer des données spatiales, des images satellitaires ou des modèles numériques sans changer complètement d’environnement. Cette polyvalence repose sur des **bibliothèques**, qui fournissent des outils spécialisés sans qu’il soit nécessaire de les programmer soi-même. Nous utiliserons notamment:
 
--   `pandas` pour organiser, filtrer et résumer des données tabulaires ;
--   `NumPy` et `SciPy` pour les calculs numériques ;
+-   `pandas` pour organiser, filtrer et résumer des données tabulaires;
+-   `NumPy` et `SciPy` pour les calculs numériques;
 -   `Matplotlib` et `seaborn` pour produire des figures;
 -   `Statsmodels` pour les analyses statistiques
 
-Au semestre d’été, nous utiliserons également des bibliothèques consacrées aux données géospatiales :
+Au semestre d’été, nous utiliserons également des bibliothèques consacrées aux données géospatiales:
 
--   `xarray` pour les données multidimensionnelles, notamment climatiques ;
+-   `xarray` pour les données multidimensionnelles, notamment climatiques;
 -   `GeoPandas`, `rasterio` et d’autres bibliothèques pour les données géographiques.
 
-Le nombre de bibliothèques disponibles constitue aussi une difficulté : plusieurs outils peuvent accomplir des tâches similaires avec des conventions différentes. Le but ne sera donc pas d’accumuler les bibliothèques, mais de choisir un petit ensemble cohérent et le code le plus simple permettant de produire un résultat scientifiquement défendable.
+Le nombre de bibliothèques disponibles constitue aussi une difficulté: plusieurs outils peuvent accomplir des tâches similaires avec des conventions différentes. Le but ne sera donc pas d’accumuler les bibliothèques, mais de choisir un petit ensemble cohérent et le code le plus simple permettant de produire un résultat scientifiquement défendable.
 
 ## Bibliothèques, modules et fonctions
 
 Python fournit le langage, tandis que les bibliothèques fournissent des outils spécialisés. Une **bibliothèque** est un ensemble de code conçu pour une famille de besoins, par exemple la visualisation. Elle peut contenir plusieurs **modules**, c’est-à-dire des unités de code importables regroupant des fonctions, des classes ou des variables.
 
-Matplotlib est ainsi une bibliothèque de visualisation, tandis que `pyplot` est l’un de ses modules :
+Matplotlib est ainsi une bibliothèque de visualisation, tandis que `pyplot` est l’un de ses modules:
 
 ``` python
 import matplotlib.pyplot
@@ -139,40 +139,40 @@ Bibliothèque : matplotlib
     └── Fonction : plot()
 ```
 
-Dans cette instruction :
+Dans cette instruction:
 
 ``` python
 import matplotlib.pyplot as plt
 ```
 
--   `matplotlib` est la **bibliothèque** ;
--   `pyplot` est le **module** importé ;
--   `plt` est l’alias donné à ce module ;
+-   `matplotlib` est la **bibliothèque**;
+-   `pyplot` est le **module** importé;
+-   `plt` est l’alias donné à ce module;
 -   [`plt.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot) est une **fonction** du module.
 
-> Une *bibliothèque* est une collection générale d’outils ; un *module* est une unité de code importable ; une *fonction* réalise une action précise.
+> Une *bibliothèque* est une collection générale d’outils; un *module* est une unité de code importable; une *fonction* réalise une action précise.
 
-En résumé :
+En résumé:
 
--   Python fournit le langage ;
--   les bibliothèques fournissent les outils ;
--   les modules organisent ces outils ;
--   les fonctions réalisent des actions précises ;
+-   Python fournit le langage;
+-   les bibliothèques fournissent les outils;
+-   les modules organisent ces outils;
+-   les fonctions réalisent des actions précises;
 -   la question scientifique détermine les outils dont nous avons besoin.
 
-## Python comme langage {#sec-python-comme-langage}
+## Python comme langage {#sec-python-langage}
 
 Dans les paragraphes, le nom d’une fonction renvoie directement à sa documentation simplifiée. Lorsqu’une fonction déjà expliquée est réutilisée dans une semaine ultérieure, un renvoi vers sa première introduction accompagne sa première occurrence.
 
-Un langage de programmation comme Python peut être comparé à une langue conçue pour formuler des instructions précises. Comme une langue naturelle, il possède un vocabulaire, une grammaire et une syntaxe. Il tolère cependant beaucoup moins l’ambiguïté : l’ordinateur exécute l’instruction écrite, pas celle que nous pensions écrire.
+Un langage de programmation comme Python peut être comparé à une langue conçue pour formuler des instructions précises. Comme une langue naturelle, il possède un vocabulaire, une grammaire et une syntaxe. Il tolère cependant beaucoup moins l’ambiguïté: l’ordinateur exécute l’instruction écrite, pas celle que nous pensions écrire.
 
-@lst-data charge la table de données des volcans contenue dans le catalogue du [Global Volcanism Program](https://volcano.si.edu) du *Smithsonian Institution* [@Simkin2010]. @tbl-gramm compare des types de commandes Python au français. Les objets représentent les éléments dont nous parlons, les fonctions et les méthodes représentent les actions, et les arguments précisent comment ces actions doivent être réalisées.
+@lst-python-charger-volcans charge la table de données des volcans contenue dans le catalogue du [Global Volcanism Program](https://volcano.si.edu) du *Smithsonian Institution* [@Simkin2010]. @tbl-grammaire-python compare des types de commandes Python au français. Les objets représentent les éléments dont nous parlons, les fonctions et les méthodes représentent les actions, et les arguments précisent comment ces actions doivent être réalisées.
 
-Dans @lst-data, [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) charge le catalogue, [`sample()`](../appendices/doc_pandas.qmd#pandas-sample) sélectionne cinq lignes pour l’affichage et [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) les trie. Le catalogue complet reste conservé dans `df` afin que les analyses suivantes portent sur toutes les observations.
+Dans @lst-python-charger-volcans, [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) charge le catalogue, [`sample()`](../appendices/doc_pandas.qmd#pandas-sample) sélectionne cinq lignes pour l’affichage et [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) les trie. Le catalogue complet reste conservé dans `df` afin que les analyses suivantes portent sur toutes les observations.
 
 ```{python}
 #| echo: true
-#| lst-label: lst-data
+#| lst-label: lst-python-charger-volcans
 #| lst-cap: Un exemple de données contenues dans la base de données du GVP.
 
 import pandas as pd
@@ -227,14 +227,14 @@ exemple                                                # <5>
 | Paragraphe | Bloc de code | Charger, sélectionner puis afficher les volcans |
 | Texte | Script ou notebook | Une analyse scientifique complète et reproductible |
 
-: Comparaison entre la grammaire française et la syntaxe Python. {#tbl-gramm}
+: Comparaison entre la grammaire française et la syntaxe Python. {#tbl-grammaire-python}
 
-### Construire une phrase en Python {#sec-construire-une-phrase-en-python}
+### Construire une phrase en Python {#sec-python-construire-phrase}
 
 Nous pouvons maintenant utiliser le catalogue complet pour sélectionner les volcans dont la dernière éruption connue date de 2000 ou après. [`head()`](../appendices/doc_pandas.qmd#pandas-head) permet ensuite de contrôler les premières lignes du résultat.
 
 ```{python}
-#| lst-label: lst-volcans-recents
+#| lst-label: lst-python-volcans-recents
 #| lst-cap: "Sélectionner les volcans dont la dernière éruption connue date de 2000 ou après"
 
 volcans_recents = df[                                  # <1>
@@ -248,25 +248,25 @@ volcans_recents.head()                                  # <3>
 2.  Formule la condition que chaque ligne doit satisfaire.
 3.  Contrôle les premières lignes du résultat.
 
-Cette instruction peut se lire comme une phrase :
+Cette instruction peut se lire comme une phrase:
 
 > « Créer l’objet `volcans_recents` en sélectionnant, dans `df`, les volcans dont la dernière éruption connue a eu lieu en 2000 ou après. »
 
-Sa grammaire est la suivante :
+Sa grammaire est la suivante:
 
--   `volcans_recents` est le **nom** donné au résultat ;
--   `=` signifie « attribuer le résultat à » ;
--   `df` est l’**objet** sur lequel porte l’action ;
--   `df["Last Known Eruption"]` est la **propriété** examinée ;
--   `>= 2000` est la **condition** décrivant les lignes à conserver ;
+-   `volcans_recents` est le **nom** donné au résultat;
+-   `=` signifie « attribuer le résultat à »;
+-   `df` est l’**objet** sur lequel porte l’action;
+-   `df["Last Known Eruption"]` est la **propriété** examinée;
+-   `>= 2000` est la **condition** décrivant les lignes à conserver;
 -   les crochets `[]` délimitent la sélection.
 
 ### Le verbe et ses compléments
 
-Un appel de fonction ressemble à un verbe appliqué à un objet :
+Un appel de fonction ressemble à un verbe appliqué à un objet:
 
 ```{python}
-#| lst-label: lst-trier-volcans-altitude
+#| lst-label: lst-python-trier-volcans-altitude
 #| lst-cap: "Trier les volcans du plus élevé au moins élevé"
 
 df.sort_values(
@@ -278,11 +278,11 @@ df.sort_values(
 1.  Indique la propriété utilisée pour effectuer le tri.
 2.  Précise que le tri doit être décroissant.
 
-Dans cette instruction :
+Dans cette instruction:
 
--   `df` est le **nom**, c’est-à-dire le tableau ;
--   [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) est le **verbe**, c’est-à-dire l’action de trier ;
--   `"Elevation (m)"` est le **complément**, qui indique selon quelle propriété effectuer le tri ;
+-   `df` est le **nom**, c’est-à-dire le tableau;
+-   [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) est le **verbe**, c’est-à-dire l’action de trier;
+-   `"Elevation (m)"` est le **complément**, qui indique selon quelle propriété effectuer le tri;
 -   `ascending=False` joue le rôle d’un **adverbe**, puisqu’il précise comment effectuer l’action.
 
 > **Les objets sont ce que nous manipulons, les fonctions sont les actions que nous effectuons, les arguments précisent comment réaliser ces actions et la syntaxe définit la grammaire du code.**

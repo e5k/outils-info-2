@@ -9,25 +9,25 @@ format:
 
 La semaine 2 utilise le catalogue du [Global Volcanism Program](https://volcano.si.edu) (GVP) du *Smithsonian Institution* [@Simkin2010]. Le GVP rassemble et organise des informations sur les volcans et leurs éruptions afin de documenter le volcanisme à l’échelle mondiale. La sélection et la provenance du fichier distribué sont documentées dans la [page de préparation](../appendices/data_volcano.qmd).
 
-Le fichier utilisé ici conserve uniquement les volcans dont l’année numérique de la dernière éruption connue est supérieure ou égale à l'an 0. Nous allons explorer des questions simples avec `pandas` : où se trouvent les volcans répertoriés, quels types d’édifices sont décrits, quelles altitudes atteignent leurs sommets etc ?
+Le fichier utilisé ici conserve uniquement les volcans dont l’année numérique de la dernière éruption connue est supérieure ou égale à l'an 0. Nous allons explorer des questions simples avec `pandas`: où se trouvent les volcans répertoriés, quels types d’édifices sont décrits, quelles altitudes atteignent leurs sommets etc?
 
 ## Question scientifique centrale
 
-Pendant cette séance, nous utiliserons `pandas` pour décrire la répartition des volcans. Cette question conduit à distinguer plusieurs dimensions :
+Pendant cette séance, nous utiliserons `pandas` pour décrire la répartition des volcans. Cette question conduit à distinguer plusieurs dimensions:
 
--   la localisation du volcan, décrite par le pays, la région et les coordonnées ;
--   la morphologie de l’édifice, décrite par son type principal et l’altitude de son sommet ;
--   le contexte géologique, décrit par le type de roche dominant et le cadre tectonique ;
--   le niveau de preuve disponible pour l’activité volcanique ;
+-   la localisation du volcan, décrite par le pays, la région et les coordonnées;
+-   la morphologie de l’édifice, décrite par son type principal et l’altitude de son sommet;
+-   le contexte géologique, décrit par le type de roche dominant et le cadre tectonique;
+-   le niveau de preuve disponible pour l’activité volcanique;
 -   l’année de la dernière éruption connue, codée par un entier supérieur ou égal à 0 dans ce fichier.
 
 ## Nature des informations volcaniques
 
 Les catégories du catalogue résument des observations scientifiques hétérogènes. Elles ne doivent pas être interprétées comme des mesures équivalentes.
 
--   `Primary Volcano Type` décrit la morphologie principale : stratovolcan, volcan bouclier, caldeira, champ volcanique ou autre forme ([rappel](https://e5k.github.io/Volcano/slides/class8.html)).
+-   `Primary Volcano Type` décrit la morphologie principale: stratovolcan, volcan bouclier, caldeira, champ volcanique ou autre forme ([rappel](https://e5k.github.io/Volcano/slides/class8.html)).
 -   `Activity Evidence` précise la nature des indices disponibles, par exemple une éruption observée, une éruption datée ou des indices jugés crédibles ou incertains.
--   `Dominant Rock Type` résume la composition dominante rapportée ; ce n’est pas une analyse chimique individuelle.
+-   `Dominant Rock Type` résume la composition dominante rapportée; ce n’est pas une analyse chimique individuelle.
 -   `Tectonic Setting` situe le volcan dans un contexte comme une zone de subduction, un rift ou un domaine intraplaque ([rappel](https://e5k.github.io/Volcano/slides/class2.html)).
 -   `Elevation (m)` indique l’altitude du sommet par rapport au niveau marin. Elle ne mesure pas nécessairement la hauteur totale de l’édifice depuis sa base.
 
@@ -47,7 +47,7 @@ Le nombre de volcans recensés dans une région dépend à la fois du volcanisme
 | `Volcano Landform` | texte / catégorie | Forme générale de l’édifice ou du système volcanique. |
 | `Primary Volcano Type` | texte / catégorie | Morphologie principale de l’édifice ou du complexe volcanique. |
 | `Activity Evidence` | texte / catégorie | Nature des preuves utilisées pour caractériser l’activité. |
-| `Last Known Eruption` | entier | Année de la dernière éruption connue ; les valeurs conservées sont supérieures ou égales à 0. |
+| `Last Known Eruption` | entier | Année de la dernière éruption connue; les valeurs conservées sont supérieures ou égales à 0. |
 | `Latitude` | nombre décimal | Latitude du volcan en degrés décimaux. |
 | `Longitude` | nombre décimal | Longitude du volcan en degrés décimaux. |
 | `Elevation (m)` | entier | Altitude du sommet en mètres par rapport au niveau marin. |

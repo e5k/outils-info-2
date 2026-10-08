@@ -2,6 +2,10 @@
 title: "Visualiser et décrire une distribution"
 draft: true
 answers: true
+other-links:
+  - text: "Notebook Jupyter"
+    icon: file-earmark-code
+    href: semaine_04.ipynb
 ---
 
 ```{python}
@@ -13,35 +17,38 @@ from pywebexercises.exercises import longmcq, mcq, torf
 
 ## Introduction
 
-La [semaine 3 @sec-w3-echantillon] a transformé le catalogue complet en un échantillon explicite de volumes de glissement positifs documentés. Cette séance poursuit le bloc de [statistiques univariées @sec-intro-univarie-importance] : nous allons rendre la structure de l’échantillon visible, puis la traduire en quelques nombres interprétables. Une figure scientifique n’est pas une décoration : le choix de l’échelle, des classes et du résumé influence directement la conclusion.
+La [semaine 3](semaine_03.qmd) a transformé le catalogue complet en un échantillon explicite de volumes de glissement positifs documentés. Cette séance poursuit le bloc de [statistiques univariées](semaine_03-05_intro.qmd): nous allons rendre la structure de l’échantillon visible, puis la traduire en quelques nombres interprétables. Une figure scientifique n’est pas une décoration: le choix de l’échelle, des classes et du résumé influence directement la conclusion.
 
-L’objectif n’est pas de calculer le plus de statistiques possible. Nous voulons choisir des représentations et des résumés qui décrivent honnêtement la position, la dispersion et l’asymétrie des observations sans faire disparaître les valeurs inhabituelles.
+
 
 ### Question fil rouge
 
-> Comment combiner figures et statistiques descriptives pour résumer une distribution sans masquer sa structure ?
+> Comment combiner figures et statistiques descriptives pour résumer une distribution sans masquer sa structure?
 
-Nous poursuivons avec la [table des glissements valides enregistrée en semaine 3 @sec-w3-sauvegarder]. La séance reliera chaque nombre à une propriété visible de la distribution :
+### Objectifs d’apprentissage
 
-1.  choisir une figure à partir du type de variable ;
-2.  examiner l’effet des classes et de l’échelle ;
-3.  organiser la description univariée autour de la position, de la dispersion et de la forme ;
-4.  choisir des résumés adaptés et les relier au boxplot et à l’ECDF ;
-5.  comparer plusieurs représentations d’une distribution et plusieurs catégories ;
-6.  réunir plusieurs représentations dans une figure multipanneaux.
+À la fin de cette séance, vous serez capables de:
+
+- reconnaître la position, la dispersion et la forme d’une distribution;
+- choisir entre moyenne et médiane selon la distribution des données;
+- calculer et interpréter l’écart-type, les quartiles et l’écart interquartile;
+- expliquer pourquoi certaines variables nécessitent une échelle logarithmique;
+- choisir un graphique adapté à une variable numérique et à la question posée;
+- comparer histogrammes, fonctions de répartition, boxplots, violin plots et boxenplots;
+- produire une conclusion scientifique fondée conjointement sur les statistiques et les visualisations.
 
 ### Matplotlib et Seaborn
 
-[Matplotlib](https://matplotlib.org) fournit la structure de la figure. Une **Figure** est le canevas complet ; un ou plusieurs **Axes** sont les zones où les données sont tracées (@fig-w4-anatomie).
+[Matplotlib](https://matplotlib.org) fournit la structure de la figure. Une **Figure** est le canevas complet; un ou plusieurs **Axes** sont les zones où les données sont tracées (@fig-tsunamis-description-anatomie).
 
-![Une Figure contient un ou plusieurs Axes.](img/fig-anatomy-1.png){#fig-w4-anatomie width="80%"}
+![Une Figure contient un ou plusieurs Axes.](img/fig-anatomy-1.png){#fig-tsunamis-description-anatomie width="80%"}
 
-[Seaborn](https://seaborn.pydata.org/tutorial/introduction.html) utilise cette structure, mais accepte directement un `DataFrame` et les noms de ses colonnes. Les deux bibliothèques sont complémentaires : Seaborn représente les données, puis Matplotlib contrôle les axes, unités et annotations.
+[Seaborn](https://seaborn.pydata.org/tutorial/introduction.html) utilise cette structure, mais accepte directement un `DataFrame` et les noms de ses colonnes. Les deux bibliothèques sont complémentaires: Seaborn représente les données, puis Matplotlib contrôle les axes, unités et annotations.
 
-La cellule suivante part directement du fichier préparé en [semaine 3 @sec-w3-sauvegarder] : [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) charge les glissements déjà validés et [`dropna()`](../appendices/doc_pandas.qmd#pandas-dropna) (@sec-w3-echantillon) retire les volumes absents. Le filtre de validité n’est donc pas répété.
+La cellule suivante part directement du fichier préparé en semaine 3 (@sec-tsunamis-preparation-sauvegarder): [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-volcans-charger-donnees) charge les glissements déjà validés et [`dropna()`](../appendices/doc_pandas.qmd#pandas-dropna) (@sec-tsunamis-preparation-echantillon) retire les volumes absents. Le filtre de validité n’est donc pas répété.
 
 ```{python}
-#| lst-label: lst-w4-preparation
+#| lst-label: lst-tsunamis-description-preparation
 #| lst-cap: "Importer les bibliothèques et charger les glissements validés."
 
 import pandas as pd               # <1>
@@ -65,16 +72,18 @@ La construction minimale d’une figure est [`fig, ax = plt.subplots()`](../appe
 
 ## Exercise
 
-### Partir du rôle scientifique des variables {#sec-w4-types}
+### Partir du rôle scientifique des variables {#sec-tsunamis-description-types}
 
-Une fonction graphique ne doit pas être choisie avant les variables. Le point de départ est toujours :
+Une fonction graphique ne doit pas être choisie avant les variables. Le point de départ est toujours:
 
-1.  quelle est la question scientifique ?
-2.  quelles variables permettent d’y répondre ?
-3.  quel est leur rôle scientifique ?
-4.  quelle structure la figure doit-elle rendre visible ?
+1.  quelle est la question scientifique?
+2.  quelles variables permettent d’y répondre?
+3.  quel est leur rôle scientifique?
+4.  quelle structure la figure doit-elle rendre visible?
 
-[Data to Viz](https://www.data-to-viz.com) est un effort qui présente une quarantaine de types de graphiques, que l’on peut explorer sous la forme d’une simple grille ou d’une [hiérarchie organisée selon les types de données](img/data-2-vis-poster-big.png){target="_blank"}. @tbl-vis résume quelques visualisations standard pour commencer.
+La distinction entre variables quantitatives, catégorielles, temporelles et spatiales (@tbl-volcans-types-donnees) guide le choix de la représentation.
+
+[Data to Viz](https://www.data-to-viz.com) est un effort qui présente une quarantaine de types de graphiques, que l’on peut explorer sous la forme d’une simple grille ou d’une [hiérarchie organisée selon les types de données](img/data-2-vis-poster-big.png){target="_blank"}. @tbl-types-visualisations résume quelques visualisations standard pour commencer.
 
 | Type de variable | Exemples              | Figure de départ                 |
 |------------------|----------------------|--------------------------------|
@@ -84,19 +93,19 @@ Une fonction graphique ne doit pas être choisie avant les variables. Le point d
 | coordonnée       | latitude et longitude | carte ou nuage spatial           |
 | temporel         | `event_year`          | série ou distribution temporelle |
 
-: Exemple de représentation associée à certains types de variables. {#tbl-vis .nowrap-first-col}
+: Exemple de représentation associée à certains types de variables. {#tbl-types-visualisations .nowrap-first-col}
 
-::: {#exr-w4-types .question title="Le type informatique suffit-il ?"}
+::: {#exr-tsunamis-description-types .question title="Le type informatique suffit-il?"}
 
-Affichez le type de `tsunami_id`, `landslide_volume_m3`, `landslide_cause`, `landslide_latitude` et `event_year`. Pourquoi `tsunami_id`, bien que numérique, ne doit-il pas être représenté par un histogramme ?
+Affichez le type de `tsunami_id`, `landslide_volume_m3`, `landslide_cause`, `landslide_latitude` et `event_year`. Pourquoi `tsunami_id`, bien que numérique, ne doit-il pas être représenté par un histogramme?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-types .answer title="Réponse"}
-Retour à la @exr-w4-types
+::: {#sol-tsunamis-description-types .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-types
 
 ```{python}
-#| lst-label: lst-w4-viz-types
+#| lst-label: lst-tsunamis-description-viz-types
 #| lst-cap: "Comparer le type informatique et le rôle scientifique des variables."
 
 variables = [  # <1>
@@ -113,36 +122,36 @@ df[variables].dtypes  # <2>
 :::
 ::::
 
-::: {#exr-w4-choix-figure .question title="Choisir une figure avant de coder"}
+::: {#exr-tsunamis-description-choix-figure .question title="Choisir une figure avant de coder"}
 
-Associez chaque question à une représentation et justifiez votre choix :
+Associez chaque question à une représentation et justifiez votre choix:
 
-1.  combien de glissements sont associés à chaque cause ?
-2.  comment les volumes sont-ils distribués ?
-3.  quelle proportion des volumes est inférieure à une valeur donnée ?
-4.  où se situent la médiane et les quartiles ?
+1.  combien de glissements sont associés à chaque cause?
+2.  comment les volumes sont-ils distribués?
+3.  quelle proportion des volumes est inférieure à une valeur donnée?
+4.  où se situent la médiane et les quartiles?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-choix-figure .answer title="Réponse"}
-Retour à la @exr-w4-choix-figure
+::: {#sol-tsunamis-description-choix-figure .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-choix-figure
 
-1.  diagramme en barres ;
-2.  histogramme ;
-3.  ECDF ;
+1.  diagramme en barres;
+2.  histogramme;
+3.  ECDF;
 4.  boxplot.
 
 Plusieurs figures acceptent une variable numérique mais ne répondent pas à la même question.
 :::
 ::::
 
-### Représenter une distribution {#sec-w4-distribution}
+### Représenter une distribution {#sec-tsunamis-description-distribution}
 
 Un histogramme compte combien d’observations tombent dans chaque intervalle, ou *bin*. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend du découpage choisi. [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) crée la figure (@tip-subplots), [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) construit les classes et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels) explicitent variable, unité et quantité comptée.
 
 ```{python}
 #| eval: false
-#| lst-label: lst-w4-viz-histogramme
+#| lst-label: lst-tsunamis-description-viz-histogramme
 #| lst-cap: "Construire un histogramme des volumes avec Seaborn."
 
 fig, ax = plt.subplots()                              # <1>
@@ -158,14 +167,14 @@ ax.set_title("Distribution des volumes documentés") # <5>
 4.  Annote l'axe des y
 5.  Ajoute un titre
 
-::: {#exr-w4-classes .question title="Le nombre de classes change-t-il le message ?"}
+::: {#exr-tsunamis-description-classes .question title="Le nombre de classes change-t-il le message?"}
 
-Exécutez @lst-w4-viz-histogramme avec 10, 30 puis 100 classes. Quelles structures sont stables ? Lesquelles dépendent du choix de `bins` ?
+Exécutez @lst-tsunamis-description-viz-histogramme avec 10, 30 puis 100 classes. Quelles structures sont stables? Lesquelles dépendent du choix de `bins`?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-classes .answer title="Réponse"}
-Retour à la @exr-w4-classes
+::: {#sol-tsunamis-description-classes .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-classes
 
 Le nombre de classes modifie le niveau de détail et peut créer ou masquer de petits pics. L’asymétrie extrême et la présence de quelques volumes très élevés restent cependant visibles.
 
@@ -174,24 +183,24 @@ Les fonctions comme [`sns.histplot()`](../appendices/doc_visualisation.qmd#seabo
 ::::
 
 ::: {#tip-subplots .callout-tip title="plt.subplots()"}
-Ici, nous utilisons [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) **avec une liste d'argument vide** pour créer *une figure* retourné sous l'argument `fig` - et *un axe* `ax` (@fig-w4-anatomie). L'utilisation des noms de variables `fig` et `ax` sont des conventions que vous pourrez adapter dans vos codes futures.
+Ici, nous utilisons [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) **avec une liste d'argument vide** pour créer *une figure* retourné sous l'argument `fig` - et *un axe* `ax` (@fig-tsunamis-description-anatomie). L'utilisation des noms de variables `fig` et `ax` sont des conventions que vous pourrez adapter dans vos codes futures.
 :::
 
-### Changer d’échelle, pas de données {#sec-w4-echelle-log}
+### Changer d’échelle, pas de données {#sec-tsunamis-description-echelle-log}
 
-Sur l’échelle linéaire, quelques volumes immenses étirent l’axe et compriment la majorité des observations. Une échelle logarithmique compare les ordres de grandeur. Avec `log_scale=True`, [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) construit aussi des classes régulières dans l’espace logarithmique ; il ne suffit pas de tracer des classes linéaires puis de transformer seulement l’axe. La figure réutilise [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels).
+Sur l’échelle linéaire, quelques volumes immenses étirent l’axe et compriment la majorité des observations. Une échelle logarithmique compare les ordres de grandeur. Avec `log_scale=True`, [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) construit aussi des classes régulières dans l’espace logarithmique; il ne suffit pas de tracer des classes linéaires puis de transformer seulement l’axe. La figure réutilise [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels).
 
-::: {#exr-w4-histogramme-log .question title="Construire un histogramme logarithmique"}
+::: {#exr-tsunamis-description-histogramme-log .question title="Construire un histogramme logarithmique"}
 
-Adaptez @lst-w4-viz-histogramme avec `log_scale=True`. Décrivez ce qui devient visible et ce qui n’a pas changé dans l’échantillon.
+Adaptez @lst-tsunamis-description-viz-histogramme avec `log_scale=True`. Décrivez ce qui devient visible et ce qui n’a pas changé dans l’échantillon.
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-histogramme-log .answer title="Réponse"}
-Retour à la @exr-w4-histogramme-log
+::: {#sol-tsunamis-description-histogramme-log .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-histogramme-log
 
 ```{python}
-#| lst-label: lst-w4-viz-histogramme-log
+#| lst-label: lst-tsunamis-description-viz-histogramme-log
 #| lst-cap: "Représenter les volumes avec des classes logarithmiques."
 
 fig, ax = plt.subplots()                                      # <1>
@@ -210,16 +219,16 @@ La transformation sépare les volumes couvrant plusieurs ordres de grandeur. Ell
 :::
 ::::
 
-::: {#nte-semaine-04-consequence-scientifique-1 .callout-note title="Conséquence scientifique"}
+::: {#nte-volumes-echelle-logarithmique .callout-note title="Conséquence scientifique"}
 L’échelle logarithmique révèle la structure de la majorité des volumes, mais réduit visuellement la distance aux événements extrêmes. Les deux échelles soutiennent donc des lectures complémentaires.
 :::
 
-### Décrire une variable : les statistiques univariées {#sec-w4-univarie}
+### Décrire une variable: les statistiques univariées {#sec-tsunamis-description-univarie}
 
-Nous avons pour l'instant représenté des distributions de données, mais sans quantifier des paramètres utiles pour résumer et communiquer les distributions. Cet objectif est le champs des **statistiques univariées,** qui décrivent une variable à la fois. Elles permettent de résumer trois propriétés complémentaires d’une distribution :
+Nous avons pour l'instant représenté des distributions de données, mais sans quantifier des paramètres utiles pour résumer et communiquer les distributions. Cet objectif est le champs des **statistiques univariées,** qui décrivent une variable à la fois. Elles permettent de résumer trois propriétés complémentaires d’une distribution:
 
-1.  sa **position** (*location*), c’est-à-dire la région où se situent ses valeurs, par exemple avec la moyenne arithmétique, la moyenne géométrique ou la médiane ;
-2.  sa **dispersion**, c’est-à-dire l’ampleur des différences entre les observations, par exemple avec l’écart-type ou l’intervalle interquartile ;
+1.  sa **position** (*location*), c’est-à-dire la région où se situent ses valeurs, par exemple avec la moyenne arithmétique, la moyenne géométrique ou la médiane;
+2.  sa **dispersion**, c’est-à-dire l’ampleur des différences entre les observations, par exemple avec l’écart-type ou l’intervalle interquartile;
 3.  sa **forme**, notamment sa symétrie, le nombre de modes et la longueur de ses queues. L’**asymétrie** (*skewness*) indique en particulier si une queue s’étend davantage d’un côté de la distribution.
 
 Ces propriétés ne sont pas interchangeables. Deux distributions peuvent avoir la même médiane mais des dispersions très différentes, ou des moyennes proches malgré des formes différentes. Il faut donc utiliser plusieurs propriétés conjointes à la distribution observée plutôt que chercher un nombre unique qui la décrirait entièrement.
@@ -227,7 +236,7 @@ Ces propriétés ne sont pas interchangeables. Deux distributions peuvent avoir 
 Nous ne calculerons pas de coefficient d’asymétrie pendant cette séance. L’histogramme, l’échelle logarithmique et l’écart entre moyenne et médiane suffisent ici à identifier et à interpréter l’asymétrie. Nous nous concentrerons sur les mesures de position et de dispersion, puis sur leur traduction graphique.
 
 
-::: {.callout-important title="Distinguer échantillon et population" #imp-sample-pop}
+::: {#imp-echantillon-population .callout-important title="Distinguer échantillon et population"}
 
 En statistique, il est fondamental de distinguer la **population** de l'**échantillon**. La population désigne l'ensemble complet et idéal de tous les éléments ou observations qui nous intéressent, tandis que l'échantillon n'est qu'un sous-ensemble plus restreint, prélevé au sein de cette population dans le but de l'étudier.
 
@@ -238,21 +247,21 @@ Prenons un exemple concret en **sciences de la Terre**. Imaginons qu'un géologu
 
 :::
 
-#### Mesurer la position : moyenne, médiane et moyenne géométrique {#sec-w4-central}
+#### Mesurer la position: moyenne, médiane et moyenne géométrique {#sec-tsunamis-description-central}
 
-La **moyenne** de l'échantillon est définie par @eq-w4-stat-moyenne.
+La **moyenne** de l'échantillon est définie par @eq-tsunamis-description-stat-moyenne.
 
 $$
 \bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
-$$ {#eq-w4-stat-moyenne}
+$$ {#eq-tsunamis-description-stat-moyenne}
 
-Dans @eq-w4-stat-moyenne, $x_i$ est le volume de l’observation $i$, $n$ est le nombre de volumes analysés et $\bar{x}$ est la moyenne de l'échantillon. Le symbole de la moyenne de la *population* est $\mu$.
+Dans @eq-tsunamis-description-stat-moyenne, $x_i$ est le volume de l’observation $i$, $n$ est le nombre de volumes analysés et $\bar{x}$ est la moyenne de l'échantillon. Le symbole de la moyenne de la *population* est $\mu$.
 
-La **médiane** partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes ; la médiane dépend principalement de leur ordre. [`mean()`](../appendices/doc_pandas.qmd#pandas-mean) et [`median()`](../appendices/doc_pandas.qmd#pandas-median) calculent ces deux centres.
+La **médiane** partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes; la médiane dépend principalement de leur ordre. [`mean()`](../appendices/doc_pandas.qmd#pandas-mean) et [`median()`](../appendices/doc_pandas.qmd#pandas-median) calculent ces deux centres.
 
 
 ```{python}
-#| lst-label: lst-w4-stat-position
+#| lst-label: lst-tsunamis-description-stat-position
 #| lst-cap: "Comparer deux mesures de position des volumes documentés."
 
 moyenne = volume.mean()                              # <1>
@@ -278,21 +287,21 @@ ax.legend(frameon=False)                                      # <7>
 6.  Annote les axes.
 7.  Ajoute une légende avec [`ax.legend()`](../appendices/doc_visualisation.qmd#matplotlib-labels).
 
-::: {#tip-semaine-04-ajouter-plusieurs-objets-sur-un-meme-axe-2 .callout-tip title="Ajouter plusieurs objets sur un même axe"}
+::: {#tip-plusieurs-objets-axe .callout-tip title="Ajouter plusieurs objets sur un même axe"}
 
-@lst-w4-stat-position illustre comment on peut ajouter plusieurs objets sur un même axe. Pour les fonctions [Matplotlib](../appendices/doc_visualisation.qmd), on peut simplement les appeler avec `ax.nom_fonction` (par exemple [`ax.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot)). Pour les fonctions [Seaborn](../appendices/doc_visualisation.qmd#seaborn-histplot), on spécifie l'argument `ax` dans la fonction (par exemple [`sns.histplot(ax=ax, ...)`](../appendices/doc_visualisation.qmd#seaborn-histplot)).
+@lst-tsunamis-description-stat-position illustre comment on peut ajouter plusieurs objets sur un même axe. Pour les fonctions [Matplotlib](../appendices/doc_visualisation.qmd), on peut simplement les appeler avec `ax.nom_fonction` (par exemple [`ax.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot)). Pour les fonctions [Seaborn](../appendices/doc_visualisation.qmd#seaborn-histplot), on spécifie l'argument `ax` dans la fonction (par exemple [`sns.histplot(ax=ax, ...)`](../appendices/doc_visualisation.qmd#seaborn-histplot)).
 
 :::
 
 
 
-::: {#nte-semaine-04-interpretation-scientifique-2 .callout-note title="Interprétation scientifique"}
-L’écart entre les deux centres n’est pas un défaut à corriger : il confirme l’asymétrie du catalogue. La médiane décrit l’observation centrale et la moyenne le volume moyen par événement. Chacune répond à une question différente.
+::: {#nte-volumes-moyenne-mediane .callout-note title="Interprétation scientifique"}
+L’écart entre les deux centres n’est pas un défaut à corriger: il confirme l’asymétrie du catalogue. La médiane décrit l’observation centrale et la moyenne le volume moyen par événement. Chacune répond à une question différente.
 :::
 
-::: {#exr-w4-extreme .question title="Anticiper l’effet d’une valeur extrême"}
+::: {#exr-tsunamis-description-extreme .question title="Anticiper l’effet d’une valeur extrême"}
 
-Si une erreur ajoutait un glissement cent fois plus volumineux que le maximum actuel, laquelle des deux valeurs serait le moins affectée ?
+Si une erreur ajoutait un glissement cent fois plus volumineux que le maximum actuel, laquelle des deux valeurs serait le moins affectée?
 
 ```{python}
 #| echo: false
@@ -305,35 +314,35 @@ longmcq({
 ```
 :::
 
-#### Mesurer la dispersion : étendue et écart-type {#sec-w4-disp}
+#### Mesurer la dispersion: étendue et écart-type {#sec-tsunamis-description-disp}
 
-L’**étendue** dépend uniquement des valeurs minimale et maximale (@eq-w4-stat-etendue).
+L’**étendue** dépend uniquement des valeurs minimale et maximale (@eq-tsunamis-description-stat-etendue).
 
 $$
 R=x_{\max}-x_{\min}.
-$$ {#eq-w4-stat-etendue}
+$$ {#eq-tsunamis-description-stat-etendue}
 
-Dans @eq-w4-stat-etendue, $x_{\min}$ et $x_{\max}$ sont les plus petit et plus grand volumes observés ; $R$ est leur étendue.
+Dans @eq-tsunamis-description-stat-etendue, $x_{\min}$ et $x_{\max}$ sont les plus petit et plus grand volumes observés; $R$ est leur étendue.
 
-L’**écart-type** de l'échantillon mesure les distances à la moyenne (@eq-w4-stat-ecart-type).
+L’**écart-type** de l'échantillon mesure les distances à la moyenne (@eq-tsunamis-description-stat-ecart-type).
 
 $$
 s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
-$$ {#eq-w4-stat-ecart-type}
+$$ {#eq-tsunamis-description-stat-ecart-type}
 
-Dans @eq-w4-stat-ecart-type, $x_i$ est l’observation $i$, $\bar{x}$ la moyenne, $n$ l’effectif et $s$ l’écart-type. Contrairement à la variance, $s$ conserve l’unité de la variable, ici le m³. Le symbole de l'écart-type de la *population* est $\sigma$.
+Dans @eq-tsunamis-description-stat-ecart-type, $x_i$ est l’observation $i$, $\bar{x}$ la moyenne, $n$ l’effectif et $s$ l’écart-type. Contrairement à la variance, $s$ conserve l’unité de la variable, ici le m³. Le symbole de l'écart-type de la *population* est $\sigma$.
 
-::: {#exr-w4-resumes .question title="Calculer les résumés classiques"}
+::: {#exr-tsunamis-description-resumes .question title="Calculer les résumés classiques"}
 
-Calculez le minimum, le maximum et l’écart-type avec [`min()`](../appendices/doc_pandas.qmd#pandas-min), [`max()`](../appendices/doc_pandas.qmd#pandas-max) et [`std()`](../appendices/doc_pandas.qmd#pandas-std), puis l’étendue par soustraction. Affichez-les avec [`print()`](../appendices/doc_pandas.qmd#python-print) (@sec-w3-unite). Quelle mesure dépend seulement de deux observations ? Pourquoi ces résumés sont-ils sensibles à la longue queue de la distribution ?
+Calculez le minimum, le maximum et l’écart-type avec [`min()`](../appendices/doc_pandas.qmd#pandas-min), [`max()`](../appendices/doc_pandas.qmd#pandas-max) et [`std()`](../appendices/doc_pandas.qmd#pandas-std), puis l’étendue par soustraction. Affichez-les avec [`print()`](../appendices/doc_pandas.qmd#python-print) (@sec-tsunamis-preparation-unite). Quelle mesure dépend seulement de deux observations? Pourquoi ces résumés sont-ils sensibles à la longue queue de la distribution?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-resumes .answer title="Réponse"}
-Retour à la @exr-w4-resumes
+::: {#sol-tsunamis-description-resumes .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-resumes
 
 ```{python}
-#| lst-label: lst-w4-stat-dispersion
+#| lst-label: lst-tsunamis-description-stat-dispersion
 #| lst-cap: "Calculer l’étendue et l’écart-type des volumes."
 
 minimum = volume.min()                 # <1>
@@ -351,24 +360,24 @@ print("Écart-type :", ecart_type)
 2.  Calcule la distance entre ces extrêmes.
 3.  Mesure l’écart typique des observations autour de leur moyenne.
 
-L’étendue ne dépend que du minimum et du maximum. L’écart-type utilise toutes les observations, mais les grands écarts à la moyenne sont élevés au carré : les volumes extrêmes pèsent donc fortement dans son calcul.
+L’étendue ne dépend que du minimum et du maximum. L’écart-type utilise toutes les observations, mais les grands écarts à la moyenne sont élevés au carré: les volumes extrêmes pèsent donc fortement dans son calcul.
 :::
 ::::
 
 #### Utiliser les quartiles et l’IQR
 
-Un **percentile** est une valeur sous laquelle se trouve une proportion donnée de l’échantillon. $Q_1$, $Q_2$ et $Q_3$ sont respectivement les 25e, 50e et 75e percentiles. L’intervalle interquartile mesure l’étendue de la moitié centrale (@eq-w4-stat-iqr).
+Un **percentile** est une valeur sous laquelle se trouve une proportion donnée de l’échantillon. $Q_1$, $Q_2$ et $Q_3$ sont respectivement les 25e, 50e et 75e percentiles. L’intervalle interquartile mesure l’étendue de la moitié centrale (@eq-tsunamis-description-stat-iqr).
 
 $$
 IQR=Q_3-Q_1.
-$$ {#eq-w4-stat-iqr}
+$$ {#eq-tsunamis-description-stat-iqr}
 
-Dans @eq-w4-stat-iqr, $Q_1$ est le premier quartile, $Q_3$ le troisième quartile et $IQR$ leur différence.
+Dans @eq-tsunamis-description-stat-iqr, $Q_1$ est le premier quartile, $Q_3$ le troisième quartile et $IQR$ leur différence.
 
-[`quantile()`](../appendices/doc_pandas.qmd#pandas-quantile) calcule les trois quartiles en une opération, [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-loc-iloc) extrait chacun d’eux et [`print()`](../appendices/doc_pandas.qmd#python-print) affiche le résultat.
+[`quantile()`](../appendices/doc_pandas.qmd#pandas-quantile) calcule les trois quartiles en une opération, [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-volcans-loc-iloc) extrait chacun d’eux et [`print()`](../appendices/doc_pandas.qmd#python-print) affiche le résultat.
 
 ```{python}
-#| lst-label: lst-w4-stat-quartiles
+#| lst-label: lst-tsunamis-description-stat-quartiles
 #| lst-cap: "Calculer les quartiles et l’IQR des volumes."
 
 quartiles = volume.quantile([0.25, 0.50, 0.75])  # <1>
@@ -391,17 +400,17 @@ La médiane et l’IQR décrivent la position et la dispersion centrale sans dé
 
 Les mêmes mesures peuvent décrire une autre variable quantitative, à condition de définir explicitement l’échantillon analysé. Ici, [`dropna()`](../appendices/doc_pandas.qmd#pandas-dropna) retire les hauteurs non documentées, le filtre conserve les hauteurs strictement positives et [`print()`](../appendices/doc_pandas.qmd#python-print) affiche chaque résultat avec un nom explicite.
 
-::: {#exr-w4-hauteurs .question title="Décrire les hauteurs d’eau"}
+::: {#exr-tsunamis-description-hauteurs .question title="Décrire les hauteurs d’eau"}
 
-Construisez une série `hauteur` avec [`dropna()`](../appendices/doc_pandas.qmd#pandas-dropna) et un filtre positif. Calculez l’effectif avec [`len()`](../appendices/doc_pandas.qmd#python-len) (@sec-w3-unite), puis la moyenne, la médiane, l’écart-type et l’IQR avec [`mean()`](../appendices/doc_pandas.qmd#pandas-mean), [`median()`](../appendices/doc_pandas.qmd#pandas-median), [`std()`](../appendices/doc_pandas.qmd#pandas-std) et [`quantile()`](../appendices/doc_pandas.qmd#pandas-quantile). Affichez chaque résultat avec [`print()`](../appendices/doc_pandas.qmd#python-print). Les deux mesures de position racontent-elles la même histoire ?
+Construisez une série `hauteur` avec [`dropna()`](../appendices/doc_pandas.qmd#pandas-dropna) et un filtre positif. Calculez l’effectif avec [`len()`](../appendices/doc_pandas.qmd#python-len) (@sec-tsunamis-preparation-unite), puis la moyenne, la médiane, l’écart-type et l’IQR avec [`mean()`](../appendices/doc_pandas.qmd#pandas-mean), [`median()`](../appendices/doc_pandas.qmd#pandas-median), [`std()`](../appendices/doc_pandas.qmd#pandas-std) et [`quantile()`](../appendices/doc_pandas.qmd#pandas-quantile). Affichez chaque résultat avec [`print()`](../appendices/doc_pandas.qmd#python-print). Les deux mesures de position racontent-elles la même histoire?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-hauteurs .answer title="Réponse"}
-Retour à la @exr-w4-hauteurs
+::: {#sol-tsunamis-description-hauteurs .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-hauteurs
 
 ```{python}
-#| lst-label: lst-w4-stat-hauteurs
+#| lst-label: lst-tsunamis-description-stat-hauteurs
 #| lst-cap: "Décrire la position et la dispersion des hauteurs positives."
 
 hauteur = df["max_water_height_m"].dropna()  # <1>
@@ -430,10 +439,10 @@ print("IQR :", iqr_hauteur)                  # <5>
 
 #### Visualiser les quartiles avec l’ECDF
 
-Une fonction de répartition empirique, ou **ECDF**, conserve chaque observation et indique directement la proportion de l’échantillon inférieure ou égale à une valeur donnée. Elle relie donc la définition des quartiles à une lecture graphique : la courbe atteint `0.25` à $Q_1$, `0.50` à la médiane et `0.75` à $Q_3$ (@fig-w4-viz-ecdf). L’intervalle horizontal compris entre $Q_1$ et $Q_3$ contient la moitié centrale des volumes : sa largeur sur l’axe original est l’IQR. La médiane coupe l’échantillon en deux effectifs égaux, mais elle ne doit pas nécessairement se trouver à mi-distance entre $Q_1$ et $Q_3$.
+Une fonction de répartition empirique, ou **ECDF**, conserve chaque observation et indique directement la proportion de l’échantillon inférieure ou égale à une valeur donnée. Elle relie donc la définition des quartiles à une lecture graphique: la courbe atteint `0.25` à $Q_1$, `0.50` à la médiane et `0.75` à $Q_3$ (@fig-tsunamis-description-viz-ecdf). L’intervalle horizontal compris entre $Q_1$ et $Q_3$ contient la moitié centrale des volumes: sa largeur sur l’axe original est l’IQR. La médiane coupe l’échantillon en deux effectifs égaux, mais elle ne doit pas nécessairement se trouver à mi-distance entre $Q_1$ et $Q_3$.
 
 ```{python}
-#| label: fig-w4-viz-ecdf
+#| label: fig-tsunamis-description-viz-ecdf
 #| fig-cap: "Localiser Q1, la médiane et Q3 sur l’ECDF de l'échantillon."
 #| code-fold: true
 #| code-summary: "Afficher le code"
@@ -469,8 +478,8 @@ ax.set_ylabel("Proportion cumulée")
 ax.legend(frameon=False)
 ```
 
-::: {#exr-w4-ecdf .question title="Interpréter l’ECDF"}
-Que signifie le point où l’ECDF atteint une proportion cumulée de `0.33` ?
+::: {#exr-tsunamis-description-ecdf .question title="Interpréter l’ECDF"}
+Que signifie le point où l’ECDF atteint une proportion cumulée de `0.33`?
 
 ```{python}
 #| echo: false
@@ -483,22 +492,22 @@ longmcq({
 ```
 :::
 
-### Comparer trois résumés graphiques d’une distribution {#sec-w4-comparaison-graphiques}
+### Comparer trois résumés graphiques d’une distribution {#sec-tsunamis-description-comparaison-graphiques}
 
 Un histogramme représente, pour une population, une fréquence de valeurs observée dans un intervalle donné. Nous allons maintenant explorer d'autres *graphiques de distribution* proposant une visualisation complémentaire.
 
-Un graphique de distribution sélectionne toujours une partie de l’information. Le boxplot met l’accent sur des quantiles précis ; le violinplot estime la densité ; le boxenplot détaille davantage les quantiles des queues. Le choix dépend donc de la question et de l’effectif, pas d’une préférence esthétique.
+Un graphique de distribution sélectionne toujours une partie de l’information. Le boxplot met l’accent sur des quantiles précis; le violinplot estime la densité; le boxenplot détaille davantage les quantiles des queues. Le choix dépend donc de la question et de l’effectif, pas d’une préférence esthétique.
 
-#### Le boxplot {#sec-w4-boxplot}
+#### Le boxplot {#sec-tsunamis-description-boxplot}
 
-Un boxplot traduit les quartiles en une figure compacte : la ligne centrale représente la médiane, les bords de la boîte $Q_1$ et $Q_3$, et sa longueur l’IQR. Les moustaches atteignent généralement les dernières observations situées à moins de $1.5\times IQR$ de la boîte.
+Un boxplot traduit les quartiles en une figure compacte: la ligne centrale représente la médiane, les bords de la boîte $Q_1$ et $Q_3$, et sa longueur l’IQR. Les moustaches atteignent généralement les dernières observations situées à moins de $1.5\times IQR$ de la boîte.
 
-![Composantes d’un boxplot pour des distributions asymétrique et symétrique.](img/fig-boxplot.png){#fig-w4-stat-boxplot width="80%"}
+![Composantes d’un boxplot pour des distributions asymétrique et symétrique.](img/fig-boxplot.png){#fig-tsunamis-description-stat-boxplot width="80%"}
 
 [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) crée l’axe, [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) traduit les quartiles graphiquement, [`set_xscale()`](../appendices/doc_visualisation.qmd#matplotlib-logscale) conserve une lecture par ordres de grandeur et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels) indiquent la variable et son unité.
 
 ```{python}
-#| lst-label: lst-w4-stat-boxplot
+#| lst-label: lst-tsunamis-description-stat-boxplot
 #| lst-cap: "Relier le boxplot aux quartiles des volumes."
 
 fig, ax = plt.subplots(figsize=(6, 4))                                     # <1>
@@ -512,16 +521,16 @@ ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <4>
 3.  Adapte l’échelle aux ordres de grandeur des volumes.
 4.  Nomme la variable et son unité.
 
-::: {#wrn-semaine-04-une-observation-inhabituelle-n-est-pas-necessairement-une-erreur-1 .callout-warning title="Une observation inhabituelle n’est pas nécessairement une erreur"}
-Dans un catalogue de risques naturels, les événements rares peuvent être scientifiquement essentiels. Le boxplot signale une observation éloignée du centre ; il ne décide pas si elle est fausse, incomparable ou importante.
+::: {#wrn-valeur-inhabituelle .callout-warning title="Une observation inhabituelle n’est pas nécessairement une erreur"}
+Dans un catalogue de risques naturels, les événements rares peuvent être scientifiquement essentiels. Le boxplot signale une observation éloignée du centre; il ne décide pas si elle est fausse, incomparable ou importante.
 :::
 
 #### Le violinplot
 
-Un [`sns.violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) représente une estimation lissée de la densité : sa largeur indique les régions où les observations sont concentrées. Cette forme peut révéler une asymétrie ou plusieurs modes, mais elle dépend du lissage et ne correspond pas directement à un effectif. Pour ces volumes, `log_scale=True` estime la densité dans l’espace logarithmique, `cut=0` empêche le violon de dépasser les valeurs observées et `inner="quart"` ajoute les trois quartiles.
+Un [`sns.violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) représente une estimation lissée de la densité: sa largeur indique les régions où les observations sont concentrées. Cette forme peut révéler une asymétrie ou plusieurs modes, mais elle dépend du lissage et ne correspond pas directement à un effectif. Pour ces volumes, `log_scale=True` estime la densité dans l’espace logarithmique, `cut=0` empêche le violon de dépasser les valeurs observées et `inner="quart"` ajoute les trois quartiles.
 
 ```{python}
-#| lst-label: lst-w4-stat-violinplot
+#| lst-label: lst-tsunamis-description-stat-violinplot
 #| lst-cap: "Représenter la densité estimée des volumes avec un violinplot."
 
 fig, ax = plt.subplots(figsize=(6, 4))                            # <1>
@@ -541,7 +550,7 @@ La largeur maximale du violon situe la région où les volumes sont les plus con
 Un [`sns.boxenplot()`](../appendices/doc_visualisation.qmd#seaborn-boxenplot), ou *letter-value plot*, emboîte des intervalles définis par des quantiles de plus en plus éloignés du centre. Il renseigne davantage sur les queues qu’un boxplot, sans estimer une densité continue. Il demande toutefois un échantillon assez grand pour que les quantiles éloignés soient informatifs.
 
 ```{python}
-#| lst-label: lst-w4-stat-boxenplot
+#| lst-label: lst-tsunamis-description-stat-boxenplot
 #| lst-cap: "Détailler les quantiles centraux et les queues avec un boxenplot."
 
 fig, ax = plt.subplots(figsize=(6, 4))                           # <1>
@@ -553,7 +562,7 @@ ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <3>
 2.  Emboîte plusieurs intervalles quantiles dans l’espace logarithmique.
 3.  Indique la variable, son unité et l’échelle utilisée.
 
-Les boîtes centrales décrivent la majorité des observations ; les boîtes successives prolongent cette lecture vers les queues. Les points situés au-delà correspondent aux observations les plus éloignées, pas automatiquement à des erreurs.
+Les boîtes centrales décrivent la majorité des observations; les boîtes successives prolongent cette lecture vers les queues. Les points situés au-delà correspondent aux observations les plus éloignées, pas automatiquement à des erreurs.
 
 | Graphique | Information mise en avant | Atout principal | Limite principale | Usage privilégié |
 |---|---|---|---|---|
@@ -561,38 +570,38 @@ Les boîtes centrales décrivent la majorité des observations ; les boîtes suc
 | [`violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) | densité estimée et, facultativement, quartiles | rend visibles asymétrie et modes possibles | la forme dépend du lissage et peut être trompeuse avec peu de données | étudier la forme d’un échantillon assez fourni |
 | [`boxenplot()`](../appendices/doc_visualisation.qmd#seaborn-boxenplot) | quantiles emboîtés jusque dans les queues | détaille davantage les valeurs centrales et extrêmes | lecture moins immédiate et quantiles instables avec peu de données | comparer les queues de grands échantillons |
 
-: Comparaison de trois représentations univariées. {#tbl-w4-resumes-graphiques}
+: Comparaison de trois représentations univariées. {#tbl-tsunamis-description-resumes-graphiques}
 
-::: {#exr-w4-comparer-graphiques .question title="Choisir le graphique adapté"}
+::: {#exr-tsunamis-description-comparer-graphiques .question title="Choisir le graphique adapté"}
 
-Quel graphique choisiriez-vous pour comparer rapidement la médiane et l’IQR de plusieurs groupes ? Lequel privilégieriez-vous pour rechercher une distribution potentiellement multimodale ? Justifiez chaque choix à partir de @tbl-w4-resumes-graphiques.
+Quel graphique choisiriez-vous pour comparer rapidement la médiane et l’IQR de plusieurs groupes? Lequel privilégieriez-vous pour rechercher une distribution potentiellement multimodale? Justifiez chaque choix à partir de @tbl-tsunamis-description-resumes-graphiques.
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-comparer-graphiques .answer title="Réponse"}
-Retour à la @exr-w4-comparer-graphiques
+::: {#sol-tsunamis-description-comparer-graphiques .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-comparer-graphiques
 
 Le boxplot permet la comparaison la plus directe des médianes et des IQR. Le violinplot rend mieux visible une forme potentiellement multimodale, mais cette structure doit être vérifiée car elle dépend du lissage. Le boxenplot est surtout utile lorsque l’échantillon est grand et que les queues constituent la question principale.
 :::
 ::::
 
-### Comparer des distributions entre catégories {#sec-w4-categories}
+### Comparer des distributions entre catégories {#sec-tsunamis-description-categories}
 
-Jusqu’ici, chaque graphique décrivait l’ensemble des volumes comme une seule distribution. Ajouter une variable catégorielle permet de poser une nouvelle question : **la position et la dispersion des volumes documentés diffèrent-elles selon la cause du glissement ?**
+Jusqu’ici, chaque graphique décrivait l’ensemble des volumes comme une seule distribution. Ajouter une variable catégorielle permet de poser une nouvelle question: **la position et la dispersion des volumes documentés diffèrent-elles selon la cause du glissement?**
 
-Dans [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot), `x="landslide_volume_m3"` définit la variable numérique et `y="landslide_cause"` la variable catégorielle. Seaborn construit alors un boxplot horizontal pour chaque catégorie sur le même axe. Le filtre conserve les volumes positifs ; `log_scale=True` permet de comparer des valeurs couvrant plusieurs ordres de grandeur.
+Dans [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot), `x="landslide_volume_m3"` définit la variable numérique et `y="landslide_cause"` la variable catégorielle. Seaborn construit alors un boxplot horizontal pour chaque catégorie sur le même axe. Le filtre conserve les volumes positifs; `log_scale=True` permet de comparer des valeurs couvrant plusieurs ordres de grandeur.
 
-::: {#exr-w4-boxplot-causes .question title="Tracer un boxplot par cause"}
+::: {#exr-tsunamis-description-boxplot-causes .question title="Tracer un boxplot par cause"}
 
-Construisez `volume_cause` en conservant les volumes strictement positifs, puis représentez un boxplot par cause de glissement. Quelle catégorie possède la médiane la plus élevée ? Le chevauchement des boîtes permet-il d’affirmer que la cause détermine à elle seule le volume ?
+Construisez `volume_cause` en conservant les volumes strictement positifs, puis représentez un boxplot par cause de glissement. Quelle catégorie possède la médiane la plus élevée? Le chevauchement des boîtes permet-il d’affirmer que la cause détermine à elle seule le volume?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-boxplot-causes .answer title="Réponse"}
-Retour à la @exr-w4-boxplot-causes
+::: {#sol-tsunamis-description-boxplot-causes .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-boxplot-causes
 
 ```{python}
-#| lst-label: lst-w4-boxplots-causes
+#| lst-label: lst-tsunamis-description-boxplots-causes
 #| lst-cap: "Comparer les distributions de volumes selon la cause documentée."
 
 volume_cause = df[df["landslide_volume_m3"] > 0]         # <1>
@@ -611,29 +620,29 @@ ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <4>
 3.  Construit un boxplot par modalité de la variable catégorielle.
 4.  Annote les axes
 
-Les glissements associés à l’activité volcanique ont ici la médiane la plus élevée. Les distributions se chevauchent toutefois et les effectifs diffèrent entre causes. Cette figure décrit les événements documentés ; elle ne démontre pas que la cause produit à elle seule les écarts de volume.
+Les glissements associés à l’activité volcanique ont ici la médiane la plus élevée. Les distributions se chevauchent toutefois et les effectifs diffèrent entre causes. Cette figure décrit les événements documentés; elle ne démontre pas que la cause produit à elle seule les écarts de volume.
 :::
 ::::
 
-::: {#wrn-semaine-04-comparer-les-groupes-exige-de-connaitre-leurs-effectifs-2 .callout-warning title="Comparer les groupes exige de connaître leurs effectifs"}
-Un boxplot ne montre pas directement combien d’observations composent chaque catégorie. Un groupe peu représenté produit des quartiles moins stables. Avant toute conclusion, il faut donc compléter la figure par les effectifs calculés avec [`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) (@sec-w3-groupby) et [`size()`](../appendices/doc_pandas.qmd#pandas-groupby-size) (@sec-w3-groupby).
+::: {#wrn-comparaison-effectifs-groupes .callout-warning title="Comparer les groupes exige de connaître leurs effectifs"}
+Un boxplot ne montre pas directement combien d’observations composent chaque catégorie. Un groupe peu représenté produit des quartiles moins stables. Avant toute conclusion, il faut donc compléter la figure par les effectifs calculés avec [`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) (@sec-tsunamis-preparation-groupby) et [`size()`](../appendices/doc_pandas.qmd#pandas-groupby-size) (@sec-tsunamis-preparation-groupby).
 :::
 
-### Réunir plusieurs vues avec des subplots {#sec-w4-subplots}
+### Réunir plusieurs vues avec des subplots {#sec-tsunamis-description-subplots}
 
-Une figure peut contenir plusieurs axes complémentaires. Dans [`plt.subplots(1, 2)`](../appendices/doc_visualisation.qmd#matplotlib-subplots), `1` indique une ligne et `2` deux colonnes. `axes[0]` désigne le panneau gauche et `axes[1]` le panneau droit. Chaque panneau réutilise [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels) ; [`fig.tight_layout()`](../appendices/doc_visualisation.qmd#matplotlib-tight-layout) évite le chevauchement des textes.
+Une figure peut contenir plusieurs axes complémentaires. Dans [`plt.subplots(1, 2)`](../appendices/doc_visualisation.qmd#matplotlib-subplots), `1` indique une ligne et `2` deux colonnes. `axes[0]` désigne le panneau gauche et `axes[1]` le panneau droit. Chaque panneau réutilise [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels); [`fig.tight_layout()`](../appendices/doc_visualisation.qmd#matplotlib-tight-layout) évite le chevauchement des textes.
 
-::: {#exr-w4-subplots .question title="Construire une figure autonome"}
+::: {#exr-tsunamis-description-subplots .question title="Construire une figure autonome"}
 
 Créez deux panneaux montrant l’histogramme linéaire et l’histogramme logarithmique des mêmes volumes. Ajoutez un titre et les unités à chaque panneau, puis rédigez une légende expliquant ce que leur comparaison apporte.
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-subplots .answer title="Réponse"}
-Retour à la @exr-w4-subplots
+::: {#sol-tsunamis-description-subplots .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-subplots
 
 ```{python}
-#| lst-label: lst-w4-viz-subplots
+#| lst-label: lst-tsunamis-description-viz-subplots
 #| lst-cap: "Comparer les échelles linéaire et logarithmique dans une même figure."
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 4))  # <1>
@@ -662,25 +671,25 @@ Le panneau linéaire montre l’influence des plus grands événements sur l’�
 
 ### Investigation finale
 
-::: {#exr-w4-investigation .question title="Investigation finale"}
+::: {#exr-tsunamis-description-investigation .question title="Investigation finale"}
 
 Choisissez `landslide_distance_m`, `max_water_height_m` ou `fatalities`. Construisez un échantillon justifié, représentez sa distribution et calculez un résumé de position et un résumé de dispersion. Votre conclusion doit expliquer pourquoi ces deux statistiques conviennent à la forme observée.
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w4-investigation .answer title="Réponse"}
-Retour à la @exr-w4-investigation
+::: {#sol-tsunamis-description-investigation .answer title="Réponse"}
+Retour à la @exr-tsunamis-description-investigation
 
 La correction doit évaluer la cohérence entre l’échantillon, la figure et les statistiques choisies. Une moyenne et un écart-type ne sont pas automatiquement faux pour une distribution asymétrique, mais leur sensibilité aux extrêmes doit être reconnue.
 :::
 ::::
 
-## Questions de recherche supplémentaires {#sec-w4-questions-supplementaires}
+## Questions de recherche supplémentaires {#sec-tsunamis-description-questions-supplementaires}
 
-1. La forme de la distribution des volumes change-t-elle selon le mécanisme déclencheur ?
-2. Les hauteurs d’eau présentent-elles la même asymétrie que les volumes de glissement ?
-3. Quel résumé serait le plus utile pour communiquer un événement « typique » à un gestionnaire du risque ?
-4. Les conclusions restent-elles stables lorsque le nombre de classes de l’histogramme change ?
+1. La forme de la distribution des volumes change-t-elle selon le mécanisme déclencheur?
+2. Les hauteurs d’eau présentent-elles la même asymétrie que les volumes de glissement?
+3. Quel résumé serait le plus utile pour communiquer un événement « typique » à un gestionnaire du risque?
+4. Les conclusions restent-elles stables lorsque le nombre de classes de l’histogramme change?
 
 ## Conclusion
 
@@ -688,17 +697,17 @@ La correction doit évaluer la cohérence entre l’échantillon, la figure et l
 
 1.  Le type de variable et la question déterminent la figure appropriée.
 2.  Le nombre de classes et l’échelle changent ce que l’histogramme rend visible.
-3.  La moyenne est sensible aux grandes valeurs ; la médiane décrit mieux le centre d’une distribution asymétrique.
+3.  La moyenne est sensible aux grandes valeurs; la médiane décrit mieux le centre d’une distribution asymétrique.
 4.  L’écart-type et l’IQR décrivent deux formes différentes de dispersion.
 5.  L’ECDF relie directement les quartiles aux proportions cumulées de 25 %, 50 % et 75 %.
-6.  Boxplot, violinplot et boxenplot privilégient respectivement les quartiles, la densité estimée et les quantiles des queues ; aucun ne remplace l’examen des observations et de leur contexte.
+6.  Boxplot, violinplot et boxenplot privilégient respectivement les quartiles, la densité estimée et les quantiles des queues; aucun ne remplace l’examen des observations et de leur contexte.
 7.  Une variable catégorielle permet de juxtaposer plusieurs distributions, mais leurs effectifs et leur contexte doivent accompagner la comparaison.
 
 ### Conclusion de la question fil rouge
 
 Les volumes couvrent plusieurs ordres de grandeur et présentent une forte asymétrie. Une échelle logarithmique, la médiane et l’IQR décrivent donc mieux la majorité des observations que la moyenne seule. La conclusion dépend toutefois de la complétude du catalogue et ne décrit que les événements dont le volume a été publié.
 
-La [semaine 5 @sec-w5-distributions] transférera ce principe — regarder la distribution avant de résumer — à la comparaison de deux mécanismes déclencheurs et à l’incertitude d’échantillonnage.
+La [semaine 5 @sec-tsunamis-inference-distributions] transférera ce principe — regarder la distribution avant de résumer — à la comparaison de deux mécanismes déclencheurs et à l’incertitude d’échantillonnage.
 
 ### Aide-mémoire
 

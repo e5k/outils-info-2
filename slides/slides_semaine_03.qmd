@@ -1,0 +1,502 @@
+---
+title: "Semaine 3 — Statistiques univariées"
+subtitle: "Du catalogue à l’échantillon analysable"
+date: "23 octobre 2026"
+lang: fr
+---
+
+# Statistiques univariées {background-color="#2F4647"}
+
+## Une variable à la fois
+
+En sciences de la Terre, des **variables** peuvent être:
+
+<span style="font-size: 0.5em;"></span>
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+- le volume d’un glissement de terrain
+- la taille des grains d’un sédiment
+- la concentration d’un élément
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+- l’âge d’un cristal
+- l'épaisseur d'une unité
+- le débit d'une rivière
+:::
+:::: 
+<!-- END COL -->
+
+
+<span style="font-size: 0.5em;"></span>
+
+
+
+Les **statistiques univariées** décrivent [une seule variable]{.alert} à la fois. Le but n’est pas encore [d’expliquer les relations entre plusieurs propriétés]{.alert}, mais de comprendre la **distribution** d’une mesure.
+
+
+## Décrire une distribution
+
+| Propriété | Question  | Exemples de résumés |
+|:---|----------|---------|
+| **Position** | Où se situent les valeurs? | moyenne, médiane, quantiles |
+| **Dispersion** | À quel point diffèrent-elles? | étendue, écart-type, IQR |
+| **Forme** | Comment se répartissent-elles? | asymétrie, modes, valeurs extrêmes |
+
+
+```{python}
+#| echo: false
+#| fig-width: 12
+#| fig-height: 3.6
+#| out-width: 100%
+#| fig-class: nostretch
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+plt.xkcd(scale=1, length=100, randomness=2)
+
+rng = np.random.default_rng(3)
+n = 2_000
+
+distributions = [
+    rng.normal(loc=0, scale=1.4, size=n),
+    rng.normal(loc=1.5, scale=0.45, size=n),
+    -rng.lognormal(mean=0, sigma=1, size=n),
+]
+
+# Centrer la troisième distribution sur sa médiane
+distributions[2] -= np.median(distributions[2])
+
+
+
+bins = np.linspace(-4.5, 4.5, 20)
+slide_background = "#fafafa"
+
+fig, ax = plt.subplots(
+    1,
+    3,
+    figsize=(12, 3.6),
+    sharex=True,
+    sharey=True,
+    facecolor=slide_background,
+)
+
+for axe, valeurs in zip(ax, distributions):
+    axe.set_facecolor(slide_background)
+    axe.hist(
+        valeurs,
+        bins=bins,
+        color="darkorange",
+        edgecolor=slide_background,
+    )
+
+    
+    axe.spines[["top", "right"]].set_visible(False)
+
+ax[0].set_ylabel("Count")
+ax[1].set_xlabel("Value")
+
+fig.tight_layout()
+
+```
+
+::: {.notes}
+La semaine 4 reviendra sur ces trois propriétés. Nous ne calculerons pas de coefficient d’asymétrie, mais nous observerons la forme avec les histogrammes et les graphiques de distribution.
+:::
+
+<!-- ## Une description dépend de ce qui est mesuré
+
+La moyenne d’une colonne est simple à calculer. Son interprétation exige trois décisions:
+
+1. quelle **variable** décrit-on?
+2. que représente chaque **observation**?
+3. à quel ensemble plus général souhaite-t-on relier le résultat?
+
+::: {.callout-important}
+Avant de résumer une variable, il faut définir l’échantillon auquel elle appartient.
+::: -->
+
+# Échantillon et population {background-color="#2F4647"}
+
+## La population
+
+La **population** est [l’ensemble complet]{.alert} des *objets* auxquels la question scientifique s’intéresse.
+
+<span style="font-size: 0.5em;"></span>
+
+> Exemple: tous les glissements de terrain capables de déclencher un tsunami.
+
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+Cette population est généralement inaccessible:
+
+- certains événements n’ont [pas été observés]{.alert}
+- certains événements anciens n’ont [laissé aucune mesure]{.alert}
+- certaines régions sont [mieux documentées]{.alert} que d’autres
+
+::: {.notes}
+La population doit être définie par la question. Elle ne correspond pas automatiquement à toutes les lignes disponibles dans un fichier.
+:::
+
+## L’échantillon
+
+L’**échantillon** est [l’ensemble limité]{.alert} des observations disponibles utilisées dans l’analyse.
+
+<span style="font-size: 0.5em;"></span>
+
+> Exemple: les glissements ayant déclenché un tsunami qui ont été documentés, validés et dont le volume est disponible.
+
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+L’échantillon dépend:
+
+- de la manière dont les événements ont été documentés
+- des variables disponibles
+- des critères appliqués pendant la préparation
+
+::: {.notes}
+Insister sur le fait qu’un échantillon n’est pas simplement « le fichier ». Il résulte d’un processus d’observation et de décisions analytiques.
+:::
+
+## D'autres exemples
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+### Echantillon
+
+---
+
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+### Population
+
+---
+:::
+:::: 
+<!-- END COL -->
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+**Epaisseurs** mesurées dans un [nombre limité d’affleurements]{.alert}, de forages ou de profils géophysiques
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+→ Permet d’estimer **l’épaisseur moyenne** de l’unité entière
+:::
+:::: 
+<!-- END COL -->
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+**Concentrations en arsenic** mesurées dans l’eau prélevée dans un [nombre limité de puits]{.alert}
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+→ Estimer la **concentration** typique et sa variabilité dans l’aquifère
+:::
+:::: 
+<!-- END COL -->
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+**Granulométrie** dans prélèvements réalisés à [quelques endroits]{.alert}
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+→ Estimer la **granulométrie** de l'unité
+:::
+:::: 
+<!-- END COL -->
+
+
+## De l’échantillon à la population
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+### Echantillon
+
+---
+
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+### Population
+
+---
+:::
+:::: 
+<!-- END COL -->
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+**= Observations disponibles**
+:::
+::: {.column width="4%"}
+
+:::
+::: {.column width="48%"}
+**= Ensemble visé par la question**
+:::
+:::: 
+<!-- END COL -->
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+Statistiques *empiriques* calculées:
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+Paramètres recherchés:
+:::
+:::: 
+<!-- END COL -->
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+- moyenne $\bar{x}$
+- écart-type $s$
+- médiane et quantiles
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+- moyenne $\mu$
+- écart-type $\sigma$
+- distribution complète
+:::
+:::: 
+<!-- END COL -->
+
+
+L’**inférence** évalue ce que [l’échantillon permet d’estimer sur la population]{.alert}, avec quelle incertitude et sous quelles hypothèses.
+
+
+## Le bloc des semaines 3–5
+
+| Semaine | Étape | Question principale |
+|---|-------|-----------|
+| **[3]{.alert}** | Préparation des données | Quelles observations pouvons-nous analyser? |
+| **4** | Description et visualisation | Comment les valeurs sont-elles distribuées? |
+| **5** | Inférence | Que suggère l’échantillon sur la population? |
+
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+::: {.fragment }
+### Volume d’un glissement de terrain
+
+1. **Préparer**: Quels volumes sont [disponibles]{.alert} et [admissibles]{.alert}?
+
+2. **Décrire**: Comment les volume sont-ils [distribués]{.alert}?
+
+3. **Inférer**: Une différence observée entre deux mécanismes [peut-elle être généralisée]{.alert} au-delà des observations disponibles?
+
+
+:::
+
+
+
+::: {.notes}
+Cette progression suit la pensée statistique. Il serait prématuré de calculer une moyenne ou de réaliser un test avant d’avoir défini l’unité d’analyse et les observations retenues.
+:::
+
+# Le catalogue étudié {background-color="#2F4647"}
+
+## Tsunamis générés par un glissement
+
+Un [glissement]{.alert} qui entre dans l’eau peut **déplacer brutalement un volume d’eau** et produire un [tsunami]{.alert}.
+
+- Environ **10 % des tsunamis observés** ont été déclenchés par des glissements, seuls ou combinés à d’autres mécanismes.
+- Ils peuvent produire des vagues [locales extrêmement hautes]{.alert}.
+- La proximité entre la source et la côte [limite le temps d’alerte]{.alert}.
+- Leur localisation et leurs caractéristiques restent [incertaines]{.alert}.
+
+::: {.notes}
+L’article souligne que les vagues de tsunamis déclenchés par des glissements peuvent dépasser celles des tsunamis sismiques, mais qu’elles s’atténuent souvent rapidement avec la distance.
+:::
+
+## Un catalogue global
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="60%"}
+![Distribution des événements [@Dohmen2025]](img/semaine_03/dohmen_2025_fig1.png){fig-alt="Carte mondiale des tsunamis déclenchés par des glissements de terrain, classés selon leur cause et le type de plan d’eau." width=100%}
+:::
+
+::: {.column width="40%"}
+
+
+::: {style="font-size: 0.8em;"}
+
+- Recensement de **tous les cas documentés** jusqu’au 30 octobre 2024
+- **355 entrées** issues de sources historiques et scientifiques
+- **38 entrées exclues**: origine incorrecte, preuves insuffisantes ou mécanisme réfuté
+- **317 glissements** considérés comme valides
+- **297 tsunamis distincts** associés à ces glissements
+
+:::
+
+:::
+:::: 
+<!-- END COL -->
+
+::: {.notes}
+Faire observer les concentrations le long des marges actives, en Méditerranée et aux hautes latitudes. L’absence de points peut refléter l’absence d’événements, mais aussi l’absence d’observations ou de publications.
+
+Vingt entrées appartiennent à des tsunamis générés par plusieurs glissements. Les propriétés du tsunami ne peuvent pas être attribuées séparément à chacun de ces glissements.
+:::
+
+## Six catégories de causes 
+
+![a) séisme, b) activité volcanique, c) conditions paraglaciaires, d) précipitations, e) activité anthropique, f) cause inconnue [@Dohmen2025]](img/semaine_03/dohmen_2025_fig3.png){fig-alt="Schémas des six catégories utilisées pour classer les causes des glissements déclenchant un tsunami." width=95%}
+
+
+::: {.notes}
+Ces catégories combinent des déclencheurs immédiats et des conditions préparatoires. Les auteurs reconnaissent qu’une cause unique reste parfois impossible à déterminer, d’où la catégorie inconnue.
+
+Vingt entrées appartiennent à des tsunamis générés par plusieurs glissements. Les propriétés du tsunami ne peuvent pas être attribuées séparément à chacun de ces glissements.
+:::
+
+
+## Structure du catalogue
+
+### Données 
+| Famille | Exemples | Rôle  |
+|---|--------|---------|
+| **Identifiants** | `landslide_id`, `tsunami_id` | relier une ligne au phénomène étudié |
+| **Catégories** | cause, type, plan d’eau | décrire le mécanisme et le contexte |
+| **Mesures** | volume, hauteur d’eau, distance | quantifier le glissement ou le tsunami |
+| **Impacts** | décès, dommages | documenter les conséquences |
+
+::: {.fragment}
+<span style="font-size: 0.5em;"></span>
+
+### Nombre de lignes, de glissements et de tsunamis
+
+| Événement | `landslide_id` | `tsunami_id` | Pays |
+|---|---:|---:|---|
+| Seram Elpaputi Bay (1899) | 95 | 95 | Indonésie |
+| Seram Kawa (1899) | 96 | 95 | Indonésie |
+| Seram Piru Bay (1899) | 97 | 95 | Indonésie |
+| Seram Teluti Bay (1899) | 98 | 95 | Indonésie |
+
+
+:::
+
+<!--::: {.callout-caution}
+Compter les lignes, les glissements et les tsunamis répond à trois questions différentes.
+::: -->
+
+::: {.notes}
+1. Un identifiant peut être stocké comme un nombre sans constituer une variable quantitative.
+2. 4 landslides → 1 tsunami
+:::
+
+
+## Disponibilité
+
+Les variables (*colonnes*) varient en [complétude]{.alert}:
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+- localisation du glissement: **89 %**
+- hauteur d’eau maximale: **84 %**
+- type de glissement: **57 %**
+- matériau: **41 %**
+- volume: **35 %**
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+::: {.callout-important}
+Une **valeur manquante** signifie que l’information [n’est pas disponible]{.alert}. Elle ne signifie pas que le phénomène est absent ou que sa valeur est nulle.
+:::
+:::
+:::: 
+<!-- END COL -->
+
+::: {.fragment }
+
+<span style="font-size: 0.5em;"></span>
+
+### Echantillon du cours
+
+1. les entrées considérées comme [valides]{.alert}
+2. les glissements dont le [volume est renseigné]{.alert} et [strictement positifs]{.alert}
+
+
+:::
+
+
+
+
+::: {.notes}
+La disponibilité dépend aussi de la cause et du contexte. Les glissements sous-marins déclenchés par des séismes sont particulièrement difficiles à observer et à mesurer.
+:::
+
+# Aujourd'hui {background-color="#2F4647"}
+
+## À vous
+
+<span style="font-size: 0.5em;"></span>
+
+1. Créez un notebook `semaine_03.ipynb` dans le dossier `outils_info`
+2. Téléchargez les données et placez-les dans le dossier `outils_info/data`
+3. Suivre [Semaine 3]{.alert} depuis le site
+   - Copier/coller le code fournit (tout en expérimentant!)
+   - Répondez aux [questions]{.alert}
+4. Utilisez les [cheat sheets]{.alert} et la [documentation simplifiée]{.alert} pour experimenter et découvrir de nouvelles fonctionnalités
+5. Répondez à la [Mini investigation]{.alert} et documentez votre code avec Markdown
+6. Sauvegardez la table préparée pour la semaine 4
+
+
+## Question fil rouge
+
+La question *technique* est:
+
+> -   Comment préparer et clarifier la structure d'un jeu de données pour en préparer l'analyse?
+
+La question *scientifique* est:
+
+> -   Quelle est la complétude d'enregistrement des volumes associés aux glissements de terrain dans le catalogue?
+
+
+À la fin du notebook, nous devrons pouvoir expliquer:
+
+- ce que représente une ligne / quelle unité répond à chaque question
+- quelles observations ont été exclues / combien d’observations restent disponibles
+- quelle population nos résultats peuvent décrire
+
+
+## Objectifs
+
+À la fin de l’exercice, vous devriez pouvoir:
+
+- [x] distinguer population et échantillon
+- [x] identifier ce que représentent les lignes et les colonnes
+- [x] compter des objets distincts et des catégories
+- [x] choisir une table adaptée à l’unité d’analyse
+- [x] évaluer la complétude d’une variable
+- [x] construire et documenter un échantillon analysable
+
+
+## References

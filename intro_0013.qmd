@@ -3,7 +3,7 @@
 Ce tutoriel vous guide dans la configuration de Visual Studio Code (VS Code) pour utiliser Python sur les ordinateurs de la salle informatique 0013 de l’Université de Genève.
 
 
-::: {#imp-intro-0013-important-1 .callout-important}
+::: {#imp-salle-0013-compte-unige .callout-important}
 
 Assurez-vous de connaître votre **identifiant ISIS et votre mot de passe** afin de pouvoir ouvrir une session.
 
@@ -16,21 +16,21 @@ Assurez-vous de connaître votre **identifiant ISIS et votre mot de passe** afin
 
 1. Sur votre lecteur `H:/`, créez un dossier nommé `outils_info_II`.
 2. Ouvrez `VS Code`.
-3. Cliquez sur `File > Open Folder…`, puis choisissez le dossier `outils_info_II` (@fig-open).
+3. Cliquez sur `File > Open Folder…`, puis choisissez le dossier `outils_info_II` (@fig-salle-0013-ouvrir-vscode).
 4. Si VS Code vous le demande, confirmez que vous faites confiance au contenu de ce dossier.
 
 Ces étapes définissent le dossier dans lequel Python cherchera les fichiers utilisés pendant le cours.
 
-![Ouvrir VS Code et sélectionner le dossier de travail](img/0013/1.png){#fig-open width=80%}
+![Ouvrir VS Code et sélectionner le dossier de travail](img/0013/1.png){#fig-salle-0013-ouvrir-vscode width=80%}
 
 ## Créer un notebook Jupyter
 
 1. Appuyez sur <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> — ou <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> sous macOS — pour ouvrir la palette de commandes.
-2. Saisissez `jupyter`, puis sélectionnez `Create: New Jupyter Notebook` (@fig-newnotebook).
+2. Saisissez `jupyter`, puis sélectionnez `Create: New Jupyter Notebook` (@fig-salle-0013-creer-notebook).
 
-![Créer un notebook Jupyter](img/0013/3.png){#fig-newnotebook width=80%}
+![Créer un notebook Jupyter](img/0013/3.png){#fig-salle-0013-creer-notebook width=80%}
 
-::: {#tip-intro-0013-la-palette-de-commandes-1 .callout-tip title="La palette de commandes"}
+::: {#tip-salle-0013-palette-commandes .callout-tip title="La palette de commandes"}
 La palette de commandes donne un accès rapide à la plupart des fonctions de VS Code. Apprendre à l’utiliser permet de gagner du temps dans de nombreuses tâches.
 :::
 
@@ -38,29 +38,29 @@ La palette de commandes donne un accès rapide à la plupart des fonctions de VS
 
 Cette étape ajoute à VS Code les outils nécessaires pour écrire et exécuter du code Python.
 
-1. Lorsque VS Code vous le propose, cliquez sur `Install`, puis attendez la fin de l’installation (@fig-python-extension).
+1. Lorsque VS Code vous le propose, cliquez sur `Install`, puis attendez la fin de l’installation (@fig-salle-0013-extension-python).
 
-![Installer les extensions Python](img/0013/4.png){#fig-python-extension width=80%}
+![Installer les extensions Python](img/0013/4.png){#fig-salle-0013-extension-python width=80%}
 
 ## Installer la prise en charge de Jupyter
 
 Les notebooks Jupyter constituent l’une des manières d’exécuter Python. Cette étape installe dans VS Code les composants nécessaires à leur utilisation.
 
-1. En haut à droite du notebook, repérez le bouton `Select Kernel`, puis cliquez dessus (@fig-kernel).
-2. Installez l’extension `Jupyter notebook support` (@fig-jupyter-extension).
+1. En haut à droite du notebook, repérez le bouton `Select Kernel`, puis cliquez dessus (@fig-salle-0013-liste-noyaux).
+2. Installez l’extension `Jupyter notebook support` (@fig-salle-0013-extension-jupyter).
 
-![Parcourir les noyaux Python disponibles](img/0013/6.png){#fig-kernel width=80%}
+![Parcourir les noyaux Python disponibles](img/0013/6.png){#fig-salle-0013-liste-noyaux width=80%}
 
-![Installer l’extension de prise en charge des notebooks Jupyter](img/0013/7.png){#fig-jupyter-extension width=80%}
+![Installer l’extension de prise en charge des notebooks Jupyter](img/0013/7.png){#fig-salle-0013-extension-jupyter width=80%}
 
 ## Sélectionner la bonne version de Python
 
 Plusieurs versions de Python peuvent être installées sur un même ordinateur. Dans la salle informatique, elles sont gérées par un **gestionnaire d’environnements** appelé Anaconda. Cette étape permet de vérifier que le notebook utilise la version de Python fournie par Anaconda.
 
-1. En haut à droite du notebook, à l’endroit où figurait auparavant le bouton `Select Kernel`, vérifiez que `base (Python 3.x.x)` est affiché (@fig-env).
+1. En haut à droite du notebook, à l’endroit où figurait auparavant le bouton `Select Kernel`, vérifiez que `base (Python 3.x.x)` est affiché (@fig-salle-0013-environnement-python).
 2. Si ce n’est pas le cas, cliquez sur ce bouton et recherchez l’interpréteur dont le chemin contient `anaconda`.
 
-![Sélectionner le bon environnement Python](img/0013/8.png){#fig-env width=80%}
+![Sélectionner le bon environnement Python](img/0013/8.png){#fig-salle-0013-environnement-python width=80%}
 
 ## Ouvrir le support de cours dans VS Code
 

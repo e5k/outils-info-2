@@ -6,20 +6,20 @@ execute:
 
 Cette page documente la préparation du fichier `GVP_Volcanoes.csv` chargé en semaine 2. La [présentation scientifique du catalogue @tbl-gvp-colonnes] décrit séparément la signification de ses variables et les limites de leur interprétation.
 
-## Source et périmètre {#sec-app-volcano-source}
+## Source et périmètre {#sec-data-volcans-source}
 
 Les données proviennent du catalogue du [Global Volcanism Program](https://volcano.si.edu/) (GVP) du Smithsonian Institution [@Simkin2010]. Le fichier pédagogique retient les volcans dont `Last Known Eruption` peut être convertie en année et vaut au moins 0. Les dates BCE et les dates inconnues sont donc exclues.
 
-::: {#wrn-app-volcano-source .callout-warning title="Une source à réarchiver"}
+::: {#wrn-data-volcans-archivage .callout-warning title="Une source à réarchiver"}
 L’export original du GVP, sa date de téléchargement et son numéro de version n’ont pas été conservés avec le premier fichier pédagogique. Le code ci-dessous documente exactement la sélection appliquée, mais la reproduction bit à bit restera impossible tant que l’export source correspondant n’aura pas été retrouvé. Lors de la prochaine mise à jour, il devra être archivé sous `appendices/data/volcanoes/GVP_Volcanoes_original.csv`.
 :::
 
-## Lire l’export et sélectionner les colonnes {#sec-app-volcano-reading}
+## Lire l’export et sélectionner les colonnes {#sec-data-volcans-lecture}
 
-[`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) lit l’export archivé. La liste `colonnes` fixe ensuite explicitement les variables distribuées : une modification future du catalogue ne changera donc pas silencieusement la structure du cours.
+[`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) lit l’export archivé. La liste `colonnes` fixe ensuite explicitement les variables distribuées: une modification future du catalogue ne changera donc pas silencieusement la structure du cours.
 
 ```{python}
-#| lst-label: lst-app-volcano-read
+#| lst-label: lst-python-charger-volcans-volcans-lecture
 #| lst-cap: "Lire l’export GVP et définir les variables conservées"
 
 import pandas as pd
@@ -49,12 +49,12 @@ colonnes = [
 1. Lit le fichier source sans sélectionner de ligne.
 2. Énumère les quatorze variables nécessaires à la semaine 2.
 
-## Convertir l’année et filtrer les volcans {#sec-app-volcano-processing}
+## Convertir l’année et filtrer les volcans {#sec-data-volcans-traitement}
 
-[`pd.to_numeric()`](doc_pandas.qmd#pandas-to-numeric) convertit l’année en nombre ; `errors="coerce"` transforme les libellés non numériques, notamment les dates inconnues, en valeurs manquantes. [`loc[]`](doc_pandas.qmd#pandas-loc) conserve ensuite les années supérieures ou égales à zéro et les colonnes définies précédemment.
+[`pd.to_numeric()`](doc_pandas.qmd#pandas-to-numeric) convertit l’année en nombre; `errors="coerce"` transforme les libellés non numériques, notamment les dates inconnues, en valeurs manquantes. [`loc[]`](doc_pandas.qmd#pandas-loc) conserve ensuite les années supérieures ou égales à zéro et les colonnes définies précédemment.
 
 ```{python}
-#| lst-label: lst-app-volcano-filter
+#| lst-label: lst-python-charger-volcans-volcans-filtrage
 #| lst-cap: "Sélectionner les volcans dont la dernière éruption est datée depuis l’an 0"
 
 annee = pd.to_numeric(
@@ -74,14 +74,14 @@ volcans["Last Known Eruption"] = annee.loc[volcans.index].astype(int)  # <3>
 2. Applique simultanément le filtre temporel et la sélection des variables.
 3. Enregistre les années retenues comme nombres entiers.
 
-Ce filtre définit le périmètre pédagogique : le fichier ne représente pas tous les volcans du GVP, mais ceux auxquels le catalogue associe une année numérique depuis le début de notre ère.
+Ce filtre définit le périmètre pédagogique: le fichier ne représente pas tous les volcans du GVP, mais ceux auxquels le catalogue associe une année numérique depuis le début de notre ère.
 
-## Écrire et contrôler le fichier distribué {#sec-app-volcano-output}
+## Écrire et contrôler le fichier distribué {#sec-data-volcans-export}
 
 [`to_csv()`](doc_pandas.qmd#pandas-to-csv) écrit le fichier chargé par les étudiants. Les assertions vérifient sa structure actuelle et les propriétés imposées par la préparation.
 
 ```{python}
-#| lst-label: lst-app-volcano-write
+#| lst-label: lst-python-charger-volcans-volcans-export
 #| lst-cap: "Écrire et vérifier le fichier pédagogique"
 
 sortie = "course/data/GVP_Volcanoes.csv"
@@ -96,4 +96,4 @@ assert volcans.columns.tolist() == colonnes
 1. Écrit un CSV UTF-8 sans colonne d’index technique.
 2. Détecte immédiatement un changement d’effectif ou de structure lors d’une future mise à jour.
 
-Les nombres de lignes et les résultats des exercices devront être revérifiés dès qu’un nouvel export original sera archivé : le GVP est une base vivante dont le contenu évolue.
+Les nombres de lignes et les résultats des exercices devront être revérifiés dès qu’un nouvel export original sera archivé: le GVP est une base vivante dont le contenu évolue.

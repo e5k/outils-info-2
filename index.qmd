@@ -136,15 +136,15 @@ Nous savons que vous utiliserez tôt ou tard des grands modèles de langage (*La
 
 Gagner du temps suppose que vous puissiez lire le code produit, en expliquer le fonctionnement, l’exécuter avec discernement et le réviser de manière critique. À l’inverse, accepter une réponse provenant d’une boîte noire empêche de vérifier si le code répond réellement à la question scientifique.
 
-Python est utilisé dans de nombreux domaines — analyse scientifique, développement web, cybersécurité, finance ou développement logiciel — qui possèdent chacun leurs propres bibliothèques. Une même tâche peut donc être réalisée de plusieurs façons. Des bibliothèques issues d’un même écosystème sont généralement conçues pour fonctionner ensemble ; combiner aveuglément des outils provenant de contextes différents peut produire un code inutilement complexe ou incohérent.
+Python est utilisé dans de nombreux domaines — analyse scientifique, développement web, cybersécurité, finance ou développement logiciel — qui possèdent chacun leurs propres bibliothèques. Une même tâche peut donc être réalisée de plusieurs façons. Des bibliothèques issues d’un même écosystème sont généralement conçues pour fonctionner ensemble; combiner aveuglément des outils provenant de contextes différents peut produire un code inutilement complexe ou incohérent.
 
-Pour ce cours, limitez l’usage des LLM tant que vous ne vous sentez pas capable de lire et d’évaluer le code proposé. Si vous les utilisez, transformez chaque réponse en occasion d’enquête :
+Pour ce cours, limitez l’usage des LLM tant que vous ne vous sentez pas capable de lire et d’évaluer le code proposé. Si vous les utilisez, transformez chaque réponse en occasion d’enquête:
 
-- quelles fonctions sont utilisées ?
-- quels sont leurs arguments ?
-- que représente chaque variable ?
-- pourquoi cette approche répond-elle à la question scientifique ?
-- comment pouvez-vous vérifier le résultat ?
+- quelles fonctions sont utilisées?
+- quels sont leurs arguments?
+- que représente chaque variable?
+- pourquoi cette approche répond-elle à la question scientifique?
+- comment pouvez-vous vérifier le résultat?
 
 Nous discuterons volontiers en classe des usages utiles, des limites et des désaccords possibles autour de ces outils.
 

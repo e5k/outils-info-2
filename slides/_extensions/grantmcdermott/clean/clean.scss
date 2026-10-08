@@ -570,10 +570,18 @@ span[data-code-cell] {
 /* Force each r-stack layer to align its contents to the top-left */
 .reveal .stack-top > * {
   inset: 0 !important;               /* fill the stack box */
+  width: 100% !important;
   display: flex !important;
   align-items: flex-start !important; /* TOP */
-  justify-content: center !important; /* LEFT (change if you want centered horizontally) */
+  justify-content: flex-start !important;
   transform: none !important;         /* kill any centering transforms */
+}
+
+/* Text layers should occupy the same width as ordinary slide content. */
+.reveal .stack-top > .fragment > .callout,
+.reveal .stack-top > .fragment > ul,
+.reveal .stack-top > .fragment > ol {
+  width: 100% !important;
 }
 
 /* Quarto often wraps images in p/figure with margins */

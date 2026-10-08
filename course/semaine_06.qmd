@@ -1,40 +1,58 @@
 ---
 title: "Visualiser et quantifier une association"
 draft: true
+# question: true
 answers: true
+other-links:
+  - text: "Notebook Jupyter"
+    icon: file-earmark-code
+    href: semaine_06.ipynb
 ---
 
 ## Introduction
 
-Le [premier bloc](semaine_03-05_intro.qmd) étudiait une variable à la fois. Nous ouvrons maintenant le bloc de [statistiques bivariées](semaine_06-08_intro.qmd): la question n’est plus seulement «comment une propriété est-elle distribuée ?», mais «comment deux propriétés varient-elles ensemble ?». Pour ce bloc, nous utiliserons 38 échantillons de grès provenant de trois champs du plateau continental norvégien [@Qin2022]. La [page de préparation des données](../appendices/data_sandstones.qmd) documente la source, les unités et chaque transformation. Plusieurs propriétés seront au centre du raisonnement scientifique:
+Le [premier bloc](semaine_03-05_intro.qmd) étudiait une variable à la fois. Nous ouvrons maintenant le bloc de [statistiques bivariées](semaine_06-08_intro.qmd): la question n’est plus seulement «comment une propriété est-elle distribuée?», mais «comment deux propriétés varient-elles ensemble?». Pour ce bloc, nous utiliserons 38 échantillons de grès provenant de trois champs du plateau continental norvégien [@Qin2022]. La [page de préparation des données](../appendices/data_sandstones.qmd) documente la source, les unités et chaque transformation. Plusieurs propriétés seront au centre du raisonnement scientifique:
 
--   la **porosité**, proportion du volume total occupée par les pores ;
+-   la **porosité**, proportion du volume total occupée par les pores;
 -   la **perméabilité**, capacité de la roche à transmettre un fluide à travers un réseau de pores connectés;
 -   la **densité;**
 -   le **module d’incompressibilité des grains** mesure la résistance de la fraction solide de la roche à une compression uniforme. Il relie l’augmentation de pression à la diminution relative du volume: une valeur élevée indique que les constituants solides se compriment peu.
 
-Cette semaine vous confrontera à un nouveau jeu de données que vous devez **explorer**. Cette phase d'exploration initiale passe par une **description** de chaque variable ([Semaine 4](semaine_04.qmd)) et une **représentation graphique**, après quoi nous quantifirons des **corrélations** entre paires de variables. Il est important de se rappeler qu'une corrélation n'est pas une **causalité**. Un example notoire est la corrélation entre le nombre de vente de glaces et les noyades ou la corrélation entre le syndrome de la vache folle et le résultat du vote sur le Brexit (@fig-corr). L'objectif de ce cours est donc **d'itentifier quelles variables présentent une corrélation** afin d'étudier, de modéliser et, peut-être, contraindre leur causalité physique.
+Cette semaine vous confrontera à un nouveau jeu de données que vous devez **explorer**. Cette phase d'exploration initiale passe par une **description** de chaque variable ([Semaine 4](semaine_04.qmd)) et une **représentation graphique**, après quoi nous quantifirons des **corrélations** entre paires de variables. Il est important de se rappeler qu'une corrélation n'est pas une **causalité**. Un example notoire est la corrélation entre le nombre de vente de glaces et les noyades ou la corrélation entre le syndrome de la vache folle et le résultat du vote sur le Brexit (@fig-correlation-fortuite). L'objectif de ce cours est donc **d'identifier quelles variables présentent une corrélation** afin d'étudier, de modéliser et, peut-être, contraindre leur causalité physique.
 
-![Corrélation entre le syndrome de la vache folle et le vote du Brexit (Source inconnue).](img/madcow.jpeg){#fig-corr fig-align="center" width="75%"}
+![Corrélation entre le syndrome de la vache folle et le vote du Brexit (Source inconnue).](img/madcow.jpeg){#fig-correlation-fortuite fig-align="center" width="75%"}
 
 ### Question fil rouge
 
 > Comment explorer un jeu de données multivarié et identifier les corrélations entre paires de variables.
 
+### Objectifs d’apprentissage
+
+À la fin de cette séance, vous serez capables de:
+
+- distinguer association, corrélation et causalité;
+- construire et interpréter un nuage de points;
+- examiner la direction, la forme, la dispersion et les valeurs extrêmes d’une relation;
+- transformer une variable lorsque son échelle masque la structure de la relation;
+- utiliser les coefficients de Pearson et de Spearman selon la forme des données et les hypothèses de chaque méthode;
+- interpréter la valeur $p$ associée à un coefficient de corrélation;
+- explorer plusieurs variables avec un pairplot et une matrice de corrélation;
+- déterminer si une association globale peut être influencée par la structure des groupes.
+
 ## Exercise
 
-### Charger les données {#sec-w6-question}
+### Charger les données {#sec-gres-correlation-charger-donnees}
 
 Commencez par:
 
--   Importer les différentes bibliothèques: `pandas`, `numpy`, `matplotlib.pyplot`, `seaborn` et le module `stats` de `scipy` (@sec-w5-echantillons)
+-   Importer les différentes bibliothèques: `pandas`, `numpy`, `matplotlib.pyplot`, `seaborn` et le module `stats` de `scipy` (@sec-tsunamis-inference-echantillons)
 -   Chargez le fichier `"data/sandstones_norway.csv"` dans une variable nommée `df`
--   Afficher les premières lignes pour les colonnes suivantes: `"sample_id","field","porosity_pct","permeability_md"` (@sec-inspecter-head; @sec-selection-colonnes)
+-   Afficher les premières lignes pour les colonnes suivantes: `"sample_id","field","porosity_pct","permeability_md"` (@sec-volcans-premieres-lignes; @sec-volcans-selection-colonnes)
 -   Sélectionnez les colonnes `"porosity_pct","permeability_md"` et utilisez [`describe()`](../appendices/doc_pandas.qmd#pandas-describe) pour afficher un aperçu rapide des distributions
--   Affichez les histogrammes des deux distributions (@sec-w4-distribution)
+-   Affichez les histogrammes des deux distributions (@sec-tsunamis-description-distribution)
 
 ```{python}
-#| lst-label: lst-w6-charger
+#| lst-label: lst-gres-correlation-charger
 #| lst-cap: "Charger les propriétés des grès et inspecter les variables principales."
 #| code-fold: true
 #| code-summary: "Afficher le code"
@@ -65,23 +83,23 @@ plt.tight_layout()  # <5>
 4.  Contrôle leurs ordres de grandeur et leurs étendues.
 5.  Affiche des histogrammes
 
-::: {#exr-w6-unites .question title="Observez les données"}
+::: {#exr-gres-correlation-unites .question title="Observez les données"}
 1.  Décrivez la distribution de porosité et perméabilité en utilisant le résultat de [`describe()`](../appendices/doc_pandas.qmd#pandas-describe) et des histogrammes
-2.  Quelle association attendez-vous entre porosité et perméabilité ?
+2.  Quelle association attendez-vous entre porosité et perméabilité?
 3.  Donnez aussi une raison physique pour laquelle deux échantillons de même porosité pourraient avoir des perméabilités différentes.
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w6-unites .answer title="Réponse"}
+::: {#sol-gres-correlation-unites .answer title="Réponse"}
 1.  La porosité semble symétrique. La perméabilité semble asymétrique et décalée vers la gauche. Que signifie une quantité plus importante de valeurs faibles qu'élevées?
-2.  On attend généralement une association positive : davantage d’espace poreux peut faciliter l’écoulement.
+2.  On attend généralement une association positive: davantage d’espace poreux peut faciliter l’écoulement.
 3.  Deux roches de même porosité peuvent différer si leurs pores ne sont pas aussi bien connectés, si leurs goulots sont de tailles différentes ou si des argiles obstruent une partie du réseau.
 
-Retour à la @exr-w6-unites
+Retour à la @exr-gres-correlation-unites
 :::
 ::::
 
-### Représentation graphique {#sec-w6-scatterplot}
+### Représentation graphique {#sec-gres-correlation-scatterplot}
 
 Une façon rapide de représenter la relation entre deux variable est un nuage de points. [`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) représente chaque paire $(x,y)$. La documentation montre qu'il est possible d'ajouter des variables supplémentaires à la couleur, la taille ou la forme des points.
 
@@ -92,7 +110,7 @@ Affichez un nuage de points ou:
 -   La couleur (`hue`) représente le champ d’origine comme troisième dimension visuelle.
 
 ```{python}
-#| lst-label: lst-w6-scatter-brut
+#| lst-label: lst-gres-correlation-scatter-brut
 #| lst-cap: "Représenter la perméabilité en fonction de la porosité."
 #| code-fold: true
 #| code-summary: "Afficher le code"
@@ -116,30 +134,30 @@ ax.legend(title="Champ", frameon=False)              # <4>
 3.  Indique les grandeurs et leurs unités.
 4.  Identifie la variable catégorielle utilisée comme couleur.
 
-::: {#exr-w6-scatter .question title="Lire la structure avant le coefficient"}
-Décrivez la direction, la forme et la dispersion du nuage. La relation paraît-elle linéaire sur l’échelle brute ? Les champs occupent-ils exactement le même domaine de porosité ?
+::: {#exr-gres-correlation-scatter .question title="Lire la structure avant le coefficient"}
+Décrivez la direction, la forme et la dispersion du nuage. La relation paraît-elle linéaire sur l’échelle brute? Les champs occupent-ils exactement le même domaine de porosité?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w6-scatter .answer title="Réponse"}
-La perméabilité augmente globalement avec la porosité, mais les grandes valeurs étirent fortement l’axe vertical et la dispersion croît. La relation n’est pas droite sur l’échelle brute. Les champs ne couvrent pas exactement les mêmes valeurs : la couleur doit donc servir à examiner **un éventuel effet de structure**, pas à comparer naïvement trois groupes équivalents.
+::: {#sol-gres-correlation-scatter .answer title="Réponse"}
+La perméabilité augmente globalement avec la porosité, mais les grandes valeurs étirent fortement l’axe vertical et la dispersion croît. La relation n’est pas droite sur l’échelle brute. Les champs ne couvrent pas exactement les mêmes valeurs: la couleur doit donc servir à examiner **un éventuel effet de structure**, pas à comparer naïvement trois groupes équivalents.
 
-Retour à la @exr-w6-scatter
+Retour à la @exr-gres-correlation-scatter
 :::
 ::::
 
-#### Transformer la perméabilité {#sec-w6-log}
+#### Transformer la perméabilité {#sec-gres-correlation-log}
 
-Toutes ces premières analyses tendent à démontrer que la perméabilité varie sur plusieurs ordres de grandeur. Comme pour les volumes en [semaine 5 @sec-w5-distributions], [`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) transforme un facteur 10 en une différence de 1 et rend la relation plus proche d’une droite.
+Toutes ces premières analyses tendent à démontrer que la perméabilité varie sur plusieurs ordres de grandeur. Comme pour les volumes en [semaine 5 @sec-tsunamis-inference-distributions], [`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) (@sec-tsunamis-inference-distributions) transforme un facteur 10 en une différence de 1 et rend la relation plus proche d’une droite.
 
 Quatre valeurs ont des perméabilités nulles dans le fichier de données. Or, comme $\log_{10}(0)$ n’est pas défini, nous devons d'abord créer un sous-ensemble des données qui exclue les valeurs nulles
 
--   Filtrez les lignes ayant une perméabilité non-nulle (@sec-filtrer). Sauvez le résultat sous une variable nommée `mesures`. N'oubliez pas d'en sauver une copie au risque d'altérer les données initiales (@wrn-semaine-03-pourquoi-utiliser-copy-1)!
--   Ajoutez une nouvelle colonne `log10_permeability_md` à la variable `mesures` (@sec-w5-distributions)
+-   Filtrez les lignes ayant une perméabilité non-nulle (@sec-volcans-filtrer-lignes). Sauvez le résultat sous une variable nommée `mesures`. N'oubliez pas d'en sauver une copie au risque d'altérer les données initiales (@tip-copy)!
+-   Ajoutez une nouvelle colonne `log10_permeability_md` à la variable `mesures` (@sec-tsunamis-inference-distributions)
 -   Affichez le nouveau nuage de point
 
 ```{python}
-#| lst-label: lst-w6-log
+#| lst-label: lst-gres-correlation-log
 #| lst-cap: "Construire l’échantillon des perméabilités positives et les transformer."
 #| code-fold: true
 #| code-summary: "Afficher le code"
@@ -167,30 +185,30 @@ ax.set_ylabel("log₁₀[perméabilité (mD)]")         # <5>
 4.  Représente la relation sur l’échelle adaptée.
 5.  Signale la transformation dans l’étiquette.
 
-::: {#exr-w6-log .question title="Comparer les deux échelles"}
-Qu’est-ce que la transformation change dans la forme et la dispersion du nuage ?
+::: {#exr-gres-correlation-log .question title="Comparer les deux échelles"}
+Qu’est-ce que la transformation change dans la forme et la dispersion du nuage?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w6-log .answer title="Réponse"}
-La relation devient approximativement rectiligne et les grandes perméabilités ne dominent plus la figure. Les quatre échantillons restent dans le jeu géologique ; ils sont exclus de cette analyse parce que leur valeur logarithmique est indéfinie. Cette restriction doit accompagner toute conclusion.
+::: {#sol-gres-correlation-log .answer title="Réponse"}
+La relation devient approximativement rectiligne et les grandes perméabilités ne dominent plus la figure. Les quatre échantillons restent dans le jeu géologique; ils sont exclus de cette analyse parce que leur valeur logarithmique est indéfinie. Cette restriction doit accompagner toute conclusion.
 
-Retour à la @exr-w6-log
+Retour à la @exr-gres-correlation-log
 :::
 ::::
 
-### Étendre l’exploration à plusieurs propriétés {#sec-w6-matrice}
+### Étendre l’exploration à plusieurs propriétés {#sec-gres-correlation-matrice}
 
 Les deux sections précédentes vous ont fait pratiquer les concepts appris durant les semaines précédentes. Mais la beauté des bibliothèques open-source disponible en Python est... que beaucoup de fonctions existent pour faciliter tout cela! Cela revient au parallèle entre language de programmation et langue naturelle que nous avons fait dans [l'introduction](semaine_01_intro.qmd): plus vous apprendrez du vocabulaire, plus vous vous exprimerez de façon efficace.
 
 La fonction [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairplot) combine distributions univariées sur la diagonale et nuages de points hors diagonale pour toutes les variables spécifiées, ce qui en fait un outil utile dans l'exploration initiale des données.
 
 
-::: {#exr-w6-matrice .question title="Transformer un motif en question scientifique"}
+::: {#exr-gres-correlation-matrice .question title="Transformer un motif en question scientifique"}
 
-- Créez une nouvelle liste (@sec-selection-colonnes) contenant les colonnes suivantes: "porosity_pct", "log10_permeability_md", "bulk_density_g_cm3", "grain_bulk_modulus_gpa".
+- Créez une nouvelle liste (@sec-volcans-selection-colonnes) contenant les colonnes suivantes: "porosity_pct", "log10_permeability_md", "bulk_density_g_cm3", "grain_bulk_modulus_gpa".
 - Utilisez [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairplot). Consultez la documentation pour:
-  - Utiliser la variable `mesures` comme données (@lst-w6-log)
+  - Utiliser la variable `mesures` comme données (@lst-gres-correlation-log)
   - Utiliser la liste de colonnes que vous venez de créer
   - Utiliser la colonne `field` pour controller la couleur des points
 - Utilisez aussi `corner=True` et `diag_kind="hist"`
@@ -198,11 +216,11 @@ La fonction [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairp
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w6-matrice .answer title="Réponse"}
+::: {#sol-gres-correlation-matrice .answer title="Réponse"}
 
 
 ```{python}
-#| lst-label: lst-w6-pairplot
+#| lst-label: lst-gres-correlation-pairplot
 #| lst-cap: "Explorer plusieurs associations."
 
 variables = [                                # <1>
@@ -226,24 +244,24 @@ sns.pairplot(                                # <2>
 
 
 
-Exemple : la densité volumique tend à diminuer lorsque la porosité augmente, car les pores remplacent une partie du volume minéral. Mais une différence de densité des grains entre lithologies peut aussi déplacer cette relation. Il faudrait donc examiner `grain_density_g_cm3` avant d’attribuer toute la variation à la porosité.
+Exemple: la densité volumique tend à diminuer lorsque la porosité augmente, car les pores remplacent une partie du volume minéral. Mais une différence de densité des grains entre lithologies peut aussi déplacer cette relation. Il faudrait donc examiner `grain_density_g_cm3` avant d’attribuer toute la variation à la porosité.
 
-Retour à la @exr-w6-matrice
+Retour à la @exr-gres-correlation-matrice
 :::
 ::::
 
 ### Mesurer l’association entre deux variables
 
-@lst-w6-scatter-brut, @lst-w6-log et @lst-w6-pairplot semblent démontrer - au moins visuellement - l'existence d'une possible relation entre porosité et perméabilité:
+@lst-gres-correlation-scatter-brut et @lst-gres-correlation-log semblent démontrer - au moins visuellement - l'existence d'une possible relation entre porosité et perméabilité:
 
 -   Quand la perméabilité est transformée en logarithme, une **relation linéaire** (→ une droite) semble émerger;
 -   Quand la perméabilité est préservée en mD, une relation reste visible, mais elle est plus compliquée.
 
-Cette section visite deux méthodes pour estimer la **corrélation** entre deux variables. Nous ne nous limiterons pas à quantifier le degré de corrélation; nous réappliquerons aussi les tests d'hypothèses vus en Semaine 5 (@sec-w5-welch) pour quantifier une probabilité associée à cette corrélation.
+Cette section visite deux méthodes pour estimer la **corrélation** entre deux variables. Nous ne nous limiterons pas à quantifier le degré de corrélation; nous réappliquerons aussi les tests d'hypothèses vus en Semaine 5 (@sec-tsunamis-inference-welch) pour quantifier une probabilité associée à cette corrélation.
 
-#### Coefficient de Pearson {#sec-w6-pearson}
+#### Coefficient de Pearson {#sec-gres-correlation-pearson}
 
-Le coefficient de Pearson mesure la force et le sens d’une **relation linéaire**. Ici, il est calculé à partir de *l’échantillon* (@imp-sample-pop): il divise la covariance empirique de (X) et (Y) par leurs écarts-types empiriques (@sec-w4-disp).
+Le coefficient de Pearson mesure la force et le sens d’une **relation linéaire**. Ici, il est calculé à partir de *l’échantillon* (@imp-echantillon-population): il divise la covariance empirique de (X) et (Y) par leurs écarts-types empiriques (@sec-tsunamis-description-disp).
 
 $$
 \begin{aligned}
@@ -256,30 +274,30 @@ r
 \sqrt{\sum_{i=1}^{n}(y_i-\bar{y})^2}
 }.
 \end{aligned}
-$$ {#eq-w6-pearson}
+$$ {#eq-gres-correlation-pearson}
 
-où $Cov(X,Y)$ est la covariance, $s_x$ et $s_y$ sont les écarts-types, $n$ est le nombre de paires, $x_i$ et $y_i$ les observations, et $\bar{x}$ et $\bar{y}$ leurs moyennes. $r$ varie entre $-1$ et $1$ ; son signe donne la direction et sa valeur absolue la proximité avec une droite. L'équivalent de $r$ dans la *population* est $\rho$.
+où $Cov(X,Y)$ est la covariance, $s_x$ et $s_y$ sont les écarts-types, $n$ est le nombre de paires, $x_i$ et $y_i$ les observations, et $\bar{x}$ et $\bar{y}$ leurs moyennes. $r$ varie entre $-1$ et $1$; son signe donne la direction et sa valeur absolue la proximité avec une droite. L'équivalent de $r$ dans la *population* est $\rho$.
 
 ::: {#nte-covariance .callout-note title="Qu'est-ce que la covariance?" collapse="true"}
 La *covariance* mesure la tendance conjointe de deux variables géologiques à varier dans le même sens (positive) ou en sens opposé (négative), comme la porosité et la perméabilité d'un réservoir. Cependant, sa valeur brute est inexploitable car elle dépend entièrement des unités de mesure (par exemple, des millidarcys pour la perméabilité contre des pourcents pour la porosité). Un chiffre brut est donc impossible à interpréter, car changer d'échelle modifierait ce résultat sans altérer la réalité physique du terrain. Pour corriger cela, on normalise la covariance en la divisant par le produit des écarts-types des deux variables. Cette opération annule les unités et ramène le résultat sur une échelle universelle de -1 à +1 (le coefficient de Pearson), permettant d'évaluer objectivement la force du lien entre les propriétés du sous-sol.
 :::
 
-La fonction [`stats.pearsonr()`](../appendices/doc_numpy_scipy.qmd#scipy-pearsonr) calcule $r$ et teste l’hypothèse $H_0:\rho=0$, où $\rho$ est la corrélation linéaire dans la population dont proviennent les échantillons. La valeur $p$ répond à la question suivante: si $\rho=0$ (→ no corrélation, $H_0$ est vrai), quelle est la probabilité d’obtenir, par variabilité d’échantillonnage (→ par hasard), un coefficient $|r|$ au moins aussi éloigné de zéro que celui observé ?
+La fonction [`stats.pearsonr()`](../appendices/doc_numpy_scipy.qmd#scipy-pearsonr) calcule $r$ et teste l’hypothèse $H_0:\rho=0$, où $\rho$ est la corrélation linéaire dans la population dont proviennent les échantillons. La valeur $p$ répond à la question suivante: si $\rho=0$ (→ no corrélation, $H_0$ est vrai), quelle est la probabilité d’obtenir, par variabilité d’échantillonnage (→ par hasard), un coefficient $|r|$ au moins aussi éloigné de zéro que celui observé?
 
 Si le résultat de [`stats.pearsonr()`](../appendices/doc_numpy_scipy.qmd#scipy-pearsonr) est une variable nommée `pearson`: `person.statistic` retourne la valeur $r$, et `person.pvalue` retourne la valeur $p$.
 
 <!-- Ici, $p\approx4\times10^{-13}$ indique qu’un coefficient de cette amplitude serait extrêmement improbable sous $H_0$. Cette valeur ne donne pas la probabilité que $H_0$ soit vraie et ne démontre pas que la porosité est l’unique cause de la perméabilité. -->
 
-::: {#exr-w6-pearson .question title="Calculer et interpréter Pearson"}
+::: {#exr-gres-correlation-pearson .question title="Calculer et interpréter Pearson"}
 -   Calculez le coefficient de Pearson sur la *porosité* et la *perméabilité*. Quelle mesure de *perméabilité* devez-vous utiliser? La normale ou la logarithmique?
 -   Interprétez le signe et l’amplitude de $r$.
 -   Que permet d’ajouter la valeur $p$?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w6-pearson .answer title="Réponse"}
+::: {#sol-gres-correlation-pearson .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w6-pearson
+#| lst-label: lst-gres-correlation-pearson
 #| lst-cap: "Calculer la corrélation linéaire entre porosité et log-perméabilité."
 
 pearson = stats.pearsonr(                 # <1>
@@ -294,31 +312,31 @@ print(f"p = {pearson.pvalue:.3g}")                # <2>
 1.  Calcule le coefficient à partir des 34 paires disponibles.
 2.  Affiche la force de l’association et le test d’une corrélation nulle.
 
-$r\approx0.90$ indique une association linéaire positive forte entre porosité et log-perméabilité dans les 34 mesures positives. Sous l’hypothèse d’une corrélation de population nulle, obtenir un coefficient au moins aussi extrême serait exceptionnel : $p\approx4\times10^{-13}$. Cette valeur rend $H_0$ peu compatible avec les données et les hypothèses du test.
+$r\approx0.90$ indique une association linéaire positive forte entre porosité et log-perméabilité dans les 34 mesures positives. Sous l’hypothèse d’une corrélation de population nulle, obtenir un coefficient au moins aussi extrême serait exceptionnel: $p\approx4\times10^{-13}$. Cette valeur rend $H_0$ peu compatible avec les données et les hypothèses du test.
 
-Retour à la @exr-w6-pearson
+Retour à la @exr-gres-correlation-pearson
 :::
 ::::
 
-::: {#wrn-semaine-06-quand-pearson-convient-il-1 .callout-warning title="Quand Pearson convient-il ?"}
+::: {#wrn-pearson-hypotheses .callout-warning title="Quand Pearson convient-il?"}
 Pearson résume une relation linéaire entre paires indépendantes. Il est sensible aux observations extremes et peut être faible devant une relation forte mais courbe.
 :::
 
-#### Coefficient de Spearman {#sec-w6-spearman}
+#### Coefficient de Spearman {#sec-gres-correlation-spearman}
 
-Le coefficient de Spearman remplace les valeurs par leurs **rangs** - la plus petite reçoit le rang 1, la suivante le rang 2, puis calcule leur corrélation. Il mesure donc une association monotone : lorsque $X$ augmente, $Y$ tend à augmenter ou diminuer, **sans exiger une droite** ni préserver les distances entre valeurs. [`stats.spearmanr()`](../appendices/doc_numpy_scipy.qmd#scipy-spearmanr) est moins sensible aux valeurs extrêmes que Pearson.
+Le coefficient de Spearman remplace les valeurs par leurs **rangs** - la plus petite reçoit le rang 1, la suivante le rang 2, puis calcule leur corrélation. Il mesure donc une association monotone: lorsque $X$ augmente, $Y$ tend à augmenter ou diminuer, **sans exiger une droite** ni préserver les distances entre valeurs. [`stats.spearmanr()`](../appendices/doc_numpy_scipy.qmd#scipy-spearmanr) est moins sensible aux valeurs extrêmes que Pearson.
 
-::: {#exr-w6-spearman .question title="Calculer et interpréter Spearman"}
-Pourquoi peut-on calculer Spearman sur la perméabilité brute alors que Pearson a été calculé sur son logarithme ? Que suggère la proximité des deux coefficients ?
+::: {#exr-gres-correlation-spearman .question title="Calculer et interpréter Spearman"}
+Pourquoi peut-on calculer Spearman sur la perméabilité brute alors que Pearson a été calculé sur son logarithme? Que suggère la proximité des deux coefficients?
 
 -   Calculez le coefficient de Spearman sur la *porosité* et la *perméabilité*. Quelle mesure de *perméabilité* devez ou pouvez-vous utiliser? Quelle serait la différence entre les valeurs normales ou logarithmiques?
 -   Interprétez le signe et l’amplitude de $r$ et $p$
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w6-spearman .answer title="Réponse"}
+::: {#sol-gres-correlation-spearman .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w6-spearman
+#| lst-label: lst-gres-correlation-spearman
 #| lst-cap: "Calculer la corrélation de Spearman."
 
 spearman = stats.spearmanr(               # <1>
@@ -333,28 +351,28 @@ print(f"p = {spearman.pvalue:.3g}")                # <2>
 1.  Calcule l’association entre les rangs de porosité et de perméabilité brute.
 2.  Affiche la force de l’association et le test d’une corrélation nulle.
 
-Le logarithme conserve l’ordre des valeurs positives ; leurs rangs ne changent donc pas. Spearman est identique avant et après cette transformation monotone. La proximité des deux coefficients suggère que l’association est à la fois monotone et approximativement linéaire sur l’échelle logarithmique.
+Le logarithme conserve l’ordre des valeurs positives; leurs rangs ne changent donc pas. Spearman est identique avant et après cette transformation monotone. La proximité des deux coefficients suggère que l’association est à la fois monotone et approximativement linéaire sur l’échelle logarithmique.
 
-Retour à la @exr-w6-spearman
+Retour à la @exr-gres-correlation-spearman
 :::
 ::::
 
-### Résumer l'exploration avec une matrice de corrélation {#sec-w6-heatmap}
+### Résumer avec une matrice de corrélation {#sec-gres-correlation-heatmap}
 
-Nous avons calculé les coefficients pour une seule paire de variables. La méthode [`corr()`](../appendices/doc_pandas.qmd#pandas-corr) étend le calcul à toutes les paires de variables numériques. Par défaut, elle calcule le coefficient de Pearson. La matrice obtenue constitue un outil d'exploration : elle aide à repérer les relations qui méritent un examen plus approfondi, mais elle ne suffit pas à établir leur mécanisme.
+Nous avons calculé les coefficients pour une seule paire de variables en utilisant la bibliothèque `scipy`, ce qui permet de définir la valeur $p$. `pandas` implémente la méthode [`corr()`](../appendices/doc_pandas.qmd#pandas-corr), qui peut être directement appliquée à un objet `pd` et étend le calcul à toutes les paires de variables numériques. Par défaut, elle calcule le coefficient de Pearson. La matrice obtenue constitue un outil d'exploration: elle aide à repérer les relations qui méritent un examen plus approfondi.
 
 Une matrice numérique peut être difficile à lire. [`sns.heatmap()`](../appendices/doc_visualisation.qmd#seaborn-heatmap) associe chaque coefficient à une couleur. Les arguments `vmin=-1` et `vmax=1` imposent la même échelle à toutes les cellules, tandis que `annot=True` affiche les valeurs numériques.
 
-::: {#exr-w6-heatmap .question title="Construire et interpréter une matrice de corrélation"}
+::: {#exr-gres-correlation-heatmap .question title="Construire et interpréter une matrice de corrélation"}
 -   Utilisez `mesures[variables]` et [`corr()`](../appendices/doc_pandas.qmd#pandas-corr) pour calculer la matrice de corrélation. Sauvez le résultat sous une variable nommée `correlations`.
 -   Représentez cette matrice avec [`sns.heatmap()`](../appendices/doc_visualisation.qmd#seaborn-heatmap).
--   Après porosité–perméabilité, quelles sont les associations les plus fortes ? Leur signe est-il cohérent avec les graphiques de @lst-w6-pairplot ?
+-   Après porosité–perméabilité, quelles sont les associations les plus fortes? Leur signe est-il cohérent avec les graphiques de @lst-gres-correlation-pairplot?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w6-heatmap .answer title="Réponse"}
+::: {#sol-gres-correlation-heatmap .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w6-heatmap
+#| lst-label: lst-gres-correlation-heatmap
 #| lst-cap: "Représenter les corrélations entre plusieurs propriétés des grès."
 
 correlations = mesures[variables].corr()  # <1>
@@ -374,18 +392,39 @@ sns.heatmap(                              # <3>
 2.  Crée une figure et un axe.
 3.  Représente les coefficients sur une échelle commune allant de $-1$ à $1$.
 
-La porosité et la densité volumique présentent une très forte corrélation négative : une augmentation de la fraction occupée par les pores réduit la proportion de matière solide par unité de volume. La porosité et le module d'incompressibilité des grains présentent aussi une corrélation négative. Ce second motif ne démontre cependant pas un mécanisme direct : il pourrait également refléter des différences de composition ou de provenance entre les échantillons.
+La porosité et la densité volumique présentent une très forte corrélation négative: une augmentation de la fraction occupée par les pores réduit la proportion de matière solide par unité de volume. La porosité et le module d'incompressibilité des grains présentent aussi une corrélation négative. Ce second motif ne démontre cependant pas un mécanisme direct: il pourrait également refléter des différences de composition ou de provenance entre les échantillons.
 
-Retour à la @exr-w6-heatmap
+Retour à la @exr-gres-correlation-heatmap
 :::
 ::::
 
-### Séparer association globale et structure des groupes {#sec-w6-groupes}
+### Séparer association globale et structure des groupes {#sec-gres-correlation-groupes}
 
-Les champs indiquent la provenance des échantillons, pas une expérience contrôlée. Une corrélation globale peut combiner une relation à l’intérieur des champs et des différences entre champs. [`sns.lmplot()`](../appendices/doc_visualisation.qmd#seaborn-lmplot) permet ici de juxtaposer les nuages et une tendance visuelle, sans encore interpréter les droites comme des modèles validés.
+Dans le jeu de données des grès, les échantillons proviennent de plusieurs champs pétroliers. Chaque champ peut avoir une histoire géologique, une composition minéralogique ou une évolution diagénétique différente. Une corrélation globale entre porosité et perméabilité, comme nous les avons observées et quantifiées jusqu'à maintenant, peut provenir de phénomènes distincts:
+
+- une relation observée au sein de chaque champ: dans un même contexte géologique, les grès les plus poreux tendent aussi à être plus perméables;
+- une différence entre les champs: un champ peut présenter simultanément des porosités et des perméabilités plus élevées qu’un autre, même si la relation est faible à l’intérieur de chaque champ.
+
+Le but est donc de vérifier si la tendance globale décrit un mécanisme commun aux échantillons ou si elle résulte principalement de la juxtaposition de groupes différents. Comme pour beaucoup de ces tâches, `seaborn` a la réponse: [`sns.lmplot()`](../appendices/doc_visualisation.qmd#seaborn-lmplot) permet de créer un axe par valeur dans une colonne catégorique et qui, en plus:
+
+- Garde des échelles des *x* et *y* constant dans tous les axes, permettant une comparaison directe;
+- Ajoute une droite de régression - que nous verrons plus en [semaine 7](semaine_07.qmd).
+
+
+1.  Crée un panneau par champ et ajoute une droite descriptive sans intervalle.
+
+::: {#exr-gres-correlation-groupes .question title="Évaluer ce que les groupes permettent"}
+
+Représentez les données avec [`sns.lmplot()`](../appendices/doc_visualisation.qmd#seaborn-lmplot), utilisant la porosité en *x* et la perméabilité en *y*. Utilisez la colonne `field` pour créer trois colonnes et pour controller la couleur. Utilisez aussi les arguments suivants: `height=3`, `aspect=0.9` et `ci=None`. Les deux premiers controllent la taille du graphique, le dernier empêche la création d'un intervalle de confiance.
+
+Les trois panneaux couvrent-ils la même étendue de porosité et contiennent-ils assez d’échantillons pour comparer solidement leurs pentes? Quelle conclusion prudente peut-on néanmoins conserver?
+:::
+
+:::: {.content-visible when-meta="answers"}
+::: {#sol-gres-correlation-groupes .answer title="Réponse"}
 
 ```{python}
-#| lst-label: lst-w6-groupes
+#| lst-label: lst-gres-correlation-groupes
 #| lst-cap: "Examiner la relation séparément dans chaque champ."
 
 sns.lmplot(                                  # <1>
@@ -394,38 +433,30 @@ sns.lmplot(                                  # <1>
     y="log10_permeability_md",
     col="field",
     hue="field",
-    height=3.4,
+    height=3,
     aspect=0.9,
     ci=None,
 )
 ```
 
-1.  Crée un panneau par champ et ajoute une droite descriptive sans intervalle.
+Non. Les étendues et effectifs diffèrent, en particulier pour Grane. Une comparaison formelle des pentes serait fragile. On peut néanmoins vérifier que l’association positive globale n’est pas uniquement créée par un seul amas totalement séparé; la quantification principale reste celle des 34 échantillons réunis.
 
-::: {#exr-w6-groupes .question title="Évaluer ce que les groupes permettent"}
-Les trois panneaux couvrent-ils la même étendue de porosité et contiennent-ils assez d’échantillons pour comparer solidement leurs pentes ? Quelle conclusion prudente peut-on néanmoins conserver ?
-:::
-
-:::: {.content-visible when-meta="answers"}
-::: {#sol-w6-groupes .answer title="Réponse"}
-Non. Les étendues et effectifs diffèrent, en particulier pour Grane. Une comparaison formelle des pentes serait fragile. On peut néanmoins vérifier que l’association positive globale n’est pas uniquement créée par un seul amas totalement séparé ; la quantification principale reste celle des 34 échantillons réunis.
-
-Retour à la @exr-w6-groupes
+Retour à la @exr-gres-correlation-groupes
 :::
 ::::
 
-## Questions de recherche supplémentaires {#sec-w6-questions-supplementaires}
+## Questions de recherche supplémentaires {#sec-gres-correlation-questions-supplementaires}
 
-1.  La densité des grains explique-t-elle une partie des écarts à la relation porosité–perméabilité ?
-2.  Le module d’incompressibilité des grains est-il associé à leur densité, et cette association est-elle la même dans les trois champs ?
-3.  Les quatre perméabilités sous la limite de détection se concentrent-elles dans un domaine particulier de porosité ?
-4.  Une corrélation calculée séparément dans chaque champ conserve-t-elle le même signe que la corrélation globale ?
+1.  La densité des grains explique-t-elle une partie des écarts à la relation porosité–perméabilité?
+2.  Le module d’incompressibilité des grains est-il associé à leur densité, et cette association est-elle la même dans les trois champs?
+3.  Les quatre perméabilités sous la limite de détection se concentrent-elles dans un domaine particulier de porosité?
+4.  Une corrélation calculée séparément dans chaque champ conserve-t-elle le même signe que la corrélation globale?
 
 ## Conclusion
 
-La figure a précédé le coefficient et a déterminé l’échelle pertinente. Pearson a quantifié une association linéaire forte entre porosité et log-perméabilité ; Spearman a confirmé que l’ordre des échantillons est également fortement monotone. Ces résultats sont cohérents avec le rôle du réseau poreux, mais la dispersion rappelle que la porosité ne décrit pas sa connectivité complète.
+La figure a précédé le coefficient et a déterminé l’échelle pertinente. Pearson a quantifié une association linéaire forte entre porosité et log-perméabilité; Spearman a confirmé que l’ordre des échantillons est également fortement monotone. Ces résultats sont cohérents avec le rôle du réseau poreux, mais la dispersion rappelle que la porosité ne décrit pas sa connectivité complète.
 
-Une corrélation résume une association symétrique ; elle ne fournit ni équation de prédiction ni intervalle pour un nouvel échantillon. La [semaine 7 @sec-w7-modele] introduira la régression linéaire pour répondre à ces deux besoins.
+Une corrélation résume une association symétrique; elle ne fournit ni équation de prédiction ni intervalle pour un nouvel échantillon. La [semaine 7 @sec-gres-regression-modele] introduira la régression linéaire pour répondre à ces deux besoins.
 
 ### Aide-mémoire
 

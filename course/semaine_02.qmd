@@ -1,7 +1,11 @@
 ---
 title: "Premier pas avec Pandas"
 draft: false
-answers: true
+answers: false
+other-links:
+  - text: "Notebook Jupyter"
+    icon: file-earmark-code
+    href: semaine_02.ipynb
 ---
 
 ## Introduction
@@ -16,11 +20,11 @@ Nous travaillerons avec un sous-ensemble du catalogue de volcans du [Global Volc
 
 ### Question fil rouge
 
-> Comment appréhender des données et conduire une première interprétation scientifique?
+> Comment réaliser une première exploration de données et les interroger dans un contexte de question de recherche?
 
 ### Objectifs d’apprentissage
 
-À la fin de la séance, vous devriez être capable de :
+À la fin de la séance, vous devriez être capable de:
 
 -   expliquer ce que représentent les lignes, les colonnes et l’index d’un `DataFrame`;
 -   charger un fichier CSV avec `pandas`;
@@ -36,18 +40,19 @@ Nous travaillerons avec un sous-ensemble du catalogue de volcans du [Global Volc
 Pour chaque exercise, il faut:
 
 1. Créer un nouveau Jupyter notebook;
-2. Copier, executer et expérimenter les blocks de code décrits dans l'exercise;
-3. Résoudre les questions posées dans l'exercise.
+2. Télécharger les données et les placer dans le dossier `data/`;
+3. Copier, executer et expérimenter les blocks de code décrits dans l'exercise;
+4. Résoudre les questions posées dans l'exercise.
 
 Il est impératif d'apprendre à documenter son code. Dans le contexte de Jupyter notebooks, [Markdown](../appendices/intro_markdown.qmd) est un langage simple, efficace et élégant pour formater du texte.
 
-N'oubliez pas de revoir les bonnes pratiques des notebook Jupyter (@sec-good-practices) et leurs raccourcis clavier (@sec-shortcuts). 
+N'oubliez pas de revoir les bonnes pratiques des notebook Jupyter (@sec-notebooks-bonnes-pratiques) et leurs raccourcis clavier (@sec-jupyter-raccourcis). 
 
-### Pourquoi utiliser pandas ?
+### Pourquoi utiliser pandas?
 
-Une bibliothèque ajoute à Python des outils conçus pour un usage particulier. `pandas` est spécialisée dans la manipulation de données structurées : tableaux, séries temporelles et catalogues scientifiques.
+Une bibliothèque ajoute à Python des outils conçus pour un usage particulier. `pandas` est spécialisée dans la manipulation de données structurées: tableaux, séries temporelles et catalogues scientifiques.
 
-Elle permet notamment de :
+Elle permet notamment de:
 
 -   lire des fichiers CSV ou Excel;
 -   examiner les données et leurs types;
@@ -56,56 +61,72 @@ Elle permet notamment de :
 -   calculer des résumés simples;
 -   conserver une analyse reproductible.
 
-::: {#imp-semaine-02-philosophie-du-cours-1 .callout-important title="Philosophie du cours"}
 
-Le code est un instrument. L’objectif principal reste de poser une question scientifique claire, d’obtenir un résultat compréhensible et d’en reconnaître les limites.
-:::
+### Comprendre la structure d’un DataFrame {#sec-volcans-dataframe}
 
-
-### Comprendre la structure d’un DataFrame {#sec-dataframe}
-
-`pandas` utilise principalement deux structures :
+`pandas` utilise principalement deux structures:
 
 1.  une **Series**, qui correspond à une série de valeurs associées à des labels;
 2.  un **DataFrame**, qui correspond à un tableau contenant plusieurs colonnes.
 
 Dans ce cours, nous travaillerons principalement avec des `DataFrame`.
 
-![Anatomie d’un DataFrame pandas. Les lignes représentent des observations et les colonnes des variables.](img/pandas-1.png){#fig-anatomie-dataframe}
+![Anatomie d’un DataFrame pandas. Les lignes représentent des observations et les colonnes des variables.](img/pandas-1.png){#fig-dataframe-anatomie}
 
-Dans un tableau scientifique :
+Dans un tableau scientifique:
 
 -   une **ligne** représente généralement une observation, une mesure, un échantillon ou un événement;
 -   une **colonne** représente une variable décrivant les observations;
 -   l’**index** contient les *labels* des lignes;
 -   les **noms de colonnes** sont les *labels* des variables.
 
-![L’index identifie les lignes, tandis que les noms de colonnes identifient les variables.](img/pandas-2.png){#fig-index-colonnes}
+![L’index identifie les lignes, tandis que les noms de colonnes identifient les variables.](img/pandas-2.png){#fig-dataframe-index-colonnes}
 
-::: {#wrn-semaine-02-une-ligne-n-est-pas-toujours-un-objet-scientifique-independant-1 .callout-warning title="Une ligne n’est pas toujours un objet scientifique indépendant"}
+::: {#wrn-unite-observation .callout-warning title="Une ligne n’est pas toujours un objet scientifique indépendant"}
 
 Avant de compter ou de comparer les lignes, il faut toujours déterminer ce qu’elles représentent. Une ligne peut correspondre à un événement, mais aussi à une mesure répétée ou à une partie d’un événement.
 :::
 
-::: {#cau-indexing .callout-caution title="L’indexation commence à zéro"}
+::: {#cau-indexation-zero .callout-caution title="L’indexation commence à zéro"}
 
 En Python, la première position est `0`, la deuxième est `1`, etc.
 :::
 
+### Types de variables et types informatiques {#sec-volcans-types-variables}
+
+Avant de choisir une opération ou une figure, il faut déterminer ce que représente chaque variable. Une variable **quantitative** mesure une quantité sur laquelle les opérations numériques ont un sens. Elle peut être **discrète** lorsqu’elle résulte d’un comptage, comme le nombre d’éruptions, ou **continue** lorsqu’elle mesure une grandeur pouvant théoriquement prendre toute valeur dans un intervalle, comme l’altitude ou la latitude.
+
+Une variable **catégorielle** distingue des groupes. Elle est **nominale** lorsque les catégories ne possèdent aucun ordre naturel, comme le pays, le type de volcan ou le contexte tectonique. Elle est **ordinale** lorsqu’un classement est possible, comme un niveau d’alerte faible, moyen ou élevé. Dans ce dernier cas, l’ordre a un sens, mais la distance entre deux catégories n’est pas nécessairement mesurable ou constante. Une variable ne contenant que deux catégories, comme vrai ou faux, est dite **binaire**.
+
+Pour stocker les valeurs, chaque colonne dans un objet `pandas` possède un **type informatique** (*dtype*) qui détermine les opérations que Python peut exécuter. @tbl-volcans-types-donnees résume les principaux types et la nature scientifique qu’ils représentent.
+
+| Type dans `pandas` | Exemple | Nature scientifique habituelle |
+|:---|:---|:---|
+| `int64` | année, nombre d’événements | quantitative discrète ou code catégoriel |
+| `float64` | latitude, altitude | quantitative continue |
+| `bool` | actif: vrai ou faux | catégorielle binaire |
+| `string` ou `object` | contexte tectonique, nom du volcan | catégorielle ou texte libre |
+| `datetime64` | date d’une éruption | temporelle et ordonnée |
+| `geometry` (GeoPandas) | point, ligne ou polygone | spatiale: position ou forme |
+
+: Correspondance habituelle entre les types informatiques et la nature scientifique des variables. {#tbl-volcans-types-donnees}
+
+Le type informatique ne suffit pas à déterminer le sens scientifique. Une altitude arrondie peut être stockée comme un entier tout en restant une variable quantitative continue. À l’inverse, des nombres tels que `1`, `2` et `3` peuvent servir uniquement de codes pour des catégories. Les dates et les géométries possèdent quant à elles une structure temporelle ou spatiale qui demande des opérations spécifiques.
+
 ## Exercise
 
 
-### Charger les données {#sec-charger-donnees}
+### Charger les données {#sec-volcans-charger-donnees}
 
-Nous utilisons le fichier `GVP_Volcanoes.csv` [décrit précédemment](semaine_02_intro.qmd). @lst-import-pandas illustre ce à quoi l'en-tête d'un notebook - ou sa premiere cellule - ressemble.
+Nous utilisons le fichier `GVP_Volcanoes.csv` [décrit précédemment](semaine_02_intro.qmd). @lst-volcans-importer-pandas illustre ce à quoi l'en-tête d'un notebook - ou sa premiere cellule - ressemble.
 
 - On commence par importer les bibliothèques. Ici `pandas` est abrégé en `pd` par convention.
 - [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) lit le fichier et enregistre son contenu dans la variable `df`.
--  `index_col=0` indique que la première colonne (@cau-indexing) du fichier csv doit être utilisée comme index (@fig-anatomie-dataframe).
+-  `index_col=0` indique que la première colonne (@cau-indexation-zero) du fichier csv doit être utilisée comme index (@fig-dataframe-anatomie).
 
 
 ```{python}
-#| lst-label: lst-import-pandas
+#| lst-label: lst-volcans-importer-pandas
 #| lst-cap: "Importer pandas et charger les fichers"
 
 import pandas as pd     # <1>
@@ -122,21 +143,21 @@ df = pd.read_csv(        # <2>
 4. L'argument `index_col=0` utilise la premiere colonne comme index
 
 
-### Inspecter le tableau {#sec-inspecter}
+### Inspecter le tableau {#sec-volcans-inspecter-tableau}
 
-#### Afficher les premières lignes {#sec-inspecter-head}
+#### Afficher les premières lignes {#sec-volcans-premieres-lignes}
 
 Commençons par afficher les premières lignes des données avec [`head()`](../appendices/doc_pandas.qmd#pandas-head). Observer quelques lignes permet de comprendre ce que représente une observation, de repérer les principales variables et de détecter rapidement certaines erreurs d’importation.
 
 ```{python}
-#| lst-label: lst-head-semaine-1
+#| lst-label: lst-volcans-premieres-lignes
 #| lst-cap: "Afficher les cinq premières lignes"
 #| eval: false
 
 df.head()
 ```
 
-On peut choisir le nombre de lignes à afficher :
+On peut choisir le nombre de lignes à afficher:
 
 ```{python}
 #| eval: false
@@ -146,17 +167,17 @@ df.head(10)
 
 De façon similaire, on peut afficher les dernières lignes avec [`tail()`](../appendices/doc_pandas.qmd#pandas-tail).
 
-::: {#nte-semaine-02-que-peut-on-conclure-1 .callout-note title="Que peut-on conclure ?"}
+::: {#nte-volcans-interpretation-premieres-lignes .callout-note title="Que peut-on conclure?"}
 
 Chaque ligne représente ici un volcan. Les colonnes décrivent notamment son nom, son pays, sa région, sa morphologie, les indices d’activité, sa dernière éruption connue et sa position. Les premières lignes ne sont toutefois pas nécessairement représentatives des 678 volcans retenus.
 :::
 
 #### Examiner la taille et les labels
 
-Commencons par examiner la taille des donnée. L’attribut [`shape`](../appendices/doc_pandas.qmd#pandas-shape) indique combien d’observations et de variables sont disponibles. Les attributs [`index`](../appendices/doc_pandas.qmd#pandas-index) et [`columns`](../appendices/doc_pandas.qmd#pandas-columns) donnent les labels des lignes et des colonnes. La méthode [`.tolist()`](../appendices/doc_pandas.qmd#pandas-tolist) permet de convertir ces labels en liste Python.
+Commencons par examiner la taille des donnée. L’attribut [`shape`](../appendices/doc_pandas.qmd#pandas-shape) indique combien d’observations et de variables sont disponibles. Les attributs [`index`](../appendices/doc_pandas.qmd#pandas-index) et [`columns`](../appendices/doc_pandas.qmd#pandas-columns) donnent les labels des lignes et des colonnes. La méthode [`.tolist()`](../appendices/doc_pandas.qmd#pandas-tolist) permet de convertir ces labels en liste Python (@tip-liste-python).
 
 ```{python}
-#| lst-label: lst-structure-semaine-1
+#| lst-label: lst-volcans-structure-tableau
 #| lst-cap: "Examiner la taille, l’index et les colonnes"
 #| eval: false
 
@@ -169,7 +190,7 @@ df.columns.tolist()  # <3>
 2.  Affiche l’index du `DataFrame`, c’est-à-dire les étiquettes utilisées pour identifier les lignes.
 3.  Convertit les noms de colonnes en liste Python.
 
-[`df.shape`](../appendices/doc_pandas.qmd#pandas-shape) retourne un tuple `(nombre_de_lignes, nombre_de_colonnes)`. On peut accéder aux résultats avec des crochets (\`\[ \]\`). Souvenez-vous qu'en Python, le premier élément est **0** (@cau-indexing)!
+[`df.shape`](../appendices/doc_pandas.qmd#pandas-shape) retourne un tuple `(nombre_de_lignes, nombre_de_colonnes)`. On peut accéder aux résultats avec des crochets (`[ ]`). Souvenez-vous qu'en Python, le premier élément est **0** (@cau-indexation-zero)!
 
 ```{python}
 #| eval: false
@@ -178,53 +199,56 @@ df.shape[0]  # nombre de lignes
 df.shape[1]  # nombre de colonnes
 ```
 
-::: {#nte-semaine-02-que-peut-on-conclure-2 .callout-note title="Que peut-on conclure ?"}
+::: {#nte-volcans-interpretation-structure .callout-note title="Que peut-on conclure?"}
 
 On connaît le nombre d’enregistrements et les variables présentes. La présence d’une colonne ne signifie cependant pas que toutes ses valeurs sont renseignées ou scientifiquement fiables.
 :::
 
 #### Examiner les types de données
 
-Le type d’une colonne détermine les opérations possibles. Une date importée comme texte, par exemple, ne se comporte pas comme une véritable date. Parfois, une valeur numérique est importée comme texte, auquel cas il faut la convertir en nombre avant de pouvoir faire des opérations arithmétiques. [`info()`](../appendices/doc_pandas.qmd#pandas-info) affiche un résumé des types de colonnes (`dtype` pour *data type*, voir @tip-dtype) ainsi que le nombre de valeurs valides (`Non-Null`).
+Le type informatique d’une colonne détermine les opérations possibles (@tbl-volcans-types-donnees). Une date importée comme texte, par exemple, ne se comporte pas comme une véritable date. Une valeur numérique importée comme texte doit être convertie avant de pouvoir effectuer des opérations arithmétiques. [`info()`](../appendices/doc_pandas.qmd#pandas-info) affiche les types des colonnes (`dtype` pour *data type*) ainsi que leur nombre de valeurs valides (`Non-Null`).
 
 ```{python}
-#| lst-label: lst-info-semaine-1
+#| lst-label: lst-volcans-types-donnees
 #| lst-cap: "Examiner les types et les valeurs non manquantes"
 #| eval: false
 
 df.info()
 ```
 
-::: {#tip-dtype .callout-tip title="Types de données commun dans `pandas`"}
-
-Les types les plus fréquents sont :
-
-| Type | Signification | Exemple |
-|-------------------------|------------------|-----------------------------|
-| `int64` | nombre entier | numéro GVP, altitude, année de la dernière éruption |
-| `float64` | nombre décimal | latitude, longitude |
-| `object` ou `string` | texte | pays, nom du volcan |
-| `bool` | vrai ou faux | résultat d’une condition |
-| `datetime64` | date et heure | date convertie explicitement |
-:::
-
-::: {#nte-semaine-02-que-peut-on-conclure-3 .callout-note title="Que peut-on conclure ?"}
+::: {#nte-volcans-interpretation-types .callout-note title="Que peut-on conclure?"}
 
 [`info()`](../appendices/doc_pandas.qmd#pandas-info) permet de vérifier si les variables ont été importées avec le type attendu et si certaines valeurs sont manquantes. Il ne permet pas, à lui seul, de vérifier l’exactitude scientifique des valeurs.
 :::
 
-::: {#exr-w2-structure-catalogue .question title="Vérifier la structure du catalogue"}
+::: {#exr-volcans-structure-catalogue .question title="Vérifier la structure du catalogue"}
 
-1.  Quel est le type de la colonne `Last Known Eruption` ?
-2.  Toutes les colonnes contiennent-elles le même nombre de valeurs non manquantes ?
+1.  Quel est le type de la colonne `Last Known Eruption`?
+2.  Toutes les colonnes contiennent-elles le même nombre de valeurs non manquantes?
 :::
 
-#### Trier les observations {#sec-trier}
+:::: {.content-visible when-meta="answers"}
+::: {#sol-volcans-structure-catalogue .answer title="Réponse"}
+```{python}
+#| eval: false
 
-Trier les valeurs est important lors de l'exploration initiale des données, car cela permet d’identifier des observations extrêmes. La méthode [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) permet de modifier l’ordre d’affichage en utilisant une (@lst-trier-altitude) ou plusieurs (@lst-trier-multi) colonnes.
+print("Nombre de lignes :", df.shape[0])
+print("Nombre de colonnes :", df.shape[1])
+df.info()
+```
+
+`Last Known Eruption` est une colonne d’entiers (`int64`). Les nombres de valeurs non manquantes ne sont pas identiques pour toutes les colonnes. La structure du tableau indique ce qui est techniquement disponible, mais elle ne suffit pas à déterminer quelles comparaisons sont scientifiquement pertinentes.
+
+Retour à la @exr-volcans-structure-catalogue
+:::
+::::
+
+#### Trier les observations {#sec-volcans-trier-observations}
+
+Trier les valeurs est important lors de l'exploration initiale des données, car cela permet d’identifier des observations extrêmes. La méthode [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) permet de modifier l’ordre d’affichage en utilisant une (@lst-volcans-trier-altitude) ou plusieurs (@lst-volcans-trier-plusieurs-colonnes) colonnes.
 
 ```{python}
-#| lst-label: lst-trier-altitude
+#| lst-label: lst-volcans-trier-altitude
 #| lst-cap: "Trier les volcans selon leur altitude"
 #| eval: false
 df.sort_values("Elevation (m)").head()
@@ -232,7 +256,7 @@ df.sort_values("Elevation (m)").head()
 
 ```{python}
 #| eval: false
-#| lst-label: lst-trier-multi
+#| lst-label: lst-volcans-trier-plusieurs-colonnes
 #| lst-cap: "Trier les volcans selon plusieurs colonnes"
 
 df.sort_values(
@@ -241,41 +265,58 @@ df.sort_values(
 )
 ```
 
-::: {#exr-w2-activite-recente .question title="Identifier les volcans avec l'activité la plus récente"}
+::: {#exr-volcans-activite-recente .question title="Identifier les volcans avec l'activité la plus récente"}
 
 Quels sont les volcans qui ont eu une activité la plus récente?
 :::
 
+:::: {.content-visible when-meta="answers"}
+::: {#sol-volcans-activite-recente .answer title="Réponse"}
+```{python}
+#| eval: false
+
+df.sort_values(
+    "Last Known Eruption",
+    ascending=False,
+).head()
+```
+
+Le tri décroissant place en tête du tableau les volcans dont l’année de la dernière éruption connue est la plus récente. Il renseigne sur la chronologie documentée dans le catalogue, pas directement sur la probabilité d’une future éruption.
+
+Retour à la @exr-volcans-activite-recente
+:::
+::::
+
 ### Sélectionner et manipuler les données
 
-#### Sélectionner des colonnes {#sec-selection-colonnes}
+#### Sélectionner des colonnes {#sec-volcans-selection-colonnes}
 
-Une question scientifique n’utilise généralement qu’une partie des variables. Sélectionner les colonnes utiles rend le tableau plus lisible et oblige à préciser les données nécessaires. Pour obtenir une colonne tout en conservant un `DataFrame`, on place son nom dans une liste (@tip-list):
+Une question scientifique n’utilise généralement qu’une partie des variables. Sélectionner les colonnes utiles rend le tableau plus lisible et oblige à préciser les données nécessaires. Pour obtenir une colonne tout en conservant un `DataFrame`, on place son nom dans une liste (@tip-liste-python):
 
 ```{python}
-#| lst-label: lst-selection-une-colonne
+#| lst-label: lst-volcans-selection-une-colonne
 #| lst-cap: "Sélectionner une colonne"
 #| eval: false
 
 df[["Elevation (m)"]].head()
 ```
 
-Pour sélectionner plusieurs colonnes, on utilise une liste de noms :
+Pour sélectionner plusieurs colonnes, on utilise une liste de noms (@tip-liste-python):
 
 ```{python}
-#| lst-label: lst-selection-colonnes
+#| lst-label: lst-volcans-selection-plusieurs-colonnes
 #| lst-cap: "Sélectionner plusieurs colonnes"
 #| eval: false
 
 df[["Volcano Name", "Country", "Last Known Eruption", "Elevation (m)"]].head()
 ```
 
-::: {#nte-semaine-02-pourquoi-est-ce-utile-4 .callout-note title="Pourquoi est-ce utile ?"}
+::: {#nte-volcans-interet-selection-colonnes .callout-note title="Pourquoi est-ce utile?"}
 
 Il est fréquent que seul un sous-ensemble de données nous intéresse. Trier les colonnes aide à garder une idée claire de l'analyse, particulièrement quand le volume de données augemente (par ex. plusieurs millions de lignes, ou *Big Data*). Cette sélection est déjà un choix scientifique en soi: les variables écartées ne participeront pas à l’interprétation.
 :::
 
-::: {#tip-list .callout-tip title="Qu'est-ce qu'une liste Python?"}
+::: {#tip-liste-python .callout-tip title="Qu'est-ce qu'une liste Python?"}
 
 Une **liste Python** est une collection ordonnée de valeurs regroupées dans une même variable. Elle s’écrit entre crochets `[]` et peut contenir des nombres, du texte ou d’autres objets séparés par des virgules.
 
@@ -283,28 +324,28 @@ Une **liste Python** est une collection ordonnée de valeurs regroupées dans un
 volcans = ["Etna", "Vésuve", "Stromboli"]
 ```
 
-Les éléments conservent leur ordre et sont accessibles par leur position, en commençant par l’indice `0` (@cau-indexing):
+Les éléments conservent leur ordre et sont accessibles par leur position, en commençant par l’indice `0` (@cau-indexation-zero):
 
 ``` python
 volcans[0]  # "Etna"
 ```
 :::
 
-#### Sélectionner des données {#sec-loc-iloc}
+#### Sélectionner des données {#sec-volcans-loc-iloc}
 
-Il existe deux manières complémentaires d’accéder aux données :
+Il existe deux manières complémentaires d’accéder aux données:
 
 -   [`.loc`](../appendices/doc_pandas.qmd#pandas-loc) utilise les **labels**;
 -   [`.iloc`](../appendices/doc_pandas.qmd#pandas-iloc) utilise les **positions**.
 
 #### Sélection par label
 
-![Sélection de lignes et de colonnes par leurs labels avec `.loc`.](img/pandas_loc.png){#fig-pandas-loc}
+![Sélection de lignes et de colonnes par leurs labels avec `.loc`.](img/pandas_loc.png){#fig-dataframe-selection-loc}
 
-La sélection par label est utile lorsque l’observation recherchée **possède un identifiant connu et explicite**. Pour utiliser le nom du volcan comme label de ligne, on le définit comme index avec [`.set_index()`](../appendices/doc_pandas.qmd#pandas-set-index). @lst-loc-semaine-1 illustre comment sélectionner une ou plusieurs lignes, et une ou un sous-ensemble des colonnes.
+La sélection par label est utile lorsque l’observation recherchée **possède un identifiant connu et explicite**. Pour utiliser le nom du volcan comme label de ligne, on le définit comme index avec [`.set_index()`](../appendices/doc_pandas.qmd#pandas-set-index). @lst-volcans-selection-loc illustre comment sélectionner une ou plusieurs lignes, et une ou un sous-ensemble des colonnes.
 
 ```{python}
-#| lst-label: lst-loc-semaine-1
+#| lst-label: lst-volcans-selection-loc
 #| lst-cap: "Sélectionner des volcans et des variables par label"
 #| eval: false
 
@@ -320,30 +361,30 @@ volcans.loc[
 
 1.  Définit la colonne `Volcano Name` comme index, afin de pouvoir sélectionner les lignes par nom de volcan.
 2.  Sélectionne toutes les informations disponibles pour le volcan `Etna`.
-3.  Sélectionne deux volcans précis et seulement deux colonnes : le pays et l’altitude.
+3.  Sélectionne deux volcans précis et seulement deux colonnes: le pays et l’altitude.
 
 #### Sélection par position
 
-![Sélection de lignes et de colonnes par leur position avec `.iloc`.](img/pandas_iloc.png){#fig-pandas-iloc}
+![Sélection de lignes et de colonnes par leur position avec `.iloc`.](img/pandas_iloc.png){#fig-dataframe-selection-iloc}
 
-La sélection par position est utile pour inspecter une partie du tableau **lorsque les labels ne sont pas connus**. Dans @lst-iloc-semaine-1, la borne finale est exclue : `0:5` sélectionne les positions 0 à 4.
+La sélection par position est utile pour inspecter une partie du tableau **lorsque les labels ne sont pas connus**. Dans @lst-volcans-selection-iloc, la borne finale est exclue: `0:5` sélectionne les positions 0 à 4.
 
 ```{python}
-#| lst-label: lst-iloc-semaine-1
+#| lst-label: lst-volcans-selection-iloc
 #| lst-cap: "Sélectionner les cinq premières lignes et trois colonnes"
 #| eval: false
 
 df.iloc[0:5, 0:3]
 ```
 
-::: {#wrn-semaine-02-avantages-et-desaventages-2 .callout-warning title="Avantages et désaventages"}
+::: {#wrn-volcans-loc-iloc .callout-warning title="Avantages et désaventages"}
 
 Le résultat montre une portion du tableau définie par sa position. Comme l’ordre des lignes peut changer après un tri, les positions ne sont pas des identifiants scientifiques stables.
 :::
 
-### Filtrer des lignes {#sec-filtrer}
+### Filtrer des lignes {#sec-volcans-filtrer-lignes}
 
-Filtrer signifie conserver uniquement les lignes qui respectent une condition. Une comparaison produit une série de valeurs `True` et `False`, appelée **masque booléen**. @tbl-operateurs-comparaison illustre les opérateurs utiles. @lst-masque-bool montre comment définir un masque, et @lst-filtre-activite extrait les lignes pour lesquelles la condition retourne `True`.
+Filtrer signifie conserver uniquement les lignes qui respectent une condition. Une comparaison produit une série de valeurs `True` et `False`, appelée **masque booléen**. @tbl-operateurs-comparaison illustre les opérateurs utiles. @lst-volcans-masque-booleen montre comment définir un masque, et @lst-volcans-filtrer-activite extrait les lignes pour lesquelles la condition retourne `True`.
 
 | Opérateur | Signification       |
 |-----------|---------------------|
@@ -357,7 +398,7 @@ Filtrer signifie conserver uniquement les lignes qui respectent une condition. U
 : Opérateurs de comparaison utilisés pour filtrer un tableau {#tbl-operateurs-comparaison}
 
 ```{python}
-#| lst-label: lst-masque-bool
+#| lst-label: lst-volcans-masque-booleen
 #| lst-cap: "Identifier les volcans dont une éruption a été observée"
 #| eval: false
 
@@ -365,22 +406,22 @@ df["Activity Evidence"] == "Eruption Observed"
 ```
 
 ```{python}
-#| lst-label: lst-filtre-activite
+#| lst-label: lst-volcans-filtrer-activite
 #| lst-cap: "Conserver les volcans dont une éruption a été observée"
 #| eval: false
 
 df[df["Activity Evidence"] == "Eruption Observed"]
 ```
 
-::: {#nte-semaine-02-pourquoi-est-ce-important-5 .callout-note title="Pourquoi est-ce important ?"}
+::: {#nte-volcans-interet-filtrage .callout-note title="Pourquoi est-ce important?"}
 
 Un filtre traduit une définition scientifique en règle explicite. Il permet de définir précisément la population analysée.
 :::
 
-Le même principe s’applique au texte :
+Le même principe s’applique au texte:
 
 ```{python}
-#| lst-label: lst-filtre-pays
+#| lst-label: lst-volcans-filtrer-pays
 #| lst-cap: "Conserver les volcans d’Indonésie"
 #| eval: false
 
@@ -390,7 +431,7 @@ df[df["Country"] == "Indonesia"]
 
 #### Combiner plusieurs conditions
 
-Il est possible de combiner plusieurs opérateurs en utilisant @tbl-operateurs-combine. Notez que chaque opération **doit être placée entre parenthèses** (@lst-filtre-combine).
+Il est possible de combiner plusieurs opérateurs en utilisant @tbl-operateurs-logiques. Notez que chaque opération **doit être placée entre parenthèses** (@lst-volcans-filtre-combine).
 
 | Opérateur | Signification |
 |-----------|---------------|
@@ -398,10 +439,10 @@ Il est possible de combiner plusieurs opérateurs en utilisant @tbl-operateurs-c
 | `|`       | ou            |
 | `~`       | non           |
 
-: Opérateurs de comparaison utilisés pour combiner plusieurs opérations booléennes. {#tbl-operateurs-combine}
+: Opérateurs de comparaison utilisés pour combiner plusieurs opérations booléennes. {#tbl-operateurs-logiques}
 
 ```{python}
-#| lst-label: lst-filtre-combine
+#| lst-label: lst-volcans-filtre-combine
 #| lst-cap: "Combiner deux conditions"
 #| eval: false 
 
@@ -411,19 +452,35 @@ df[
 ]
 ```
 
-::: {#nte-semaine-02-que-peut-on-conclure-6 .callout-note title="Que peut-on conclure ?"}
+::: {#nte-volcans-interpretation-filtre-combine .callout-note title="Que peut-on conclure?"}
 
 Le résultat identifie les volcans indonésiens dont la dernière éruption connue est datée de 1900 ou plus tard.
 :::
 
-::: {#exr-w2-hemisphere-sud .question title="Étudier les volcans de l’hémisphère sud"}
+::: {#exr-volcans-hemisphere-sud .question title="Étudier les volcans de l’hémisphère sud"}
 
 1.  Filtrez les volcans dont la latitude est négative.
-2.  Parmi eux, combien atteignent au moins 4 000 m d’altitude ?
-3.  Cette sélection suffit-elle pour comparer le volcanisme des deux hémisphères ?
+2.  Parmi eux, combien atteignent au moins 4 000 m d’altitude?
+3.  Cette sélection suffit-elle pour comparer le volcanisme des deux hémisphères?
 :::
 
-::: {#exr-w2-autres-filtres .question title="Utiliser d’autres fonctions pour filtrer"}
+:::: {.content-visible when-meta="answers"}
+::: {#sol-volcans-hemisphere-sud .answer title="Réponse"}
+```{python}
+sud = df[df["Latitude"] < 0]
+sud_4000 = sud[sud["Elevation (m)"] >= 4000]
+
+print("Volcans dans l’hémisphère sud :", len(sud))
+print("Volcans d’altitude ≥ 4 000 m :", len(sud_4000))
+```
+
+Ce décompte ne suffit pas pour comparer le volcanisme des deux hémisphères. Il dépend de la couverture du catalogue, et l’altitude d’un volcan n’est pas une mesure de son activité.
+
+Retour à la @exr-volcans-hemisphere-sud
+:::
+::::
+
+::: {#exr-volcans-autres-filtres .question title="Utiliser d’autres fonctions pour filtrer"}
 
 `pandas` contient certaines fonctions pour trier de façon plus efficace. En utilisant la [documentation](../appendices/doc_pandas.qmd):
 
@@ -431,9 +488,23 @@ Le résultat identifie les volcans indonésiens dont la dernière éruption conn
 -   Filtrer les volcans ou le `Primary Volcano Type` est soit `Caldera` ou `Caldera(s)` avec [`.isin()`](../appendices/doc_pandas.qmd#pandas-isin)
 :::
 
-### Effectuer une opération sur une colonne {#sec-operations}
+:::: {.content-visible when-meta="answers"}
+::: {#sol-volcans-autres-filtres .answer title="Réponse"}
+```{python}
+df[df["Last Known Eruption"].between(1990, 2000)]
 
-Une opération appliquée à une colonne est effectuée sur toutes ses valeurs. @tbl-arith illustre certaines de ces opérations. Notez qu'on peut aussi appliquer certaines fonctions de `NumPy` aux colonnes d'un tableau.
+df[df["Primary Volcano Type"].isin(["Caldera", "Caldera(s)"])]
+```
+
+[`between(1990, 2000)`](../appendices/doc_pandas.qmd#pandas-between) inclut les deux bornes. [`isin()`](../appendices/doc_pandas.qmd#pandas-isin) conserve les lignes dont la valeur correspond à l’une des catégories indiquées dans la liste (@tip-liste-python).
+
+Retour à la @exr-volcans-autres-filtres
+:::
+::::
+
+### Effectuer une opération sur une colonne {#sec-volcans-operation-colonne}
+
+Une opération appliquée à une colonne est effectuée sur toutes ses valeurs. @tbl-operations-arithmetiques illustre certaines de ces opérations. Notez qu'on peut aussi appliquer certaines fonctions de `NumPy` aux colonnes d'un tableau.
 
 | Opération | Exemple |
 |:-----------------------------------|:-----------------------------------|
@@ -445,14 +516,14 @@ Une opération appliquée à une colonne est effectuée sur toutes ses valeurs. 
 | arrondi avec [`.round()`](../appendices/doc_pandas.qmd#pandas-round) | `df["Longitude"].round(1)` |
 | valeur absolue avec [`np.abs()`](../appendices/doc_numpy_scipy.qmd#numpy-abs) | `np.abs(df["Latitude"])` |
 
-: Exemples d’opérations arithmétiques avec `pandas` et `NumPy` {#tbl-arith}
+: Exemples d’opérations arithmétiques avec `pandas` et `NumPy` {#tbl-operations-arithmetiques}
 
-@lst-longitude-est convertit les longitudes négatives en valeurs comprises entre 0 et 360° E et ajoutons le résultat comme un nouvelle colonne à `df`. Pour ajouter une nouvelle colonne à un `DataFrame`, on lui attribue une valeur en indiquant son nom entre crochets. Cette valeur peut être une constante, une colonne existante ou le résultat d’un calcul. Chaque ligne reçoit alors une valeur calculée à partir de la ligne correspondante.
+@lst-volcans-convertir-longitude convertit les longitudes négatives en valeurs comprises entre 0 et 360° E et ajoutons le résultat comme un nouvelle colonne à `df`. Pour ajouter une nouvelle colonne à un `DataFrame`, on lui attribue une valeur en indiquant son nom entre crochets. Cette valeur peut être une constante, une colonne existante ou le résultat d’un calcul. Chaque ligne reçoit alors une valeur calculée à partir de la ligne correspondante.
 
 Ici, nous créons `Longitude_E` en copiant d’abord `Longitude`. Nous modifions ensuite uniquement les lignes situées à l’ouest du méridien de Greenwich. La colonne originale est conservée, ce qui permet de comparer les deux conventions et de vérifier la transformation.
 
 ```{python}
-#| lst-label: lst-longitude-est
+#| lst-label: lst-volcans-convertir-longitude
 #| lst-cap: "Convertir les longitudes vers la convention 0–360° E"
 #| eval: false
 
@@ -469,7 +540,7 @@ df[["Volcano Name", "Longitude", "Longitude_E"]].head()   # <4>
 3.  Remplace uniquement ces longitudes négatives par leur équivalent dans la convention `0–360° E`.
 4.  Affiche les colonnes utiles pour vérifier la conversion.
 
-::: {#nte-semaine-02-que-peut-on-conclure-7 .callout-note title="Que peut-on conclure ?"}
+::: {#nte-volcans-interpretation-longitudes .callout-note title="Que peut-on conclure?"}
 
 Les deux colonnes décrivent les mêmes positions avec deux conventions différentes. La transformation modifie la représentation des données, pas la localisation réelle des volcans.
 :::
@@ -484,12 +555,12 @@ Ces opérations peuvent être utiles, mais elles ne sont pas nécessaires pour t
 | convertir en minuscules avec [`.str.lower()`](../appendices/doc_pandas.qmd#pandas-string-methods) | `df["Country"].str.lower()` |
 | remplacer du texte avec [`.str.replace()`](../appendices/doc_pandas.qmd#pandas-string-methods) | `df["Country"].str.replace("USA", "United States")` |
 
-### Mini-investigation {#sec-mini-investigation}
+### Mini-investigation {#sec-volcans-mini-investigation}
 
-::: {#exr-w2-mini-investigation .question title="Construire une investigation autonome"}
-Quels sont les volcans aux sommets les plus élevés dans l’hémisphère sud, et que nous apprend réellement ce classement ?
+::: {#exr-volcans-mini-investigation .question title="Construire une investigation autonome"}
+Quels sont les volcans aux sommets les plus élevés dans l’hémisphère sud, et que nous apprend réellement ce classement?
 
-Pour répondre :
+Pour répondre:
 
 1.  filtrez les latitudes négatives;
 2.  triez le résultat par altitude décroissante;
@@ -497,76 +568,8 @@ Pour répondre :
 4.  formulez une observation, une interprétation et une limite.
 :::
 
-
-## Corrections des exercices
-
-Les corrections sont regroupées ici afin de vous laisser le temps de chercher avant de consulter une solution. Chaque réponse est repliée par défaut. Avant de l’ouvrir, vérifiez que vous pouvez expliquer votre démarche, et pas seulement produire du code qui s’exécute.
-
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w2-structure-catalogue .answer title="Réponse"}
-```{python}
-#| eval: false
-
-print("Nombre de lignes :", df.shape[0])
-print("Nombre de colonnes :", df.shape[1])
-df.info()
-```
-
-`Last Known Eruption` est une colonne d’entiers (`int64`). Les nombres de valeurs non manquantes ne sont pas identiques pour toutes les colonnes. La structure du tableau indique ce qui est techniquement disponible, mais elle ne suffit pas à déterminer quelles comparaisons sont scientifiquement pertinentes.
-
-Retour à la @exr-w2-structure-catalogue
-:::
-::::
-
-:::: {.content-visible when-meta="answers"}
-::: {#sol-w2-activite-recente .answer title="Réponse"}
-```{python}
-#| eval: false
-
-df.sort_values(
-    "Last Known Eruption",
-    ascending=False,
-).head()
-```
-
-Le tri décroissant place en tête du tableau les volcans dont l’année de la dernière éruption connue est la plus récente. Il renseigne sur la chronologie documentée dans le catalogue, pas directement sur la probabilité d’une future éruption.
-
-Retour à la @exr-w2-activite-recente
-:::
-::::
-
-:::: {.content-visible when-meta="answers"}
-::: {#sol-w2-hemisphere-sud .answer title="Réponse"}
-```{python}
-sud = df[df["Latitude"] < 0]
-sud_4000 = sud[sud["Elevation (m)"] >= 4000]
-
-print("Volcans dans l’hémisphère sud :", len(sud))
-print("Volcans d’altitude ≥ 4 000 m :", len(sud_4000))
-```
-
-Ce décompte ne suffit pas pour comparer le volcanisme des deux hémisphères. Il dépend de la couverture du catalogue, et l’altitude d’un volcan n’est pas une mesure de son activité.
-
-Retour à la @exr-w2-hemisphere-sud
-:::
-::::
-
-:::: {.content-visible when-meta="answers"}
-::: {#sol-w2-autres-filtres .answer title="Réponse"}
-```{python}
-df[df["Last Known Eruption"].between(1990, 2000)]
-
-df[df["Primary Volcano Type"].isin(["Caldera", "Caldera(s)"])]
-```
-
-[`between(1990, 2000)`](../appendices/doc_pandas.qmd#pandas-between) inclut les deux bornes. [`isin()`](../appendices/doc_pandas.qmd#pandas-isin) conserve les lignes dont la valeur correspond à l’une des catégories indiquées dans la liste.
-
-Retour à la @exr-w2-autres-filtres
-:::
-::::
-
-:::: {.content-visible when-meta="answers"}
-::: {#sol-w2-mini-investigation .answer title="Réponse"}
+::: {#sol-volcans-mini-investigation .answer title="Réponse"}
 ```{python}
 volcans_sud = (
     df[df["Latitude"] < 0]
@@ -584,23 +587,28 @@ volcans_sud = (
 volcans_sud.head(10)
 ```
 
-Le résultat est un classement des volcans de l’hémisphère sud selon l’altitude de leur sommet. Il permet d’identifier les édifices les plus élevés du sous-ensemble, mais pas les volcans les plus actifs ou les plus dangereux. Une interprétation géologique demanderait notamment de considérer le contexte tectonique, la morphologie de l’édifice et la qualité du catalogue.
+Le résultat est un classement des volcans de l’hémisphère sud selon l’altitude de leur sommet. Il permet d’identifier les édifices les plus élevés du sous-ensemble, mais pas les volcans les plus actifs ou les plus dangereux. Une interprétation géologique demanderait notamment de considérer le contexte tectonique, la morphologie de l’édifice et la qualité du catalogue. Une étude de risque demanderait de considérer les aspects d'exposition et de vulnérabilité.
 
-Retour à la @exr-w2-mini-investigation
+Retour à la @exr-volcans-mini-investigation
 :::
 ::::
 
 ## Conclusion
 
-La démarche utilisée durant ce cours peut être résumée ainsi :
+Ce cours a introduit la bibliothèque `pandas`, qui constituera l'outil de base pour les prochaines semaines. Pour l'instant, nous nous sommes concentré sur les bases de la **syntaxe** pour accomplir les taches suivantes:
 
-1.  définir ce que représente une ligne;
+1.  définir ce que représentent une ligne et une colonne;
 2.  inspecter les variables et leurs types;
-3.  sélectionner les données utiles;
-4.  traduire une question scientifique en filtre ou en tri simple;
-5.  observer le résultat;
-6.  proposer une interprétation prudente;
-7.  identifier une limite des données.
+3.  sélectionner les données utiles (lignes et/ou colonnes);
+4.  filtrer et trier les résultats.
+
+La [semaine 3](semaine_03-05_intro.qmd) continuera cette exploration sur un nouveau jeu de données, mais nous nous focaliserons sur le raisonnement scientifique et le début de la pensée statistique pour analyser, critiquer et représenter les données. Les notions suivantes seront considérées comme acquises:
+
+- structure d’un DataFrame (@sec-volcans-dataframe)
+- chargement et inspection (@sec-volcans-charger-donnees)
+- sélection des colonnes (@sec-volcans-selection-colonnes)
+- filtrage des lignes (@sec-volcans-filtrer-lignes)
+- tri des observations (@sec-volcans-trier-observations)
 
 ### Aide-mémoire
 
@@ -617,15 +625,3 @@ La démarche utilisée durant ce cours peut être résumée ainsi :
 | sélectionner par position avec [`.iloc`](../appendices/doc_pandas.qmd#pandas-iloc) | `df.iloc[lignes, colonnes]` |
 | filtrer | `df[df["colonne"] > valeur]` |
 | combiner des conditions | `(condition_1) & (condition_2)` |
-
-#### Transition vers la semaine 3
-
-La semaine 3 applique ces mêmes gestes à un catalogue réel de tsunamis déclenchés par des glissements de terrain. La difficulté principale ne sera plus la syntaxe, mais le choix de l’unité d’analyse : une ligne, un glissement ou un tsunami.
-
-Les notions suivantes seront considérées comme acquises :
-
--   [structure d’un DataFrame @sec-dataframe];
--   [chargement et inspection @sec-charger-donnees];
--   [sélection des colonnes @sec-selection-colonnes];
--   [filtrage des lignes @sec-filtrer];
--   [tri des observations @sec-trier].

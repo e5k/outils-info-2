@@ -2,41 +2,45 @@
 title: "Décrire une relation par une régression linéaire"
 draft: true
 answers: true
+other-links:
+  - text: "Notebook Jupyter"
+    icon: file-earmark-code
+    href: semaine_07.ipynb
 ---
 
 ## Introduction
 
-La [semaine 6 @sec-w6-pearson] a montré une forte association entre porosité et log-perméabilité. Une corrélation répond à la question « les deux variables varient-elles ensemble ? », mais elle est symétrique : échanger $X$ et $Y$ ne change pas le coefficient. Une régression répond à une autre question : **comment la perméabilité attendue varie-t-elle lorsque la porosité change ?**
+La [semaine 6 @sec-gres-correlation-pearson] a montré une forte association entre porosité et log-perméabilité. Une corrélation répond à la question « les deux variables varient-elles ensemble? », mais elle est symétrique: échanger $X$ et $Y$ ne change pas le coefficient. Une régression répond à une autre question: **comment la perméabilité attendue varie-t-elle lorsque la porosité change?**
 
-Cette asymétrie correspond à notre raisonnement physique. La porosité décrit l’espace disponible pour les fluides ; la perméabilité est une réponse du réseau poreux. Le modèle ne prétend pas que la porosité est l’unique contrôle. Il décrit une tendance moyenne, puis mesure la dispersion des échantillons autour de cette tendance.
+Cette asymétrie correspond à notre raisonnement physique. La porosité décrit l’espace disponible pour les fluides; la perméabilité est une réponse du réseau poreux. Le modèle ne prétend pas que la porosité est l’unique contrôle. Il décrit une tendance moyenne, puis mesure la dispersion des échantillons autour de cette tendance.
 
 ### Question fil rouge
 
-> Quelle variation de perméabilité est associée à un point de pourcentage de porosité, et avec quelle incertitude peut-on estimer la moyenne ou prédire un nouvel échantillon ?
+> Quelle variation de perméabilité est associée à un point de pourcentage de porosité, et avec quelle incertitude peut-on estimer la moyenne ou prédire un nouvel échantillon?
 
 
 ## Exercise
 
-### Formuler un modèle reliant les variables {#sec-w7-modele}
+### Formuler un modèle reliant les variables {#sec-gres-regression-modele}
 
-Une régression linéaire simple sépare la tendance moyenne de la variabilité qui reste inexpliquée :
+Une régression linéaire simple sépare la tendance moyenne de la variabilité qui reste inexpliquée:
 
 $$
 Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
-$$ {#eq-w7-modele}
+$$ {#eq-gres-regression-modele}
 
-où :
+où:
 
-- $Y_i$ est la log-perméabilité de l’échantillon $i$ ;
-- $X_i$ sa porosité en pourcentage ;
-- $\beta_0$ l’ordonnée à l’origine de la population ;
-- $\beta_1$ la variation moyenne de $Y$ pour un point de pourcentage de porosité ;
+- $Y_i$ est la log-perméabilité de l’échantillon $i$;
+- $X_i$ sa porosité en pourcentage;
+- $\beta_0$ l’ordonnée à l’origine de la population;
+- $\beta_1$ la variation moyenne de $Y$ pour un point de pourcentage de porosité;
 - $\varepsilon_i$ l’écart propre à l’échantillon, non décrit par la droite.
 
-Les coefficients inconnus sont estimés par les moindres carrés : la droite choisie minimise la somme des résidus au carré. [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) recharge les données ; [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-loc-iloc), [`copy()`](../appendices/doc_pandas.qmd#pandas-copy) (@sec-w3-tables) et [`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) (@sec-w5-distributions) reproduisent exactement l’échantillon défini en [semaine 6 @sec-w6-log]. [`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) construit ensuite le modèle à partir d’une formule, puis [`.fit()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) estime ses coefficients.
+Les coefficients inconnus sont estimés par les moindres carrés: la droite choisie minimise la somme des résidus au carré. [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-volcans-charger-donnees) recharge les données; [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-volcans-loc-iloc), [`copy()`](../appendices/doc_pandas.qmd#pandas-copy) (@sec-tsunamis-preparation-tables) et [`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) (@sec-tsunamis-inference-distributions) reproduisent exactement l’échantillon défini en [semaine 6 @sec-gres-correlation-log]. [`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) construit ensuite le modèle à partir d’une formule, puis [`.fit()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) estime ses coefficients.
 
 ```{python}
-#| lst-label: lst-w7-preparer
+#| lst-label: lst-gres-regression-preparer
 #| lst-cap: "Préparer les mesures positives et ajuster le modèle linéaire."
 
 import pandas as pd                         # <1>
@@ -67,13 +71,13 @@ modele.params                                 # <6>
 5. Estime la log-perméabilité comme fonction de la porosité.
 6. Affiche les coefficients estimés.
 
-::: {#exr-w7-equation .question title="Écrire l’équation estimée"}
-Remplacez $\beta_0$ et $\beta_1$ dans l’@eq-w7-modele par leurs estimations. Quelle variable est prédite et quelle variable sert de prédicteur ?
+::: {#exr-gres-regression-equation .question title="Écrire l’équation estimée"}
+Remplacez $\beta_0$ et $\beta_1$ dans l’@eq-gres-regression-modele par leurs estimations. Quelle variable est prédite et quelle variable sert de prédicteur?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w7-equation .answer title="Réponse"}
+::: {#sol-gres-regression-equation .answer title="Réponse"}
 Le modèle estimé est approximativement
 
 $$
@@ -82,22 +86,22 @@ $$
 
 où $k$ est la perméabilité en mD et $\phi$ la porosité en pourcentage. Le modèle prédit donc la log-perméabilité à partir de la porosité.
 
-Retour à la @exr-w7-equation
+Retour à la @exr-gres-regression-equation
 :::
 ::::
 
-### Interpréter la pente dans l’unité scientifique {#sec-w7-pente}
+### Interpréter la pente dans l’unité scientifique {#sec-gres-regression-pente}
 
-La pente vaut environ 0.180 unité log₁₀ par point de pourcentage de porosité. Sur l’échelle originale, une différence additive en logarithme devient un facteur multiplicatif :
+La pente vaut environ 0.180 unité log₁₀ par point de pourcentage de porosité. Sur l’échelle originale, une différence additive en logarithme devient un facteur multiplicatif:
 
 $$
 \frac{\widehat{k}(\phi+1)}{\widehat{k}(\phi)}=10^{\widehat{\beta}_1}.
-$$ {#eq-w7-facteur-pente}
+$$ {#eq-gres-regression-facteur-pente}
 
 L’ordonnée à l’origine correspond à la valeur prédite pour une porosité nulle. Comme 0 % est loin du domaine observé, elle sert à positionner mathématiquement la droite mais ne doit pas être interprétée comme une mesure de roche compacte.
 
 ```{python}
-#| lst-label: lst-w7-pente
+#| lst-label: lst-gres-regression-pente
 #| lst-cap: "Retraduire la pente en facteur de perméabilité."
 
 pente = modele.params["porosity_pct"]         # <1>
@@ -110,31 +114,31 @@ print(f"Facteur multiplicatif : {facteur:.2f}")
 1. Extrait la pente associée à la porosité.
 2. Retransforme une différence logarithmique en rapport de perméabilité.
 
-::: {#exr-w7-pente .question title="Donner un sens physique à la pente"}
-Interprétez le facteur obtenu pour deux échantillons dont la porosité diffère d’un point de pourcentage. Pourquoi cette interprétation décrit-elle une moyenne plutôt qu’une règle exacte ?
+::: {#exr-gres-regression-pente .question title="Donner un sens physique à la pente"}
+Interprétez le facteur obtenu pour deux échantillons dont la porosité diffère d’un point de pourcentage. Pourquoi cette interprétation décrit-elle une moyenne plutôt qu’une règle exacte?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w7-pente .answer title="Réponse"}
+::: {#sol-gres-regression-pente .answer title="Réponse"}
 Le modèle associe un point de pourcentage de porosité supplémentaire à une perméabilité moyenne multipliée par environ 1.51. Deux échantillons individuels peuvent s’écarter fortement de ce facteur, car la connectivité, les goulots de pores et la minéralogie ne figurent pas dans le modèle.
 
-Retour à la @exr-w7-pente
+Retour à la @exr-gres-regression-pente
 :::
 ::::
 
-### Représenter la droite et calculer les résidus {#sec-w7-residus}
+### Représenter la droite et calculer les résidus {#sec-gres-regression-residus}
 
 Pour chaque échantillon, la valeur ajustée $\widehat{Y}_i$ est la réponse moyenne prédite par la droite. Le **résidu** est
 
 $$
 e_i=Y_i-\widehat{Y}_i,
-$$ {#eq-w7-residu}
+$$ {#eq-gres-regression-residu}
 
-où $Y_i$ est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité ; un résidu négatif indique l’inverse. Les attributs `.fittedvalues` et [`.resid`](../appendices/doc_statsmodels.qmd#statsmodels-residuals) donnent ces deux quantités. [`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) (@sec-w6-scatterplot) affiche les mesures et [`sns.lineplot()`](../appendices/doc_visualisation.qmd#seaborn-lineplot) trace les valeurs ajustées après leur tri.
+où $Y_i$ est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse. Les attributs `.fittedvalues` et [`.resid`](../appendices/doc_statsmodels.qmd#statsmodels-residuals) donnent ces deux quantités. [`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) (@sec-gres-correlation-scatterplot) affiche les mesures et [`sns.lineplot()`](../appendices/doc_visualisation.qmd#seaborn-lineplot) trace les valeurs ajustées après leur tri.
 
 ```{python}
-#| lst-label: lst-w7-droite-residus
+#| lst-label: lst-gres-regression-droite-residus
 #| lst-cap: "Visualiser la droite ajustée et calculer les résidus."
 
 mesures["log10_permeability_md_pred"] = modele.fittedvalues  # <1>
@@ -171,34 +175,34 @@ mesures[["sample_id", "residu"]].head(6)                 # <6>
 5. Explicite les deux axes.
 6. Affiche simplement les six premiers résidus avec leur identifiant.
 
-::: {#exr-w7-residus .question title="Interpréter un résidu"}
-Repérez un résidu positif et un résidu négatif. Quelle interprétation géologique pouvez-vous leur donner sans conclure immédiatement à une erreur de mesure ?
+::: {#exr-gres-regression-residus .question title="Interpréter un résidu"}
+Repérez un résidu positif et un résidu négatif. Quelle interprétation géologique pouvez-vous leur donner sans conclure immédiatement à une erreur de mesure?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w7-residus .answer title="Réponse"}
-À porosité donnée, un résidu positif correspond à un réseau laissant circuler le fluide plus facilement que la tendance moyenne ; un résidu négatif peut indiquer une connectivité plus faible ou des goulots plus étroits. Une erreur analytique reste possible, mais les résidus peuvent aussi porter l’information sur des mécanismes absents du modèle.
+::: {#sol-gres-regression-residus .answer title="Réponse"}
+À porosité donnée, un résidu positif correspond à un réseau laissant circuler le fluide plus facilement que la tendance moyenne; un résidu négatif peut indiquer une connectivité plus faible ou des goulots plus étroits. Une erreur analytique reste possible, mais les résidus peuvent aussi porter l’information sur des mécanismes absents du modèle.
 
-Retour à la @exr-w7-residus
+Retour à la @exr-gres-regression-residus
 :::
 ::::
 
-### Quantifier la part de variation décrite {#sec-w7-r2}
+### Quantifier la part de variation décrite {#sec-gres-regression-r2}
 
-Le coefficient de détermination compare la variation des résidus à la variation totale de la réponse :
+Le coefficient de détermination compare la variation des résidus à la variation totale de la réponse:
 
 $$
 R^2=1-\frac{\sum_{i=1}^{n}(Y_i-\widehat{Y}_i)^2}
 {\sum_{i=1}^{n}(Y_i-\bar{Y})^2},
-$$ {#eq-w7-r2}
+$$ {#eq-gres-regression-r2}
 
 où $\bar{Y}$ est la moyenne des log-perméabilités. $R^2$ mesure la proportion de la variation **observée dans cet échantillon** que la droite décrit mieux qu’une prédiction constante égale à la moyenne.
 
-Ce résultat doit être relié à la [corrélation de Pearson calculée en semaine 6 @sec-w6-pearson]. Dans une régression linéaire simple avec un seul prédicteur et une ordonnée à l’origine, $R^2=r^2$. Nous avions trouvé $r\approx0.90$ ; son carré vaut environ 0.81. Les nombres diffèrent parce qu’ils répondent à deux questions : $r$ conserve le signe et mesure la force d’une association linéaire, tandis que $R^2$ est positif et mesure la proportion de variation de la réponse décrite par la droite.
+Ce résultat doit être relié à la [corrélation de Pearson calculée en semaine 6 @sec-gres-correlation-pearson]. Dans une régression linéaire simple avec un seul prédicteur et une ordonnée à l’origine, $R^2=r^2$. Nous avions trouvé $r\approx0.90$; son carré vaut environ 0.81. Les nombres diffèrent parce qu’ils répondent à deux questions: $r$ conserve le signe et mesure la force d’une association linéaire, tandis que $R^2$ est positif et mesure la proportion de variation de la réponse décrite par la droite.
 
 ```{python}
-#| lst-label: lst-w7-r2
+#| lst-label: lst-gres-regression-r2
 #| lst-cap: "Extraire la qualité descriptive globale du modèle."
 
 print(f"R² = {modele.rsquared:.3f}")        # <1>
@@ -208,25 +212,25 @@ print(f"n = {int(modele.nobs)}")            # <2>
 1. Affiche la proportion de variation décrite par la droite.
 2. Rappelle le nombre d’observations effectivement utilisées.
 
-::: {#exr-w7-r2 .question title="Éviter une interprétation causale de R²"}
-Interprétez $R^2\approx0.81$. Peut-on écrire que la porosité « cause 81 % » de la perméabilité ?
+::: {#exr-gres-regression-r2 .question title="Éviter une interprétation causale de R²"}
+Interprétez $R^2\approx0.81$. Peut-on écrire que la porosité « cause 81 % » de la perméabilité?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w7-r2 .answer title="Réponse"}
+::: {#sol-gres-regression-r2 .answer title="Réponse"}
 Dans ces 34 mesures positives, la droite fondée sur la porosité décrit environ 81 % de la variation de la log-perméabilité autour de sa moyenne. Ce nombre ne partitionne pas les causes physiques et ne démontre pas que la porosité produit 81 % de la perméabilité.
 
-Retour à la @exr-w7-r2
+Retour à la @exr-gres-regression-r2
 :::
 ::::
 
-### Estimer l’incertitude sur la pente {#sec-w7-ic-pente}
+### Estimer l’incertitude sur la pente {#sec-gres-regression-ic-pente}
 
 La pente calculée dépend des échantillons disponibles. Son intervalle de confiance décrit les valeurs de la pente de population compatibles avec le modèle et les données. La méthode [`.conf_int()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) renvoie les intervalles de tous les coefficients.
 
 ```{python}
-#| lst-label: lst-w7-ic-pente
+#| lst-label: lst-gres-regression-ic-pente
 #| lst-cap: "Calculer l’intervalle de confiance de la pente."
 
 ic_pente = modele.conf_int().loc["porosity_pct"]  # <1>
@@ -245,30 +249,30 @@ print(                                            # <3>
 2. L’exprime sur l’échelle log₁₀.
 3. Retransforme les bornes en facteurs multiplicatifs.
 
-::: {#exr-w7-ic-pente .question title="Interpréter la précision de la pente"}
-L’intervalle contient-il zéro ? Quelle plage de facteurs de perméabilité est compatible avec une augmentation d’un point de porosité ?
+::: {#exr-gres-regression-ic-pente .question title="Interpréter la précision de la pente"}
+L’intervalle contient-il zéro? Quelle plage de facteurs de perméabilité est compatible avec une augmentation d’un point de porosité?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w7-ic-pente .answer title="Réponse"}
+::: {#sol-gres-regression-ic-pente .answer title="Réponse"}
 L’intervalle est approximativement $[0.149;0.211]$ et ne contient pas zéro. Il correspond à un facteur d’environ 1.41 à 1.63 par point de pourcentage de porosité, dans le cadre du modèle et de l’échantillon étudié.
 
-Retour à la @exr-w7-ic-pente
+Retour à la @exr-gres-regression-ic-pente
 :::
 ::::
 
-### Distinguer intervalle de confiance et de prédiction {#sec-w7-intervalles}
+### Distinguer intervalle de confiance et de prédiction {#sec-gres-regression-intervalles}
 
-Deux incertitudes répondent à deux questions différentes :
+Deux incertitudes répondent à deux questions différentes:
 
-- l’**intervalle de confiance** encadre la log-perméabilité moyenne attendue pour toutes les roches ayant une porosité donnée ;
+- l’**intervalle de confiance** encadre la log-perméabilité moyenne attendue pour toutes les roches ayant une porosité donnée;
 - l’**intervalle de prédiction** encadre une nouvelle roche individuelle et ajoute donc la dispersion des résidus autour de la moyenne.
 
-L’intervalle de prédiction est nécessairement plus large. [`np.linspace()`](../appendices/doc_numpy_scipy.qmd#numpy-linspace) crée une grille limitée aux porosités observées ; [`pd.DataFrame()`](../appendices/doc_pandas.qmd#pandas-dataframe) (@sec-w3-groupby) la place dans une table et [`get_prediction().summary_frame()`](../appendices/doc_statsmodels.qmd#statsmodels-prediction) calcule les deux intervalles. [`ax.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot) trace la moyenne et [`ax.fill_between()`](../appendices/doc_visualisation.qmd#matplotlib-fill-between) colore les intervalles.
+L’intervalle de prédiction est nécessairement plus large. [`np.linspace()`](../appendices/doc_numpy_scipy.qmd#numpy-linspace) crée une grille limitée aux porosités observées; [`pd.DataFrame()`](../appendices/doc_pandas.qmd#pandas-dataframe) (@sec-tsunamis-preparation-groupby) la place dans une table et [`get_prediction().summary_frame()`](../appendices/doc_statsmodels.qmd#statsmodels-prediction) calcule les deux intervalles. [`ax.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot) trace la moyenne et [`ax.fill_between()`](../appendices/doc_visualisation.qmd#matplotlib-fill-between) colore les intervalles.
 
 ```{python}
-#| lst-label: lst-w7-intervalles
+#| lst-label: lst-gres-regression-intervalles
 #| lst-cap: "Représenter la moyenne ajustée et les deux types d’intervalles."
 
 grille = pd.DataFrame({                               # <1>
@@ -320,25 +324,25 @@ ax.legend(frameon=False)                             # <8>
 7. Ajoute l’incertitude pour une nouvelle roche.
 8. Nomme les grandeurs et les intervalles.
 
-::: {#exr-w7-intervalles .question title="Choisir l’intervalle correspondant à la décision"}
-Un ingénieur veut estimer la perméabilité d’une carotte encore non mesurée dont la porosité vaut 20 %. Doit-il utiliser l’intervalle de confiance ou l’intervalle de prédiction ? Justifiez à partir de la source de variabilité.
+::: {#exr-gres-regression-intervalles .question title="Choisir l’intervalle correspondant à la décision"}
+Un ingénieur veut estimer la perméabilité d’une carotte encore non mesurée dont la porosité vaut 20 %. Doit-il utiliser l’intervalle de confiance ou l’intervalle de prédiction? Justifiez à partir de la source de variabilité.
 
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w7-intervalles .answer title="Réponse"}
+::: {#sol-gres-regression-intervalles .answer title="Réponse"}
 Il doit utiliser l’intervalle de prédiction, car il s’intéresse à une roche individuelle. Même si la droite moyenne était connue précisément, cette carotte pourrait s’en écarter à cause de propriétés du réseau poreux absentes du modèle.
 
-Retour à la @exr-w7-intervalles
+Retour à la @exr-gres-regression-intervalles
 :::
 ::::
 
-### Prévoir sans extrapoler {#sec-w7-predire}
+### Prévoir sans extrapoler {#sec-gres-regression-predire}
 
-La régression permet une prédiction numérique, mais seulement dans le domaine où le modèle a été confronté aux données. Un tableau à une ligne fournit ici la porosité cible ; la retransformation `10 ** valeur` rend le résultat dans l’unité originale.
+La régression permet une prédiction numérique, mais seulement dans le domaine où le modèle a été confronté aux données. Un tableau à une ligne fournit ici la porosité cible; la retransformation `10 ** valeur` rend le résultat dans l’unité originale.
 
 ```{python}
-#| lst-label: lst-w7-predire
+#| lst-label: lst-gres-regression-predire
 #| lst-cap: "Prédire la perméabilité d’une roche de 20 % de porosité."
 
 nouvelle = pd.DataFrame({"porosity_pct": [20]})        # <1>
@@ -359,31 +363,31 @@ resultat_original
 2. Calcule la prédiction et ses intervalles sur l’échelle log₁₀.
 3. Retransforme toutes les bornes en mD.
 
-::: {#exr-w7-extrapolation .question title="Déterminer le domaine d’application"}
-Serait-il défendable d’appliquer directement ce modèle à une roche de 2 % ou de 40 % de porosité ? Que faudrait-il vérifier avant d’utiliser le modèle pour un autre bassin sédimentaire ?
+::: {#exr-gres-regression-extrapolation .question title="Déterminer le domaine d’application"}
+Serait-il défendable d’appliquer directement ce modèle à une roche de 2 % ou de 40 % de porosité? Que faudrait-il vérifier avant d’utiliser le modèle pour un autre bassin sédimentaire?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w7-extrapolation .answer title="Réponse"}
-Ces porosités sont hors du domaine observé : la droite n’a pas été testée dans ces conditions et la relation pourrait y changer. Pour un autre bassin, il faudrait vérifier la lithologie, la diagenèse, les méthodes de mesure et la présence de valeurs comparables avant toute généralisation.
+::: {#sol-gres-regression-extrapolation .answer title="Réponse"}
+Ces porosités sont hors du domaine observé: la droite n’a pas été testée dans ces conditions et la relation pourrait y changer. Pour un autre bassin, il faudrait vérifier la lithologie, la diagenèse, les méthodes de mesure et la présence de valeurs comparables avant toute généralisation.
 
-Retour à la @exr-w7-extrapolation
+Retour à la @exr-gres-regression-extrapolation
 :::
 ::::
 
-## Questions de recherche supplémentaires {#sec-w7-questions-supplementaires}
+## Questions de recherche supplémentaires {#sec-gres-regression-questions-supplementaires}
 
-1. La densité des grains améliore-t-elle les prédictions une fois la porosité prise en compte ?
-2. L’incertitude de prédiction est-elle suffisamment faible pour distinguer deux classes de réservoir ?
-3. La pente change-t-elle si les quatre mesures sous la limite de détection sont représentées par des données censurées plutôt qu’exclues ?
-4. Le modèle est-il transportable d’un champ à l’autre ou décrit-il surtout la gamme d’échantillons réunie ?
+1. La densité des grains améliore-t-elle les prédictions une fois la porosité prise en compte?
+2. L’incertitude de prédiction est-elle suffisamment faible pour distinguer deux classes de réservoir?
+3. La pente change-t-elle si les quatre mesures sous la limite de détection sont représentées par des données censurées plutôt qu’exclues?
+4. Le modèle est-il transportable d’un champ à l’autre ou décrit-il surtout la gamme d’échantillons réunie?
 
 ## Conclusion
 
-La régression a transformé une association en relation quantitative : dans l’échantillon positif, un point de porosité supplémentaire est associé à une perméabilité moyenne multipliée par environ 1.5. $R^2$ décrit la variation observée capturée par la droite ; l’intervalle de confiance mesure la précision de la moyenne et l’intervalle de prédiction reconnaît la variabilité d’une nouvelle roche.
+La régression a transformé une association en relation quantitative: dans l’échantillon positif, un point de porosité supplémentaire est associé à une perméabilité moyenne multipliée par environ 1.5. $R^2$ décrit la variation observée capturée par la droite; l’intervalle de confiance mesure la précision de la moyenne et l’intervalle de prédiction reconnaît la variabilité d’une nouvelle roche.
 
-Ces résultats reposent toutefois sur des hypothèses qu’un coefficient élevé ne vérifie pas. La [semaine 8 @sec-w8-residus] examinera les résidus, les observations influentes et la sensibilité des conclusions.
+Ces résultats reposent toutefois sur des hypothèses qu’un coefficient élevé ne vérifie pas. La [semaine 8 @sec-gres-diagnostic-residus] examinera les résidus, les observations influentes et la sensibilité des conclusions.
 
 ### Aide-mémoire
 

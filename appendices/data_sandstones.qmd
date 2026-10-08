@@ -6,22 +6,22 @@ execute:
 
 Cette page documente la chaîne qui transforme les fichiers publiés par @Qin2022 en une table de 38 échantillons utilisée pour les corrélations, la régression linéaire et le diagnostic du modèle pendant les semaines 6–8.
 
-## Sources originales {#sec-app-sandstones-source}
+## Sources originales {#sec-data-gres-source}
 
-Qin et Han publient leurs mesures sous licence CC BY 4.0 dans Mendeley Data, version 1, DOI [10.17632/7yhdmmpf6h.1](https://doi.org/10.17632/7yhdmmpf6h.1). Les fichiers téléchargés le 28 septembre 2026 sont archivés sans modification dans `appendices/data/sandstones/` :
+Qin et Han publient leurs mesures sous licence CC BY 4.0 dans Mendeley Data, version 1, DOI [10.17632/7yhdmmpf6h.1](https://doi.org/10.17632/7yhdmmpf6h.1). Les fichiers téléchargés le 28 septembre 2026 sont archivés sans modification dans `appendices/data/sandstones/`:
 
-- `Grain_bulk_modulus_38_sandstone.csv` rassemble les propriétés utilisées en classe ;
-- `Strain_stress_unjacketed_38_sandstone_samples.csv` contient les mesures contrainte–déformation à l’origine du module des grains ;
+- `Grain_bulk_modulus_38_sandstone.csv` rassemble les propriétés utilisées en classe;
+- `Strain_stress_unjacketed_38_sandstone_samples.csv` contient les mesures contrainte–déformation à l’origine du module des grains;
 - `XRD_9_sandstone_samples.csv` décrit la minéralogie de neuf échantillons seulement.
 
 Les semaines 6–8 utilisent le premier fichier. Les deux autres sont conservés pour assurer la traçabilité de la publication, mais ne sont ni joints ni agrégés dans le fichier pédagogique.
 
-## Lire et renommer les variables {#sec-app-sandstones-processing}
+## Lire et renommer les variables {#sec-data-gres-lecture}
 
 [`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) charge les 38 lignes sans filtre. [`rename()`](doc_pandas.qmd#pandas-rename) remplace ensuite les en-têtes longs par des noms qui conservent explicitement les unités.
 
 ```{python}
-#| lst-label: lst-app-sandstones-read
+#| lst-label: lst-python-charger-volcans-gres-lecture
 #| lst-cap: "Lire la table originale et stabiliser les noms de colonnes"
 
 import pandas as pd
@@ -47,22 +47,22 @@ gres = source.rename(columns=renommage)  # <2>
 1. Lit le fichier compilé original sans supprimer de ligne.
 2. Renomme les huit variables originales sans modifier leurs valeurs. Le suffixe `source_1e15_m2` conserve temporairement l’unité utilisée dans le fichier publié.
 
-## Ajouter les variables nécessaires au cours {#sec-app-sandstones-derived}
+## Ajouter les variables nécessaires au cours {#sec-data-gres-variables-derivees}
 
 Le nom de chaque échantillon commence par son champ pétrolier. [`str.extract()`](doc_pandas.qmd#pandas-string-methods) récupère ce préfixe. La porosité est aussi exprimée en pourcentage pour faciliter sa lecture.
 
-La source exprime la perméabilité en $10^{-15}$ m², une unité peu intuitive à lire. Nous la convertissons en **millidarcys** (mD), une unité courante pour les roches réservoirs :
+La source exprime la perméabilité en $10^{-15}$ m², une unité peu intuitive à lire. Nous la convertissons en **millidarcys** (mD), une unité courante pour les roches réservoirs:
 
 $$
 k_{\mathrm{mD}}
 =
 \frac{k_{\mathrm{source}}\times10^{-15}}{9.869233\times10^{-16}}.
-$$ {#eq-app-sandstones-md}
+$$ {#eq-data-gres-module-sec}
 
-Dans @eq-app-sandstones-md, $k_{\mathrm{source}}$ est la valeur numérique fournie dans l’unité $10^{-15}$ m², $9.869233\times10^{-16}$ m² est la valeur d’un millidarcy et $k_{\mathrm{mD}}$ est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne `permeability_detected` signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. [`insert()`](doc_pandas.qmd#pandas-insert) place les nouvelles variables à proximité de la colonne dont elles dérivent, [`rename()`](doc_pandas.qmd#pandas-rename) remplace le nom temporaire après la conversion et [`round()`](doc_pandas.qmd#pandas-round) limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.
+Dans @eq-data-gres-module-sec, $k_{\mathrm{source}}$ est la valeur numérique fournie dans l’unité $10^{-15}$ m², $9.869233\times10^{-16}$ m² est la valeur d’un millidarcy et $k_{\mathrm{mD}}$ est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne `permeability_detected` signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. [`insert()`](doc_pandas.qmd#pandas-insert) place les nouvelles variables à proximité de la colonne dont elles dérivent, [`rename()`](doc_pandas.qmd#pandas-rename) remplace le nom temporaire après la conversion et [`round()`](doc_pandas.qmd#pandas-round) limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.
 
 ```{python}
-#| lst-label: lst-app-sandstones-derived
+#| lst-label: lst-python-charger-volcans-gres-variables-derivees
 #| lst-cap: "Dériver le champ, la porosité en pourcentage et la perméabilité en mD"
 
 gres.insert(
@@ -97,12 +97,12 @@ gres.insert(
 3. Convertit la perméabilité de $10^{-15}$ m² en mD et retire la colonne temporaire exprimée dans l’unité source.
 4. Identifie les 34 perméabilités strictement positives.
 
-Le logarithme de la perméabilité n’est volontairement pas pré-calculé : les étudiants le construisent après avoir établi pourquoi une valeur nulle ou négative n’appartient pas au domaine de cette transformation.
+Le logarithme de la perméabilité n’est volontairement pas pré-calculé: les étudiants le construisent après avoir établi pourquoi une valeur nulle ou négative n’appartient pas au domaine de cette transformation.
 
-## Écrire et contrôler le fichier pédagogique {#sec-app-sandstones-output}
+## Écrire et contrôler le fichier pédagogique {#sec-data-gres-export}
 
 ```{python}
-#| lst-label: lst-app-sandstones-write
+#| lst-label: lst-python-charger-volcans-gres-export
 #| lst-cap: "Écrire et vérifier le fichier utilisé en semaines 6 à 8"
 
 gres.to_csv(
@@ -123,7 +123,7 @@ assert gres["permeability_detected"].sum() == 34  # <2>
 1. Écrit le CSV final sans index technique.
 2. Contrôle l’effectif total, l’unicité des échantillons, leur provenance et le nombre de perméabilités positives.
 
-## Structure finale {#sec-app-sandstones-columns}
+## Structure finale {#sec-data-gres-structure}
 
 | Colonne | Signification |
 |---|---|
@@ -139,6 +139,6 @@ assert gres["permeability_detected"].sum() == 34  # <2>
 | `grain_bulk_modulus_gpa` | module d’incompressibilité des grains en GPa |
 | `grain_bulk_modulus_sd_gpa` | écart-type rapporté du module en GPa |
 
-: Colonnes du fichier pédagogique. {#tbl-app-sandstones-columns}
+: Colonnes du fichier pédagogique. {#tbl-data-gres-colonnes}
 
-Aucune observation n’est supprimée et aucune moyenne n’est calculée pendant cette préparation. Les 38 lignes restent donc les 38 échantillons de la source ; les exclusions nécessaires à une analyse particulière doivent être motivées dans le cours.
+Aucune observation n’est supprimée et aucune moyenne n’est calculée pendant cette préparation. Les 38 lignes restent donc les 38 échantillons de la source; les exclusions nécessaires à une analyse particulière doivent être motivées dans le cours.

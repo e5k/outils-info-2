@@ -1,16 +1,43 @@
 ---
-title: "Outils informatiques pour les géosciences II"
-subtitle: "Semaine 2: Lire et interroger des données avec pandas"
-date: "25 septembre 2026"
+title: "Semaine 2 — Lire et interroger des données avec pandas"
+subtitle: "Outils informatiques pour les géosciences II"
+date: "16 octobre 2026"
 lang: fr
 ---
 
-# Données tabulaires {background-color="#2F4647"}
+# Pandas & données tabulaires {background-color="#2F4647"}
 
 
 ## Données tabulaires
 
-![](img/semaine_02/pandas-1.png){width=94% .lightbox}
+::: {style="width:100%; display:flex; justify-content:center; text-align: center"}
+
+![](img/semaine_02/pandas-1.png){width=100% .lightbox}
+
+:::
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="48%"}
+**Structure**
+
+- [Ligne]{.alert}: Observation
+- [Colonnes]{.alert}: Propriétés de l'observation
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+**Format**
+
+- Excel, csv, base de données, shapefiles
+:::
+:::: 
+<!-- END COL -->
+
+
+
+
+
 
 ::: {.notes}
 
@@ -21,36 +48,38 @@ Types de données:
 :::
 
 
-## Pandas plutôt qu'Excel
+## Pandas
 
-`pandas` est une bibliothèque Python conçue pour les données organisées en tableaux.
+<span style="font-size: 0.5em;"></span>
 
-Elle permet de transformer une question en une suite d’opérations explicites:
+- `pandas` est une bibliothèque Python conçue pour **les données organisées en tableaux**.
 
-- comprendre la structure des données
-- choisir les observations et variables pertinentes
-- produire un résultat reproductible
-- conserver la trace des choix effectués
+<span style="font-size: 0.5em;"></span>
 
-::: {.fragment}
+- Elle permet de transformer une **question** en une [suite d’opérations explicites]{.alert}:
+
+  - comprendre la structure des données
+  - choisir les observations et variables pertinentes
+  - produire un résultat reproductible
+  - conserver la trace des choix effectués
+
+<!--::: {.fragment}
 → Le but n’est pas de mémoriser toutes les fonctions. Le but est de savoir **quelle opération répond à quelle question**.
 
-
-
 ::: {.callout-tip}
-
 Pensez aux **cheat sheets** et à la **documentation simplifiée**
+::: 
 
-:::
-
-:::
+:::-->
 
 ::: {.notes}
 Présenter pandas comme un moyen de formaliser un raisonnement. La fonction vient après la question scientifique, pas avant.
 :::
 
 
-## De la question au résultat
+## Raisonnement scientifique
+
+La capacité de `pandas` à traiter les données [épaule toutes les étapes du raisonnement scientifique]{.alert}:
 
 1. **Question**: quel phénomène voulons-nous décrire?
 2. **Données**: que représente une ligne et quelles variables sont disponibles?
@@ -58,24 +87,19 @@ Présenter pandas comme un moyen de formaliser un raisonnement. La fonction vien
 4. **Résultat**: que montre le tableau obtenu?
 5. **Discussion**: quelle conclusion reste compatible avec les limites du catalogue?
 
-::: {.fragment}
-Le code rend chaque choix [visible et vérifiable]{.alert}.
-:::
 
 ::: {.notes}
 Insister sur le fait que la sélection constitue déjà une décision scientifique. Un filtre mal défini peut produire un résultat techniquement correct mais scientifiquement inadéquat.
 :::
 
 
-## Cinq actions sur les données
+## Cinq actions sur les [données]{.alert}
 
-| Action | Question scientifique associée |
-|---|---|
-| **Inspecter** | Que contient réellement le fichier? |
-| **Sélectionner** | Quelles variables sont nécessaires? |
-| **Filtrer** | Quelles observations appartiennent au groupe étudié? |
-| **Trier** | Quelles observations occupent les positions extrêmes? |
-| **Transformer** | Les variables utilisent-elles une représentation adaptée? |
+- **Inspecter**: Que contient le fichier? *→ types de variables, valeurs manquantes*
+- **Sélectionner**: Quelles variables sont nécessaires?
+- **Filtrer**: Quelles observations appartiennent au groupe étudié?
+- **Trier**: Quelles observations occupent les positions extrêmes?
+- **Transformer**: Les variables utilisent-elles une représentation adaptée?
 
 ::: {.notes}
 Ce vocabulaire structure toute la séance. Chaque fonction technique présentée plus tard correspond à l’une de ces actions.
@@ -84,17 +108,64 @@ Ce vocabulaire structure toute la séance. Chaque fonction technique présentée
 
 ## Anatomie d’un `DataFrame`
 
-![Les lignes représentent des observations et les colonnes des variables.](img/semaine_02/pandas-1.png){width=94% .lightbox}
 
-- **Ligne** → observation (généralement)
-- **Colonne** → variable
-- **Index** → identifie les lignes
 
+::: {.r-stack .stack-top}
+::: {.fragment data-fragment-index="1" .fade-out}
+![](img/semaine_02/pandas-1.png){width=100% .lightbox}
+:::
+::: {.fragment data-fragment-index="1"}
+![](img/semaine_02/pandas-2.png){width=100% .lightbox}
+:::
+:::
+
+<span style="font-size: 0.5em;"></span>
+
+-   **Ligne**: une [observation]{.alert}, une [mesure]{.alert}, un [échantillon]{.alert} ou un [événement]{.alert};
+-   **Colonne**: une [variable]{.alert}/[propriété]{.alert} décrivant les observations;
+
+::: {.r-stack .stack-top}
+::: {.fragment data-fragment-index="1" .fade-out}
+
+
+::: {.callout-caution}
+
+En Python, l'[indexation]{.alert} commence à **0**
+
+:::
+
+
+:::
+::: {.fragment data-fragment-index="1"}
+-   **Index** contient les *labels* des lignes;
+-   **Nom des colonnes** sont les *labels* des variables.
+:::
+:::
 
 ::: {.notes}
 Faire identifier une ligne, une colonne et l’index directement sur l’image. En Python, les positions commencent à zéro.
 :::
 
+
+## Principaux types de données
+
+| Type dans `pandas` | Exemple | Nature  |
+|---|---|---|
+| `int64` | année, nombre d’événements | quantitative discrète ou catégorielle |
+| `float64` | latitude, altitude | quantitative continue |
+| `bool` | actif: vrai ou faux | catégorielle binaire |
+| `string` / `object` | contexte tectonique, nom du volcan | catégorielle ou texte libre |
+| `datetime64` | date d’une éruption | temporelle et ordonnée |
+| `geometry` (GeoPandas) | point, ligne ou polygone | spatiale: position ou forme |
+
+- Variable **quantitative**: mesure une quantité sur laquelle les opérations numériques ont un sens
+- Variable **catégorique**: distingue des groupes
+
+::: {.notes}
+Insister sur la distinction entre le stockage informatique et le sens scientifique. Le type statistique détermine ensuite les résumés et les représentations graphiques pertinents.
+:::
+
+<!-- 
 
 ## Que représente une ligne?
 
@@ -148,7 +219,7 @@ Il ne permet pas, à lui seul, de déterminer si:
 
 ::: {.notes}
 Distinguer la structure technique du fichier de sa qualité scientifique. La première inspection révèle ce qui est disponible, pas ce qui est vrai.
-:::
+::: -->
 
 
 # Les données et les questions {background-color="#2F4647"}
@@ -161,8 +232,8 @@ Le *Global Volcanism Program* du Smithsonian Institution rassemble des informati
 Le fichier du cours contient:
 
 - **678 volcans**
-- un identifiant GVP utilisé comme index
 - **13 variables descriptives**
+  - latitude, longitude, morphologie, altitude, tectonique, etc...
 - uniquement les volcans dont l’année numérique de la dernière éruption connue est supérieure ou égale à 0
 
 
@@ -170,26 +241,6 @@ Le fichier du cours contient:
 Le filtre temporel exclut les volcans dont la dernière éruption connue est antérieure à notre ère ou inconnue. Le nombre de volcans dépend aussi de l’histoire des observations et des critères du GVP.
 :::
 
-
-## Les dimensions décrites
-
-| Dimension | Variables disponibles |
-|---|---|
-| Localisation | pays, région, latitude, longitude |
-| Morphologie | forme de l’édifice, type principal, altitude |
-| Contexte géologique | cadre tectonique, roche dominante |
-| Activité | type de preuve, année de la dernière éruption connue |
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-::: {.fragment}
-- Une colonne [catégorielle]{.alert} résume une classification/interpretation
-- Une colonne [numérique]{.alert} représente une mesure ou une valeur codée.
-:::
-
-::: {.notes}
-Préciser que Dominant Rock Type résume une composition dominante et ne correspond pas à une analyse chimique individuelle. Elevation mesure l’altitude du sommet, pas nécessairement la hauteur de l’édifice depuis sa base.
-:::
 
 
 ## Quelques lignes du fichier
@@ -203,19 +254,18 @@ Préciser que Dominant Rock Type résume une composition dominante et ne corresp
 
 ::: {.fragment }
 
-<span style="font-size: 0.5em;">&nbsp;</span>
+<span style="font-size: 0.5em;"></span>
 
 ### Localisation et activité
 
-> Quels volcans indonésiens ont une dernière éruption connue depuis 1900?
-
-> Combien de volcans du catalogue se trouvent dans l’hémisphère sud?
+- > Quels volcans indonésiens ont une éruption depuis 1900?
+- > Combien de volcans du catalogue se trouvent dans l’hémisphère sud?
 
 ### Morphologie et altitude
 
-> Quels volcans de l’hémisphère sud ont les sommets les plus élevés?
+- > Quels volcans de l’hémisphère sud ont les sommets les plus élevés?
+- > Comment la morphologie varie-t-elle avec le contexte tectonique?
 
-> Quels types d’édifices apparaissent aux deux extrêmes du classement?
 :::
 
 
@@ -226,10 +276,13 @@ Demander ce que représente une ligne et identifier une variable textuelle, une 
 
 ## Une question, plusieurs opérations
 
+<span style="font-size: 0.5em;"></span>
 
 ### Question:
 
 > Quels volcans de l’hémisphère sud ont les sommets les plus élevés?
+
+<span style="font-size: 0.5em;">&nbsp;</span>
 
 ### Raisonnement:
 
@@ -250,39 +303,33 @@ Cette question servira de mini-investigation à la fin de l’exercice. Elle mon
 :::
 
 
-## Résultat descriptif
-### Résultats
 
-- Le fichier contient **239 volcans** au sud de l’équateur. Parmi eux, **28** atteignent au moins 4 000 m d’altitude.
 
-::: {.fragment}
 
-<span style="font-size: 0.5em;"></span>
 
-### Interpretation / discussion
+# Aujourd'hui {background-color="#2F4647"}
 
-- Ces nombres décrivent le **catalogue filtré**.
 
-- Ils ne permettent pas de conclure que l’hémisphère sud résulte en un risque volcanique plus élevé, car il faudrait comparer la fréquence d'éruption des volcans
-:::
+
+## A vous
 
 <span style="font-size: 0.5em;"></span>
 
-::: {.fragment }
-### Perspectives
-
-- Estimer fréquence d'éruptions et exposition
-
-:::
-::: {.notes}
-Utiliser cet exemple pour distinguer observation et interprétation. Le filtre répond correctement à la question informatique, mais une comparaison géologique demanderait un plan d’analyse plus complet.
-:::
-
-
+1. Créez un notebook `semaine_02.ipynb` dans le dossier `outils_info`
+2. Téléchargez les données et placez-les dans le dossier `outils_info/data`
+3. Suivre [Semaine 2]{.alert} depuis le site
+   - Copier/coller le code fournit (tout en expérimentant!)
+   - Répondez aux [questions]{.alert}
+4. Utilisez les [cheat sheets]{.alert} et la [documentation simplifiée]{.alert} pour experimenter et découvrir de nouvelles fonctionnalités
+5. Répondez à la [Mini investigation]{.alert} et documentez votre code avec Markdown
 
 ## Question fil rouge
 
-> Comment appréhender des données et conduire une première interprétation scientifique prudente?
+<span style="font-size: 0.5em;"></span>
+
+> Comment réaliser une première exploration de données et les interroger dans un contexte de question de recherche?
+
+<span style="font-size: 0.5em;"></span>
 
 À la fin de la séance, le notebook devra contenir:
 
@@ -295,337 +342,6 @@ Utiliser cet exemple pour distinguer observation et interprétation. Le filtre r
 ::: {.notes}
 Rappeler la structure attendue du notebook: question, méthode, résultat et conclusion. Chaque bloc de code doit servir cette progression.
 :::
-
-
-# La boîte à outils `pandas` {background-color="#2F4647"}
-
-
-## Charger le fichier
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-```python
-import pandas as pd                  # bibliothèque pandas  # <1>
-
-df = pd.read_csv(                    # lire le CSV          # <2>
-    "data/GVP_Volcanoes.csv",  # fichier          # <2>
-    index_col=0,                     # index                # <3>
-)
-```
-
-1.  Importe la bibliothèque `pandas` sous l’abréviation conventionnelle `pd`.
-2.  Lit le fichier CSV et enregistre le tableau dans la variable `df`.
-3.  Utilise l’identifiant GVP de la première colonne comme index du tableau.
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-`df` contient désormais le catalogue sous forme de `DataFrame`.
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-::: {.callout-tip}
-
-Le chargement réussi ne garantit pas que les colonnes possèdent les bons types ni que toutes les valeurs sont présentes.
-
-:::
-
-
-
-::: {.notes}
-Dans le notebook fourni aux étudiants, le chemin utilisé depuis le dossier course sera data/GVP_Volcanoes.csv. Ici, le chemin reflète l’emplacement de la présentation dans slides.
-:::
-
-
-## Inspecter avant d’analyser
-
-
-<!-- BEGIN COL -->
-:::: {.columns} 
-::: {.column width="48%"}
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-```python
-df.head()              
-df.shape               
-df.columns.tolist()    
-df.info()              
-```
-
-
-
-:::
-::: {.column width="4%"}
-:::
-::: {.column width="48%"}
-
-
-| Outil | Vérifie: |
-|---|---|
-| `head()` | la signification apparente des lignes |
-| `shape` | la taille du tableau |
-| `columns` | les variables disponibles |
-| `info()` | les types et les valeurs manquantes |
-
-
-:::
-:::: 
-<!-- END COL -->
-
-
-::: {.notes}
-Faire formuler la différence entre voir une colonne et savoir si elle est complète. info donne le nombre de valeurs non nulles, pas leur exactitude scientifique.
-:::
-
-
-## Sélectionner les variables utiles
-
-Une question scientifique mobilise rarement toutes les colonnes.
-
-```python
-variables = [                    # variables utiles  # <1>
-    "Volcano Name",
-    "Country",
-    "Last Known Eruption",
-    "Elevation (m)",
-]
-
-df[variables].head()             # vérifier          # <2>
-```
-
-1.  Regroupe dans une liste les variables nécessaires à la question.
-2.  Sélectionne ces colonnes et vérifie les premières lignes du résultat.
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-::: {.callout-tip}
-
-Sélectionner les colonnes clarifie l’analyse. Les variables écartées ne participeront pas à l’interprétation.
-
-:::
-
-::: {.notes}
-Introduire la liste Python comme une collection ordonnée de noms de colonnes. Les crochets externes sélectionnent les données et la liste interne contient les variables demandées.
-:::
-
-
-## Sélection par label et par position
-
-:::: {.columns}
-::: {.column width="48%"}
-
-![`.loc` utilise les labels.](img/semaine_02/pandas_loc.png){width=100% .lightbox}
-
-```python
-volcans.loc[
-    ["Calbuco", "Taal"],               # lignes    # <1>
-    ["Country", "Elevation (m)"],      # colonnes  # <2>
-]
-```
-
-1.  Sélectionne deux lignes à partir du nom des volcans.
-2.  Retourne uniquement le pays et l’altitude.
-
-:::
-::: {.column width="4%"}
-:::
-::: {.column width="48%"}
-
-![`.iloc` utilise les positions.](img/semaine_02/pandas_iloc.png){width=100% .lightbox}
-
-```python
-df.iloc[0:5, 0:3]  # sélection par position  # <1>
-```
-
-1.  Sélectionne les cinq premières lignes et les trois premières colonnes à partir de leurs positions.
-
-:::
-::::
-
-::: {.notes}
-loc convient lorsqu’un identifiant explicite est connu. iloc sert à inspecter une portion du tableau. Une position change lorsque l’ordre des lignes change et ne constitue donc pas un identifiant scientifique stable.
-:::
-
-
-## Trier les observations
-
-```python
-(
-    df                              # tableau      # <1>
-    .sort_values(                   # trier        # <2>
-        "Elevation (m)",            # variable     # <3>
-        ascending=False,            # décroissant  # <4>
-    )
-    .head()                         # afficher      # <5>
-)
-```
-
-1.  Utilise le tableau `df`.
-2.  Applique la méthode `sort_values()` pour réorganiser ses lignes.
-3.  Utilise l’altitude comme variable de tri.
-4.  Trie les valeurs par ordre décroissant.
-5.  Affiche les cinq premières lignes du tableau trié.
-
-- `sort_values()` réorganise les lignes. 
-- `ascending=False` place les altitudes les plus élevées en premier.
-
-::: {.callout-tip}
-
-<span style="font-size: 0.5em;"></span>
-
-Un tri repère rapidement les extrêmes, mais un extrême peut être une **observation valide**, une **erreur** ou une **valeur exprimée dans une autre convention**.
-
-:::
-
-
-
-::: {.notes}
-Lire le code comme une phrase: prendre df, trier selon l’altitude en ordre décroissant, puis afficher les premières lignes. Les parenthèses autorisent l’écriture sur plusieurs lignes.
-:::
-
-
-## Une condition produit un masque
-
-
-La comparaison retourne une série de valeurs `True` et `False`:
-
-```python
-df["Latitude"] < 0  # tester la latitude  # <1>
-```
-
-1.  Teste chaque latitude et retourne `True` pour les volcans situés au sud de l’équateur.
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-Filtrer conserve les lignes pour lesquelles la condition précédente vaut `True`.
-```python
-sud = df[df["Latitude"] < 0]  # conserver  # <1>
-```
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-::: {.callout-tip}
-
-Un filtre traduit une définition scientifique en une règle explicite
-
-Ici, **hémisphère sud** → `Latitude < 0`.
-
-:::
-
-
-
-
-::: {.notes}
-Présenter le masque booléen comme une colonne temporaire de décisions. Chaque ligne est soit conservée, soit écartée selon la condition.
-:::
-
-
-## Combiner plusieurs conditions
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-```python
-indonesie_recente = df[
-    (df["Country"] == "Indonesia")        # pays   # <1>
-    & (df["Last Known Eruption"] >= 1900)  # année  # <2>
-]
-```
-
-1.  Identifie les volcans dont le pays est l’Indonésie.
-2.  Exige également une dernière éruption connue datée de 1900 ou plus tard.
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-- `==` teste l’égalité
-- `>=` teste un seuil inclusif
-- `&` exige que les deux conditions soient vraies
-- les parenthèses séparent chaque condition
-
-
-::: {.notes}
-Le résultat dépend entièrement de la définition choisie. Une dernière éruption connue depuis 1900 ne signifie ni que le volcan est actuellement en éruption ni que les observations antérieures sont absentes.
-:::
-
-<!-- 
-## Transformer une variable
-
-Deux conventions peuvent décrire la même longitude: de −180° à 180°, ou de 0° à 360° E.
-
-```python
-df["Longitude_E"] = df["Longitude"]  # copier       # <1>
-
-ouest = df["Longitude"] < 0           # repérer       # <2>
-df.loc[ouest, "Longitude_E"] = (
-    360 + df.loc[ouest, "Longitude"]  # convertir     # <3>
-)
-```
-
-1.  Crée une nouvelle colonne en conservant les longitudes originales.
-2.  Repère les longitudes négatives, situées à l’ouest du méridien de Greenwich.
-3.  Convertit uniquement ces valeurs vers la convention de 0 à 360° E.
-
-::: {.fragment}
-La transformation change la **représentation numérique**, pas la position réelle des volcans.
-:::
-
-::: {.notes}
-Conserver la colonne originale permet de vérifier la transformation. Expliquer pourquoi une convention commune peut devenir nécessaire avant une visualisation ou une combinaison de jeux de données.
-::: -->
-
-<!-- 
-## Une mini-investigation complète
-
-<span style="font-size: 0.5em;"></span>
-
-Combiner un **filtre**, un **tri**, une **sélection de variables** et une **inspection** du résultat:
-
-<span style="font-size: 0.5em;"></span>
-
-
-```python
-volcans_sud = (
-    df[df["Latitude"] < 0]                         # filtrer      # <1>
-    .sort_values("Elevation (m)", ascending=False) # trier        # <2>
-    [[                                               # sélectionner # <3>
-        "Volcano Name",
-        "Country",
-        "Elevation (m)",
-        "Last Known Eruption",
-    ]]
-)
-
-volcans_sud.head(10)                                # inspecter     # <4>
-```
-
-1.  Conserve les volcans situés au sud de l’équateur.
-2.  Trie les volcans par altitude décroissante.
-3.  Sélectionne les variables nécessaires à l’interprétation.
-4.  Affiche les dix premières lignes du résultat.
-
-
-
-::: {.notes}
-Demander aux étudiants de séparer ensuite observation, interprétation et limite. Le sommet le plus élevé du sous-ensemble est Nevados Ojos del Salado, mais le classement seul n’explique pas pourquoi les volcans andins atteignent ces altitudes.
-::: -->
-
-
-## Aide-mémoire
-
-| Objectif | Expression |
-|---|---|
-| charger | `pd.read_csv(...)` |
-| inspecter | `head()`, `shape`, `columns`, `info()` |
-| sélectionner des colonnes | `df[["colonne_1", "colonne_2"]]` |
-| sélectionner par label | `df.loc[lignes, colonnes]` |
-| sélectionner par position | `df.iloc[lignes, colonnes]` |
-| filtrer | `df[condition]` |
-| trier | `df.sort_values(...)` |
-
-::: {.notes}
-Cette table sert de carte, pas de liste à mémoriser. La documentation simplifiée du cours contient les arguments et des exemples supplémentaires.
-:::
-
-# Aujourd'hui {background-color="#2F4647"}
 
 ## Objectifs
 
@@ -640,19 +356,6 @@ A la fin de l'exercise, vous devriez pouvoir:
 - [x] Relier chaque opération à une question précise
 - [x] Distinguer le résultat obtenu de son interprétation scientifique
 
-::: {.fragment}
-La semaine 3 appliquera les mêmes gestes à un catalogue où l’unité d’analyse devient plus difficile à définir.
-:::
-
-## A vous!
-
-<span style="font-size: 0.5em;">&nbsp;</span>
-
-1. Créer un notebook `semaine_02.ipynb` dans le dossier `outils_info`
-2. Télécharger les données et les placer dans le dossier `outils_info/data`
-3. Suivre `Semaine 02`
-4. **Lisez la documentation** simplifiée de chaque fonction pour experimenter et découvrir de nouvelles fonctionnalités
-5. Répondez aux questions et documentez votre code avec des cellules Markdown
 
 
 ## References

@@ -2,42 +2,52 @@
 title: "De l’échantillon à la population"
 draft: true
 answers: true
+other-links:
+  - text: "Notebook Jupyter"
+    icon: file-earmark-code
+    href: semaine_05.ipynb
 ---
 
 ## Introduction
 
-Les semaines [3](semaine_03.qmd) et [4](semaine_04.qmd) ont construit puis décrit un échantillon de volumes de glissements de terrain. Nous savons montrer sa distribution, sa position et sa dispersion. Nous allons maintenant introduire l’**inférence statistique** : utiliser un nombre limité d’observations (*échantillon*) pour estimer une propriété plus générale (*population*), tout en quantifiant ce que l’échantillonnage laisse incertain.
+Les semaines [3](semaine_03.qmd) et [4](semaine_04.qmd) ont construit puis décrit un échantillon de volumes de glissements de terrain. Nous savons montrer sa distribution, sa position et sa dispersion. Nous allons maintenant introduire l’**inférence statistique**: utiliser un nombre limité d’observations (*échantillon*) pour estimer une propriété plus générale (*population*), tout en quantifiant ce que l’échantillonnage laisse incertain.
 
 Nous allons ici nous concentrer sur les volumes des glissements associés à deux mécanismes déclencheurs:
 
 -   Les **précipitations** peuvent réduire la résistance des matériaux en augmentant la pression de l’eau dans les pores.
 -   L’**activité volcanique** peut déstabiliser un édifice par déformation, séisme, altération hydrothermale ou effondrement.
 
-Nous allons formuler une question parmis d'autres possibles: les volumes des glissements générés par les précipitations sont-ils les mêmes que ceux générés par l'activité volcanique? Il ne s'agira pas seulement de répondre par *oui* ou *non*, mais de quantifier cette différence afin de justifier et de pouvoir défendre notre argument.
+Nous allons formuler une question parmis d'autres possibles: les volumes des glissements générés par les précipitations sont-ils les mêmes que ceux générés par l'activité volcanique? Il ne s'agira pas seulement de répondre par *oui* ou *non*, mais de quantifier cette différence afin de justifier et de pouvoir défendre notre argument. La démarche suivra deux étapes. Nous mesurerons d’abord l’amplitude de la différence observée entre les échantillons. Nous introduirons ensuite un **test d’hypothèse** qui nous permettra de définir si cette différence est assez grande, par rapport à la variabilité des données, pour justifier si les volumes générés par les différent mécanismes sont les mêmes ou sont différents.
 
-La démarche suivra deux étapes. Nous mesurerons d’abord l’amplitude de la différence observée entre les échantillons. Nous introduirons ensuite un **test d’hypothèse** qui nous permettra de définir si cette différence est assez grande, par rapport à la variabilité des données, pour justifier si les volumes générés par les différent mécanismes sont les mêmes ou sont différents.
+Le catalogue réel contient peu d’observations dans certaines catégories. Pour démontrer le raisonnement statistique avec un effectif plus adapté, **nous avons produit un jeu de données synthétique** qui conserve les ordres de grandeur et l’asymétrie des volumes observés. Sa [génération est entièrement reproductible @sec-data-glissements-generation-synthetique] à la suite de la préparation du catalogue réel.
 
-::: {#nte-semaine-05-population-et-echantillon-1 .callout-note title="Population et échantillon"}
-Une **population** est l’ensemble des observations auxquelles une question scientifique souhaite s’appliquer. Un **échantillon** est le sous-ensemble effectivement observé ou simulé et utilisé pour estimer une propriété de cette population.
-
-La moyenne et la écarts-types d'une *population* sont généralement définies respectivement par $\mu$ et $\sigma$. Leurs estimations par des *échantillons* sont généralement définies par $x$ et $s$.
-<!-- Dans cette séance, les 60 volumes volcaniques et les 90 volumes associés aux précipitations forment deux échantillons synthétiques. Leurs populations sont les distributions définies par le modèle de simulation. Cette distinction est essentielle : une moyenne calculée décrit exactement l’échantillon, mais elle n’est qu’une estimation de la moyenne de sa population. -->
-:::
 
 ### Question fil rouge
 
 > Est-ce que les glissements générés par des précipitations produit des volumes différents de ceux générés par de l'activité volcanique?
 
-Le catalogue réel contient peu d’observations dans certaines catégories. Pour démontrer le raisonnement statistique avec un effectif plus adapté, **nous avons produit un jeu de données synthétique** qui conserve les ordres de grandeur et l’asymétrie des volumes observés. Sa [génération est entièrement reproductible @sec-app-synthetic-code] à la suite de la préparation du catalogue réel.
+### Objectifs d’apprentissage
+
+À la fin de cette séance, vous serez capables de:
+
+- distinguer un échantillon de la population qu’il représente;
+- formuler des hypothèses statistiques à partir d’une question scientifique;
+- quantifier une différence entre deux moyennes sur une échelle appropriée;
+- expliquer le rôle de l’erreur-type dans l’incertitude sur cette différence;
+- justifier l’utilisation du test de Welch lorsque les variances ou les effectifs diffèrent;
+- interpréter la statistique $t$, la valeur $p$ et le seuil $\alpha$ sans leur attribuer une signification excessive;
+- utiliser un intervalle de confiance pour estimer l’amplitude et la précision d’une différence;
+- distinguer significativité statistique et importance scientifique.
+
 
 ## Exercise
 
-### Charger les données {#sec-w5-echantillons}
+### Charger les données {#sec-tsunamis-inference-echantillons}
 
-Une ligne du fichier représente un volume simulé. La colonne `landslide_cause` indique la population dont il a été tiré et `landslide_volume_m3` contient sa valeur en mètres cubes. [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-charger-donnees) charge le fichier, tandis que [`value_counts()`](../appendices/doc_pandas.qmd#pandas-value-counts) (@sec-w3-categories) vérifie la taille des deux échantillons.
+Une ligne du fichier représente un volume simulé. La colonne `landslide_cause` indique la population dont il a été tiré et `landslide_volume_m3` contient sa valeur en mètres cubes. [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-volcans-charger-donnees) charge le fichier, tandis que [`value_counts()`](../appendices/doc_pandas.qmd#pandas-value-counts) (@sec-tsunamis-preparation-categories) vérifie la taille des deux échantillons.
 
 ```{python}
-#| lst-label: lst-w5-charger
+#| lst-label: lst-tsunamis-inference-charger
 #| lst-cap: "Charger le jeu synthétique et contrôler les deux échantillons."
 
 import pandas as pd                 # <1>
@@ -55,26 +65,26 @@ df["landslide_cause"].value_counts()  # <4>
 1.  Importe les bibliothèques utilisées pendant la séance.
 2.  Charge les 150 volumes simulés.
 3.  Vérifie ce que représente une ligne et les trois colonnes disponibles.
-4.  Confirme les effectifs : 60 observations volcaniques et 90 associées aux précipitations.
+4.  Confirme les effectifs: 60 observations volcaniques et 90 associées aux précipitations.
 
-### Choisir une échelle adaptée aux données {#sec-w5-distributions}
+### Choisir une échelle adaptée aux données {#sec-tsunamis-inference-distributions}
 
 Les volumes de glissements résultent de plusieurs facteurs qui se combinent — dimensions de la masse mobilisée, épaisseur, géométrie de la rupture — plutôt que de s’additionner simplement. Leur distribution est donc souvent très asymétrique. Nous commençons par représenter les deux groupes sur l’échelle physique originale afin d’observer cette asymétrie et d’évaluer si les centres et les dispersions restent lisibles.
 
-Nous reprenons le [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) (@sec-w4-boxplot), introduit en semaine 4. Nous lui superposons pour la première fois un [`sns.stripplot()`](../appendices/doc_visualisation.qmd#seaborn-stripplot) : ce graphique place un point par observation et permet ainsi de voir l’effectif, la concentration des valeurs et les observations éloignées que le boxplot résume.
+Nous reprenons le [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) (@sec-tsunamis-description-boxplot), introduit en semaine 4. Nous lui superposons pour la première fois un [`sns.stripplot()`](../appendices/doc_visualisation.qmd#seaborn-stripplot): ce graphique place un point par observation et permet ainsi de voir l’effectif, la concentration des valeurs et les observations éloignées que le boxplot résume.
 
-::: {#exr-w5-brut .question title="la distribution brute permet-elle de comparer les groupes ?"}
-Représentez `landslide_volume_m3` pour les deux modalités de `landslide_cause` en superposant un boxplot et un stripplot. Décrivez ce que deviennent la majorité des valeurs. Cette échelle permet-elle de comparer correctement la position et la dispersion des groupes ?
+::: {#exr-tsunamis-inference-brut .question title="la distribution brute permet-elle de comparer les groupes?"}
+Représentez `landslide_volume_m3` pour les deux modalités de `landslide_cause` en superposant un boxplot et un stripplot. Décrivez ce que deviennent la majorité des valeurs. Cette échelle permet-elle de comparer correctement la position et la dispersion des groupes?
 :::
 
-::: {#tip-semaine-05-indice-1 .callout-tip collapse="true" title="Indice"}
-Utilisez [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) (@sec-w4-distribution), puis tracez sur le même axe un [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) et un [`sns.stripplot()`](../appendices/doc_visualisation.qmd#seaborn-stripplot). Les deux fonctions reçoivent le même tableau, la même variable catégorielle en `x` et la même variable numérique en `y`.
+::: {#tip-volumes-distribution-brute .callout-tip collapse="true" title="Indice"}
+Utilisez [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) (@sec-tsunamis-description-distribution), puis tracez sur le même axe un [`sns.boxplot()`](../appendices/doc_visualisation.qmd#seaborn-boxplot) et un [`sns.stripplot()`](../appendices/doc_visualisation.qmd#seaborn-stripplot). Les deux fonctions reçoivent le même tableau, la même variable catégorielle en `x` et la même variable numérique en `y`.
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w5-brut .answer title="Réponse"}
+::: {#sol-tsunamis-inference-brut .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w5-volumes-bruts
+#| lst-label: lst-tsunamis-inference-volumes-bruts
 #| lst-cap: "Comparer les volumes dans leur unité physique."
 
 fig, ax = plt.subplots()  # <1>
@@ -91,24 +101,24 @@ ax.set_ylabel("Volume du glissement (m³)")  # <4>
 
 Quelques volumes très élevés étirent l’axe vertical et compriment la majorité des observations près de zéro. Les données ne sont pas fausses, mais leur échelle linéaire rend les centres et les dispersions difficiles à comparer.
 
-Retour à la @exr-w5-brut
+Retour à la @exr-tsunamis-inference-brut
 :::
 ::::
 
-Nous observons que quelques volumes sont extremes, causant une distribution asymétrique couvrant plusieurs ordres de grandeur. Si une analyse préliminaire de données montre une telle dispersion de valeurs, un premier réflexe à avoir est d'utiliser une **transformation logarithmique**. Nous avons déjà vu une transformation logarithmique en Semaine 4 (@sec-w4-echelle-log), mais nous avions seulement changé la **représentation** des données, pas les données elles-mêmes.
+Nous observons que quelques volumes sont extremes, causant une distribution asymétrique couvrant plusieurs ordres de grandeur. Si une analyse préliminaire de données montre une telle dispersion de valeurs, un premier réflexe à avoir est d'utiliser une **transformation logarithmique**. Nous avons déjà vu une transformation logarithmique en Semaine 4 (@sec-tsunamis-description-echelle-log), mais nous avions seulement changé la **représentation** des données, pas les données elles-mêmes.
 
-Une transformation logarithmique réduit l'asymétrie et rapproche les distributions d’une forme gaussienne et symétrique. En utilisant un logarithme en base 10, on remplace chaque volume par son ordre de grandeur : $10^6$ m³ devient 6 et $10^7$ m³ devient 7. Une différence de 1 sur cette échelle signifie donc un facteur 10 sur l’échelle originale.
+Une transformation logarithmique réduit l'asymétrie et rapproche les distributions d’une forme gaussienne et symétrique. En utilisant un logarithme en base 10, on remplace chaque volume par son ordre de grandeur: $10^6$ m³ devient 6 et $10^7$ m³ devient 7. Une différence de 1 sur cette échelle signifie donc un facteur 10 sur l’échelle originale.
 
-[`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) calcule l’ordre de grandeur et [`sns.violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) (@sec-w4-comparaison-graphiques) montre simultanément la forme et les quartiles des deux distributions. Pour une opération sur une colonne, référez-vous à la Semaine 2 (@sec-operations).
+[`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) calcule l’ordre de grandeur et [`sns.violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) (@sec-tsunamis-description-comparaison-graphiques) montre simultanément la forme et les quartiles des deux distributions. Pour une opération sur une colonne, référez-vous à la Semaine 2 (@sec-volcans-operation-colonne).
 
-::: {#exr-w5-log .question title="que révèle la transformation logarithmique ?"}
-Créez `log10_volume`, puis représentez sa distribution pour chaque mécanisme. La séparation des centres devient-elle plus lisible ? Les distributions ont-elles la même dispersion ?
+::: {#exr-tsunamis-inference-log .question title="que révèle la transformation logarithmique?"}
+Créez `log10_volume`, puis représentez sa distribution pour chaque mécanisme. La séparation des centres devient-elle plus lisible? Les distributions ont-elles la même dispersion?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w5-log .answer title="Réponse"}
+::: {#sol-tsunamis-inference-log .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w5-log
+#| lst-label: lst-tsunamis-inference-log
 #| lst-cap: "Transformer les volumes et comparer leur distribution logarithmique."
 
 df["log10_volume"] = np.log10(df["landslide_volume_m3"]) # <1>
@@ -124,19 +134,19 @@ ax.set_ylabel("log₁₀(volume en m³)")  # <4>
 3.  Compare les formes et les quartiles.
 4.  Indique explicitement la transformation.
 
-Le groupe volcanique est décalé vers les grands volumes et présente une dispersion plus forte. La transformation ne crée pas cette différence : elle rend visible la structure auparavant comprimée par l’échelle linéaire.
+Le groupe volcanique est décalé vers les grands volumes et présente une dispersion plus forte. La transformation ne crée pas cette différence: elle rend visible la structure auparavant comprimée par l’échelle linéaire.
 
-Retour à la @exr-w5-log
+Retour à la @exr-tsunamis-inference-log
 :::
 ::::
 
-::: {#nte-semaine-05-convention-pour-la-suite-2 .callout-note title="Convention pour la suite"}
+::: {#nte-volumes-convention-logarithmique .callout-note title="Convention pour la suite"}
 À partir de maintenant, toutes les moyennes, variances et analyses portent sur `log10_volume`. Pour alléger le texte, le terme **volume** désignera donc le log-volume. Chaque retour à l’unité originale en m³ ou à un facteur multiplicatif sera indiqué explicitement.
 :::
 
-### Quantifier l’écart entre les volumes typiques {#sec-w5-estimation}
+### Quantifier l’écart entre les volumes typiques {#sec-tsunamis-inference-estimation}
 
-La figure suggère que les glissements associés à l’activité volcanique ont généralement des volumes plus élevés. Pour quantifier cet écart, nous calculons la moyenne de `log10_volume` dans chaque groupe, puis leur différence :
+La figure suggère que les glissements associés à l’activité volcanique ont généralement des volumes plus élevés. Pour quantifier cet écart, nous calculons la moyenne de `log10_volume` dans chaque groupe, puis leur différence:
 
 $$
 \widehat{\Delta}
@@ -144,42 +154,42 @@ $$
 \overline{\log_{10}(V)}_{\mathrm{volcanique}}
 -
 \overline{\log_{10}(V)}_{\mathrm{précipitations}}.
-$$ {#eq-w5-difference-moyenne}
+$$ {#eq-tsunamis-inference-difference-moyenne}
 
-Dans @eq-w5-difference-moyenne, $V$ représente le volume d’un glissement en m³ et $\widehat{\Delta}$ la différence observée entre les deux moyennes de log-volumes. Une différence égale à zéro indiquerait que les deux groupes ont le même centre sur l’échelle logarithmique. Une différence positive indique que les volumes volcaniques sont généralement plus élevés.
+Dans @eq-tsunamis-inference-difference-moyenne, $V$ représente le volume d’un glissement en m³ et $\widehat{\Delta}$ la différence observée entre les deux moyennes de log-volumes. Une différence égale à zéro indiquerait que les deux groupes ont le même centre sur l’échelle logarithmique. Une différence positive indique que les volumes volcaniques sont généralement plus élevés.
 
-Une différence exprimée en unités logarithmiques reste toutefois difficile à interpréter directement. Nous calculons donc :
+Une différence exprimée en unités logarithmiques reste toutefois difficile à interpréter directement. Nous calculons donc:
 
 $$
 F = 10^{\widehat{\Delta}}.
-$$ {#eq-w5-facteur}
+$$ {#eq-tsunamis-inference-facteur}
 
-Dans @eq-w5-facteur, $F$ est le facteur multiplicatif correspondant à la différence logarithmique. Il exprime **le même résultat** sous une forme plus intuitive. Par exemple, une différence de $0.3$ unité $\log_{10}$ correspond à un facteur $10^{0.3}\approx2$. Le volume typique du premier groupe est alors environ 2 fois celui du second groupe.
+Dans @eq-tsunamis-inference-facteur, $F$ est le facteur multiplicatif correspondant à la différence logarithmique. Il exprime **le même résultat** sous une forme plus intuitive. Par exemple, une différence de $0.3$ unité $\log_{10}$ correspond à un facteur $10^{0.3}\approx2$. Le volume typique du premier groupe est alors environ 2 fois celui du second groupe.
 
-::: {.callout-note title="Pourquoi parle-t-on parfois de moyenne géométrique ?" collapse="true"}
+::: {#nte-moyenne-geometrique .callout-note title="Pourquoi parle-t-on parfois de moyenne géométrique?" collapse="true"}
 La moyenne est ici calculée après transformation logarithmique. Lorsque cette moyenne est retranscrite dans l’unité originale avec $10^{\overline{\log_{10}(V)}}$, elle correspond mathématiquement à la **moyenne géométrique** des volumes.
 
-Il ne s’agit donc pas de la moyenne arithmétique des volumes bruts. Cette distinction est surtout technique : dans l’exercice, nous interpréterons simplement cette quantité comme le centre des volumes sur l’échelle logarithmique.
+Il ne s’agit donc pas de la moyenne arithmétique des volumes bruts. Cette distinction est surtout technique: dans l’exercice, nous interpréterons simplement cette quantité comme le centre des volumes sur l’échelle logarithmique.
 :::
 
-::: {#exr-w5-effet .question title="quelle est l’amplitude de l’écart observé ?"}
-À partir de `log10_volume`, calculez l’effectif, la moyenne et l’écart-type de chaque groupe. Extrayez ensuite les deux séries, puis calculez `difference_moyenne` selon @eq-w5-difference-moyenne et `facteur` selon @eq-w5-facteur.
+::: {#exr-tsunamis-inference-effet .question title="quelle est l’amplitude de l’écart observé?"}
+À partir de `log10_volume`, calculez l’effectif, la moyenne et l’écart-type de chaque groupe. Extrayez ensuite les deux séries, puis calculez `difference_moyenne` selon @eq-tsunamis-inference-difference-moyenne et `facteur` selon @eq-tsunamis-inference-facteur.
 
 Interprétez `difference_moyenne`, puis exprimez le même écart à l’aide de `facteur`.
 
-Complétez la phrase : « Dans les échantillons, le volume typique associé à l’activité volcanique est environ … fois celui associé aux précipitations. »
+Complétez la phrase: « Dans les échantillons, le volume typique associé à l’activité volcanique est environ … fois celui associé aux précipitations. »
 
-Que signifierait un facteur égal à 1 ?
+Que signifierait un facteur égal à 1?
 :::
 
-::: {#tip-w5-effet .callout-tip title="Indice" collapse="true"}
-[`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) (@sec-w3-groupby) forme les groupes et [`agg()`](../appendices/doc_pandas.qmd#pandas-agg) (@sec-w3-groupby) calcule plusieurs résumés. [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-loc-iloc) extrait ensuite les deux séries utilisées par le test.
+::: {#tip-tsunamis-inference-effet .callout-tip title="Indice" collapse="true"}
+[`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) (@sec-tsunamis-preparation-groupby) forme les groupes et [`agg()`](../appendices/doc_pandas.qmd#pandas-agg) (@sec-tsunamis-preparation-groupby) calcule plusieurs résumés. [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-volcans-loc-iloc) extrait ensuite les deux séries utilisées par le test.
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w5-effet .answer title="Réponse"}
+::: {#sol-tsunamis-inference-effet .answer title="Réponse"}
 ```{python}
-#| lst-label: lst-w5-resume
+#| lst-label: lst-tsunamis-inference-resume
 #| lst-cap: "Résumer les échantillons et estimer leur différence."
 
 resume = df.groupby("landslide_cause")["log10_volume"].agg(n="count", moyenne="mean", ecart_type="std")
@@ -193,26 +203,26 @@ print(f"Différence observée : {difference_moyenne:.2f} unité log₁₀")
 print(f"Facteur multiplicatif : {facteur:.2f}")
 ```
 
-La différence observée vaut environ 0.50 unité $\log_{10}$. Elle est positive : le centre de la distribution volcanique est donc plus élevé sur l’échelle logarithmique.
+La différence observée vaut environ 0.50 unité $\log_{10}$. Elle est positive: le centre de la distribution volcanique est donc plus élevé sur l’échelle logarithmique.
 
 Cette même différence correspond à un facteur d’environ 3.15. Dans les échantillons, le volume typique associé à l’activité volcanique est donc environ 3.15 fois celui associé aux précipitations. Un facteur égal à 1 indiquerait l’absence d’écart entre les centres des deux distributions logarithmiques.
 
-Ce facteur décrit l’amplitude et la direction de l’effet observé. Comme il provient d’échantillons, sa valeur varierait avec un autre tirage ; les sections suivantes détermineront si la différence moyenne est distinguable de zéro et avec quelle précision elle est estimée.
+Ce facteur décrit l’amplitude et la direction de l’effet observé. Comme il provient d’échantillons, sa valeur varierait avec un autre tirage; les sections suivantes détermineront si la différence moyenne est distinguable de zéro et avec quelle précision elle est estimée.
 
-Retour à la @exr-w5-effet
+Retour à la @exr-tsunamis-inference-effet
 :::
 ::::
 
-### Tester une différence moyenne avec Welch {#sec-w5-welch}
+### Tester une différence moyenne avec Welch {#sec-tsunamis-inference-welch}
 
 Le **test de Welch** évalue si la différence moyenne observée entre deux échantillons indépendants est:
 
--   "vraie" → et due au fait que les deux *échantillons* proviennent de *distributions* différentes (@imp-sample-pop);
+-   "vraie" → et due au fait que les deux *échantillons* proviennent de *distributions* différentes (@imp-echantillon-population);
 -   "fausse" → et due à la variabilité naturelle des données.
 
 On utilise ici un test de [Welch](https://en.wikipedia.org/wiki/Welch%27s_t-test) qui, contrairement à d'autres tests (par exemple [Student](https://en.wikipedia.org/wiki/Student%27s_t-test)), **ne requiert pas que les deux échantillons aient des variances égales**. Ici, le groupe volcanique est plus dispersé et contient moins d’observations que le groupe associé aux précipitations. Welch est donc le choix le plus défendable.
 
-Avant de se pencher sur le test de Welch, nous devons introduire le concept **d'erreur-type**. Si nous répétions l’échantillonnage, les deux moyennes — et donc leur différence — changeraient légèrement d’un échantillon à l’autre. L’**erreur-type de la différence** estime l’amplitude habituelle de ces fluctuations d’échantillonnage (@eq-w5-SE). Elle mesure donc l’incertitude sur la différence **entre les moyennes**, et non la dispersion des volumes individuels. Dans @eq-w5-SE, $s_V$ et $s_P$ sont les écarts-types observés dans les deux échantillons (@imp-sample-pop), $n_V$ et $n_P$ le nombre d'observations de chaque échantillon, et $SE_{\bar{x}_V-\bar{x}_P}$ l’erreur-type estimée de la différence entre leurs moyennes.
+Avant de se pencher sur le test de Welch, nous devons introduire le concept **d'erreur-type**. Si nous répétions l’échantillonnage, les deux moyennes — et donc leur différence — changeraient légèrement d’un échantillon à l’autre. L’**erreur-type de la différence** estime l’amplitude habituelle de ces fluctuations d’échantillonnage (@eq-tsunamis-inference-SE). Elle mesure donc l’incertitude sur la différence **entre les moyennes**, et non la dispersion des volumes individuels. Dans @eq-tsunamis-inference-SE, $s_V$ et $s_P$ sont les écarts-types observés dans les deux échantillons (@imp-echantillon-population), $n_V$ et $n_P$ le nombre d'observations de chaque échantillon, et $SE_{\bar{x}_V-\bar{x}_P}$ l’erreur-type estimée de la différence entre leurs moyennes.
 
 $$
 SE_{\bar{x}_V-\bar{x}_P}
@@ -222,9 +232,9 @@ SE_{\bar{x}_V-\bar{x}_P}
 +
 \frac{s_P^2}{n_P}
 }
-$$ {#eq-w5-SE}
+$$ {#eq-tsunamis-inference-SE}
 
-La valeur de $t$ relie directement l’écart estimé précédemment à son incertitude. Le **signal** est la différence $\widehat{\Delta}$ définie dans @eq-w5-difference-moyenne ; le **bruit** est son erreur-type définie dans @eq-w5-SE. @eq-w5-statistique-welch exprime donc la même différence, mais en nombre d’erreurs-types :
+La valeur de $t$ relie directement l’écart estimé précédemment à son incertitude. Le **signal** est la différence $\widehat{\Delta}$ définie dans @eq-tsunamis-inference-difference-moyenne; le **bruit** est son erreur-type définie dans @eq-tsunamis-inference-SE. @eq-tsunamis-inference-statistique-welch exprime donc la même différence, mais en nombre d’erreurs-types:
 
 $$
 t
@@ -234,14 +244,14 @@ t
 \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 =
 \frac{\bar{x}_V-\bar{x}_P}{SE_{\bar{x}_V-\bar{x}_P}}
-$$ {#eq-w5-statistique-welch}
+$$ {#eq-tsunamis-inference-statistique-welch}
 
-Dans @eq-w5-statistique-welch, $\bar{x}_V-\bar{x}_P$ est exactement la différence moyenne observée dans @eq-w5-difference-moyenne, et $SE_{\bar{x}_V-\bar{x}_P}$ son erreur-type. Dès lors :
+Dans @eq-tsunamis-inference-statistique-welch, $\bar{x}_V-\bar{x}_P$ est exactement la différence moyenne observée dans @eq-tsunamis-inference-difference-moyenne, et $SE_{\bar{x}_V-\bar{x}_P}$ son erreur-type. Dès lors:
 
-- Une valeur de $t$ **proche de 0** indique que le *signal* — la différence entre les moyennes au numérateur — est faible par rapport à son incertitude d’échantillonnage au dénominateur ;
+- Une valeur de $t$ **proche de 0** indique que le *signal* — la différence entre les moyennes au numérateur — est faible par rapport à son incertitude d’échantillonnage au dénominateur;
 - Plus $|t|$ augmente, plus la différence observée est grande relativement à son erreur-type. Une valeur de $t=2.5$ signifie que la différence observée se situe à 2.5 erreurs-types de zéro.
 
-La valeur de $t$ estime la magnitude de la différence, mais ne communique pas une *probabilité*. Notons $\mu_V$ la moyenne de la *population* volcanique et $\mu_P$ celle de la *population* associée aux précipitations (@sec-w4-central). Nous posons deux hypothèses:
+La valeur de $t$ estime la magnitude de la différence, mais ne communique pas une *probabilité*. Notons $\mu_V$ la moyenne de la *population* volcanique et $\mu_P$ celle de la *population* associée aux précipitations (@sec-tsunamis-description-central). Nous posons deux hypothèses:
 
 - $H_0:\mu_V=\mu_P$ - **Hypothèse nulle**: Il n'y a aucune vraie différence entre les moyennes des deux groupes 
 - $H_1:\mu_V\ne\mu_P$ - **Hypothèse alternative**: Les moyennes des deux groupes sont réellement différentes
@@ -255,7 +265,7 @@ Dès lors, un valeur $p$ faible suggère que les deux échantillons proviennent 
 - $p<\alpha$: On rejette $H_0$ et considère que les deux échantillons proviennent de deux populations différentes, en admettant **un risque maximal de 5% de commettre une erreur**.
 - $p>\alpha$: On ne peut pas rejeter $H_0$: dès lors, il n'est pas possible de déclarer que les échantillons proviennent de populations différentes.
 
-::: {#nte-semaine-05-test-ex .callout-note title="Un exemple concret" collapse=true}
+::: {#nte-welch-exemple-test .callout-note title="Un exemple concret" collapse=true}
 
 Imaginez que vous comparez les niveaux d'arsenic dans le sol entre un site contaminé (Site A) et un site témoin (Site B) à l'aide d'un test t de Welch.
 
@@ -279,8 +289,8 @@ Avant même de prélever les échantillons de sol, vous deviez décider du risqu
 
 Maintenant, vous comparez simplement votre probabilité observée de coup de chance (p-value) à votre probabilité maximale tolérée (alpha).
 
--  **Est-ce que $0.01 \le 0.05$ ?** Oui. 
--  **Conclusion :** La valeur $t$ observée de 3,2 est *trop extrême* pour être simplement attribuée à la chance. Elle franchit votre ligne rouge. Vous **rejetez l'hypothèse nulle** et déclarez que la différence est **statistiquement significative**.
+-  **Est-ce que $0.01 \le 0.05$?** Oui. 
+-  **Conclusion:** La valeur $t$ observée de 3,2 est *trop extrême* pour être simplement attribuée à la chance. Elle franchit votre ligne rouge. Vous **rejetez l'hypothèse nulle** et déclarez que la différence est **statistiquement significative**.
 
 ---
 
@@ -288,31 +298,31 @@ Maintenant, vous comparez simplement votre probabilité observée de coup de cha
 
 Pour vraiment comprendre $\alpha$, considérons un cas ou la tolérance aurait des conséquences réelles dans le monde réel.
 
-*Scénario A : Enjeux faibles ($\alpha = 0.05$)*
+*Scénario A: Enjeux faibles ($\alpha = 0.05$)*
 
 Le contexte est une recherche préliminaire. Une erreur (→ faux positif) signifie simplement que plus de tests sont nécessaires. 
 
 * P-value (0.01) < Alpha (0.05) $\rightarrow$ **Significatif.** Vous avancez dans vos recherches.
 
-*Scénario B : Enjeux élevés ($\alpha = 0.001$)*
+*Scénario B: Enjeux élevés ($\alpha = 0.001$)*
 
 Supposons que déclarer un site "significativement contaminé" déclenche automatiquement un procès fédéral de plusieurs millions de dollars et la fermeture d'une entreprise locale. Vous devez être *absolument certain* avant de faire cette affirmation. Vous abaissez votre alpha à **0.001** (0.1 %).
 
 * P-value (0.01) > Alpha (0.001) $\rightarrow$ **Non significatif.** 
-* *Pourquoi ?* Même si 1 % de chance d'un coup de chance est faible, cela reste *supérieur* à votre tolérance ultra-stricte de 0.1 %. La valeur $t$ de 3,2, bien que grande, n'est pas assez grande pour atteindre ce niveau de preuve plus élevé. Vous ne pouvez pas rejeter l'hypothèse nulle.
+* *Pourquoi?* Même si 1 % de chance d'un coup de chance est faible, cela reste *supérieur* à votre tolérance ultra-stricte de 0.1 %. La valeur $t$ de 3,2, bien que grande, n'est pas assez grande pour atteindre ce niveau de preuve plus élevé. Vous ne pouvez pas rejeter l'hypothèse nulle.
 
 
 :::
 
 
-<!-- Dans @eq-w5-statistique-welch, $\bar{x}_V-\bar{x}_P$ est la différence moyenne observée et $SE_{\bar{x}_V-\bar{x}_P}$ son erreur-type. Ici, $t\approx2.76$ signifie que la différence observée se situe à environ 2.76 erreurs-types au-dessus de zéro.  -->
+<!-- Dans @eq-tsunamis-inference-statistique-welch, $\bar{x}_V-\bar{x}_P$ est la différence moyenne observée et $SE_{\bar{x}_V-\bar{x}_P}$ son erreur-type. Ici, $t\approx2.76$ signifie que la différence observée se situe à environ 2.76 erreurs-types au-dessus de zéro.  -->
 
 <!-- La **valeur** $p$ traduit cette distance en probabilité. Si $H_0$ et les hypothèses de Welch sont vraies, elle est la probabilité d’obtenir, en répétant l’échantillonnage avec les mêmes effectifs, une statistique au moins aussi éloignée de zéro que celle observée. Elle n’est ni la probabilité que $H_0$ soit vraie, ni la probabilité que le résultat soit « dû au hasard ». -->
 
-<!-- ::: {#tip-semaine-05-interpreter-t-p-et-2 .callout-tip title="Interpréter t, p et α"}
--   $t$ exprime la différence observée en nombre d’erreurs-types. Son signe indique la direction de la différence ; sa valeur absolue indique son éloignement par rapport à zéro.
+<!--::: {#tip-welch-interpreter-t-p-alpha .callout-tip title="Interpréter t, p et α"}
+-   $t$ exprime la différence observée en nombre d’erreurs-types. Son signe indique la direction de la différence; sa valeur absolue indique son éloignement par rapport à zéro.
 -   $p$ indique à quel point une valeur de $|t|$ au moins aussi grande serait rare si $H_0$ et les hypothèses du test étaient vraies. Ce n’est pas la probabilité que $H_0$ soit vraie.
--   $\alpha$ est le seuil de décision choisi avant d’examiner le résultat, souvent 0.05. Si $p<\alpha$, nous rejetons $H_0$ ; si $p\ge\alpha$, nous ne la rejetons pas. Ne pas rejeter $H_0$ ne prouve pas qu’elle est vraie.
+-   $\alpha$ est le seuil de décision choisi avant d’examiner le résultat, souvent 0.05. Si $p<\alpha$, nous rejetons $H_0$; si $p\ge\alpha$, nous ne la rejetons pas. Ne pas rejeter $H_0$ ne prouve pas qu’elle est vraie.
 
 La comparaison de $p$ et $\alpha$ guide la décision statistique, mais ne mesure pas l’amplitude de l’effet. Celle-ci est donnée par la différence moyenne, son facteur multiplicatif et, dans la section suivante, son intervalle de confiance.
 ::: -->
@@ -322,19 +332,19 @@ La fonction Scipy [`stats.ttest_ind(equal_var=False)`](../appendices/doc_numpy_s
 
 
 
-::: {#exr-w5-welch .question title="que permettent de conclure t et p ?"}
+::: {#exr-tsunamis-inference-welch .question title="que permettent de conclure t et p?"}
 
 - Calculez le test welch entre les échantillons de volumes générés par les pluies et l'activité volcanique.
 - Interprétez les valeurs de $t$ et de $p$. 
-- Avec $\alpha=0.05$, les données sont-elles compatibles avec une différence moyenne nulle ? 
-- Le résultat démontre-t-il que le mécanisme déclencheur est l’unique cause des différences de volume ?
+- Avec $\alpha=0.05$, les données sont-elles compatibles avec une différence moyenne nulle? 
+- Le résultat démontre-t-il que le mécanisme déclencheur est l’unique cause des différences de volume?
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w5-welch .answer title="Réponse"}
+::: {#sol-tsunamis-inference-welch .answer title="Réponse"}
 
 ```{python}
-#| lst-label: lst-w5-welch
+#| lst-label: lst-tsunamis-inference-welch
 #| lst-cap: "Tester l’hypothèse d’une différence moyenne nulle."
 
 welch = stats.ttest_ind(volcanique, pluie, equal_var=False)
@@ -343,39 +353,39 @@ print(f"t = {welch.statistic:.2f}")
 print(f"p = {welch.pvalue:.3f}")
 ```
 
-La différence observée est éloignée de zéro d’environ 2.76 erreurs-types. Si les moyennes de population étaient identiques, une valeur de $|t|$ au moins aussi grande apparaîtrait dans environ 0.7 % des répétitions prévues par le test. Comme $p<\alpha$, les données fournissent un argument contre $H_0$. Elles ne démontrent pas une causalité exclusive : dans des données naturelles, les contextes géologiques pourraient aussi différer entre groupes.
+La différence observée est éloignée de zéro d’environ 2.76 erreurs-types. Si les moyennes de population étaient identiques, une valeur de $|t|$ au moins aussi grande apparaîtrait dans environ 0.7 % des répétitions prévues par le test. Comme $p<\alpha$, les données fournissent un argument contre $H_0$. Elles ne démontrent pas une causalité exclusive: dans des données naturelles, les contextes géologiques pourraient aussi différer entre groupes.
 
-Retour à la @exr-w5-welch
+Retour à la @exr-tsunamis-inference-welch
 :::
 ::::
 
-### Estimer l’intevalle de confiance {#sec-w5-intervalle}
+### Estimer l’intevalle de confiance {#sec-tsunamis-inference-intervalle}
 
-Alors que la p-value donne une réponse de type "Oui/Non" sur l'existence d'une différence, l'**intervalle de confiance**  indique l'**ampleur probable de la différence** $\widehat{\Delta}$ (@eq-w5-difference-moyenne). Si l'intervalle de confiance à 95 % est [1,2 ; 8,8], la traduction intuitive est:
+Alors que la p-value donne une réponse de type "Oui/Non" sur l'existence d'une différence, l'**intervalle de confiance**  indique l'**ampleur probable de la différence** $\widehat{\Delta}$ (@eq-tsunamis-inference-difference-moyenne). Si l'intervalle de confiance à 95 % est [1,2; 8,8], la traduction intuitive est:
 
 > D'après nos échantillons, nous sommes sûrs à 95 % que la moyenne de la population A est quelque part entre 1,2 et 8,8 unités supérieure à la moyenne de la population B.
 
-::: {#nte-semaine-05-test-ex .callout-note title="Un exemple concret" collapse=true}
+::: {#nte-welch-exemple-intervalle .callout-note title="Un exemple concret" collapse=true}
 
-Pour continuer notre exemple vu dans @nte-semaine-05-test-ex, un test t de Welch compare l'arsenic au Site A et au Site B:
+Pour continuer notre exemple vu dans @nte-welch-exemple-test, un test t de Welch compare l'arsenic au Site A et au Site B:
 
-- **Moyenne A :** 15 mg/kg
-- **Moyenne B :** 10 mg/kg
-- **Différence observée $\widehat{\Delta}$ :** 5 mg/kg
-- **p-value :** 0,01 (Significatif pour $\alpha = 0,05$)
-- **Intervalle de confiance à 95 % :** **[1,8 ; 8,2]**
+- **Moyenne A:** 15 mg/kg
+- **Moyenne B:** 10 mg/kg
+- **Différence observée $\widehat{\Delta}$:** 5 mg/kg
+- **p-value:** 0,01 (Significatif pour $\alpha = 0,05$)
+- **Intervalle de confiance à 95 %:** **[1,8; 8,2]**
 
 L'interpretation pourrait être formulée de façon suivante:
 
-> Nous avons trouvé une différence statistiquement significative des niveaux d'arsenic entre les deux sites ($p = 0,01$). Le site A présentait en moyenne 5 mg/kg d'arsenic de plus que le site B. Sur la base de l'intervalle de confiance à 95 % **[1,8 ; 8,2]**, nous sommes très confiants que le vrai niveau de contamination au site A est compris entre 1,8 et 8,2 mg/kg de plus qu'au site B.
+> Nous avons trouvé une différence statistiquement significative des niveaux d'arsenic entre les deux sites ($p = 0,01$). Le site A présentait en moyenne 5 mg/kg d'arsenic de plus que le site B. Sur la base de l'intervalle de confiance à 95 % **[1,8; 8,2]**, nous sommes très confiants que le vrai niveau de contamination au site A est compris entre 1,8 et 8,2 mg/kg de plus qu'au site B.
 
 :::
 
-Pour calculer l'intervalle de confiance, on peut utiliser la fonction [`confidence_interval()`](../appendices/doc_numpy_scipy.qmd#scipy-ttest-ind) directement depuis la variable retournée par le test de Welch (ici `welch` selon @sec-w5-welch). Ce processus est illustré dans @lst-w5-intervalle
+Pour calculer l'intervalle de confiance, on peut utiliser la fonction [`confidence_interval()`](../appendices/doc_numpy_scipy.qmd#scipy-ttest-ind) directement depuis la variable retournée par le test de Welch (ici `welch` selon @sec-tsunamis-inference-welch). Ce processus est illustré dans @lst-tsunamis-inference-intervalle
 
 
 ```{python}
-#| lst-label: lst-w5-intervalle
+#| lst-label: lst-tsunamis-inference-intervalle
 #| lst-cap: "Calculer et interpréter l’intervalle de confiance."
 
 ic = welch.confidence_interval(confidence_level=0.95)   # <1>
@@ -389,7 +399,7 @@ print(f"Rapport plausible : [{10 ** ic.low:.2f}, {10 ** ic.high:.2f}]")
 1. Calcule un intervalle de confiance à 95%
 2. Accède aux valeurs
 
-::: {#exr-w5-intervalle .question title="quelle amplitude reste compatible avec les données ?"}
+::: {#exr-tsunamis-inference-intervalle .question title="quelle amplitude reste compatible avec les données?"}
 Interprétez les bornes de l'intervalle de confiance:
 
 - Contient-il 0?
@@ -398,7 +408,7 @@ Interprétez les bornes de l'intervalle de confiance:
 :::
 
 :::: {.content-visible when-meta="answers"}
-::: {#sol-w5-intervalle .answer title="Réponse"}
+::: {#sol-tsunamis-inference-intervalle .answer title="Réponse"}
 
 ```{python}
 print(f"Différence : {difference_moyenne:.2f}")
@@ -409,31 +419,31 @@ print(f"Rapport plausible : [{10 ** ic_low:.2f}, {10 ** ic_high:.2f}]")
 
 L’intervalle log₁₀ est approximativement $[0.14;0.86]$ et ne contient pas zéro. Dans les populations simulées, la moyenne géométrique des volumes volcaniques est compatible avec un facteur d’environ 1.4 à 7.2 par rapport aux volumes associés aux précipitations. 
 
-Retour à la @exr-w5-intervalle
+Retour à la @exr-tsunamis-inference-intervalle
 :::
 ::::
 
-### Note: Revenir au petit échantillon réel {#sec-w5-petit-n}
+### Note: Revenir au petit échantillon réel {#sec-tsunamis-inference-petit-n}
 
-Dans ce jeu de données, nous avons considéré des données *simulées* afin d'augmenter la taille du catalogue à disposition et de rendre les conclusions évidentes. Le fichier réel sauvegardé en [semaine 3 @sec-w3-sauvegarder] contient peu d’événements pour certaines causes et résulte d’un catalogue de cas publiés. 
+Dans ce jeu de données, nous avons considéré des données *simulées* afin d'augmenter la taille du catalogue à disposition et de rendre les conclusions évidentes. Le fichier réel sauvegardé en [semaine 3 @sec-tsunamis-preparation-sauvegarder] contient peu d’événements pour certaines causes et résulte d’un catalogue de cas publiés. 
 
 Un petit effectif ne rend pas le test de Welch invalide par définition, mais il rend la forme des populations et l’influence d’un événement extrême difficiles à évaluer. Un [bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) ou un [test de permutation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) peuvent compléter l’analyse si leurs hypothèses sont défendables. Aucun test ne compense un catalogue biaisé, des événements dépendants ou des volumes mesurés de façon non comparable.
 
 
-## Questions de recherche supplémentaires {#sec-w5-questions-supplementaires}
+## Questions de recherche supplémentaires {#sec-tsunamis-inference-questions-supplementaires}
 
-1. Dans quelle mesure la différence de volume estimée dépend-elle des événements les plus volumineux de chaque groupe ?
-2. Les glissements associés aux précipitations et à l’activité volcanique sont-ils documentés dans des contextes comparables en matière de localisation (`landslide_location`), de type de mouvement (`landslide_type`) et de plan d’eau (`water_body`) ?
-3. Si l’analyse est limitée aux glissements subaériens, la direction et l’amplitude de la différence entre les deux mécanismes restent-elles similaires ?
-4. La disponibilité des mesures de volume varie-t-elle selon le mécanisme ou le contexte géomorphologique, et cette sélection pourrait-elle influencer la comparaison ?
+1. Dans quelle mesure la différence de volume estimée dépend-elle des événements les plus volumineux de chaque groupe?
+2. Les glissements associés aux précipitations et à l’activité volcanique sont-ils documentés dans des contextes comparables en matière de localisation (`landslide_location`), de type de mouvement (`landslide_type`) et de plan d’eau (`water_body`)?
+3. Si l’analyse est limitée aux glissements subaériens, la direction et l’amplitude de la différence entre les deux mécanismes restent-elles similaires?
+4. La disponibilité des mesures de volume varie-t-elle selon le mécanisme ou le contexte géomorphologique, et cette sélection pourrait-elle influencer la comparaison?
 
 ## Conclusion
 
-Les échantillons synthétiques permettent bien de dire quelque chose sur les populations **définies par la simulation** : leur différence moyenne de log-volume est estimée à 0.50, l’hypothèse d’une différence nulle est peu compatible avec les données, et un facteur d’environ 1.4 à 7.2 reste plausible entre leurs moyennes géométriques. L’objectif annoncé dans l’introduction est donc atteint, mais dans un domaine précisément délimité.
+Les échantillons synthétiques permettent bien de dire quelque chose sur les populations **définies par la simulation**: leur différence moyenne de log-volume est estimée à 0.50, l’hypothèse d’une différence nulle est peu compatible avec les données, et un facteur d’environ 1.4 à 7.2 reste plausible entre leurs moyennes géométriques. L’objectif annoncé dans l’introduction est donc atteint, mais dans un domaine précisément délimité.
 
-Cette conclusion ne s’étend pas directement à tous les glissements naturels. Le catalogue réel n’est pas un échantillon aléatoire des phénomènes terrestres et ses groupes sont petits. La séance montre ainsi la fonction exacte de l’inférence : relier un échantillon à une population **définie**, tout en séparant l’amplitude estimée, l’incertitude et les limites de généralisation.
+Cette conclusion ne s’étend pas directement à tous les glissements naturels. Le catalogue réel n’est pas un échantillon aléatoire des phénomènes terrestres et ses groupes sont petits. La séance montre ainsi la fonction exacte de l’inférence: relier un échantillon à une population **définie**, tout en séparant l’amplitude estimée, l’incertitude et les limites de généralisation.
 
-La [semaine 6 @sec-w6-question] changera de problème : nous étudierons comment deux propriétés continues varient ensemble dans des grès.
+La [semaine 6 @sec-gres-correlation-charger-donnees] changera de problème: nous étudierons comment deux propriétés continues varient ensemble dans des grès.
 
 ### Aide-mémoire
 

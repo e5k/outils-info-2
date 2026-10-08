@@ -6,7 +6,9 @@ project:
   type: book
   output-dir: _book
   resources:
+    - "course/*.ipynb"
     - "slides/*.html"
+    - "slides/*.pdf"
     - "slides/*_files/**"
     - "slides/img/**"
     - "slides/mathjax-config.js"
@@ -64,6 +66,7 @@ lang: fr
 answers: true
 
 language:
+  other-links-title: "Autres formats"
   crossref-exr-title: "Question"
   crossref-exr-prefix: "question"
   crossref-sol-title: "Réponse"
@@ -104,6 +107,7 @@ format:
     toc-title: "Table des matières"
 
 filters:
+  - scripts/notebook-links.lua
   - custom-callout
 
 custom-callout:
