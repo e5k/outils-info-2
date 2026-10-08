@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Introduction aux figures – Outils informatiques appliqués aux géosciences II</title>
+<title>5&nbsp; De l’échantillon à la population – Outils informatiques appliqués aux géosciences II</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -58,14 +58,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../course/semaine_06.html" rel="next">
+<link href="../course/semaine_06-08_intro.html" rel="next">
 <link href="../course/semaine_04.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -79,9 +79,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2a367172f4fe7d9182ebf8e09f85cb4e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3a5152645a92dd9dca49d04624f0508a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5663d6d8744ce0fde1006f87edfd5909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-3a5152645a92dd9dca49d04624f0508a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-05fd3b2c43771801963e4106b10cfe89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c5c61e0acef2fd5b058002a9d8c917ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-05fd3b2c43771801963e4106b10cfe89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -95,6 +95,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "/",
     "s"
   ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "Pas de résultats",
     "search-matching-documents-text": "documents trouvés",
@@ -126,25 +127,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     document.body.classList.add('hypothesis-enabled');
   });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
-
-<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    .querySelectorAll('.quarto-other-links a[href$=".ipynb"]')
+    .forEach((link) => link.setAttribute("download", ""));
+});
+</script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -159,8 +150,51 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   content: '\f058' !important;
   background-image: none;
 }
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
+  background-image: none;
+}
 </style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../assets/custom.css">
 <link rel="stylesheet" href="../assets/webex.css">
@@ -337,7 +371,7 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../course/data_tsunami.html">Semaines 3–6 — Décrire une variable</a></li><li class="breadcrumb-item"><a href="../course/semaine_05.html">Semaine 5</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../course/semaine_03-05_intro.html">Semaines 3–5 — Statistiques univariées</a></li><li class="breadcrumb-item"><a href="../course/semaine_05.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">De l’échantillon à la population</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
@@ -354,12 +388,8 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Outils informatiques appliqués aux géosciences II</a> 
         <div class="sidebar-tools-main">
+    <a href="https://github.com/e5k/outils-info-2" title="Code source" class="quarto-navigation-tool px-1" aria-label="Code source"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Basculer en mode lecteur">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
 </div>
     </div>
       </div>
@@ -370,45 +400,14 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Accueil</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 1</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../introduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../intro_python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Configurer Python</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../intro_jupyter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Intro à Jupyter</span></a>
-  </div>
-</li>
-      </ul>
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Outils informatiques appliquées aux géosciences II</span></span>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 2</span></a>
+            <a href="../course/semaine_01_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 1 — Introduction</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -416,111 +415,129 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../course/data_volcano.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Données volcans</span></a>
+  <a href="../course/semaine_01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installer et configurer Python</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../course/semaine_02_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 2 — Lire et interroger des données</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../course/semaine_02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Semaine 2</span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Premier pas avec Pandas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Semaines 3–6 — Décrire une variable</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/data_tsunami.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Données tsunami</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 7–9 — Comparer des contextes</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/data_geochimie.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction et données géochimiques</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 10–11 — Quantifier une relation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Documentation</span></a>
+ <span class="menu-text">Annexes</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../intro_markdown.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Markdown</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/doc_pandas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Pandas</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/doc_visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Matplotlib et Seaborn</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/doc_numpy_scipy.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">NumPy et SciPy</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Annexes</span></a>
+ <span class="menu-text">Documentation</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/intro_markdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Markdown pour Jupyter</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/doc_pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Pandas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/doc_visualisation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Matplotlib et Seaborn</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/doc_numpy_scipy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">NumPy et SciPy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/doc_statsmodels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Statsmodels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Préparation des données</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/data_volcano.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Semaine 2 — Préparer le catalogue des volcans</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/data_landslides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Semaines 3–5 — Préparer les données de glissements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/data_sandstones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Semaines 6–8 — Préparer les données des grès</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Autres</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../intro_0013.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python / Salle 0013</span></a>
+ <span class="menu-text">Configurer VS Code en salle 0013</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Références</span></a>
   </div>
 </li>
       </ul>
@@ -535,36 +552,35 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
     <h2 id="toc-title">Table des matières</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">5.1</span> Introduction</a>
   <ul>
-  <li><a href="#question-fil-rouge" id="toc-question-fil-rouge" class="nav-link" data-scroll-target="#question-fil-rouge">Question fil rouge</a></li>
-  <li><a href="#matplotlib-et-seaborn" id="toc-matplotlib-et-seaborn" class="nav-link" data-scroll-target="#matplotlib-et-seaborn">Matplotlib et Seaborn</a></li>
-  <li><a href="#fonctions-nouvelles" id="toc-fonctions-nouvelles" class="nav-link" data-scroll-target="#fonctions-nouvelles">Fonctions nouvelles</a></li>
+  <li><a href="#question-fil-rouge" id="toc-question-fil-rouge" class="nav-link" data-scroll-target="#question-fil-rouge"><span class="header-section-number">5.1.1</span> Question fil rouge</a></li>
+  <li><a href="#objectifs-dapprentissage" id="toc-objectifs-dapprentissage" class="nav-link" data-scroll-target="#objectifs-dapprentissage"><span class="header-section-number">5.1.2</span> Objectifs d’apprentissage</a></li>
   </ul></li>
-  <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise">Exercise</a>
+  <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise"><span class="header-section-number">5.2</span> Exercise</a>
   <ul>
-  <li><a href="#partir-du-rôle-scientifique-des-variables" id="toc-partir-du-rôle-scientifique-des-variables" class="nav-link" data-scroll-target="#partir-du-rôle-scientifique-des-variables">1. Partir du rôle scientifique des variables</a></li>
-  <li><a href="#représenter-une-distribution" id="toc-représenter-une-distribution" class="nav-link" data-scroll-target="#représenter-une-distribution">2. Représenter une distribution</a></li>
-  <li><a href="#changer-déchelle-pas-de-données" id="toc-changer-déchelle-pas-de-données" class="nav-link" data-scroll-target="#changer-déchelle-pas-de-données">3. Changer d’échelle, pas de données</a></li>
-  <li><a href="#lire-une-distribution-cumulée" id="toc-lire-une-distribution-cumulée" class="nav-link" data-scroll-target="#lire-une-distribution-cumulée">4. Lire une distribution cumulée</a></li>
-  <li><a href="#réunir-deux-vues-avec-des-subplots" id="toc-réunir-deux-vues-avec-des-subplots" class="nav-link" data-scroll-target="#réunir-deux-vues-avec-des-subplots">5. Réunir deux vues avec des subplots</a></li>
+  <li><a href="#sec-tsunamis-inference-echantillons" id="toc-sec-tsunamis-inference-echantillons" class="nav-link" data-scroll-target="#sec-tsunamis-inference-echantillons"><span class="header-section-number">5.2.1</span> Charger les données</a></li>
+  <li><a href="#sec-tsunamis-inference-distributions" id="toc-sec-tsunamis-inference-distributions" class="nav-link" data-scroll-target="#sec-tsunamis-inference-distributions"><span class="header-section-number">5.2.2</span> Choisir une échelle adaptée aux données</a></li>
+  <li><a href="#sec-tsunamis-inference-estimation" id="toc-sec-tsunamis-inference-estimation" class="nav-link" data-scroll-target="#sec-tsunamis-inference-estimation"><span class="header-section-number">5.2.3</span> Quantifier l’écart entre les volumes typiques</a></li>
+  <li><a href="#sec-tsunamis-inference-welch" id="toc-sec-tsunamis-inference-welch" class="nav-link" data-scroll-target="#sec-tsunamis-inference-welch"><span class="header-section-number">5.2.4</span> Tester une différence moyenne avec Welch</a></li>
+  <li><a href="#sec-tsunamis-inference-intervalle" id="toc-sec-tsunamis-inference-intervalle" class="nav-link" data-scroll-target="#sec-tsunamis-inference-intervalle"><span class="header-section-number">5.2.5</span> Estimer l’intevalle de confiance</a></li>
+  <li><a href="#sec-tsunamis-inference-petit-n" id="toc-sec-tsunamis-inference-petit-n" class="nav-link" data-scroll-target="#sec-tsunamis-inference-petit-n"><span class="header-section-number">5.2.6</span> Note: Revenir au petit échantillon réel</a></li>
   </ul></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
+  <li><a href="#sec-tsunamis-inference-questions-supplementaires" id="toc-sec-tsunamis-inference-questions-supplementaires" class="nav-link" data-scroll-target="#sec-tsunamis-inference-questions-supplementaires"><span class="header-section-number">5.3</span> Questions de recherche supplémentaires</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">5.4</span> Conclusion</a>
   <ul>
-  <li><a href="#synthèse-scientifique" id="toc-synthèse-scientifique" class="nav-link" data-scroll-target="#synthèse-scientifique">Synthèse scientifique</a></li>
-  <li><a href="#conclusion-de-la-question-fil-rouge" id="toc-conclusion-de-la-question-fil-rouge" class="nav-link" data-scroll-target="#conclusion-de-la-question-fil-rouge">Conclusion de la question fil rouge</a></li>
-  <li><a href="#aide-mémoire" id="toc-aide-mémoire" class="nav-link" data-scroll-target="#aide-mémoire">Aide-mémoire</a></li>
+  <li><a href="#aide-mémoire" id="toc-aide-mémoire" class="nav-link" data-scroll-target="#aide-mémoire"><span class="header-section-number">5.4.1</span> Aide-mémoire</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="quarto-other-links"><h2>Autres formats</h2><ul><li><a href="semaine_05.ipynb"><i class="bi bi-file-earmark-code"></i>Notebook Jupyter</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../course/data_tsunami.html">Semaines 3–6 — Décrire une variable</a></li><li class="breadcrumb-item"><a href="../course/semaine_05.html">Semaine 5</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../course/semaine_03-05_intro.html">Semaines 3–5 — Statistiques univariées</a></li><li class="breadcrumb-item"><a href="../course/semaine_05.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">De l’échantillon à la population</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Introduction aux figures</h1>
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">De l’échantillon à la population</span></h1>
 </div>
 
 
@@ -581,214 +597,353 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
 </header>
 
 
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>Après avoir appris à interroger un catalogue et à construire un échantillon, nous allons maintenant rendre sa structure visible. Une figure scientifique n’est pas une décoration : le choix de l’échelle, du résumé et des observations représentées influence directement la conclusion.</p>
+<section id="introduction" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">5.1</span> Introduction</h2>
+<p>Les semaines 3 et 4 ont construit puis décrit un échantillon de volumes de glissements de terrain. Nous savons montrer sa distribution, sa position et sa dispersion. Nous allons maintenant introduire l’<strong>inférence statistique</strong>: utiliser un nombre limité d’observations (<em>échantillon</em>) pour estimer une propriété plus générale (<em>population</em>), tout en quantifiant ce que l’échantillonnage laisse incertain.</p>
+<p>Nous allons ici nous concentrer sur les volumes des glissements associés à deux mécanismes déclencheurs:</p>
+<ul>
+<li>Les <strong>précipitations</strong> peuvent réduire la résistance des matériaux en augmentant la pression de l’eau dans les pores.</li>
+<li>L’<strong>activité volcanique</strong> peut déstabiliser un édifice par déformation, séisme, altération hydrothermale ou effondrement.</li>
+</ul>
+<p>Nous allons formuler une question parmis d’autres possibles: les volumes des glissements générés par les précipitations sont-ils les mêmes que ceux générés par l’activité volcanique? Il ne s’agira pas seulement de répondre par <em>oui</em> ou <em>non</em>, mais de quantifier cette différence afin de justifier et de pouvoir défendre notre argument. La démarche suivra deux étapes. Nous mesurerons d’abord l’amplitude de la différence observée entre les échantillons. Nous introduirons ensuite un <strong>test d’hypothèse</strong> qui nous permettra de définir si cette différence est assez grande, par rapport à la variabilité des données, pour justifier si les volumes générés par les différent mécanismes sont les mêmes ou sont différents.</p>
+<p>Le catalogue réel contient peu d’observations dans certaines catégories. Pour démontrer le raisonnement statistique avec un effectif plus adapté, <strong>nous avons produit un jeu de données synthétique</strong> qui conserve les ordres de grandeur et l’asymétrie des volumes observés. Sa <a href="../appendices/data_landslides.html#sec-data-glissements-generation-synthetique" class="quarto-xref">génération est entièrement reproductible&nbsp;<span>G.6.1</span></a> à la suite de la préparation du catalogue réel.</p>
+<section id="question-fil-rouge" class="level3" data-number="5.1.1">
+<h3 data-number="5.1.1" class="anchored" data-anchor-id="question-fil-rouge"><span class="header-section-number">5.1.1</span> Question fil rouge</h3>
 <blockquote class="blockquote">
-<p>Une bonne figure vaut mille mots.</p>
+<p>Est-ce que les glissements générés par des précipitations produit des volumes différents de ceux générés par de l’activité volcanique?</p>
 </blockquote>
-<p>Cette semaine suit le processus proposé par <a href="https://www.data-to-viz.com">Data to Viz</a> : partir de la question et du type de données avant de choisir une fonction graphique. La visualisation doit nous aider à <strong>poser</strong>, <strong>examiner</strong> et <strong>résoudre</strong> une question scientifique.</p>
-<section id="question-fil-rouge" class="level3">
-<h3 class="anchored" data-anchor-id="question-fil-rouge">Question fil rouge</h3>
-<blockquote class="blockquote">
-<p>Comment transformer une variable du catalogue en une visualisation qui transmet un message scientifique clair ?</p>
-</blockquote>
-<p>Nous poursuivons avec les volumes de glissement préparés en semaine 4. Nous chercherons à comprendre leur distribution sans cacher les valeurs extrêmes.</p>
 </section>
-<section id="matplotlib-et-seaborn" class="level3">
-<h3 class="anchored" data-anchor-id="matplotlib-et-seaborn">Matplotlib et Seaborn</h3>
-<p><a href="https://matplotlib.org">Matplotlib</a> fournit la structure de la figure. Une <strong>Figure</strong> est le canevas complet ; un ou plusieurs <strong>Axes</strong> sont les zones où les données sont tracées (<a href="#fig-w5-anatomie" class="quarto-xref">Figure&nbsp;1</a>).</p>
-<div id="fig-w5-anatomie" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-w5-anatomie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="img/fig-anatomy-1.png" class="img-fluid figure-img" style="width:80.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-w5-anatomie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Une Figure contient un ou plusieurs Axes.
-</figcaption>
-</figure>
-</div>
-<p><a href="https://seaborn.pydata.org/tutorial/introduction.html">Seaborn</a> utilise cette structure, mais accepte directement un <code>DataFrame</code> et les noms de ses colonnes. Les deux bibliothèques sont complémentaires : Seaborn représente les données, puis Matplotlib contrôle les axes, unités et annotations.</p>
-<div id="122f8055" class="cell" data-execution_count="2">
-<div id="lst-w5-preparation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<section id="objectifs-dapprentissage" class="level3" data-number="5.1.2">
+<h3 data-number="5.1.2" class="anchored" data-anchor-id="objectifs-dapprentissage"><span class="header-section-number">5.1.2</span> Objectifs d’apprentissage</h3>
+<p>À la fin de cette séance, vous serez capables de:</p>
+<ul>
+<li>distinguer un échantillon de la population qu’il représente;</li>
+<li>formuler des hypothèses statistiques à partir d’une question scientifique;</li>
+<li>quantifier une différence entre deux moyennes sur une échelle appropriée;</li>
+<li>expliquer le rôle de l’erreur-type dans l’incertitude sur cette différence;</li>
+<li>justifier l’utilisation du test de Welch lorsque les variances ou les effectifs diffèrent;</li>
+<li>interpréter la statistique <span class="math inline">\(t\)</span>, la valeur <span class="math inline">\(p\)</span> et le seuil <span class="math inline">\(\alpha\)</span> sans leur attribuer une signification excessive;</li>
+<li>utiliser un intervalle de confiance pour estimer l’amplitude et la précision d’une différence;</li>
+<li>distinguer significativité statistique et importance scientifique.</li>
+</ul>
+</section>
+</section>
+<section id="exercise" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="exercise"><span class="header-section-number">5.2</span> Exercise</h2>
+<section id="sec-tsunamis-inference-echantillons" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-tsunamis-inference-echantillons"><span class="header-section-number">5.2.1</span> Charger les données</h3>
+<p>Une ligne du fichier représente un volume simulé. La colonne <code>landslide_cause</code> indique la population dont il a été tiré et <code>landslide_volume_m3</code> contient sa valeur en mètres cubes. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge le fichier, tandis que <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-categories" class="quarto-xref"><span>Section 3.2.4</span></a>) vérifie la taille des deux échantillons.</p>
+<div id="57c7d775" class="cell" data-execution_count="1">
+<div id="lst-tsunamis-inference-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;1: Importer les bibliothèques et reconstruire l’échantillon de volumes.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;5.1: Charger le jeu synthétique et contrôler les deux échantillons.
 </figcaption>
-<div aria-describedby="lst-w5-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-5" class="code-annotation-target"><a href="#annotated-cell-1-5"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/Dohmen_et-al_landslides_clean.csv"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-1-6" class="code-annotation-target"><a href="#annotated-cell-1-6"></a>df <span class="op">=</span> df[df[<span class="st">"is_valid_entry"</span>]].copy()</span>
-<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-1-8" class="code-annotation-target"><a href="#annotated-cell-1-8"></a>volume <span class="op">=</span> df[<span class="st">"landslide_volume_m3"</span>].dropna()</span>
-<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9"></a>volume <span class="op">=</span> volume[volume <span class="op">&gt;</span> <span class="dv">0</span>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div aria-describedby="lst-tsunamis-inference-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1">1</button><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/landslides_volumes_synthetic.csv"</span>)</span>
+<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3">3</button><span id="annotated-cell-1-9" class="code-annotation-target"><a href="#annotated-cell-1-9"></a>df.head()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4">4</button><span id="annotated-cell-1-10" class="code-annotation-target"><a href="#annotated-cell-1-10"></a>df[<span class="st">"landslide_cause"</span>].value_counts()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
-<dl class="code-annotation-container-grid">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="1,2,3" data-code-annotation="1">Importe les bibliothèques de tableaux et de visualisation.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="1,2,3,4,5" data-code-annotation="1">Importe les bibliothèques utilisées pendant la séance.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="5" data-code-annotation="2">Charge le catalogue.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="2">Charge les 150 volumes simulés.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="6" data-code-annotation="3">Conserve les entrées valides.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="9" data-code-annotation="3">Vérifie ce que représente une ligne et les trois colonnes disponibles.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="8,9" data-code-annotation="4">Reconstruit exactement l’échantillon de volumes défini en semaine 4.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="10" data-code-annotation="4">Confirme les effectifs: 60 observations volcaniques et 90 associées aux précipitations.</span>
 </dd>
 </dl>
 </div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<pre><code>landslide_cause
+precipitation        90
+volcanic activity    60
+Name: count, dtype: int64</code></pre>
 </div>
-<p>La construction minimale d’une figure est <code>fig, ax = plt.subplots()</code>. Par convention, <code>fig</code> contrôle la figure entière et <code>ax</code> le panneau dans lequel les données sont tracées.</p>
+</div>
 </section>
-<section id="fonctions-nouvelles" class="level3">
-<h3 class="anchored" data-anchor-id="fonctions-nouvelles">Fonctions nouvelles</h3>
-<p>Nous utiliserons <a href="../course/doc_visualisation.html#seaborn-histplot"><code>sns.histplot()</code></a> et <a href="../course/doc_visualisation.html#seaborn-ecdfplot"><code>sns.ecdfplot()</code></a>. <a href="../course/doc_visualisation.html#matplotlib-subplots"><code>plt.subplots()</code></a> permettra ensuite de comparer deux représentations.</p>
-</section>
-</section>
-<section id="exercise" class="level2">
-<h2 class="anchored" data-anchor-id="exercise">Exercise</h2>
-<section id="partir-du-rôle-scientifique-des-variables" class="level3">
-<h3 class="anchored" data-anchor-id="partir-du-rôle-scientifique-des-variables">1. Partir du rôle scientifique des variables</h3>
-<p>Une fonction graphique ne doit pas être choisie avant les variables. Le point de départ est toujours :</p>
-<ol type="1">
-<li>quelle est la question scientifique ?</li>
-<li>quelles variables permettent d’y répondre ?</li>
-<li>quel est leur rôle scientifique ?</li>
-<li>quelle structure la figure doit-elle rendre visible ?</li>
-</ol>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Rôle</th>
-<th>Exemples</th>
-<th>Figure de départ</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>identifiant</td>
-<td><code>tsunami_id</code></td>
-<td>aucune distribution quantitative</td>
-</tr>
-<tr class="even">
-<td>numérique</td>
-<td><code>landslide_volume_m3</code></td>
-<td>histogramme, ECDF ou boxplot</td>
-</tr>
-<tr class="odd">
-<td>catégoriel</td>
-<td><code>landslide_cause</code></td>
-<td>diagramme en barres</td>
-</tr>
-<tr class="even">
-<td>coordonnée</td>
-<td>latitude et longitude</td>
-<td>carte ou nuage spatial</td>
-</tr>
-<tr class="odd">
-<td>temporel</td>
-<td><code>event_year</code></td>
-<td>série ou distribution temporelle</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-question callout-titled">
+<section id="sec-tsunamis-inference-distributions" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="sec-tsunamis-inference-distributions"><span class="header-section-number">5.2.2</span> Choisir une échelle adaptée aux données</h3>
+<p>Les volumes de glissements résultent de plusieurs facteurs qui se combinent — dimensions de la masse mobilisée, épaisseur, géométrie de la rupture — plutôt que de s’additionner simplement. Leur distribution est donc souvent très asymétrique. Nous commençons par représenter les deux groupes sur l’échelle physique originale afin d’observer cette asymétrie et d’évaluer si les centres et les dispersions restent lisibles.</p>
+<p>Nous reprenons le <a href="../appendices/doc_visualisation.html#seaborn-boxplot"><code>sns.boxplot()</code></a> (<a href="semaine_04.html#sec-tsunamis-description-boxplot" class="quarto-xref"><span>Section 4.2.5.1</span></a>), introduit en semaine 4. Nous lui superposons pour la première fois un <a href="../appendices/doc_visualisation.html#seaborn-stripplot"><code>sns.stripplot()</code></a>: ce graphique place un point par observation et permet ainsi de voir l’effectif, la concentration des valeurs et les observations éloignées que le boxplot résume.</p>
+<div id="exr-tsunamis-inference-brut" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 5.1</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Le type informatique suffit-il ?
+<span class="screen-reader-only">Question</span>la distribution brute permet-elle de comparer les groupes?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Affichez le type de <code>tsunami_id</code>, <code>landslide_volume_m3</code>, <code>landslide_cause</code>, <code>landslide_latitude</code> et <code>event_year</code>. Pourquoi <code>tsunami_id</code>, bien que numérique, ne doit-il pas être représenté par un histogramme ?</p>
+<p>Représentez <code>landslide_volume_m3</code> pour les deux modalités de <code>landslide_cause</code> en superposant un boxplot et un stripplot. Décrivez ce que deviennent la majorité des valeurs. Cette échelle permet-elle de comparer correctement la position et la dispersion des groupes?</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-answer callout-titled">
+<div id="tip-volumes-distribution-brute" class="callout callout-style-default callout-tip callout-titled" title="Indice">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
+Astuce&nbsp;5.1: Indice
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="0e8fa1d0" class="cell" data-execution_count="3">
-<div id="lst-w5-types" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<p>Utilisez <a href="../appendices/doc_visualisation.html#matplotlib-subplots"><code>plt.subplots()</code></a> (<a href="semaine_04.html#sec-tsunamis-description-distribution" class="quarto-xref"><span>Section 4.2.2</span></a>), puis tracez sur le même axe un <a href="../appendices/doc_visualisation.html#seaborn-boxplot"><code>sns.boxplot()</code></a> et un <a href="../appendices/doc_visualisation.html#seaborn-stripplot"><code>sns.stripplot()</code></a>. Les deux fonctions reçoivent le même tableau, la même variable catégorielle en <code>x</code> et la même variable numérique en <code>y</code>.</p>
+</div>
+</div>
+</div>
+<div id="sol-tsunamis-inference-brut" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 5.1</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="3825b316" class="cell" data-execution_count="2">
+<div id="lst-tsunamis-inference-volumes-bruts" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;2: Comparer le type informatique et le rôle scientifique des variables.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-volumes-bruts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;5.2: Comparer les volumes dans leur unité physique.
 </figcaption>
-<div aria-describedby="lst-w5-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>variables <span class="op">=</span> [</span>
-<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2"></a>    <span class="st">"tsunami_id"</span>, <span class="st">"landslide_volume_m3"</span>, <span class="st">"landslide_cause"</span>,</span>
-<span id="annotated-cell-4-3"><a href="#annotated-cell-4-3"></a>    <span class="st">"landslide_latitude"</span>, <span class="st">"event_year"</span>,</span>
-<span id="annotated-cell-4-4"><a href="#annotated-cell-4-4"></a>]</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-5" class="code-annotation-target"><a href="#annotated-cell-4-5"></a>df[variables].dtypes</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div aria-describedby="lst-tsunamis-inference-volumes-bruts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2">2</button><span id="annotated-cell-4-2" class="code-annotation-target"><a href="#annotated-cell-4-2"></a>sns.boxplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"landslide_cause"</span>, y<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, ax<span class="op">=</span>ax)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3">3</button><span id="annotated-cell-4-3" class="code-annotation-target"><a href="#annotated-cell-4-3"></a>sns.stripplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"landslide_cause"</span>, y<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, ax<span class="op">=</span>ax)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="4">4</button><span id="annotated-cell-4-4" class="code-annotation-target"><a href="#annotated-cell-4-4"></a>ax.set_xlabel(<span class="st">"Mécanisme déclencheur"</span>)</span>
+<span id="annotated-cell-4-5"><a href="#annotated-cell-4-5"></a>ax.set_ylabel(<span class="st">"Volume du glissement (m³)"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
-<dl class="code-annotation-container-grid">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="1" data-code-annotation="1">Sélectionne des variables ayant des rôles scientifiques différents.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="1" data-code-annotation="1">Crée la figure.</span>
 </dd>
 <dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="5" data-code-annotation="2">Affiche leur type informatique pour le comparer à leur signification.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="2" data-code-annotation="2">Résume la position, la dispersion centrale et les observations éloignées.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="3" data-code-annotation="3">Superpose toutes les observations en noir.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="4,5" data-code-annotation="4">Explicite les variables et l’unité.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<pre><code>Text(0, 0.5, 'Volume du glissement (m³)')</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="semaine_05_files/figure-html/cell-3-output-2.png" width="589" height="443" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Quelques volumes très élevés étirent l’axe vertical et compriment la majorité des observations près de zéro. Les données ne sont pas fausses, mais leur échelle linéaire rend les centres et les dispersions difficiles à comparer.</p>
+<p>Retour à la <a href="#exr-tsunamis-inference-brut" class="quarto-xref">question&nbsp;<span>5.1</span></a></p>
+</div>
+</div>
+</div>
+<p>Nous observons que quelques volumes sont extremes, causant une distribution asymétrique couvrant plusieurs ordres de grandeur. Si une analyse préliminaire de données montre une telle dispersion de valeurs, un premier réflexe à avoir est d’utiliser une <strong>transformation logarithmique</strong>. Nous avons déjà vu une transformation logarithmique en Semaine 4 (<a href="semaine_04.html#sec-tsunamis-description-echelle-log" class="quarto-xref"><span>Section 4.2.3</span></a>), mais nous avions seulement changé la <strong>représentation</strong> des données, pas les données elles-mêmes.</p>
+<p>Une transformation logarithmique réduit l’asymétrie et rapproche les distributions d’une forme gaussienne et symétrique. En utilisant un logarithme en base 10, on remplace chaque volume par son ordre de grandeur: <span class="math inline">\(10^6\)</span> m³ devient 6 et <span class="math inline">\(10^7\)</span> m³ devient 7. Une différence de 1 sur cette échelle signifie donc un facteur 10 sur l’échelle originale.</p>
+<p><a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> calcule l’ordre de grandeur et <a href="../appendices/doc_visualisation.html#seaborn-violinplot"><code>sns.violinplot()</code></a> (<a href="semaine_04.html#sec-tsunamis-description-comparaison-graphiques" class="quarto-xref"><span>Section 4.2.5</span></a>) montre simultanément la forme et les quartiles des deux distributions. Pour une opération sur une colonne, référez-vous à la Semaine 2 (<a href="semaine_02.html#sec-volcans-operation-colonne" class="quarto-xref"><span>Section 2.2.5</span></a>).</p>
+<div id="exr-tsunamis-inference-log" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 5.2</strong></span> &nbsp;</p>
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>que révèle la transformation logarithmique?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Créez <code>log10_volume</code>, puis représentez sa distribution pour chaque mécanisme. La séparation des centres devient-elle plus lisible? Les distributions ont-elles la même dispersion?</p>
+</div>
+</div>
+<div id="sol-tsunamis-inference-log" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 5.2</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="ff118878" class="cell" data-execution_count="3">
+<div id="lst-tsunamis-inference-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;5.3: Transformer les volumes et comparer leur distribution logarithmique.
+</figcaption>
+<div aria-describedby="lst-tsunamis-inference-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>df[<span class="st">"log10_volume"</span>] <span class="op">=</span> np.log10(df[<span class="st">"landslide_volume_m3"</span>])</span>
+<span id="annotated-cell-6-2"><a href="#annotated-cell-6-2"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2">2</button><span id="annotated-cell-6-3" class="code-annotation-target"><a href="#annotated-cell-6-3"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="3">3</button><span id="annotated-cell-6-4" class="code-annotation-target"><a href="#annotated-cell-6-4"></a>sns.violinplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"landslide_cause"</span>, y<span class="op">=</span><span class="st">"log10_volume"</span>, ax<span class="op">=</span>ax)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="4">4</button><span id="annotated-cell-6-5" class="code-annotation-target"><a href="#annotated-cell-6-5"></a>ax.set_xlabel(<span class="st">"Mécanisme déclencheur"</span>)</span>
+<span id="annotated-cell-6-6"><a href="#annotated-cell-6-6"></a>ax.set_ylabel(<span class="st">"log₁₀(volume en m³)"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Exprime chaque volume par son ordre de grandeur décimal.</span>
+</dd>
+<dt data-target-cell="annotated-cell-6" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-6" data-code-lines="3" data-code-annotation="2">Crée la figure.</span>
+</dd>
+<dt data-target-cell="annotated-cell-6" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-6" data-code-lines="4" data-code-annotation="3">Compare les formes et les quartiles.</span>
+</dd>
+<dt data-target-cell="annotated-cell-6" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-6" data-code-lines="5,6" data-code-annotation="4">Indique explicitement la transformation.</span>
 </dd>
 </dl>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<pre><code>tsunami_id             float64
-landslide_volume_m3    float64
-landslide_cause         object
-landslide_latitude     float64
-event_year               int64
-dtype: object</code></pre>
+<pre><code>Text(0, 0.5, 'log₁₀(volume en m³)')</code></pre>
 </div>
-</div>
-<p><code>tsunami_id</code> est stocké comme un nombre, mais il sert uniquement à distinguer les tsunamis. L’écart entre deux identifiants ne mesure aucune quantité scientifique.</p>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="semaine_05_files/figure-html/cell-4-output-2.png" width="585" height="429" class="figure-img"></p>
+</figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-question callout-titled">
+<p>Le groupe volcanique est décalé vers les grands volumes et présente une dispersion plus forte. La transformation ne crée pas cette différence: elle rend visible la structure auparavant comprimée par l’échelle linéaire.</p>
+<p>Retour à la <a href="#exr-tsunamis-inference-log" class="quarto-xref">question&nbsp;<span>5.2</span></a></p>
+</div>
+</div>
+</div>
+<div id="nte-volumes-convention-logarithmique" class="callout callout-style-default callout-note callout-titled" title="Convention pour la suite">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Choisir une figure avant de coder
+Note&nbsp;5.1: Convention pour la suite
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Associez chaque question à une représentation et justifiez votre choix :</p>
-<ol type="1">
-<li>combien de glissements sont associés à chaque cause ?</li>
-<li>comment les volumes sont-ils distribués ?</li>
-<li>quelle proportion des volumes est inférieure à une valeur donnée ?</li>
-<li>où se situent la médiane et les quartiles ?</li>
-</ol>
+<p>À partir de maintenant, toutes les moyennes, variances et analyses portent sur <code>log10_volume</code>. Pour alléger le texte, le terme <strong>volume</strong> désignera donc le log-volume. Chaque retour à l’unité originale en m³ ou à un facteur multiplicatif sera indiqué explicitement.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-answer callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+</section>
+<section id="sec-tsunamis-inference-estimation" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="sec-tsunamis-inference-estimation"><span class="header-section-number">5.2.3</span> Quantifier l’écart entre les volumes typiques</h3>
+<p>La figure suggère que les glissements associés à l’activité volcanique ont généralement des volumes plus élevés. Pour quantifier cet écart, nous calculons la moyenne de <code>log10_volume</code> dans chaque groupe, puis leur différence:</p>
+<p><span id="eq-tsunamis-inference-difference-moyenne"><span class="math display">\[
+\widehat{\Delta}
+=
+\overline{\log_{10}(V)}_{\mathrm{volcanique}}
+-
+\overline{\log_{10}(V)}_{\mathrm{précipitations}}.
+\tag{5.1}\]</span></span></p>
+<p>Dans <a href="#eq-tsunamis-inference-difference-moyenne" class="quarto-xref">Équation&nbsp;<span>5.1</span></a>, <span class="math inline">\(V\)</span> représente le volume d’un glissement en m³ et <span class="math inline">\(\widehat{\Delta}\)</span> la différence observée entre les deux moyennes de log-volumes. Une différence égale à zéro indiquerait que les deux groupes ont le même centre sur l’échelle logarithmique. Une différence positive indique que les volumes volcaniques sont généralement plus élevés.</p>
+<p>Une différence exprimée en unités logarithmiques reste toutefois difficile à interpréter directement. Nous calculons donc:</p>
+<p><span id="eq-tsunamis-inference-facteur"><span class="math display">\[
+F = 10^{\widehat{\Delta}}.
+\tag{5.2}\]</span></span></p>
+<p>Dans <a href="#eq-tsunamis-inference-facteur" class="quarto-xref">Équation&nbsp;<span>5.2</span></a>, <span class="math inline">\(F\)</span> est le facteur multiplicatif correspondant à la différence logarithmique. Il exprime <strong>le même résultat</strong> sous une forme plus intuitive. Par exemple, une différence de <span class="math inline">\(0.3\)</span> unité <span class="math inline">\(\log_{10}\)</span> correspond à un facteur <span class="math inline">\(10^{0.3}\approx2\)</span>. Le volume typique du premier groupe est alors environ 2 fois celui du second groupe.</p>
+<div id="nte-moyenne-geometrique" class="callout callout-style-default callout-note callout-titled" title="Pourquoi parle-t-on parfois de moyenne géométrique?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note&nbsp;5.2: Pourquoi parle-t-on parfois de moyenne géométrique?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La moyenne est ici calculée après transformation logarithmique. Lorsque cette moyenne est retranscrite dans l’unité originale avec <span class="math inline">\(10^{\overline{\log_{10}(V)}}\)</span>, elle correspond mathématiquement à la <strong>moyenne géométrique</strong> des volumes.</p>
+<p>Il ne s’agit donc pas de la moyenne arithmétique des volumes bruts. Cette distinction est surtout technique: dans l’exercice, nous interpréterons simplement cette quantité comme le centre des volumes sur l’échelle logarithmique.</p>
+</div>
+</div>
+</div>
+<div id="exr-tsunamis-inference-effet" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 5.3</strong></span> &nbsp;</p>
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>quelle est l’amplitude de l’écart observé?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>À partir de <code>log10_volume</code>, calculez l’effectif, la moyenne et l’écart-type de chaque groupe. Extrayez ensuite les deux séries, puis calculez <code>difference_moyenne</code> selon <a href="#eq-tsunamis-inference-difference-moyenne" class="quarto-xref">Équation&nbsp;<span>5.1</span></a> et <code>facteur</code> selon <a href="#eq-tsunamis-inference-facteur" class="quarto-xref">Équation&nbsp;<span>5.2</span></a>.</p>
+<p>Interprétez <code>difference_moyenne</code>, puis exprimez le même écart à l’aide de <code>facteur</code>.</p>
+<p>Complétez la phrase: « Dans les échantillons, le volume typique associé à l’activité volcanique est environ … fois celui associé aux précipitations. »</p>
+<p>Que signifierait un facteur égal à 1?</p>
+</div>
+</div>
+<div id="tip-tsunamis-inference-effet" class="callout callout-style-default callout-tip callout-titled" title="Indice">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Astuce&nbsp;5.2: Indice
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><a href="../appendices/doc_pandas.html#pandas-groupby"><code>groupby()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>) forme les groupes et <a href="../appendices/doc_pandas.html#pandas-agg"><code>agg()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>) calcule plusieurs résumés. <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>) extrait ensuite les deux séries utilisées par le test.</p>
+</div>
+</div>
+</div>
+<div id="sol-tsunamis-inference-effet" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 5.3</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -797,77 +952,296 @@ dtype: object</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ol type="1">
-<li>diagramme en barres ;</li>
-<li>histogramme ;</li>
-<li>ECDF ;</li>
-<li>boxplot.</li>
-</ol>
-<p>Plusieurs figures acceptent une variable numérique mais ne répondent pas à la même question.</p>
+<div id="6a618e08" class="cell" data-execution_count="4">
+<div id="lst-tsunamis-inference-resume" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-resume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;5.4: Résumer les échantillons et estimer leur différence.
+</figcaption>
+<div aria-describedby="lst-tsunamis-inference-resume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1"></a>resume <span class="op">=</span> df.groupby(<span class="st">"landslide_cause"</span>)[<span class="st">"log10_volume"</span>].agg(n<span class="op">=</span><span class="st">"count"</span>, moyenne<span class="op">=</span><span class="st">"mean"</span>, ecart_type<span class="op">=</span><span class="st">"std"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2"></a>volcanique <span class="op">=</span> df.loc[df[<span class="st">"landslide_cause"</span>] <span class="op">==</span> <span class="st">"volcanic activity"</span>, <span class="st">"log10_volume"</span>]</span>
+<span id="cb4-3"><a href="#cb4-3"></a>pluie <span class="op">=</span> df.loc[df[<span class="st">"landslide_cause"</span>] <span class="op">==</span> <span class="st">"precipitation"</span>, <span class="st">"log10_volume"</span>]</span>
+<span id="cb4-4"><a href="#cb4-4"></a>difference_moyenne <span class="op">=</span> volcanique.mean() <span class="op">-</span> pluie.mean()</span>
+<span id="cb4-5"><a href="#cb4-5"></a>facteur <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> difference_moyenne</span>
+<span id="cb4-6"><a href="#cb4-6"></a></span>
+<span id="cb4-7"><a href="#cb4-7"></a><span class="bu">print</span>(resume)</span>
+<span id="cb4-8"><a href="#cb4-8"></a><span class="bu">print</span>(<span class="ss">f"Différence observée : </span><span class="sc">{</span>difference_moyenne<span class="sc">:.2f}</span><span class="ss"> unité log₁₀"</span>)</span>
+<span id="cb4-9"><a href="#cb4-9"></a><span class="bu">print</span>(<span class="ss">f"Facteur multiplicatif : </span><span class="sc">{</span>facteur<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                    n   moyenne  ecart_type
+landslide_cause                            
+precipitation      90  6.459221    0.643704
+volcanic activity  60  6.957911    1.295628
+Différence observée : 0.50 unité log₁₀
+Facteur multiplicatif : 3.15</code></pre>
+</div>
+</div>
+<p>La différence observée vaut environ 0.50 unité <span class="math inline">\(\log_{10}\)</span>. Elle est positive: le centre de la distribution volcanique est donc plus élevé sur l’échelle logarithmique.</p>
+<p>Cette même différence correspond à un facteur d’environ 3.15. Dans les échantillons, le volume typique associé à l’activité volcanique est donc environ 3.15 fois celui associé aux précipitations. Un facteur égal à 1 indiquerait l’absence d’écart entre les centres des deux distributions logarithmiques.</p>
+<p>Ce facteur décrit l’amplitude et la direction de l’effet observé. Comme il provient d’échantillons, sa valeur varierait avec un autre tirage; les sections suivantes détermineront si la différence moyenne est distinguable de zéro et avec quelle précision elle est estimée.</p>
+<p>Retour à la <a href="#exr-tsunamis-inference-effet" class="quarto-xref">question&nbsp;<span>5.3</span></a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="représenter-une-distribution" class="level3">
-<h3 class="anchored" data-anchor-id="représenter-une-distribution">2. Représenter une distribution</h3>
-<p>Un histogramme compte combien d’observations tombent dans chaque intervalle, ou <em>bin</em>. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend du découpage choisi.</p>
-<div id="40e973fd" class="cell" data-execution_count="4">
-<div id="lst-w5-histogramme" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<section id="sec-tsunamis-inference-welch" class="level3" data-number="5.2.4">
+<h3 data-number="5.2.4" class="anchored" data-anchor-id="sec-tsunamis-inference-welch"><span class="header-section-number">5.2.4</span> Tester une différence moyenne avec Welch</h3>
+<p>Le <strong>test de Welch</strong> évalue si la différence moyenne observée entre deux échantillons indépendants est:</p>
+<ul>
+<li>“vraie” → et due au fait que les deux <em>échantillons</em> proviennent de <em>distributions</em> différentes (<a href="semaine_04.html#imp-echantillon-population" class="quarto-xref">Important&nbsp;<span>4.1</span></a>);</li>
+<li>“fausse” → et due à la variabilité naturelle des données.</li>
+</ul>
+<p>On utilise ici un test de <a href="https://en.wikipedia.org/wiki/Welch%27s_t-test">Welch</a> qui, contrairement à d’autres tests (par exemple <a href="https://en.wikipedia.org/wiki/Student%27s_t-test">Student</a>), <strong>ne requiert pas que les deux échantillons aient des variances égales</strong>. Ici, le groupe volcanique est plus dispersé et contient moins d’observations que le groupe associé aux précipitations. Welch est donc le choix le plus défendable.</p>
+<p>Avant de se pencher sur le test de Welch, nous devons introduire le concept <strong>d’erreur-type</strong>. Si nous répétions l’échantillonnage, les deux moyennes — et donc leur différence — changeraient légèrement d’un échantillon à l’autre. L’<strong>erreur-type de la différence</strong> estime l’amplitude habituelle de ces fluctuations d’échantillonnage (<a href="#eq-tsunamis-inference-SE" class="quarto-xref">Équation&nbsp;<span>5.3</span></a>). Elle mesure donc l’incertitude sur la différence <strong>entre les moyennes</strong>, et non la dispersion des volumes individuels. Dans <a href="#eq-tsunamis-inference-SE" class="quarto-xref">Équation&nbsp;<span>5.3</span></a>, <span class="math inline">\(s_V\)</span> et <span class="math inline">\(s_P\)</span> sont les écarts-types observés dans les deux échantillons (<a href="semaine_04.html#imp-echantillon-population" class="quarto-xref">Important&nbsp;<span>4.1</span></a>), <span class="math inline">\(n_V\)</span> et <span class="math inline">\(n_P\)</span> le nombre d’observations de chaque échantillon, et <span class="math inline">\(SE_{\bar{x}_V-\bar{x}_P}\)</span> l’erreur-type estimée de la différence entre leurs moyennes.</p>
+<p><span id="eq-tsunamis-inference-SE"><span class="math display">\[
+SE_{\bar{x}_V-\bar{x}_P}
+=
+\sqrt{
+\frac{s_V^2}{n_V}
++
+\frac{s_P^2}{n_P}
+}
+\tag{5.3}\]</span></span></p>
+<p>La valeur de <span class="math inline">\(t\)</span> relie directement l’écart estimé précédemment à son incertitude. Le <strong>signal</strong> est la différence <span class="math inline">\(\widehat{\Delta}\)</span> définie dans <a href="#eq-tsunamis-inference-difference-moyenne" class="quarto-xref">Équation&nbsp;<span>5.1</span></a>; le <strong>bruit</strong> est son erreur-type définie dans <a href="#eq-tsunamis-inference-SE" class="quarto-xref">Équation&nbsp;<span>5.3</span></a>. <a href="#eq-tsunamis-inference-statistique-welch" class="quarto-xref">Équation&nbsp;<span>5.4</span></a> exprime donc la même différence, mais en nombre d’erreurs-types:</p>
+<p><span id="eq-tsunamis-inference-statistique-welch"><span class="math display">\[
+t
+=
+\frac{Signal}{Bruit}
+=
+\frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
+=
+\frac{\bar{x}_V-\bar{x}_P}{SE_{\bar{x}_V-\bar{x}_P}}
+\tag{5.4}\]</span></span></p>
+<p>Dans <a href="#eq-tsunamis-inference-statistique-welch" class="quarto-xref">Équation&nbsp;<span>5.4</span></a>, <span class="math inline">\(\bar{x}_V-\bar{x}_P\)</span> est exactement la différence moyenne observée dans <a href="#eq-tsunamis-inference-difference-moyenne" class="quarto-xref">Équation&nbsp;<span>5.1</span></a>, et <span class="math inline">\(SE_{\bar{x}_V-\bar{x}_P}\)</span> son erreur-type. Dès lors:</p>
+<ul>
+<li>Une valeur de <span class="math inline">\(t\)</span> <strong>proche de 0</strong> indique que le <em>signal</em> — la différence entre les moyennes au numérateur — est faible par rapport à son incertitude d’échantillonnage au dénominateur;</li>
+<li>Plus <span class="math inline">\(|t|\)</span> augmente, plus la différence observée est grande relativement à son erreur-type. Une valeur de <span class="math inline">\(t=2.5\)</span> signifie que la différence observée se situe à 2.5 erreurs-types de zéro.</li>
+</ul>
+<p>La valeur de <span class="math inline">\(t\)</span> estime la magnitude de la différence, mais ne communique pas une <em>probabilité</em>. Notons <span class="math inline">\(\mu_V\)</span> la moyenne de la <em>population</em> volcanique et <span class="math inline">\(\mu_P\)</span> celle de la <em>population</em> associée aux précipitations (<a href="semaine_04.html#sec-tsunamis-description-central" class="quarto-xref"><span>Section 4.2.4.1</span></a>). Nous posons deux hypothèses:</p>
+<ul>
+<li><span class="math inline">\(H_0:\mu_V=\mu_P\)</span> - <strong>Hypothèse nulle</strong>: Il n’y a aucune vraie différence entre les moyennes des deux groupes</li>
+<li><span class="math inline">\(H_1:\mu_V\ne\mu_P\)</span> - <strong>Hypothèse alternative</strong>: Les moyennes des deux groupes sont réellement différentes</li>
+</ul>
+<p>Plus <span class="math inline">\(t\)</span> est grand, plus cette différence est difficile à attribuer à la variabilité d’échantillonnage prévue sous <span class="math inline">\(H_0\)</span>. Introduisons maintenant la valeur de <span class="math inline">\(p\)</span> - qui est trop compliquée à calculer à la main mais que les fonctions Python que nous allons utiliser retournent. La valeur de <span class="math inline">\(p\)</span> répond à la question suivante:</p>
+<blockquote class="blockquote">
+<p>Si il n’y avait aucune différence entre les deux échantillons (hypothèse que <span class="math inline">\(H_0\)</span> est vraie), quelle serait la probabilité d’observer la valeur de <span class="math inline">\(t\)</span> calculée?</p>
+</blockquote>
+<p>Dès lors, un valeur <span class="math inline">\(p\)</span> faible suggère que les deux échantillons proviennent de populations différentes, mais ne rejète pas encore <span class="math inline">\(H_0\)</span>. Pour cela, nous devons définir <span class="math inline">\(\alpha\)</span>, qui peut être vue comme une tolérance à l’erreur. Une valeur d’<span class="math inline">\(\alpha=0.05\)</span> traduit un risque de 5% de déclarer <em>a tort</em> que <span class="math inline">\(H_0\)</span> est fausse. Nous pouvons désormais exprimer une <strong>décision</strong>. Pour <span class="math inline">\(\alpha=0.05\)</span>:</p>
+<ul>
+<li><span class="math inline">\(p&lt;\alpha\)</span>: On rejette <span class="math inline">\(H_0\)</span> et considère que les deux échantillons proviennent de deux populations différentes, en admettant <strong>un risque maximal de 5% de commettre une erreur</strong>.</li>
+<li><span class="math inline">\(p&gt;\alpha\)</span>: On ne peut pas rejeter <span class="math inline">\(H_0\)</span>: dès lors, il n’est pas possible de déclarer que les échantillons proviennent de populations différentes.</li>
+</ul>
+<div id="nte-welch-exemple-test" class="callout callout-style-default callout-note callout-titled" title="Un exemple concret">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note&nbsp;5.3: Un exemple concret
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Imaginez que vous comparez les niveaux d’arsenic dans le sol entre un site contaminé (Site A) et un site témoin (Site B) à l’aide d’un test t de Welch.</p>
+<p><strong>1. Le résultat observé (Le signal)</strong></p>
+<p>Vous effectuez le test et calculez <strong>une valeur <span class="math inline">\(t\)</span> de 3,2</strong>. Cela signifie que la différence entre les moyennes des deux sites est 3,2 fois plus grande que le “bruit” de fond attendu, c’est-à-dire l’erreur standard.</p>
+<p><strong>2. La p-value (La probabilité d’un coup de chance)</strong></p>
+<p>Le logiciel statistique traduit cette valeur <span class="math inline">\(t\)</span> de 3,2 en une <strong>p-value de 0.01</strong>.</p>
+<blockquote class="blockquote">
+<p>“S’il n’y avait réellement <strong>aucune</strong> différence de niveau d’arsenic entre ces sites (l’hypothèse nulle), il n’y aurait qu’<strong>1 % de chances</strong> que le pur hasard de l’échantillonnage génère une valeur <span class="math inline">\(t\)</span> de 3,2 ou plus.”</p>
+</blockquote>
+<p><strong>3. L’alpha (<span class="math inline">\(\alpha\)</span>) (Votre tolérance prédéfinie à l’erreur)</strong></p>
+<p>Avant même de prélever les échantillons de sol, vous deviez décider du risque de faux positif que vous étiez prêt à accepter. C’est l’<strong>alpha (<span class="math inline">\(\alpha\)</span>)</strong>. Disons que vous avez fixé <strong><span class="math inline">\(\alpha = 0.05\)</span></strong> (5 %).</p>
+<blockquote class="blockquote">
+<p>“J’accepte un risque de 5 % de déclarer à tort que le site est contaminé alors qu’il est en réalité sûr.”</p>
+</blockquote>
+<p><strong>4. La décision (Comparer la p-value à l’alpha)</strong></p>
+<p>Maintenant, vous comparez simplement votre probabilité observée de coup de chance (p-value) à votre probabilité maximale tolérée (alpha).</p>
+<ul>
+<li><strong>Est-ce que <span class="math inline">\(0.01 \le 0.05\)</span>?</strong> Oui.</li>
+<li><strong>Conclusion:</strong> La valeur <span class="math inline">\(t\)</span> observée de 3,2 est <em>trop extrême</em> pour être simplement attribuée à la chance. Elle franchit votre ligne rouge. Vous <strong>rejetez l’hypothèse nulle</strong> et déclarez que la différence est <strong>statistiquement significative</strong>.</li>
+</ul>
+<hr>
+<p><strong>$est un choix</strong></p>
+<p>Pour vraiment comprendre <span class="math inline">\(\alpha\)</span>, considérons un cas ou la tolérance aurait des conséquences réelles dans le monde réel.</p>
+<p><em>Scénario A: Enjeux faibles (<span class="math inline">\(\alpha = 0.05\)</span>)</em></p>
+<p>Le contexte est une recherche préliminaire. Une erreur (→ faux positif) signifie simplement que plus de tests sont nécessaires.</p>
+<ul>
+<li>P-value (0.01) &lt; Alpha (0.05) <span class="math inline">\(\rightarrow\)</span> <strong>Significatif.</strong> Vous avancez dans vos recherches.</li>
+</ul>
+<p><em>Scénario B: Enjeux élevés (<span class="math inline">\(\alpha = 0.001\)</span>)</em></p>
+<p>Supposons que déclarer un site “significativement contaminé” déclenche automatiquement un procès fédéral de plusieurs millions de dollars et la fermeture d’une entreprise locale. Vous devez être <em>absolument certain</em> avant de faire cette affirmation. Vous abaissez votre alpha à <strong>0.001</strong> (0.1 %).</p>
+<ul>
+<li>P-value (0.01) &gt; Alpha (0.001) <span class="math inline">\(\rightarrow\)</span> <strong>Non significatif.</strong></li>
+<li><em>Pourquoi?</em> Même si 1 % de chance d’un coup de chance est faible, cela reste <em>supérieur</em> à votre tolérance ultra-stricte de 0.1 %. La valeur <span class="math inline">\(t\)</span> de 3,2, bien que grande, n’est pas assez grande pour atteindre ce niveau de preuve plus élevé. Vous ne pouvez pas rejeter l’hypothèse nulle.</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Dans @eq-tsunamis-inference-statistique-welch, $\bar{x}_V-\bar{x}_P$ est la différence moyenne observée et $SE_{\bar{x}_V-\bar{x}_P}$ son erreur-type. Ici, $t\approx2.76$ signifie que la différence observée se situe à environ 2.76 erreurs-types au-dessus de zéro.  -->
+<!-- La **valeur** $p$ traduit cette distance en probabilité. Si $H_0$ et les hypothèses de Welch sont vraies, elle est la probabilité d’obtenir, en répétant l’échantillonnage avec les mêmes effectifs, une statistique au moins aussi éloignée de zéro que celle observée. Elle n’est ni la probabilité que $H_0$ soit vraie, ni la probabilité que le résultat soit « dû au hasard ». -->
+<!--::: {#tip-welch-interpreter-t-p-alpha .callout-tip title="Interpréter t, p et α"}
+-   $t$ exprime la différence observée en nombre d’erreurs-types. Son signe indique la direction de la différence; sa valeur absolue indique son éloignement par rapport à zéro.
+-   $p$ indique à quel point une valeur de $|t|$ au moins aussi grande serait rare si $H_0$ et les hypothèses du test étaient vraies. Ce n’est pas la probabilité que $H_0$ soit vraie.
+-   $\alpha$ est le seuil de décision choisi avant d’examiner le résultat, souvent 0.05. Si $p<\alpha$, nous rejetons $H_0$; si $p\ge\alpha$, nous ne la rejetons pas. Ne pas rejeter $H_0$ ne prouve pas qu’elle est vraie.
+
+La comparaison de $p$ et $\alpha$ guide la décision statistique, mais ne mesure pas l’amplitude de l’effet. Celle-ci est donnée par la différence moyenne, son facteur multiplicatif et, dans la section suivante, son intervalle de confiance.
+::: -->
+<p>La fonction Scipy <a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind"><code>stats.ttest_ind(equal_var=False)</code></a> applique le test de Welch. L’argument <code>equal_var=False</code> indique précisément que les variances des populations ne sont pas supposées égales. Disons que la fonction retourne une variable nommée <code>welch</code>: <code>welch.statistic</code> retourne la valeur <span class="math inline">\(t\)</span>, et <code>welch.pvalue</code> retourne la valeur <span class="math inline">\(p\)</span></p>
+<div id="exr-tsunamis-inference-welch" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 5.4</strong></span> &nbsp;</p>
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>que permettent de conclure t et p?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Calculez le test welch entre les échantillons de volumes générés par les pluies et l’activité volcanique.</li>
+<li>Interprétez les valeurs de <span class="math inline">\(t\)</span> et de <span class="math inline">\(p\)</span>.</li>
+<li>Avec <span class="math inline">\(\alpha=0.05\)</span>, les données sont-elles compatibles avec une différence moyenne nulle?</li>
+<li>Le résultat démontre-t-il que le mécanisme déclencheur est l’unique cause des différences de volume?</li>
+</ul>
+</div>
+</div>
+<div id="sol-tsunamis-inference-welch" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 5.4</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="5aff90d3" class="cell" data-execution_count="5">
+<div id="lst-tsunamis-inference-welch" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-histogramme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;3: Construire un histogramme des volumes avec Seaborn.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-welch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;5.5: Tester l’hypothèse d’une différence moyenne nulle.
 </figcaption>
-<div aria-describedby="lst-w5-histogramme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">20</span>, ax<span class="op">=</span>ax)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3"></a>ax.set_xlabel(<span class="st">"Volume du glissement (m³)"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4"></a>ax.set_ylabel(<span class="st">"Nombre de glissements"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5"></a>ax.set_title(<span class="st">"Distribution des volumes documentés"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div aria-describedby="lst-tsunamis-inference-welch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1"></a>welch <span class="op">=</span> stats.ttest_ind(volcanique, pluie, equal_var<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb6-2"><a href="#cb6-2"></a></span>
+<span id="cb6-3"><a href="#cb6-3"></a><span class="bu">print</span>(<span class="ss">f"t = </span><span class="sc">{</span>welch<span class="sc">.</span>statistic<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4"></a><span class="bu">print</span>(<span class="ss">f"p = </span><span class="sc">{</span>welch<span class="sc">.</span>pvalue<span class="sc">:.3f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>t = 2.76
+p = 0.007</code></pre>
+</div>
+</div>
+<p>La différence observée est éloignée de zéro d’environ 2.76 erreurs-types. Si les moyennes de population étaient identiques, une valeur de <span class="math inline">\(|t|\)</span> au moins aussi grande apparaîtrait dans environ 0.7 % des répétitions prévues par le test. Comme <span class="math inline">\(p&lt;\alpha\)</span>, les données fournissent un argument contre <span class="math inline">\(H_0\)</span>. Elles ne démontrent pas une causalité exclusive: dans des données naturelles, les contextes géologiques pourraient aussi différer entre groupes.</p>
+<p>Retour à la <a href="#exr-tsunamis-inference-welch" class="quarto-xref">question&nbsp;<span>5.4</span></a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-tsunamis-inference-intervalle" class="level3" data-number="5.2.5">
+<h3 data-number="5.2.5" class="anchored" data-anchor-id="sec-tsunamis-inference-intervalle"><span class="header-section-number">5.2.5</span> Estimer l’intevalle de confiance</h3>
+<p>Alors que la p-value donne une réponse de type “Oui/Non” sur l’existence d’une différence, l’<strong>intervalle de confiance</strong> indique l’<strong>ampleur probable de la différence</strong> <span class="math inline">\(\widehat{\Delta}\)</span> (<a href="#eq-tsunamis-inference-difference-moyenne" class="quarto-xref">Équation&nbsp;<span>5.1</span></a>). Si l’intervalle de confiance à 95 % est [1,2; 8,8], la traduction intuitive est:</p>
+<blockquote class="blockquote">
+<p>D’après nos échantillons, nous sommes sûrs à 95 % que la moyenne de la population A est quelque part entre 1,2 et 8,8 unités supérieure à la moyenne de la population B.</p>
+</blockquote>
+<div id="nte-welch-exemple-intervalle" class="callout callout-style-default callout-note callout-titled" title="Un exemple concret">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note&nbsp;5.4: Un exemple concret
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pour continuer notre exemple vu dans <a href="#nte-welch-exemple-test" class="quarto-xref">Note&nbsp;<span>5.3</span></a>, un test t de Welch compare l’arsenic au Site A et au Site B:</p>
+<ul>
+<li><strong>Moyenne A:</strong> 15 mg/kg</li>
+<li><strong>Moyenne B:</strong> 10 mg/kg</li>
+<li><strong>Différence observée <span class="math inline">\(\widehat{\Delta}\)</span>:</strong> 5 mg/kg</li>
+<li><strong>p-value:</strong> 0,01 (Significatif pour <span class="math inline">\(\alpha = 0,05\)</span>)</li>
+<li><strong>Intervalle de confiance à 95 %:</strong> <strong>[1,8; 8,2]</strong></li>
+</ul>
+<p>L’interpretation pourrait être formulée de façon suivante:</p>
+<blockquote class="blockquote">
+<p>Nous avons trouvé une différence statistiquement significative des niveaux d’arsenic entre les deux sites (<span class="math inline">\(p = 0,01\)</span>). Le site A présentait en moyenne 5 mg/kg d’arsenic de plus que le site B. Sur la base de l’intervalle de confiance à 95 % <strong>[1,8; 8,2]</strong>, nous sommes très confiants que le vrai niveau de contamination au site A est compris entre 1,8 et 8,2 mg/kg de plus qu’au site B.</p>
+</blockquote>
+</div>
+</div>
+</div>
+<p>Pour calculer l’intervalle de confiance, on peut utiliser la fonction <a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind"><code>confidence_interval()</code></a> directement depuis la variable retournée par le test de Welch (ici <code>welch</code> selon <a href="#sec-tsunamis-inference-welch" class="quarto-xref"><span>Section 5.2.4</span></a>). Ce processus est illustré dans <a href="#lst-tsunamis-inference-intervalle" class="quarto-xref">Listing&nbsp;<span>5.6</span></a></p>
+<div id="00c3285e" class="cell" data-execution_count="6">
+<div id="lst-tsunamis-inference-intervalle" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;5.6: Calculer et interpréter l’intervalle de confiance.
+</figcaption>
+<div aria-describedby="lst-tsunamis-inference-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>ic <span class="op">=</span> welch.confidence_interval(confidence_level<span class="op">=</span><span class="fl">0.95</span>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2">2</button><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2"></a>ic_low <span class="op">=</span> ic.low</span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3"></a>ic_high <span class="op">=</span> ic.high</span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4"></a><span class="bu">print</span>(<span class="ss">f"Différence : </span><span class="sc">{</span>difference_moyenne<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5"></a><span class="bu">print</span>(<span class="ss">f"IC 95 % : [</span><span class="sc">{</span>ic<span class="sc">.</span>low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>ic<span class="sc">.</span>high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span>
+<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6"></a><span class="bu">print</span>(<span class="ss">f"Rapport plausible : [</span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic<span class="sc">.</span>low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic<span class="sc">.</span>high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
-<dl class="code-annotation-container-grid">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Crée une figure et un axe.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Calcule un intervalle de confiance à 95%</span>
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2">Répartit les volumes dans 20 classes de largeur régulière.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="3" data-code-annotation="3">Indique la variable et son unité.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="4" data-code-annotation="4">Indique ce qui est compté.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="5">5</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="5" data-code-annotation="5">Résume le message de la figure.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="2,3" data-code-annotation="2">Accède aux valeurs</span>
 </dd>
 </dl>
 </div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Différence : 0.50
+IC 95 % : [0.14, 0.86]
+Rapport plausible : [1.38, 7.21]</code></pre>
 </div>
-<div class="callout callout-style-default callout-question callout-titled">
+</div>
+<div id="exr-tsunamis-inference-intervalle" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 5.5</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Le nombre de classes change-t-il le message ?
+<span class="screen-reader-only">Question</span>quelle amplitude reste compatible avec les données?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Exécutez <a href="#lst-w5-histogramme" class="quarto-xref">Listing&nbsp;3</a> avec 10, 30 puis 100 classes. Quelles structures sont stables ? Lesquelles dépendent du choix de <code>bins</code> ?</p>
+<p>Interprétez les bornes de l’intervalle de confiance:</p>
+<ul>
+<li>Contient-il 0?</li>
+<li>Est-il symétrique par rapport à <span class="math inline">\(\widehat{\Delta}\)</span>?</li>
+<li>Ces bornes sont calculées en unités log₁₀. Que nous disent-elles après retransformation?</li>
+</ul>
 </div>
 </div>
-<div class="callout callout-style-default callout-answer callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div id="sol-tsunamis-inference-intervalle" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 5.5</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -876,276 +1250,46 @@ Listing&nbsp;3: Construire un histogramme des volumes avec Seaborn.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Le nombre de classes modifie le niveau de détail et peut créer ou masquer de petits pics. L’asymétrie extrême et la présence de quelques volumes très élevés restent cependant visibles.</p>
+<div id="0c54c402" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a><span class="bu">print</span>(<span class="ss">f"Différence : </span><span class="sc">{</span>difference_moyenne<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2"></a><span class="bu">print</span>(<span class="ss">f"IC 95 % : [</span><span class="sc">{</span>ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3"></a><span class="bu">print</span>(<span class="ss">f"Rapport plausible : [</span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Différence : 0.50
+IC 95 % : [0.14, 0.86]
+Rapport plausible : [1.38, 7.21]</code></pre>
+</div>
+</div>
+<p>L’intervalle log₁₀ est approximativement <span class="math inline">\([0.14;0.86]\)</span> et ne contient pas zéro. Dans les populations simulées, la moyenne géométrique des volumes volcaniques est compatible avec un facteur d’environ 1.4 à 7.2 par rapport aux volumes associés aux précipitations.</p>
+<p>Retour à la <a href="#exr-tsunamis-inference-intervalle" class="quarto-xref">question&nbsp;<span>5.5</span></a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="changer-déchelle-pas-de-données" class="level3">
-<h3 class="anchored" data-anchor-id="changer-déchelle-pas-de-données">3. Changer d’échelle, pas de données</h3>
-<p>Sur l’échelle linéaire, quelques volumes immenses étirent l’axe et compriment la majorité des observations. Une échelle logarithmique compare les ordres de grandeur. Avec <code>log_scale=True</code>, Seaborn construit aussi des classes régulières dans l’espace logarithmique ; il ne suffit pas de tracer des classes linéaires puis de transformer seulement l’axe.</p>
-<div class="callout callout-style-default callout-question callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Construire un histogramme logarithmique
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Adaptez <a href="#lst-w5-histogramme" class="quarto-xref">Listing&nbsp;3</a> avec <code>log_scale=True</code>. Décrivez ce qui devient visible et ce qui n’a pas changé dans l’échantillon.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-answer callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="85e1fd67" class="cell" data-execution_count="5">
-<div id="lst-w5-histogramme-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-histogramme-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;4: Représenter les volumes avec des classes logarithmiques.
-</figcaption>
-<div aria-describedby="lst-w5-histogramme-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-6-2" class="code-annotation-target"><a href="#annotated-cell-6-2"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">20</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-6-3" class="code-annotation-target"><a href="#annotated-cell-6-3"></a>ax.set_xlabel(<span class="st">"Volume du glissement (m³, échelle logarithmique)"</span>)</span>
-<span id="annotated-cell-6-4"><a href="#annotated-cell-6-4"></a>ax.set_ylabel(<span class="st">"Nombre de glissements"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-6-5" class="code-annotation-target"><a href="#annotated-cell-6-5"></a>ax.set_title(<span class="st">"Volumes documentés sur plusieurs ordres de grandeur"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</figure>
-</div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Crée la figure et son axe.</span>
-</dd>
-<dt data-target-cell="annotated-cell-6" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="2" data-code-annotation="2">Construit vingt classes régulières sur l’échelle logarithmique.</span>
-</dd>
-<dt data-target-cell="annotated-cell-6" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="3,4" data-code-annotation="3">Nomme les axes et indique l’unité.</span>
-</dd>
-<dt data-target-cell="annotated-cell-6" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="5" data-code-annotation="4">Formule le message principal dans le titre.</span>
-</dd>
-</dl>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="4">
-<pre><code>Text(0.5, 1.0, 'Volumes documentés sur plusieurs ordres de grandeur')</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="semaine_05_files/figure-html/cell-6-output-2.png" width="585" height="453" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>La transformation sépare les volumes couvrant plusieurs ordres de grandeur. Elle ne corrige ni les valeurs manquantes ni les biais de documentation.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled" title="Conséquence scientifique">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Conséquence scientifique
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>L’échelle logarithmique révèle la structure de la majorité des volumes, mais réduit visuellement la distance aux événements extrêmes. Les deux échelles soutiennent donc des lectures complémentaires.</p>
-</div>
-</div>
-</section>
-<section id="lire-une-distribution-cumulée" class="level3">
-<h3 class="anchored" data-anchor-id="lire-une-distribution-cumulée">4. Lire une distribution cumulée</h3>
-<p>Une fonction de répartition empirique, ou <strong>ECDF</strong>, conserve chaque observation et indique directement la proportion de l’échantillon inférieure ou égale à une valeur donnée. Contrairement à l’histogramme, elle ne dépend pas du choix de classes.</p>
-<div id="043957b0" class="cell" data-execution_count="6">
-<div id="lst-w5-ecdf" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-ecdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;5: Représenter la proportion cumulée des volumes documentés.
-</figcaption>
-<div aria-describedby="lst-w5-ecdf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2"></a>sns.ecdfplot(x<span class="op">=</span>volume, ax<span class="op">=</span>ax)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3"></a>ax.set_xscale(<span class="st">"log"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4"></a>ax.set_xlabel(<span class="st">"Volume du glissement (m³, échelle logarithmique)"</span>)</span>
-<span id="annotated-cell-3-5"><a href="#annotated-cell-3-5"></a>ax.set_ylabel(<span class="st">"Proportion cumulée"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</figure>
-</div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Crée un axe unique.</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="2" data-code-annotation="2">Trace la proportion cumulée sans regrouper les observations en classes.</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="3">Passe l’axe des volumes en échelle logarithmique.</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="4,5" data-code-annotation="4">Rend explicites la variable, son unité et la quantité cumulée.</span>
-</dd>
-</dl>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="5">
-<pre><code>Text(0, 0.5, 'Proportion cumulée')</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="semaine_05_files/figure-html/cell-7-output-2.png" width="590" height="437" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-question callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Interpréter l’ECDF
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Que signifie une proportion cumulée de <code>0.75</code> ?</p>
-<div id="937421e8" class="cell" data-execution_count="7">
-<div class="cell-output cell-output-display" data-execution_count="6">
-<div class="webex-radiogroup" id="radio_TDMWNAHVQC"><label><input type="radio" autocomplete="off" name="radio_TDMWNAHVQC" value="0"> <span>75 % des observations sont exactement égales à cette valeur</span></label><label><input type="radio" autocomplete="off" name="radio_TDMWNAHVQC" value="answer"> <span>75 % des observations sont inférieures ou égales à cette valeur</span></label><label><input type="radio" autocomplete="off" name="radio_TDMWNAHVQC" value="0"> <span>La valeur appartient aux 75 plus grands événements</span></label><label><input type="radio" autocomplete="off" name="radio_TDMWNAHVQC" value="0"> <span>75 % des données sont manquantes</span></label></div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="réunir-deux-vues-avec-des-subplots" class="level3">
-<h3 class="anchored" data-anchor-id="réunir-deux-vues-avec-des-subplots">5. Réunir deux vues avec des subplots</h3>
-<p>Une figure peut contenir plusieurs axes complémentaires. Dans <code>plt.subplots(1, 2)</code>, <code>1</code> indique une ligne et <code>2</code> deux colonnes. <code>axes[0]</code> désigne le panneau gauche et <code>axes[1]</code> le panneau droit.</p>
-<div class="callout callout-style-default callout-question callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Construire une figure autonome
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Créez deux panneaux montrant l’histogramme linéaire et l’histogramme logarithmique des mêmes volumes. Ajoutez un titre et les unités à chaque panneau, puis rédigez une légende expliquant ce que leur comparaison apporte.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-answer callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="91fb2777" class="cell" data-execution_count="8">
-<div id="lst-w5-subplots" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w5-subplots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;6: Comparer les échelles linéaire et logarithmique dans une même figure.
-</figcaption>
-<div aria-describedby="lst-w5-subplots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
-<span id="annotated-cell-9-2"><a href="#annotated-cell-9-2"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-9-3" class="code-annotation-target"><a href="#annotated-cell-9-3"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">30</span>, ax<span class="op">=</span>axes[<span class="dv">0</span>])</span>
-<span id="annotated-cell-9-4"><a href="#annotated-cell-9-4"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"Échelle linéaire"</span>)</span>
-<span id="annotated-cell-9-5"><a href="#annotated-cell-9-5"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">"Volume (m³)"</span>)</span>
-<span id="annotated-cell-9-6"><a href="#annotated-cell-9-6"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Nombre de glissements"</span>)</span>
-<span id="annotated-cell-9-7"><a href="#annotated-cell-9-7"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-9-8" class="code-annotation-target"><a href="#annotated-cell-9-8"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">30</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>axes[<span class="dv">1</span>])</span>
-<span id="annotated-cell-9-9"><a href="#annotated-cell-9-9"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Échelle logarithmique"</span>)</span>
-<span id="annotated-cell-9-10"><a href="#annotated-cell-9-10"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"Volume (m³, échelle log)"</span>)</span>
-<span id="annotated-cell-9-11"><a href="#annotated-cell-9-11"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">"Nombre de glissements"</span>)</span>
-<span id="annotated-cell-9-12"><a href="#annotated-cell-9-12"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-9-13" class="code-annotation-target"><a href="#annotated-cell-9-13"></a>fig.tight_layout()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</figure>
-</div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-9" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-9" data-code-lines="1" data-code-annotation="1">Crée une figure composée d’une ligne et de deux axes.</span>
-</dd>
-<dt data-target-cell="annotated-cell-9" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-9" data-code-lines="3" data-code-annotation="2">Place la représentation linéaire dans le panneau gauche.</span>
-</dd>
-<dt data-target-cell="annotated-cell-9" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-9" data-code-lines="8" data-code-annotation="3">Place la représentation logarithmique dans le panneau droit.</span>
-</dd>
-<dt data-target-cell="annotated-cell-9" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-9" data-code-lines="13" data-code-annotation="4">Ajuste automatiquement les espacements entre panneaux.</span>
-</dd>
-</dl>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="semaine_05_files/figure-html/cell-9-output-1.png" width="949" height="372" class="figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Le panneau linéaire montre l’influence des plus grands événements sur l’étendue. Le panneau logarithmique rend visible la distribution de la majorité des volumes.</p>
-</div>
-</div>
-</div>
+<section id="sec-tsunamis-inference-petit-n" class="level3" data-number="5.2.6">
+<h3 data-number="5.2.6" class="anchored" data-anchor-id="sec-tsunamis-inference-petit-n"><span class="header-section-number">5.2.6</span> Note: Revenir au petit échantillon réel</h3>
+<p>Dans ce jeu de données, nous avons considéré des données <em>simulées</em> afin d’augmenter la taille du catalogue à disposition et de rendre les conclusions évidentes. Le fichier réel sauvegardé en <a href="semaine_03.html#sec-tsunamis-preparation-sauvegarder" class="quarto-xref">semaine 3&nbsp;<span>3.2.5.1</span></a> contient peu d’événements pour certaines causes et résulte d’un catalogue de cas publiés.</p>
+<p>Un petit effectif ne rend pas le test de Welch invalide par définition, mais il rend la forme des populations et l’influence d’un événement extrême difficiles à évaluer. Un <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html">bootstrap</a> ou un <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html">test de permutation</a> peuvent compléter l’analyse si leurs hypothèses sont défendables. Aucun test ne compense un catalogue biaisé, des événements dépendants ou des volumes mesurés de façon non comparable.</p>
 </section>
 </section>
-<section id="conclusion" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<section id="synthèse-scientifique" class="level3">
-<h3 class="anchored" data-anchor-id="synthèse-scientifique">Synthèse scientifique</h3>
+<section id="sec-tsunamis-inference-questions-supplementaires" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-tsunamis-inference-questions-supplementaires"><span class="header-section-number">5.3</span> Questions de recherche supplémentaires</h2>
 <ol type="1">
-<li>Le rôle scientifique d’une variable doit être identifié avant de choisir une figure.</li>
-<li>Un histogramme dépend du découpage en classes.</li>
-<li>Une échelle logarithmique révèle plusieurs ordres de grandeur sans modifier les observations.</li>
-<li>Une ECDF indique une proportion cumulée sans choisir de classes.</li>
-<li>Des subplots permettent de comparer des lectures complémentaires.</li>
+<li>Dans quelle mesure la différence de volume estimée dépend-elle des événements les plus volumineux de chaque groupe?</li>
+<li>Les glissements associés aux précipitations et à l’activité volcanique sont-ils documentés dans des contextes comparables en matière de localisation (<code>landslide_location</code>), de type de mouvement (<code>landslide_type</code>) et de plan d’eau (<code>water_body</code>)?</li>
+<li>Si l’analyse est limitée aux glissements subaériens, la direction et l’amplitude de la différence entre les deux mécanismes restent-elles similaires?</li>
+<li>La disponibilité des mesures de volume varie-t-elle selon le mécanisme ou le contexte géomorphologique, et cette sélection pourrait-elle influencer la comparaison?</li>
 </ol>
 </section>
-<section id="conclusion-de-la-question-fil-rouge" class="level3">
-<h3 class="anchored" data-anchor-id="conclusion-de-la-question-fil-rouge">Conclusion de la question fil rouge</h3>
-<p>Les volumes documentés forment une distribution fortement asymétrique couvrant plusieurs ordres de grandeur. Une figure honnête doit rendre cette structure visible et annoncer l’échelle utilisée. La semaine 6 traduira cette forme visuelle en statistiques de position et de dispersion.</p>
-</section>
-<section id="aide-mémoire" class="level3">
-<h3 class="anchored" data-anchor-id="aide-mémoire">Aide-mémoire</h3>
+<section id="conclusion" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">5.4</span> Conclusion</h2>
+<p>Les échantillons synthétiques permettent bien de dire quelque chose sur les populations <strong>définies par la simulation</strong>: leur différence moyenne de log-volume est estimée à 0.50, l’hypothèse d’une différence nulle est peu compatible avec les données, et un facteur d’environ 1.4 à 7.2 reste plausible entre leurs moyennes géométriques. L’objectif annoncé dans l’introduction est donc atteint, mais dans un domaine précisément délimité.</p>
+<p>Cette conclusion ne s’étend pas directement à tous les glissements naturels. Le catalogue réel n’est pas un échantillon aléatoire des phénomènes terrestres et ses groupes sont petits. La séance montre ainsi la fonction exacte de l’inférence: relier un échantillon à une population <strong>définie</strong>, tout en séparant l’amplitude estimée, l’incertitude et les limites de généralisation.</p>
+<p>La <a href="semaine_06.html#sec-gres-correlation-charger-donnees" class="quarto-xref">semaine 6&nbsp;<span>6.2.1</span></a> changera de problème: nous étudierons comment deux propriétés continues varient ensemble dans des grès.</p>
+<section id="aide-mémoire" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="aide-mémoire"><span class="header-section-number">5.4.1</span> Aide-mémoire</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1155,24 +1299,32 @@ Listing&nbsp;6: Comparer les échelles linéaire et logarithmique dans une même
 </thead>
 <tbody>
 <tr class="odd">
-<td>créer un axe</td>
-<td><a href="../course/doc_visualisation.html#matplotlib-subplots"><code>fig, ax = plt.subplots()</code></a></td>
+<td><a href="../appendices/doc_visualisation.html#seaborn-boxplot">examiner deux distributions</a></td>
+<td><code>sns.boxplot(...)</code>, <code>sns.stripplot(...)</code></td>
 </tr>
 <tr class="even">
-<td>créer deux axes</td>
-<td><code>fig, axes = plt.subplots(1, 2)</code></td>
+<td><a href="../appendices/doc_numpy_scipy.html#numpy-log10">travailler par ordres de grandeur</a></td>
+<td><code>df["log10_volume"] = np.log10(df["volume"])</code></td>
 </tr>
 <tr class="odd">
-<td>tracer un histogramme</td>
-<td><a href="../course/doc_visualisation.html#seaborn-histplot"><code>sns.histplot(x=s, ax=ax)</code></a></td>
+<td><a href="../appendices/doc_pandas.html#pandas-groupby">résumer par groupe</a></td>
+<td><code>df.groupby("groupe")["valeur"].agg(...)</code></td>
 </tr>
 <tr class="even">
-<td>utiliser des classes logarithmiques</td>
-<td><code>sns.histplot(x=s, log_scale=True)</code></td>
+<td><a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind">tester deux moyennes sans supposer des variances égales</a></td>
+<td><code>stats.ttest_ind(a, b, equal_var=False)</code></td>
 </tr>
 <tr class="odd">
-<td>tracer une ECDF</td>
-<td><a href="../course/doc_visualisation.html#seaborn-ecdfplot"><code>sns.ecdfplot(x=s, ax=ax)</code></a></td>
+<td>obtenir <span class="math inline">\(t\)</span> et <span class="math inline">\(p\)</span></td>
+<td><code>test.statistic</code>, <code>test.pvalue</code></td>
+</tr>
+<tr class="even">
+<td><a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind">obtenir l’intervalle de confiance</a></td>
+<td><code>test.confidence_interval()</code></td>
+</tr>
+<tr class="odd">
+<td>retranscrire une différence log₁₀ en rapport</td>
+<td><code>10 ** difference</code></td>
 </tr>
 </tbody>
 </table>
@@ -1415,6 +1567,127 @@ window.onload = function() {
   };
 })();
 </script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const questionNumbers = new Map(
+    Array.from(document.querySelectorAll(".callout-question.theorem"))
+      .map((callout) => {
+        const number = callout.querySelector(
+          ":scope > p:first-child > .theorem-title"
+        );
+        return [
+          callout.id.replace(/^exr-/, ""),
+          number ? number.textContent.trim() : "",
+        ];
+      })
+  );
+
+  const callouts = document.querySelectorAll(
+    ".callout-question.theorem, .callout-answer.solution"
+  );
+
+  callouts.forEach((callout) => {
+    const number = callout.querySelector(
+      ":scope > p:first-child > .theorem-title, " +
+      ":scope > p:first-child > .proof-title"
+    );
+    const title = callout.querySelector(
+      ":scope > .callout-header .callout-title-container"
+    );
+
+    if (!number || !title) return;
+
+    const numberLine = number.parentElement;
+    const screenReaderLabel = title.querySelector(".screen-reader-only");
+    if (screenReaderLabel) screenReaderLabel.remove();
+
+    let label = number.textContent
+      .trim()
+      .replace(/^Solution\b/, "Réponse");
+
+    if (callout.classList.contains("callout-answer")) {
+      const questionKey = callout.id.replace(/^sol-/, "");
+      const questionLabel = questionNumbers.get(questionKey);
+      if (questionLabel) {
+        label = questionLabel.replace(/^Question\b/, "Réponse");
+      }
+    }
+
+    let description = title.textContent.trim();
+
+    if (callout.classList.contains("callout-answer") &&
+        /^(Réponse|Answer)$/.test(description)) {
+      description = "";
+    }
+
+    title.textContent = description
+      ? `${label} : ${description}`
+      : label;
+    numberLine.remove();
+  });
+});
+</script>
+<script>
+(() => {
+  const normalizePath = (url) => {
+    const path = new URL(url, window.location.href).pathname;
+
+    return path
+      .replace(/\/index\.html$/, "/")
+      .replace(/\/+$/, "/");
+  };
+
+  const makeIndexPartClickable = () => {
+    const sidebar = document.querySelector("#quarto-sidebar");
+
+    if (!sidebar) return;
+
+    // Le titre du livre fournit l'adresse correcte de la page d'accueil,
+    // y compris depuis les pages placées dans un sous-dossier.
+    const homeLink = sidebar.querySelector(".sidebar-title a");
+
+    // index.qmd est déclaré comme première partie du livre. Quarto génère
+    // donc son libellé sous forme de <span> plutôt que de lien.
+    const indexPart = sidebar.querySelector(
+      ".sidebar-menu-container > ul > li.sidebar-item-section:first-child > span.sidebar-item-text"
+    );
+
+    if (!homeLink || !indexPart) return;
+
+    const container = document.createElement("div");
+    const link = document.createElement("a");
+
+    container.className = "sidebar-item-container";
+    link.href = homeLink.href;
+    link.className = "sidebar-item-text sidebar-link";
+    link.innerHTML = indexPart.innerHTML;
+
+    // Quarto peut attribuer la classe active au libellé de la partie sur
+    // toutes les pages. On la retire avant de recalculer l'état courant.
+    link.classList.remove("active");
+    link.removeAttribute("aria-current");
+
+    const currentPath = normalizePath(window.location.href);
+    const homePath = normalizePath(homeLink.href);
+
+    if (currentPath === homePath) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    }
+
+    container.appendChild(link);
+    indexPart.replaceWith(container);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", makeIndexPartClickable);
+  } else {
+    makeIndexPartClickable();
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1501,7 +1774,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outils-info-2\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1774,25 +2047,64 @@ window.onload = function() {
           }
         };
       }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
             }
-          });
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
         }
     const findCites = (el) => {
       const parentEl = el.parentElement;
@@ -1835,13 +2147,13 @@ window.onload = function() {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../course/semaine_04.html" class="pagination-link" aria-label="Semaine 4">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Semaine 4</span>
+      <a href="../course/semaine_04.html" class="pagination-link" aria-label="Visualiser et décrire une distribution">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualiser et décrire une distribution</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../course/semaine_06.html" class="pagination-link" aria-label="Semaine 6">
-        <span class="nav-page-text">Semaine 6</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../course/semaine_06-08_intro.html" class="pagination-link" aria-label="Semaines 6–8 — Statistiques bivariées">
+        <span class="nav-page-text">Semaines 6–8 — Statistiques bivariées</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

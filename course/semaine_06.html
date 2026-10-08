@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Décrire une distribution – Outils informatiques appliqués aux géosciences II</title>
+<title>6&nbsp; Visualiser et quantifier une association – Outils informatiques appliqués aux géosciences II</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -55,7 +55,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -65,8 +84,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../course/data_geochimie.html" rel="next">
-<link href="../course/semaine_05.html" rel="prev">
+<link href="../course/semaine_07.html" rel="next">
+<link href="../course/semaine_06-08_intro.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -79,9 +98,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-2a367172f4fe7d9182ebf8e09f85cb4e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3a5152645a92dd9dca49d04624f0508a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-5663d6d8744ce0fde1006f87edfd5909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-3a5152645a92dd9dca49d04624f0508a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-05fd3b2c43771801963e4106b10cfe89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c5c61e0acef2fd5b058002a9d8c917ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-05fd3b2c43771801963e4106b10cfe89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -95,6 +114,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "/",
     "s"
   ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "Pas de résultats",
     "search-matching-documents-text": "documents trouvés",
@@ -126,22 +146,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     document.body.classList.add('hypothesis-enabled');
   });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    .querySelectorAll('.quarto-other-links a[href$=".ipynb"]')
+    .forEach((link) => link.setAttribute("download", ""));
+});
+</script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -154,6 +167,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -363,7 +390,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../course/data_tsunami.html">Semaines 3–6 — Décrire une variable</a></li><li class="breadcrumb-item"><a href="../course/semaine_06.html">Semaine 6</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../course/semaine_06-08_intro.html">Semaines 6–8 — Statistiques bivariées</a></li><li class="breadcrumb-item"><a href="../course/semaine_06.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
@@ -380,12 +407,8 @@ window.Quarto = {
     <div class="sidebar-title mb-0 py-0">
       <a href="../">Outils informatiques appliqués aux géosciences II</a> 
         <div class="sidebar-tools-main">
+    <a href="https://github.com/e5k/outils-info-2" title="Code source" class="quarto-navigation-tool px-1" aria-label="Code source"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Basculer en mode lecteur">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
 </div>
     </div>
       </div>
@@ -396,45 +419,14 @@ window.Quarto = {
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Accueil</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 1</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../introduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../intro_python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Configurer Python</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../intro_jupyter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Intro à Jupyter</span></a>
-  </div>
-</li>
-      </ul>
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Outils informatiques appliquées aux géosciences II</span></span>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 2</span></a>
+            <a href="../course/semaine_01_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 1 — Introduction</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -442,111 +434,129 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../course/data_volcano.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Données volcans</span></a>
+  <a href="../course/semaine_01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installer et configurer Python</span></span></a>
   </div>
 </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../course/semaine_02_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 2 — Lire et interroger des données</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../course/semaine_02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Semaine 2</span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Premier pas avec Pandas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">Semaines 3–6 — Décrire une variable</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/data_tsunami.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Données tsunami</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 7–9 — Comparer des contextes</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/data_geochimie.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction et données géochimiques</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 10–11 — Quantifier une relation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Documentation</span></a>
+ <span class="menu-text">Annexes</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../intro_markdown.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Markdown</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/doc_pandas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Pandas</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/doc_visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Matplotlib et Seaborn</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../course/doc_numpy_scipy.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">NumPy et SciPy</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Annexes</span></a>
+ <span class="menu-text">Documentation</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/intro_markdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Markdown pour Jupyter</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/doc_pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Pandas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/doc_visualisation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Matplotlib et Seaborn</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/doc_numpy_scipy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">NumPy et SciPy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/doc_statsmodels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Statsmodels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Préparation des données</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/data_volcano.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Semaine 2 — Préparer le catalogue des volcans</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/data_landslides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Semaines 3–5 — Préparer les données de glissements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/data_sandstones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Semaines 6–8 — Préparer les données des grès</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Autres</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../intro_0013.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python / Salle 0013</span></a>
+ <span class="menu-text">Configurer VS Code en salle 0013</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Références</span></a>
   </div>
 </li>
       </ul>
@@ -561,35 +571,42 @@ window.Quarto = {
     <h2 id="toc-title">Table des matières</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">6.1</span> Introduction</a>
   <ul>
-  <li><a href="#question-fil-rouge" id="toc-question-fil-rouge" class="nav-link" data-scroll-target="#question-fil-rouge">Question fil rouge</a></li>
-  <li><a href="#fonctions-nouvelles" id="toc-fonctions-nouvelles" class="nav-link" data-scroll-target="#fonctions-nouvelles">Fonctions nouvelles</a></li>
+  <li><a href="#question-fil-rouge" id="toc-question-fil-rouge" class="nav-link" data-scroll-target="#question-fil-rouge"><span class="header-section-number">6.1.1</span> Question fil rouge</a></li>
+  <li><a href="#objectifs-dapprentissage" id="toc-objectifs-dapprentissage" class="nav-link" data-scroll-target="#objectifs-dapprentissage"><span class="header-section-number">6.1.2</span> Objectifs d’apprentissage</a></li>
   </ul></li>
-  <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise">Exercise</a>
+  <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise"><span class="header-section-number">6.2</span> Exercise</a>
   <ul>
-  <li><a href="#mesurer-la-position-moyenne-et-médiane" id="toc-mesurer-la-position-moyenne-et-médiane" class="nav-link" data-scroll-target="#mesurer-la-position-moyenne-et-médiane">1. Mesurer la position : moyenne et médiane</a></li>
-  <li><a href="#mesurer-la-dispersion" id="toc-mesurer-la-dispersion" class="nav-link" data-scroll-target="#mesurer-la-dispersion">2. Mesurer la dispersion</a></li>
-  <li><a href="#utiliser-les-quartiles-et-liqr" id="toc-utiliser-les-quartiles-et-liqr" class="nav-link" data-scroll-target="#utiliser-les-quartiles-et-liqr">3. Utiliser les quartiles et l’IQR</a></li>
-  <li><a href="#lire-un-boxplot" id="toc-lire-un-boxplot" class="nav-link" data-scroll-target="#lire-un-boxplot">4. Lire un boxplot</a></li>
-  <li><a href="#investigation-finale" id="toc-investigation-finale" class="nav-link" data-scroll-target="#investigation-finale">Investigation finale</a></li>
+  <li><a href="#sec-gres-correlation-charger-donnees" id="toc-sec-gres-correlation-charger-donnees" class="nav-link" data-scroll-target="#sec-gres-correlation-charger-donnees"><span class="header-section-number">6.2.1</span> Charger les données</a></li>
+  <li><a href="#sec-gres-correlation-scatterplot" id="toc-sec-gres-correlation-scatterplot" class="nav-link" data-scroll-target="#sec-gres-correlation-scatterplot"><span class="header-section-number">6.2.2</span> Représentation graphique</a>
+  <ul class="collapse">
+  <li><a href="#sec-gres-correlation-log" id="toc-sec-gres-correlation-log" class="nav-link" data-scroll-target="#sec-gres-correlation-log"><span class="header-section-number">6.2.2.1</span> Transformer la perméabilité</a></li>
   </ul></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
+  <li><a href="#sec-gres-correlation-matrice" id="toc-sec-gres-correlation-matrice" class="nav-link" data-scroll-target="#sec-gres-correlation-matrice"><span class="header-section-number">6.2.3</span> Étendre l’exploration à plusieurs propriétés</a></li>
+  <li><a href="#mesurer-lassociation-entre-deux-variables" id="toc-mesurer-lassociation-entre-deux-variables" class="nav-link" data-scroll-target="#mesurer-lassociation-entre-deux-variables"><span class="header-section-number">6.2.4</span> Mesurer l’association entre deux variables</a>
+  <ul class="collapse">
+  <li><a href="#sec-gres-correlation-pearson" id="toc-sec-gres-correlation-pearson" class="nav-link" data-scroll-target="#sec-gres-correlation-pearson"><span class="header-section-number">6.2.4.1</span> Coefficient de Pearson</a></li>
+  <li><a href="#sec-gres-correlation-spearman" id="toc-sec-gres-correlation-spearman" class="nav-link" data-scroll-target="#sec-gres-correlation-spearman"><span class="header-section-number">6.2.4.2</span> Coefficient de Spearman</a></li>
+  </ul></li>
+  <li><a href="#sec-gres-correlation-heatmap" id="toc-sec-gres-correlation-heatmap" class="nav-link" data-scroll-target="#sec-gres-correlation-heatmap"><span class="header-section-number">6.2.5</span> Résumer avec une matrice de corrélation</a></li>
+  <li><a href="#sec-gres-correlation-groupes" id="toc-sec-gres-correlation-groupes" class="nav-link" data-scroll-target="#sec-gres-correlation-groupes"><span class="header-section-number">6.2.6</span> Séparer association globale et structure des groupes</a></li>
+  </ul></li>
+  <li><a href="#sec-gres-correlation-questions-supplementaires" id="toc-sec-gres-correlation-questions-supplementaires" class="nav-link" data-scroll-target="#sec-gres-correlation-questions-supplementaires"><span class="header-section-number">6.3</span> Questions de recherche supplémentaires</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">6.4</span> Conclusion</a>
   <ul>
-  <li><a href="#synthèse-scientifique" id="toc-synthèse-scientifique" class="nav-link" data-scroll-target="#synthèse-scientifique">Synthèse scientifique</a></li>
-  <li><a href="#conclusion-de-la-question-fil-rouge" id="toc-conclusion-de-la-question-fil-rouge" class="nav-link" data-scroll-target="#conclusion-de-la-question-fil-rouge">Conclusion de la question fil rouge</a></li>
-  <li><a href="#aide-mémoire" id="toc-aide-mémoire" class="nav-link" data-scroll-target="#aide-mémoire">Aide-mémoire</a></li>
+  <li><a href="#aide-mémoire" id="toc-aide-mémoire" class="nav-link" data-scroll-target="#aide-mémoire"><span class="header-section-number">6.4.1</span> Aide-mémoire</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="quarto-other-links"><h2>Autres formats</h2><ul><li><a href="semaine_06.ipynb"><i class="bi bi-file-earmark-code"></i>Notebook Jupyter</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../course/data_tsunami.html">Semaines 3–6 — Décrire une variable</a></li><li class="breadcrumb-item"><a href="../course/semaine_06.html">Semaine 6</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../course/semaine_06-08_intro.html">Semaines 6–8 — Statistiques bivariées</a></li><li class="breadcrumb-item"><a href="../course/semaine_06.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Décrire une distribution</h1>
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></h1>
 </div>
 
 
@@ -606,132 +623,142 @@ window.Quarto = {
 </header>
 
 
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>La semaine 5 a montré qu’une même variable peut raconter des histoires différentes selon la représentation choisie. L’histogramme des volumes révèle une distribution fortement asymétrique : quelques glissements très volumineux étirent l’échelle, tandis que la majorité des observations couvre plusieurs ordres de grandeur.</p>
-<p>Nous voulons maintenant traduire cette structure visuelle en quelques nombres interprétables. La difficulté n’est pas de calculer le plus de statistiques possible, mais de choisir celles qui décrivent honnêtement l’échantillon.</p>
-<section id="question-fil-rouge" class="level3">
-<h3 class="anchored" data-anchor-id="question-fil-rouge">Question fil rouge</h3>
-<blockquote class="blockquote">
-<p>Comment résumer une distribution sans masquer sa structure, ses valeurs inhabituelles et les limites de l’échantillon ?</p>
-</blockquote>
-<p>Une distribution possède trois propriétés complémentaires :</p>
+<section id="introduction" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">6.1</span> Introduction</h2>
+<p>Le premier bloc étudiait une variable à la fois. Nous ouvrons maintenant le bloc de statistiques bivariées: la question n’est plus seulement «comment une propriété est-elle distribuée?», mais «comment deux propriétés varient-elles ensemble?». Pour ce bloc, nous utiliserons 38 échantillons de grès provenant de trois champs du plateau continental norvégien <span class="citation" data-cites="Qin2022">(<a href="../references.html#ref-Qin2022" role="doc-biblioref">Qin et al. 2022</a>)</span>. La <a href="../appendices/data_sandstones.html">page de préparation des données</a> documente la source, les unités et chaque transformation. Plusieurs propriétés seront au centre du raisonnement scientifique:</p>
 <ul>
-<li>la <strong>position</strong> : où se trouvent les valeurs centrales ?</li>
-<li>la <strong>dispersion</strong> : à quel point les observations sont-elles étalées ?</li>
-<li>l’<strong>asymétrie</strong> : les deux côtés de la distribution ont-ils une forme comparable ?</li>
+<li>la <strong>porosité</strong>, proportion du volume total occupée par les pores;</li>
+<li>la <strong>perméabilité</strong>, capacité de la roche à transmettre un fluide à travers un réseau de pores connectés;</li>
+<li>la <strong>densité;</strong></li>
+<li>le <strong>module d’incompressibilité des grains</strong> mesure la résistance de la fraction solide de la roche à une compression uniforme. Il relie l’augmentation de pression à la diminution relative du volume: une valeur élevée indique que les constituants solides se compriment peu.</li>
 </ul>
-<p>Deux distributions peuvent partager le même centre et avoir des dispersions différentes. Une seule statistique ne décrit donc pas toute leur structure.</p>
-<div id="20e94074" class="cell" data-execution_count="2">
-<div id="lst-w6-preparation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;1: Reconstruire l’échantillon des volumes positifs documentés.
+<p>Cette semaine vous confrontera à un nouveau jeu de données que vous devez <strong>explorer</strong>. Cette phase d’exploration initiale passe par une <strong>description</strong> de chaque variable (Semaine 4) et une <strong>représentation graphique</strong>, après quoi nous quantifirons des <strong>corrélations</strong> entre paires de variables. Il est important de se rappeler qu’une corrélation n’est pas une <strong>causalité</strong>. Un example notoire est la corrélation entre le nombre de vente de glaces et les noyades ou la corrélation entre le syndrome de la vache folle et le résultat du vote sur le Brexit (<a href="#fig-correlation-fortuite" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>). L’objectif de ce cours est donc <strong>d’identifier quelles variables présentent une corrélation</strong> afin d’étudier, de modéliser et, peut-être, contraindre leur causalité physique.</p>
+<div id="fig-correlation-fortuite" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-correlation-fortuite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/madcow.jpeg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-correlation-fortuite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Corrélation entre le syndrome de la vache folle et le vote du Brexit (Source inconnue).
 </figcaption>
-<div aria-describedby="lst-w6-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-1-5" class="code-annotation-target"><a href="#annotated-cell-1-5"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/Dohmen_et-al_landslides_clean.csv"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-1-6" class="code-annotation-target"><a href="#annotated-cell-1-6"></a>df <span class="op">=</span> df[df[<span class="st">"is_valid_entry"</span>]].copy()</span>
-<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-1-8" class="code-annotation-target"><a href="#annotated-cell-1-8"></a>volume <span class="op">=</span> df[<span class="st">"landslide_volume_m3"</span>].dropna()</span>
-<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9"></a>volume <span class="op">=</span> volume[volume <span class="op">&gt;</span> <span class="dv">0</span>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</figure>
+</div>
+<section id="question-fil-rouge" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="question-fil-rouge"><span class="header-section-number">6.1.1</span> Question fil rouge</h3>
+<blockquote class="blockquote">
+<p>Comment explorer un jeu de données multivarié et identifier les corrélations entre paires de variables.</p>
+</blockquote>
+</section>
+<section id="objectifs-dapprentissage" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="objectifs-dapprentissage"><span class="header-section-number">6.1.2</span> Objectifs d’apprentissage</h3>
+<p>À la fin de cette séance, vous serez capables de:</p>
+<ul>
+<li>distinguer association, corrélation et causalité;</li>
+<li>construire et interpréter un nuage de points;</li>
+<li>examiner la direction, la forme, la dispersion et les valeurs extrêmes d’une relation;</li>
+<li>transformer une variable lorsque son échelle masque la structure de la relation;</li>
+<li>utiliser les coefficients de Pearson et de Spearman selon la forme des données et les hypothèses de chaque méthode;</li>
+<li>interpréter la valeur <span class="math inline">\(p\)</span> associée à un coefficient de corrélation;</li>
+<li>explorer plusieurs variables avec un pairplot et une matrice de corrélation;</li>
+<li>déterminer si une association globale peut être influencée par la structure des groupes.</li>
+</ul>
+</section>
+</section>
+<section id="exercise" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="exercise"><span class="header-section-number">6.2</span> Exercise</h2>
+<section id="sec-gres-correlation-charger-donnees" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="sec-gres-correlation-charger-donnees"><span class="header-section-number">6.2.1</span> Charger les données</h3>
+<p>Commencez par:</p>
+<ul>
+<li>Importer les différentes bibliothèques: <code>pandas</code>, <code>numpy</code>, <code>matplotlib.pyplot</code>, <code>seaborn</code> et le module <code>stats</code> de <code>scipy</code> (<a href="semaine_05.html#sec-tsunamis-inference-echantillons" class="quarto-xref"><span>Section 5.2.1</span></a>)</li>
+<li>Chargez le fichier <code>"data/sandstones_norway.csv"</code> dans une variable nommée <code>df</code></li>
+<li>Afficher les premières lignes pour les colonnes suivantes: <code>"sample_id","field","porosity_pct","permeability_md"</code> (<a href="semaine_02.html#sec-volcans-premieres-lignes" class="quarto-xref"><span>Section 2.2.2.1</span></a>; <a href="semaine_02.html#sec-volcans-selection-colonnes" class="quarto-xref"><span>Section 2.2.3.1</span></a>)</li>
+<li>Sélectionnez les colonnes <code>"porosity_pct","permeability_md"</code> et utilisez <a href="../appendices/doc_pandas.html#pandas-describe"><code>describe()</code></a> pour afficher un aperçu rapide des distributions</li>
+<li>Affichez les histogrammes des deux distributions (<a href="semaine_04.html#sec-tsunamis-description-distribution" class="quarto-xref"><span>Section 4.2.2</span></a>)</li>
+</ul>
+<div id="d8d2d5cd" class="cell" data-execution_count="1">
+<div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables principales.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Afficher le code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1">1</button><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/sandstones_norway.csv"</span>)</span>
+<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3">3</button><span id="annotated-cell-1-9" class="code-annotation-target"><a href="#annotated-cell-1-9"></a>df[[<span class="st">"sample_id"</span>,<span class="st">"field"</span>,<span class="st">"porosity_pct"</span>,<span class="st">"permeability_md"</span>]].head()</span>
+<span id="annotated-cell-1-10"><a href="#annotated-cell-1-10"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4">4</button><span id="annotated-cell-1-11" class="code-annotation-target"><a href="#annotated-cell-1-11"></a>df[[<span class="st">"porosity_pct"</span>, <span class="st">"permeability_md"</span>]].describe()</span>
+<span id="annotated-cell-1-12"><a href="#annotated-cell-1-12"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="5">5</button><span id="annotated-cell-1-13" class="code-annotation-target"><a href="#annotated-cell-1-13"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>,<span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">3</span>))</span>
+<span id="annotated-cell-1-14"><a href="#annotated-cell-1-14"></a>sns.histplot(data<span class="op">=</span>df[[<span class="st">"porosity_pct"</span>,]], ax<span class="op">=</span>ax[<span class="dv">0</span>])</span>
+<span id="annotated-cell-1-15"><a href="#annotated-cell-1-15"></a>sns.histplot(data<span class="op">=</span>df[[<span class="st">"permeability_md"</span>]], ax<span class="op">=</span>ax[<span class="dv">1</span>])</span>
+<span id="annotated-cell-1-16"><a href="#annotated-cell-1-16"></a>ax[<span class="dv">0</span>].set_xlabel(<span class="st">'Porosity (%)'</span>)</span>
+<span id="annotated-cell-1-17"><a href="#annotated-cell-1-17"></a>ax[<span class="dv">1</span>].set_xlabel(<span class="st">'Permeability (mD)'</span>)</span>
+<span id="annotated-cell-1-18"><a href="#annotated-cell-1-18"></a>plt.tight_layout()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
-<dl class="code-annotation-container-grid">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="1,2,3" data-code-annotation="1">Importe les bibliothèques nécessaires.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="1,2,3,4,5" data-code-annotation="1">Importe les bibliothèques utilisées dans la séance.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="5" data-code-annotation="2">Charge le catalogue.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="2">Charge le tableau préparé à partir des fichiers originaux.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="6" data-code-annotation="3">Conserve uniquement les entrées valides.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="9" data-code-annotation="3">Vérifie l’identifiant, le contexte géographique et les deux propriétés.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="8,9" data-code-annotation="4">Reconstruit l’échantillon de volumes positifs documentés.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="11" data-code-annotation="4">Contrôle leurs ordres de grandeur et leurs étendues.</span>
+</dd>
+<dt data-target-cell="annotated-cell-1" data-target-annotation="5">5</dt>
+<dd>
+<span data-code-cell="annotated-cell-1" data-code-lines="13,14,15,16,17,18" data-code-annotation="5">Affiche des histogrammes</span>
 </dd>
 </dl>
 </div>
-</div>
-</section>
-<section id="fonctions-nouvelles" class="level3">
-<h3 class="anchored" data-anchor-id="fonctions-nouvelles">Fonctions nouvelles</h3>
-<p>Nous utiliserons <a href="../course/doc_pandas.html#pandas-mean"><code>mean()</code></a>, <a href="../course/doc_pandas.html#pandas-median"><code>median()</code></a>, <a href="../course/doc_pandas.html#pandas-std"><code>std()</code></a> et <a href="../course/doc_pandas.html#pandas-quantile"><code>quantile()</code></a>, puis nous relierons les quartiles à <a href="../course/doc_visualisation.html#seaborn-boxplot"><code>sns.boxplot()</code></a>.</p>
-</section>
-</section>
-<section id="exercise" class="level2">
-<h2 class="anchored" data-anchor-id="exercise">Exercise</h2>
-<section id="mesurer-la-position-moyenne-et-médiane" class="level3">
-<h3 class="anchored" data-anchor-id="mesurer-la-position-moyenne-et-médiane">1. Mesurer la position : moyenne et médiane</h3>
-<p>La <strong>moyenne</strong> est définie par <a href="#eq-w6-moyenne" class="quarto-xref">Équation&nbsp;1</a>.</p>
-<p><span id="eq-w6-moyenne"><span class="math display">\[
-\bar{x}=\frac{1}{n}\sum_{i=1}^{n}x_i.
-\tag{1}\]</span></span></p>
-<p>Dans <a href="#eq-w6-moyenne" class="quarto-xref">Équation&nbsp;1</a>, <span class="math inline">\(x_i\)</span> est le volume de l’observation <span class="math inline">\(i\)</span>, <span class="math inline">\(n\)</span> est le nombre de volumes analysés et <span class="math inline">\(\bar{x}\)</span> est leur moyenne.</p>
-<p>La <strong>médiane</strong> partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes ; la médiane dépend principalement de leur ordre.</p>
-<div id="a78d0a21" class="cell" data-execution_count="3">
-<div id="lst-w6-position" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-position-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;2: Comparer la moyenne et la médiane des volumes documentés.
-</figcaption>
-<div aria-describedby="lst-w6-position-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>moyenne <span class="op">=</span> volume.mean()</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2"></a>mediane <span class="op">=</span> volume.median()</span>
-<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4"></a><span class="bu">print</span>(<span class="ss">f"Moyenne : </span><span class="sc">{</span>moyenne<span class="sc">:.2e}</span><span class="ss"> m³"</span>)</span>
-<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5"></a><span class="bu">print</span>(<span class="ss">f"Médiane : </span><span class="sc">{</span>mediane<span class="sc">:.2e}</span><span class="ss"> m³"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="semaine_06_files/figure-html/cell-2-output-1.png" width="565" height="276" class="figure-img"></p>
 </figure>
 </div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Calcule le centre en tenant compte de la distance de chaque valeur.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2">Calcule le centre à partir de l’ordre des valeurs.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="4,5" data-code-annotation="3">Affiche les résultats en notation scientifique avec leur unité.</span>
-</dd>
-</dl>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Moyenne : 3.33e+10 m³
-Médiane : 3.00e+06 m³</code></pre>
 </div>
 </div>
-<div class="callout callout-style-default callout-question callout-titled">
+<div id="exr-gres-correlation-unites" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 6.1</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Choisir une valeur typique
+<span class="screen-reader-only">Question</span>Observez les données
 </div>
 </div>
 <div class="callout-body-container callout-body">
 <ol type="1">
-<li>Calculez <code>moyenne / mediane</code>.</li>
-<li>Replacez les deux valeurs sur l’histogramme logarithmique avec <code>ax.axvline()</code>.</li>
-<li>Quelle statistique décrit le mieux le volume typique de la majorité des glissements documentés ?</li>
+<li>Décrivez la distribution de porosité et perméabilité en utilisant le résultat de <a href="../appendices/doc_pandas.html#pandas-describe"><code>describe()</code></a> et des histogrammes</li>
+<li>Quelle association attendez-vous entre porosité et perméabilité?</li>
+<li>Donnez aussi une raison physique pour laquelle deux échantillons de même porosité pourraient avoir des perméabilités différentes.</li>
 </ol>
 </div>
 </div>
-<div class="callout callout-style-default callout-answer callout-titled">
+<div id="sol-gres-correlation-unites" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.1</em>. </span></p>
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -743,105 +770,95 @@ Médiane : 3.00e+06 m³</code></pre>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="c87b1e45" class="cell" data-execution_count="4">
-<div id="lst-w6-centres-figure" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<ol type="1">
+<li>La porosité semble symétrique. La perméabilité semble asymétrique et décalée vers la gauche. Que signifie une quantité plus importante de valeurs faibles qu’élevées?</li>
+<li>On attend généralement une association positive: davantage d’espace poreux peut faciliter l’écoulement.</li>
+<li>Deux roches de même porosité peuvent différer si leurs pores ne sont pas aussi bien connectés, si leurs goulots sont de tailles différentes ou si des argiles obstruent une partie du réseau.</li>
+</ol>
+<p>Retour à la <a href="#exr-gres-correlation-unites" class="quarto-xref">question&nbsp;<span>6.1</span></a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-gres-correlation-scatterplot" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="sec-gres-correlation-scatterplot"><span class="header-section-number">6.2.2</span> Représentation graphique</h3>
+<p>Une façon rapide de représenter la relation entre deux variable est un nuage de points. <a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> représente chaque paire <span class="math inline">\((x,y)\)</span>. La documentation montre qu’il est possible d’ajouter des variables supplémentaires à la couleur, la taille ou la forme des points.</p>
+<p>Affichez un nuage de points ou:</p>
+<ul>
+<li>L’axe des <code>x</code> représente la porosité</li>
+<li>L’axe des <code>y</code> représente la perméabilité</li>
+<li>La couleur (<code>hue</code>) représente le champ d’origine comme troisième dimension visuelle.</li>
+</ul>
+<div id="ea16f41e" class="cell" data-execution_count="2">
+<div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-centres-figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;3: Replacer la moyenne et la médiane sur la distribution.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-scatter-brut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 </figcaption>
-<div aria-describedby="lst-w6-centres-figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a><span class="bu">print</span>(<span class="st">"Rapport moyenne/médiane :"</span>, <span class="bu">round</span>(moyenne <span class="op">/</span> mediane, <span class="dv">1</span>))</span>
-<span id="annotated-cell-6-2"><a href="#annotated-cell-6-2"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-6-3" class="code-annotation-target"><a href="#annotated-cell-6-3"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-6-4" class="code-annotation-target"><a href="#annotated-cell-6-4"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">30</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-6-5" class="code-annotation-target"><a href="#annotated-cell-6-5"></a>ax.axvline(moyenne, color<span class="op">=</span><span class="st">"tab:red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"Moyenne"</span>)</span>
-<span id="annotated-cell-6-6"><a href="#annotated-cell-6-6"></a>ax.axvline(mediane, color<span class="op">=</span><span class="st">"tab:blue"</span>, label<span class="op">=</span><span class="st">"Médiane"</span>)</span>
-<span id="annotated-cell-6-7"><a href="#annotated-cell-6-7"></a>ax.set_xlabel(<span class="st">"Volume (m³, échelle logarithmique)"</span>)</span>
-<span id="annotated-cell-6-8"><a href="#annotated-cell-6-8"></a>ax.set_ylabel(<span class="st">"Nombre de glissements"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="5" onclick="event.preventDefault();">5</a><span id="annotated-cell-6-9" class="code-annotation-target"><a href="#annotated-cell-6-9"></a>ax.legend(frameon<span class="op">=</span><span class="va">False</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div aria-describedby="lst-gres-correlation-scatter-brut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Afficher le code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2">2</button><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2"></a>sns.scatterplot(</span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3"></a>    data<span class="op">=</span>df,</span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
+<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5"></a>    y<span class="op">=</span><span class="st">"permeability_md"</span>,</span>
+<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6"></a>    hue<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7"></a>    s<span class="op">=</span><span class="dv">65</span>,</span>
+<span id="annotated-cell-2-8"><a href="#annotated-cell-2-8"></a>    ax<span class="op">=</span>ax,</span>
+<span id="annotated-cell-2-9"><a href="#annotated-cell-2-9"></a>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3">3</button><span id="annotated-cell-2-10" class="code-annotation-target"><a href="#annotated-cell-2-10"></a>ax.set_xlabel(<span class="st">"Porosité (%)"</span>)</span>
+<span id="annotated-cell-2-11"><a href="#annotated-cell-2-11"></a>ax.set_ylabel(<span class="st">"Perméabilité (mD)"</span>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="4">4</button><span id="annotated-cell-2-12" class="code-annotation-target"><a href="#annotated-cell-2-12"></a>ax.legend(title<span class="op">=</span><span class="st">"Champ"</span>, frameon<span class="op">=</span><span class="va">False</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Quantifie l’écart relatif entre les deux mesures de position.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Crée une figure et un axe.</span>
 </dd>
-<dt data-target-cell="annotated-cell-6" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="3" data-code-annotation="2">Crée la figure.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2">Place la porosité en abscisse, la perméabilité en ordonnée et distingue les champs.</span>
 </dd>
-<dt data-target-cell="annotated-cell-6" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="4" data-code-annotation="3">Replace les observations sur leur échelle logarithmique.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="10,11" data-code-annotation="3">Indique les grandeurs et leurs unités.</span>
 </dd>
-<dt data-target-cell="annotated-cell-6" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="5,6" data-code-annotation="4">Superpose les deux centres à la distribution.</span>
-</dd>
-<dt data-target-cell="annotated-cell-6" data-target-annotation="5">5</dt>
-<dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="9" data-code-annotation="5">Identifie les lignes dans une légende.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="12" data-code-annotation="4">Identifie la variable catégorielle utilisée comme couleur.</span>
 </dd>
 </dl>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Rapport moyenne/médiane : 11112.9</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="semaine_06_files/figure-html/cell-5-output-2.png" width="585" height="432" class="figure-img"></p>
+<p><img src="semaine_06_files/figure-html/cell-3-output-1.png" width="602" height="429" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>La médiane décrit mieux la position de la majorité des observations. La longue queue de volumes élevés déplace fortement la moyenne.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled" title="Interprétation scientifique">
+<div id="exr-gres-correlation-scatter" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 6.2</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Interprétation scientifique
+<span class="screen-reader-only">Question</span>Lire la structure avant le coefficient
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>L’écart entre moyenne et médiane n’est pas un défaut à corriger : il confirme l’asymétrie du catalogue et montre pourquoi le choix du résumé modifie la notion de « volume typique ».</p>
+<p>Décrivez la direction, la forme et la dispersion du nuage. La relation paraît-elle linéaire sur l’échelle brute? Les champs occupent-ils exactement le même domaine de porosité?</p>
 </div>
 </div>
-</section>
-<section id="mesurer-la-dispersion" class="level3">
-<h3 class="anchored" data-anchor-id="mesurer-la-dispersion">2. Mesurer la dispersion</h3>
-<p>L’<strong>étendue</strong> dépend uniquement des valeurs minimale et maximale (<a href="#eq-w6-etendue" class="quarto-xref">Équation&nbsp;2</a>).</p>
-<p><span id="eq-w6-etendue"><span class="math display">\[
-R=x_{\max}-x_{\min}.
-\tag{2}\]</span></span></p>
-<p>Dans <a href="#eq-w6-etendue" class="quarto-xref">Équation&nbsp;2</a>, <span class="math inline">\(x_{\min}\)</span> et <span class="math inline">\(x_{\max}\)</span> sont les plus petit et plus grand volumes observés ; <span class="math inline">\(R\)</span> est leur étendue.</p>
-<p>L’<strong>écart-type empirique</strong> mesure les distances à la moyenne (<a href="#eq-w6-ecart-type" class="quarto-xref">Équation&nbsp;3</a>).</p>
-<p><span id="eq-w6-ecart-type"><span class="math display">\[
-s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
-\tag{3}\]</span></span></p>
-<p>Dans <a href="#eq-w6-ecart-type" class="quarto-xref">Équation&nbsp;3</a>, <span class="math inline">\(x_i\)</span> est l’observation <span class="math inline">\(i\)</span>, <span class="math inline">\(\bar{x}\)</span> la moyenne, <span class="math inline">\(n\)</span> l’effectif et <span class="math inline">\(s\)</span> l’écart-type. Contrairement à la variance, <span class="math inline">\(s\)</span> conserve l’unité de la variable, ici le m³.</p>
-<div class="callout callout-style-default callout-question callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Calculer les résumés classiques
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Calculez le minimum, le maximum, l’étendue et l’écart-type des volumes. Quelle mesure dépend seulement de deux observations ? Pourquoi ces résumés sont-ils sensibles à la longue queue de la distribution ?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-answer callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div id="sol-gres-correlation-scatter" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.2</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -850,269 +867,102 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="cf9cda4a" class="cell" data-execution_count="5">
-<div id="lst-w6-dispersion" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<p>La perméabilité augmente globalement avec la porosité, mais les grandes valeurs étirent fortement l’axe vertical et la dispersion croît. La relation n’est pas droite sur l’échelle brute. Les champs ne couvrent pas exactement les mêmes valeurs: la couleur doit donc servir à examiner <strong>un éventuel effet de structure</strong>, pas à comparer naïvement trois groupes équivalents.</p>
+<p>Retour à la <a href="#exr-gres-correlation-scatter" class="quarto-xref">question&nbsp;<span>6.2</span></a></p>
+</div>
+</div>
+</div>
+<section id="sec-gres-correlation-log" class="level4" data-number="6.2.2.1">
+<h4 data-number="6.2.2.1" class="anchored" data-anchor-id="sec-gres-correlation-log"><span class="header-section-number">6.2.2.1</span> Transformer la perméabilité</h4>
+<p>Toutes ces premières analyses tendent à démontrer que la perméabilité varie sur plusieurs ordres de grandeur. Comme pour les volumes en <a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref">semaine 5&nbsp;<span>5.2.2</span></a>, <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.2</span></a>) transforme un facteur 10 en une différence de 1 et rend la relation plus proche d’une droite.</p>
+<p>Quatre valeurs ont des perméabilités nulles dans le fichier de données. Or, comme <span class="math inline">\(\log_{10}(0)\)</span> n’est pas défini, nous devons d’abord créer un sous-ensemble des données qui exclue les valeurs nulles</p>
+<ul>
+<li>Filtrez les lignes ayant une perméabilité non-nulle (<a href="semaine_02.html#sec-volcans-filtrer-lignes" class="quarto-xref"><span>Section 2.2.4</span></a>). Sauvez le résultat sous une variable nommée <code>mesures</code>. N’oubliez pas d’en sauver une copie au risque d’altérer les données initiales (<a href="semaine_03.html#tip-copy" class="quarto-xref">Tip&nbsp;<span>3.4</span></a>)!</li>
+<li>Ajoutez une nouvelle colonne <code>log10_permeability_md</code> à la variable <code>mesures</code> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.2</span></a>)</li>
+<li>Affichez le nouveau nuage de point</li>
+</ul>
+<div id="1caa1825" class="cell" data-execution_count="3">
+<div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;4: Calculer l’étendue et l’écart-type des volumes.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et les transformer.
 </figcaption>
-<div aria-describedby="lst-w6-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>minimum <span class="op">=</span> volume.<span class="bu">min</span>()</span>
-<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2"></a>maximum <span class="op">=</span> volume.<span class="bu">max</span>()</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-8-3" class="code-annotation-target"><a href="#annotated-cell-8-3"></a>etendue <span class="op">=</span> maximum <span class="op">-</span> minimum</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-8-4" class="code-annotation-target"><a href="#annotated-cell-8-4"></a>ecart_type <span class="op">=</span> volume.std()</span>
-<span id="annotated-cell-8-5"><a href="#annotated-cell-8-5"></a></span>
-<span id="annotated-cell-8-6"><a href="#annotated-cell-8-6"></a><span class="bu">print</span>(<span class="st">"Minimum :"</span>, minimum)</span>
-<span id="annotated-cell-8-7"><a href="#annotated-cell-8-7"></a><span class="bu">print</span>(<span class="st">"Maximum :"</span>, maximum)</span>
-<span id="annotated-cell-8-8"><a href="#annotated-cell-8-8"></a><span class="bu">print</span>(<span class="st">"Étendue :"</span>, etendue)</span>
-<span id="annotated-cell-8-9"><a href="#annotated-cell-8-9"></a><span class="bu">print</span>(<span class="st">"Écart-type :"</span>, ecart_type)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div aria-describedby="lst-gres-correlation-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Afficher le code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>mesures <span class="op">=</span> df[df[<span class="st">"permeability_md"</span>]<span class="op">&gt;</span><span class="dv">0</span>].copy()</span>
+<span id="annotated-cell-3-2"><a href="#annotated-cell-3-2"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2">2</button><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3"></a>mesures[<span class="st">"log10_permeability_md"</span>] <span class="op">=</span> np.log10(mesures[<span class="st">"permeability_md"</span>])</span>
+<span id="annotated-cell-3-4"><a href="#annotated-cell-3-4"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3">3</button><span id="annotated-cell-3-5" class="code-annotation-target"><a href="#annotated-cell-3-5"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="4">4</button><span id="annotated-cell-3-6" class="code-annotation-target"><a href="#annotated-cell-3-6"></a>sns.scatterplot(</span>
+<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7"></a>    data<span class="op">=</span>mesures,</span>
+<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
+<span id="annotated-cell-3-9"><a href="#annotated-cell-3-9"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md"</span>,</span>
+<span id="annotated-cell-3-10"><a href="#annotated-cell-3-10"></a>    hue<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-3-11"><a href="#annotated-cell-3-11"></a>    s<span class="op">=</span><span class="dv">65</span>,</span>
+<span id="annotated-cell-3-12"><a href="#annotated-cell-3-12"></a>    ax<span class="op">=</span>ax,</span>
+<span id="annotated-cell-3-13"><a href="#annotated-cell-3-13"></a>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="5">5</button><span id="annotated-cell-3-14" class="code-annotation-target"><a href="#annotated-cell-3-14"></a>ax.set_xlabel(<span class="st">"Porosité (%)"</span>)</span>
+<span id="annotated-cell-3-15"><a href="#annotated-cell-3-15"></a>ax.set_ylabel(<span class="st">"log₁₀[perméabilité (mD)]"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="1,2" data-code-annotation="1">Repère les deux extrêmes observés.</span>
-</dd>
-<dt data-target-cell="annotated-cell-8" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="3" data-code-annotation="2">Calcule la distance entre ces extrêmes.</span>
-</dd>
-<dt data-target-cell="annotated-cell-8" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="4" data-code-annotation="3">Mesure l’écart typique des observations autour de leur moyenne.</span>
-</dd>
-</dl>
-</div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Minimum : 480.0
-Maximum : 3200000000000.0
-Étendue : 3199999999520.0
-Écart-type : 305069761980.5497</code></pre>
-</div>
-</div>
-<p>L’étendue ne dépend que du minimum et du maximum. L’écart-type utilise toutes les observations, mais les grands écarts à la moyenne sont élevés au carré : les volumes extrêmes pèsent donc fortement dans son calcul.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="utiliser-les-quartiles-et-liqr" class="level3">
-<h3 class="anchored" data-anchor-id="utiliser-les-quartiles-et-liqr">3. Utiliser les quartiles et l’IQR</h3>
-<p>Un <strong>percentile</strong> est une valeur sous laquelle se trouve une proportion donnée de l’échantillon. <span class="math inline">\(Q_1\)</span>, <span class="math inline">\(Q_2\)</span> et <span class="math inline">\(Q_3\)</span> sont respectivement les 25e, 50e et 75e percentiles. L’intervalle interquartile mesure l’étendue de la moitié centrale (<a href="#eq-w6-iqr" class="quarto-xref">Équation&nbsp;4</a>).</p>
-<p><span id="eq-w6-iqr"><span class="math display">\[
-IQR=Q_3-Q_1.
-\tag{4}\]</span></span></p>
-<p>Dans <a href="#eq-w6-iqr" class="quarto-xref">Équation&nbsp;4</a>, <span class="math inline">\(Q_1\)</span> est le premier quartile, <span class="math inline">\(Q_3\)</span> le troisième quartile et <span class="math inline">\(IQR\)</span> leur différence.</p>
-<div id="d54029a8" class="cell" data-execution_count="6">
-<div id="lst-w6-quartiles" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-quartiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;5: Calculer les quartiles et l’IQR des volumes.
-</figcaption>
-<div aria-describedby="lst-w6-quartiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>quartiles <span class="op">=</span> volume.quantile([<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>])</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2"></a>q1 <span class="op">=</span> quartiles.loc[<span class="fl">0.25</span>]</span>
-<span id="annotated-cell-3-3"><a href="#annotated-cell-3-3"></a>q2 <span class="op">=</span> quartiles.loc[<span class="fl">0.50</span>]</span>
-<span id="annotated-cell-3-4"><a href="#annotated-cell-3-4"></a>q3 <span class="op">=</span> quartiles.loc[<span class="fl">0.75</span>]</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-3-5" class="code-annotation-target"><a href="#annotated-cell-3-5"></a>iqr <span class="op">=</span> q3 <span class="op">-</span> q1</span>
-<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6"></a></span>
-<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7"></a><span class="bu">print</span>(quartiles)</span>
-<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8"></a><span class="bu">print</span>(<span class="st">"IQR :"</span>, iqr)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</figure>
-</div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-grid">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Calcule simultanément les trois quartiles.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Conserve les mesures strictement positives signalées dans la préparation.</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="2,3,4" data-code-annotation="2">Extrait chaque valeur par son indice de quantile.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="2">Transforme la perméabilité en ordre de grandeur décimal.</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="3">Calcule la largeur de la moitié centrale de la distribution.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="3">Crée la figure.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="6" data-code-annotation="4">Représente la relation sur l’échelle adaptée.</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="5">5</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="14,15" data-code-annotation="5">Signale la transformation dans l’étiquette.</span>
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-stdout">
-<pre><code>0.25      455000.0
-0.50     3000000.0
-0.75    15000000.0
-Name: landslide_volume_m3, dtype: float64
-IQR : 14545000.0</code></pre>
-</div>
-</div>
-<p>La médiane et l’IQR décrivent la position et la dispersion centrale sans dépendre directement des observations les plus extrêmes. Ils sont particulièrement utiles pour cette distribution asymétrique.</p>
-<div class="callout callout-style-default callout-question callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Transférer le calcul aux hauteurs d’eau
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Construisez une série <code>hauteur</code> à partir de <code>max_water_height_m</code>, sans valeur manquante et avec des valeurs strictement positives. Calculez sa moyenne, sa médiane, son écart-type et son IQR. Les deux mesures de position racontent-elles la même histoire ?</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-answer callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="246c7398" class="cell" data-execution_count="7">
-<div id="lst-w6-hauteurs" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-hauteurs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;6: Décrire la position et la dispersion des hauteurs positives.
-</figcaption>
-<div aria-describedby="lst-w6-hauteurs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1"></a>hauteur <span class="op">=</span> df[<span class="st">"max_water_height_m"</span>].dropna()</span>
-<span id="annotated-cell-11-2"><a href="#annotated-cell-11-2"></a>hauteur <span class="op">=</span> hauteur[hauteur <span class="op">&gt;</span> <span class="dv">0</span>]</span>
-<span id="annotated-cell-11-3"><a href="#annotated-cell-11-3"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-11-4" class="code-annotation-target"><a href="#annotated-cell-11-4"></a>resume_hauteur <span class="op">=</span> pd.Series({</span>
-<span id="annotated-cell-11-5"><a href="#annotated-cell-11-5"></a>    <span class="st">"n"</span>: <span class="bu">len</span>(hauteur),</span>
-<span id="annotated-cell-11-6"><a href="#annotated-cell-11-6"></a>    <span class="st">"moyenne"</span>: hauteur.mean(),</span>
-<span id="annotated-cell-11-7"><a href="#annotated-cell-11-7"></a>    <span class="st">"mediane"</span>: hauteur.median(),</span>
-<span id="annotated-cell-11-8"><a href="#annotated-cell-11-8"></a>    <span class="st">"ecart_type"</span>: hauteur.std(),</span>
-<span id="annotated-cell-11-9"><a href="#annotated-cell-11-9"></a>    <span class="st">"IQR"</span>: hauteur.quantile(<span class="fl">0.75</span>) <span class="op">-</span> hauteur.quantile(<span class="fl">0.25</span>),</span>
-<span id="annotated-cell-11-10"><a href="#annotated-cell-11-10"></a>})</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-11-11" class="code-annotation-target"><a href="#annotated-cell-11-11"></a>resume_hauteur</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</figure>
-</div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-11" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-11" data-code-lines="1,2" data-code-annotation="1">Construit l’échantillon des hauteurs positives documentées.</span>
-</dd>
-<dt data-target-cell="annotated-cell-11" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-11" data-code-lines="4" data-code-annotation="2">Réunit position, dispersion et effectif dans une même série nommée.</span>
-</dd>
-<dt data-target-cell="annotated-cell-11" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-11" data-code-lines="11" data-code-annotation="3">Affiche ce résumé.</span>
-</dd>
-</dl>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="7">
-<pre><code>n             230.000000
-moyenne        22.966348
-mediane         8.750000
-ecart_type     50.203828
-IQR            17.500000
-dtype: float64</code></pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="lire-un-boxplot" class="level3">
-<h3 class="anchored" data-anchor-id="lire-un-boxplot">4. Lire un boxplot</h3>
-<p>Un boxplot traduit les quartiles en une figure compacte : la ligne centrale représente la médiane, les bords de la boîte <span class="math inline">\(Q_1\)</span> et <span class="math inline">\(Q_3\)</span>, et sa longueur l’IQR. Les moustaches atteignent généralement les dernières observations situées à moins de <span class="math inline">\(1.5\times IQR\)</span> de la boîte.</p>
-<div id="fig-w6-boxplot" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-w6-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="img/fig-boxplot.png" class="img-fluid figure-img" style="width:80.0%">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-w6-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Composantes d’un boxplot pour des distributions asymétrique et symétrique.
-</figcaption>
-</figure>
-</div>
-<div id="5c49989a" class="cell" data-execution_count="8">
-<div id="lst-w6-boxplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-w6-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;7: Relier le boxplot aux quartiles des volumes.
-</figcaption>
-<div aria-describedby="lst-w6-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1" onclick="event.preventDefault();">1</a><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2" onclick="event.preventDefault();">2</a><span id="annotated-cell-4-2" class="code-annotation-target"><a href="#annotated-cell-4-2"></a>sns.boxplot(x<span class="op">=</span>volume, ax<span class="op">=</span>ax)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3" onclick="event.preventDefault();">3</a><span id="annotated-cell-4-3" class="code-annotation-target"><a href="#annotated-cell-4-3"></a>ax.set_xscale(<span class="st">"log"</span>)</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="4" onclick="event.preventDefault();">4</a><span id="annotated-cell-4-4" class="code-annotation-target"><a href="#annotated-cell-4-4"></a>ax.set_xlabel(<span class="st">"Volume du glissement (m³, échelle logarithmique)"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</figure>
-</div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="1" data-code-annotation="1">Crée l’axe.</span>
-</dd>
-<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="2" data-code-annotation="2">Traduit les quartiles et observations éloignées en boxplot.</span>
-</dd>
-<dt data-target-cell="annotated-cell-4" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="3" data-code-annotation="3">Adapte l’échelle aux ordres de grandeur des volumes.</span>
-</dd>
-<dt data-target-cell="annotated-cell-4" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="4" data-code-annotation="4">Nomme la variable et son unité.</span>
-</dd>
-</dl>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="8">
-<pre><code>Text(0.5, 0, 'Volume du glissement (m³, échelle logarithmique)')</code></pre>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<pre><code>Text(0, 0.5, 'log₁₀[perméabilité (mD)]')</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="semaine_06_files/figure-html/cell-9-output-2.png" width="545" height="432" class="figure-img"></p>
+<p><img src="semaine_06_files/figure-html/cell-4-output-2.png" width="588" height="429" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-warning callout-titled" title="Une observation inhabituelle n’est pas nécessairement une erreur">
+<div id="exr-gres-correlation-log" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 6.3</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Avertissement</span>Une observation inhabituelle n’est pas nécessairement une erreur
+<span class="screen-reader-only">Question</span>Comparer les deux échelles
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Dans un catalogue de risques naturels, les événements rares peuvent être scientifiquement essentiels. Le boxplot signale une observation éloignée du centre ; il ne décide pas si elle est fausse, incomparable ou importante.</p>
+<p>Qu’est-ce que la transformation change dans la forme et la dispersion du nuage?</p>
 </div>
 </div>
-</section>
-<section id="investigation-finale" class="level3">
-<h3 class="anchored" data-anchor-id="investigation-finale">Investigation finale</h3>
-<div class="callout callout-style-default callout-question callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Question
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Choisissez <code>landslide_distance_m</code>, <code>max_water_height_m</code> ou <code>fatalities</code>. Construisez un échantillon justifié, représentez sa distribution et calculez un résumé de position et un résumé de dispersion. Votre conclusion doit expliquer pourquoi ces deux statistiques conviennent à la forme observée.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-answer callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div id="sol-gres-correlation-log" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.3</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1121,31 +971,487 @@ Listing&nbsp;7: Relier le boxplot aux quartiles des volumes.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>La correction doit évaluer la cohérence entre l’échantillon, la figure et les statistiques choisies. Une moyenne et un écart-type ne sont pas automatiquement faux pour une distribution asymétrique, mais leur sensibilité aux extrêmes doit être reconnue.</p>
+<p>La relation devient approximativement rectiligne et les grandes perméabilités ne dominent plus la figure. Les quatre échantillons restent dans le jeu géologique; ils sont exclus de cette analyse parce que leur valeur logarithmique est indéfinie. Cette restriction doit accompagner toute conclusion.</p>
+<p>Retour à la <a href="#exr-gres-correlation-log" class="quarto-xref">question&nbsp;<span>6.3</span></a></p>
 </div>
 </div>
 </div>
 </section>
 </section>
-<section id="conclusion" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<section id="synthèse-scientifique" class="level3">
-<h3 class="anchored" data-anchor-id="synthèse-scientifique">Synthèse scientifique</h3>
+<section id="sec-gres-correlation-matrice" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="sec-gres-correlation-matrice"><span class="header-section-number">6.2.3</span> Étendre l’exploration à plusieurs propriétés</h3>
+<p>Les deux sections précédentes vous ont fait pratiquer les concepts appris durant les semaines précédentes. Mais la beauté des bibliothèques open-source disponible en Python est… que beaucoup de fonctions existent pour faciliter tout cela! Cela revient au parallèle entre language de programmation et langue naturelle que nous avons fait dans <a href="../course/semaine_01_intro.html">l’introduction</a>: plus vous apprendrez du vocabulaire, plus vous vous exprimerez de façon efficace.</p>
+<p>La fonction <a href="../appendices/doc_visualisation.html#seaborn-pairplot"><code>sns.pairplot()</code></a> combine distributions univariées sur la diagonale et nuages de points hors diagonale pour toutes les variables spécifiées, ce qui en fait un outil utile dans l’exploration initiale des données.</p>
+<div id="exr-gres-correlation-matrice" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 6.4</strong></span> &nbsp;</p>
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>Transformer un motif en question scientifique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Créez une nouvelle liste (<a href="semaine_02.html#sec-volcans-selection-colonnes" class="quarto-xref"><span>Section 2.2.3.1</span></a>) contenant les colonnes suivantes: “porosity_pct”, “log10_permeability_md”, “bulk_density_g_cm3”, “grain_bulk_modulus_gpa”.</li>
+<li>Utilisez <a href="../appendices/doc_visualisation.html#seaborn-pairplot"><code>sns.pairplot()</code></a>. Consultez la documentation pour:
+<ul>
+<li>Utiliser la variable <code>mesures</code> comme données (<a href="#lst-gres-correlation-log" class="quarto-xref">Listing&nbsp;<span>6.3</span></a>)</li>
+<li>Utiliser la liste de colonnes que vous venez de créer</li>
+<li>Utiliser la colonne <code>field</code> pour controller la couleur des points</li>
+</ul></li>
+<li>Utilisez aussi <code>corner=True</code> et <code>diag_kind="hist"</code></li>
+<li>Choisissez une association autre que porosité–perméabilité. Formulez une explication physique possible et au moins une explication alternative ou un facteur de confusion.</li>
+</ul>
+</div>
+</div>
+<div id="sol-gres-correlation-matrice" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.4</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="c9e53f5a" class="cell" data-execution_count="4">
+<div id="lst-gres-correlation-pairplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pairplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.4: Explorer plusieurs associations.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-pairplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>variables <span class="op">=</span> [</span>
+<span id="annotated-cell-5-2"><a href="#annotated-cell-5-2"></a>    <span class="st">"porosity_pct"</span>,</span>
+<span id="annotated-cell-5-3"><a href="#annotated-cell-5-3"></a>    <span class="st">"log10_permeability_md"</span>,</span>
+<span id="annotated-cell-5-4"><a href="#annotated-cell-5-4"></a>    <span class="st">"bulk_density_g_cm3"</span>,</span>
+<span id="annotated-cell-5-5"><a href="#annotated-cell-5-5"></a>    <span class="st">"grain_bulk_modulus_gpa"</span>,</span>
+<span id="annotated-cell-5-6"><a href="#annotated-cell-5-6"></a>]</span>
+<span id="annotated-cell-5-7"><a href="#annotated-cell-5-7"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="2">2</button><span id="annotated-cell-5-8" class="code-annotation-target"><a href="#annotated-cell-5-8"></a>sns.pairplot(</span>
+<span id="annotated-cell-5-9"><a href="#annotated-cell-5-9"></a>    data<span class="op">=</span>mesures,</span>
+<span id="annotated-cell-5-10"><a href="#annotated-cell-5-10"></a>    <span class="bu">vars</span><span class="op">=</span>variables,</span>
+<span id="annotated-cell-5-11"><a href="#annotated-cell-5-11"></a>    hue<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-5-12"><a href="#annotated-cell-5-12"></a>    corner<span class="op">=</span><span class="va">True</span>,</span>
+<span id="annotated-cell-5-13"><a href="#annotated-cell-5-13"></a>    diag_kind<span class="op">=</span><span class="st">"hist"</span>,</span>
+<span id="annotated-cell-5-14"><a href="#annotated-cell-5-14"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">Sélectionne quatre propriétés interprétables avec leurs unités documentées.</span>
+</dd>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="8" data-code-annotation="2">Affiche chaque distribution et chaque paire une seule fois, en conservant le champ comme contexte.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="semaine_06_files/figure-html/cell-5-output-1.png" width="1060" height="945" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Exemple: la densité volumique tend à diminuer lorsque la porosité augmente, car les pores remplacent une partie du volume minéral. Mais une différence de densité des grains entre lithologies peut aussi déplacer cette relation. Il faudrait donc examiner <code>grain_density_g_cm3</code> avant d’attribuer toute la variation à la porosité.</p>
+<p>Retour à la <a href="#exr-gres-correlation-matrice" class="quarto-xref">question&nbsp;<span>6.4</span></a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="mesurer-lassociation-entre-deux-variables" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4" class="anchored" data-anchor-id="mesurer-lassociation-entre-deux-variables"><span class="header-section-number">6.2.4</span> Mesurer l’association entre deux variables</h3>
+<p><a href="#lst-gres-correlation-scatter-brut" class="quarto-xref">Listing&nbsp;<span>6.2</span></a> et <a href="#lst-gres-correlation-log" class="quarto-xref">Listing&nbsp;<span>6.3</span></a> semblent démontrer - au moins visuellement - l’existence d’une possible relation entre porosité et perméabilité:</p>
+<ul>
+<li>Quand la perméabilité est transformée en logarithme, une <strong>relation linéaire</strong> (→ une droite) semble émerger;</li>
+<li>Quand la perméabilité est préservée en mD, une relation reste visible, mais elle est plus compliquée.</li>
+</ul>
+<p>Cette section visite deux méthodes pour estimer la <strong>corrélation</strong> entre deux variables. Nous ne nous limiterons pas à quantifier le degré de corrélation; nous réappliquerons aussi les tests d’hypothèses vus en Semaine 5 (<a href="semaine_05.html#sec-tsunamis-inference-welch" class="quarto-xref"><span>Section 5.2.4</span></a>) pour quantifier une probabilité associée à cette corrélation.</p>
+<section id="sec-gres-correlation-pearson" class="level4" data-number="6.2.4.1">
+<h4 data-number="6.2.4.1" class="anchored" data-anchor-id="sec-gres-correlation-pearson"><span class="header-section-number">6.2.4.1</span> Coefficient de Pearson</h4>
+<p>Le coefficient de Pearson mesure la force et le sens d’une <strong>relation linéaire</strong>. Ici, il est calculé à partir de <em>l’échantillon</em> (<a href="semaine_04.html#imp-echantillon-population" class="quarto-xref">Important&nbsp;<span>4.1</span></a>): il divise la covariance empirique de (X) et (Y) par leurs écarts-types empiriques (<a href="semaine_04.html#sec-tsunamis-description-disp" class="quarto-xref"><span>Section 4.2.4.2</span></a>).</p>
+<p><span id="eq-gres-correlation-pearson"><span class="math display">\[
+\begin{aligned}
+r
+&amp;= \frac{Cov(X,Y)}{s_Xs_Y} \\[4pt]
+&amp;= \frac{
+\sum_{i=1}^{n}(x_i-\bar{x})(y_i-\bar{y})
+}{
+\sqrt{\sum_{i=1}^{n}(x_i-\bar{x})^2}
+\sqrt{\sum_{i=1}^{n}(y_i-\bar{y})^2}
+}.
+\end{aligned}
+\tag{6.1}\]</span></span></p>
+<p>où <span class="math inline">\(Cov(X,Y)\)</span> est la covariance, <span class="math inline">\(s_x\)</span> et <span class="math inline">\(s_y\)</span> sont les écarts-types, <span class="math inline">\(n\)</span> est le nombre de paires, <span class="math inline">\(x_i\)</span> et <span class="math inline">\(y_i\)</span> les observations, et <span class="math inline">\(\bar{x}\)</span> et <span class="math inline">\(\bar{y}\)</span> leurs moyennes. <span class="math inline">\(r\)</span> varie entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span>; son signe donne la direction et sa valeur absolue la proximité avec une droite. L’équivalent de <span class="math inline">\(r\)</span> dans la <em>population</em> est <span class="math inline">\(\rho\)</span>.</p>
+<div id="nte-covariance" class="callout callout-style-default callout-note callout-titled" title="Qu'est-ce que la covariance?">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note&nbsp;6.1: Qu’est-ce que la covariance?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La <em>covariance</em> mesure la tendance conjointe de deux variables géologiques à varier dans le même sens (positive) ou en sens opposé (négative), comme la porosité et la perméabilité d’un réservoir. Cependant, sa valeur brute est inexploitable car elle dépend entièrement des unités de mesure (par exemple, des millidarcys pour la perméabilité contre des pourcents pour la porosité). Un chiffre brut est donc impossible à interpréter, car changer d’échelle modifierait ce résultat sans altérer la réalité physique du terrain. Pour corriger cela, on normalise la covariance en la divisant par le produit des écarts-types des deux variables. Cette opération annule les unités et ramène le résultat sur une échelle universelle de -1 à +1 (le coefficient de Pearson), permettant d’évaluer objectivement la force du lien entre les propriétés du sous-sol.</p>
+</div>
+</div>
+</div>
+<p>La fonction <a href="../appendices/doc_numpy_scipy.html#scipy-pearsonr"><code>stats.pearsonr()</code></a> calcule <span class="math inline">\(r\)</span> et teste l’hypothèse <span class="math inline">\(H_0:\rho=0\)</span>, où <span class="math inline">\(\rho\)</span> est la corrélation linéaire dans la population dont proviennent les échantillons. La valeur <span class="math inline">\(p\)</span> répond à la question suivante: si <span class="math inline">\(\rho=0\)</span> (→ no corrélation, <span class="math inline">\(H_0\)</span> est vrai), quelle est la probabilité d’obtenir, par variabilité d’échantillonnage (→ par hasard), un coefficient <span class="math inline">\(|r|\)</span> au moins aussi éloigné de zéro que celui observé?</p>
+<p>Si le résultat de <a href="../appendices/doc_numpy_scipy.html#scipy-pearsonr"><code>stats.pearsonr()</code></a> est une variable nommée <code>pearson</code>: <code>person.statistic</code> retourne la valeur <span class="math inline">\(r\)</span>, et <code>person.pvalue</code> retourne la valeur <span class="math inline">\(p\)</span>.</p>
+<!-- Ici, $p\approx4\times10^{-13}$ indique qu’un coefficient de cette amplitude serait extrêmement improbable sous $H_0$. Cette valeur ne donne pas la probabilité que $H_0$ soit vraie et ne démontre pas que la porosité est l’unique cause de la perméabilité. -->
+<div id="exr-gres-correlation-pearson" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 6.5</strong></span> &nbsp;</p>
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>Calculer et interpréter Pearson
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Calculez le coefficient de Pearson sur la <em>porosité</em> et la <em>perméabilité</em>. Quelle mesure de <em>perméabilité</em> devez-vous utiliser? La normale ou la logarithmique?</li>
+<li>Interprétez le signe et l’amplitude de <span class="math inline">\(r\)</span>.</li>
+<li>Que permet d’ajouter la valeur <span class="math inline">\(p\)</span>?</li>
+</ul>
+</div>
+</div>
+<div id="sol-gres-correlation-pearson" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.5</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="5a87b83e" class="cell" data-execution_count="5">
+<div id="lst-gres-correlation-pearson" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.5: Calculer la corrélation linéaire entre porosité et log-perméabilité.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>pearson <span class="op">=</span> stats.pearsonr(</span>
+<span id="annotated-cell-6-2"><a href="#annotated-cell-6-2"></a>    mesures[<span class="st">"porosity_pct"</span>],</span>
+<span id="annotated-cell-6-3"><a href="#annotated-cell-6-3"></a>    mesures[<span class="st">"log10_permeability_md"</span>],</span>
+<span id="annotated-cell-6-4"><a href="#annotated-cell-6-4"></a>)</span>
+<span id="annotated-cell-6-5"><a href="#annotated-cell-6-5"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2">2</button><span id="annotated-cell-6-6" class="code-annotation-target"><a href="#annotated-cell-6-6"></a><span class="bu">print</span>(<span class="ss">f"r de Pearson = </span><span class="sc">{</span>pearson<span class="sc">.</span>statistic<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="annotated-cell-6-7"><a href="#annotated-cell-6-7"></a><span class="bu">print</span>(<span class="ss">f"p = </span><span class="sc">{</span>pearson<span class="sc">.</span>pvalue<span class="sc">:.3g}</span><span class="ss">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Calcule le coefficient à partir des 34 paires disponibles.</span>
+</dd>
+<dt data-target-cell="annotated-cell-6" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-6" data-code-lines="6,7" data-code-annotation="2">Affiche la force de l’association et le test d’une corrélation nulle.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>r de Pearson = 0.90
+p = 4.13e-13</code></pre>
+</div>
+</div>
+<p><span class="math inline">\(r\approx0.90\)</span> indique une association linéaire positive forte entre porosité et log-perméabilité dans les 34 mesures positives. Sous l’hypothèse d’une corrélation de population nulle, obtenir un coefficient au moins aussi extrême serait exceptionnel: <span class="math inline">\(p\approx4\times10^{-13}\)</span>. Cette valeur rend <span class="math inline">\(H_0\)</span> peu compatible avec les données et les hypothèses du test.</p>
+<p>Retour à la <a href="#exr-gres-correlation-pearson" class="quarto-xref">question&nbsp;<span>6.5</span></a></p>
+</div>
+</div>
+</div>
+<div id="wrn-pearson-hypotheses" class="callout callout-style-default callout-warning callout-titled" title="Quand Pearson convient-il?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Avertissement&nbsp;6.1: Quand Pearson convient-il?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pearson résume une relation linéaire entre paires indépendantes. Il est sensible aux observations extremes et peut être faible devant une relation forte mais courbe.</p>
+</div>
+</div>
+</section>
+<section id="sec-gres-correlation-spearman" class="level4" data-number="6.2.4.2">
+<h4 data-number="6.2.4.2" class="anchored" data-anchor-id="sec-gres-correlation-spearman"><span class="header-section-number">6.2.4.2</span> Coefficient de Spearman</h4>
+<p>Le coefficient de Spearman remplace les valeurs par leurs <strong>rangs</strong> - la plus petite reçoit le rang 1, la suivante le rang 2, puis calcule leur corrélation. Il mesure donc une association monotone: lorsque <span class="math inline">\(X\)</span> augmente, <span class="math inline">\(Y\)</span> tend à augmenter ou diminuer, <strong>sans exiger une droite</strong> ni préserver les distances entre valeurs. <a href="../appendices/doc_numpy_scipy.html#scipy-spearmanr"><code>stats.spearmanr()</code></a> est moins sensible aux valeurs extrêmes que Pearson.</p>
+<div id="exr-gres-correlation-spearman" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 6.6</strong></span> &nbsp;</p>
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>Calculer et interpréter Spearman
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pourquoi peut-on calculer Spearman sur la perméabilité brute alors que Pearson a été calculé sur son logarithme? Que suggère la proximité des deux coefficients?</p>
+<ul>
+<li>Calculez le coefficient de Spearman sur la <em>porosité</em> et la <em>perméabilité</em>. Quelle mesure de <em>perméabilité</em> devez ou pouvez-vous utiliser? Quelle serait la différence entre les valeurs normales ou logarithmiques?</li>
+<li>Interprétez le signe et l’amplitude de <span class="math inline">\(r\)</span> et <span class="math inline">\(p\)</span></li>
+</ul>
+</div>
+</div>
+<div id="sol-gres-correlation-spearman" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.6</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="a9d38d61" class="cell" data-execution_count="6">
+<div id="lst-gres-correlation-spearman" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.6: Calculer la corrélation de Spearman.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>spearman <span class="op">=</span> stats.spearmanr(</span>
+<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2"></a>    mesures[<span class="st">"porosity_pct"</span>],</span>
+<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3"></a>    mesures[<span class="st">"permeability_md"</span>],</span>
+<span id="annotated-cell-8-4"><a href="#annotated-cell-8-4"></a>)</span>
+<span id="annotated-cell-8-5"><a href="#annotated-cell-8-5"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2">2</button><span id="annotated-cell-8-6" class="code-annotation-target"><a href="#annotated-cell-8-6"></a><span class="bu">print</span>(<span class="ss">f"r de Spearman = </span><span class="sc">{</span>spearman<span class="sc">.</span>statistic<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="annotated-cell-8-7"><a href="#annotated-cell-8-7"></a><span class="bu">print</span>(<span class="ss">f"p = </span><span class="sc">{</span>spearman<span class="sc">.</span>pvalue<span class="sc">:.3g}</span><span class="ss">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-8" data-code-lines="1" data-code-annotation="1">Calcule l’association entre les rangs de porosité et de perméabilité brute.</span>
+</dd>
+<dt data-target-cell="annotated-cell-8" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-8" data-code-lines="6,7" data-code-annotation="2">Affiche la force de l’association et le test d’une corrélation nulle.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>r de Spearman = 0.90
+p = 2.98e-13</code></pre>
+</div>
+</div>
+<p>Le logarithme conserve l’ordre des valeurs positives; leurs rangs ne changent donc pas. Spearman est identique avant et après cette transformation monotone. La proximité des deux coefficients suggère que l’association est à la fois monotone et approximativement linéaire sur l’échelle logarithmique.</p>
+<p>Retour à la <a href="#exr-gres-correlation-spearman" class="quarto-xref">question&nbsp;<span>6.6</span></a></p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-gres-correlation-heatmap" class="level3" data-number="6.2.5">
+<h3 data-number="6.2.5" class="anchored" data-anchor-id="sec-gres-correlation-heatmap"><span class="header-section-number">6.2.5</span> Résumer avec une matrice de corrélation</h3>
+<p>Nous avons calculé les coefficients pour une seule paire de variables en utilisant la bibliothèque <code>scipy</code>, ce qui permet de définir la valeur <span class="math inline">\(p\)</span>. <code>pandas</code> implémente la méthode <a href="../appendices/doc_pandas.html#pandas-corr"><code>corr()</code></a>, qui peut être directement appliquée à un objet <code>pd</code> et étend le calcul à toutes les paires de variables numériques. Par défaut, elle calcule le coefficient de Pearson. La matrice obtenue constitue un outil d’exploration: elle aide à repérer les relations qui méritent un examen plus approfondi.</p>
+<p>Une matrice numérique peut être difficile à lire. <a href="../appendices/doc_visualisation.html#seaborn-heatmap"><code>sns.heatmap()</code></a> associe chaque coefficient à une couleur. Les arguments <code>vmin=-1</code> et <code>vmax=1</code> imposent la même échelle à toutes les cellules, tandis que <code>annot=True</code> affiche les valeurs numériques.</p>
+<div id="exr-gres-correlation-heatmap" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 6.7</strong></span> &nbsp;</p>
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>Construire et interpréter une matrice de corrélation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Utilisez <code>mesures[variables]</code> et <a href="../appendices/doc_pandas.html#pandas-corr"><code>corr()</code></a> pour calculer la matrice de corrélation. Sauvez le résultat sous une variable nommée <code>correlations</code>.</li>
+<li>Représentez cette matrice avec <a href="../appendices/doc_visualisation.html#seaborn-heatmap"><code>sns.heatmap()</code></a>.</li>
+<li>Après porosité–perméabilité, quelles sont les associations les plus fortes? Leur signe est-il cohérent avec les graphiques de <a href="#lst-gres-correlation-pairplot" class="quarto-xref">Listing&nbsp;<span>6.4</span></a>?</li>
+</ul>
+</div>
+</div>
+<div id="sol-gres-correlation-heatmap" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.7</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="087818f3" class="cell" data-execution_count="7">
+<div id="lst-gres-correlation-heatmap" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.7: Représenter les corrélations entre plusieurs propriétés des grès.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1">1</button><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1"></a>correlations <span class="op">=</span> mesures[variables].corr()</span>
+<span id="annotated-cell-10-2"><a href="#annotated-cell-10-2"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="2">2</button><span id="annotated-cell-10-3" class="code-annotation-target"><a href="#annotated-cell-10-3"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="3">3</button><span id="annotated-cell-10-4" class="code-annotation-target"><a href="#annotated-cell-10-4"></a>sns.heatmap(</span>
+<span id="annotated-cell-10-5"><a href="#annotated-cell-10-5"></a>    correlations,</span>
+<span id="annotated-cell-10-6"><a href="#annotated-cell-10-6"></a>    annot<span class="op">=</span><span class="va">True</span>,</span>
+<span id="annotated-cell-10-7"><a href="#annotated-cell-10-7"></a>    vmin<span class="op">=-</span><span class="dv">1</span>,</span>
+<span id="annotated-cell-10-8"><a href="#annotated-cell-10-8"></a>    vmax<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="annotated-cell-10-9"><a href="#annotated-cell-10-9"></a>    cmap<span class="op">=</span><span class="st">"vlag"</span>,</span>
+<span id="annotated-cell-10-10"><a href="#annotated-cell-10-10"></a>    ax<span class="op">=</span>ax,</span>
+<span id="annotated-cell-10-11"><a href="#annotated-cell-10-11"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-10" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-10" data-code-lines="1" data-code-annotation="1">Calcule le coefficient de Pearson pour chaque paire de variables.</span>
+</dd>
+<dt data-target-cell="annotated-cell-10" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-10" data-code-lines="3" data-code-annotation="2">Crée une figure et un axe.</span>
+</dd>
+<dt data-target-cell="annotated-cell-10" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-10" data-code-lines="4" data-code-annotation="3">Représente les coefficients sur une échelle commune allant de <span class="math inline">\(-1\)</span> à <span class="math inline">\(1\)</span>.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="semaine_06_files/figure-html/cell-8-output-1.png" width="705" height="568" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>La porosité et la densité volumique présentent une très forte corrélation négative: une augmentation de la fraction occupée par les pores réduit la proportion de matière solide par unité de volume. La porosité et le module d’incompressibilité des grains présentent aussi une corrélation négative. Ce second motif ne démontre cependant pas un mécanisme direct: il pourrait également refléter des différences de composition ou de provenance entre les échantillons.</p>
+<p>Retour à la <a href="#exr-gres-correlation-heatmap" class="quarto-xref">question&nbsp;<span>6.7</span></a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-gres-correlation-groupes" class="level3" data-number="6.2.6">
+<h3 data-number="6.2.6" class="anchored" data-anchor-id="sec-gres-correlation-groupes"><span class="header-section-number">6.2.6</span> Séparer association globale et structure des groupes</h3>
+<p>Dans le jeu de données des grès, les échantillons proviennent de plusieurs champs pétroliers. Chaque champ peut avoir une histoire géologique, une composition minéralogique ou une évolution diagénétique différente. Une corrélation globale entre porosité et perméabilité, comme nous les avons observées et quantifiées jusqu’à maintenant, peut provenir de phénomènes distincts:</p>
+<ul>
+<li>une relation observée au sein de chaque champ: dans un même contexte géologique, les grès les plus poreux tendent aussi à être plus perméables;</li>
+<li>une différence entre les champs: un champ peut présenter simultanément des porosités et des perméabilités plus élevées qu’un autre, même si la relation est faible à l’intérieur de chaque champ.</li>
+</ul>
+<p>Le but est donc de vérifier si la tendance globale décrit un mécanisme commun aux échantillons ou si elle résulte principalement de la juxtaposition de groupes différents. Comme pour beaucoup de ces tâches, <code>seaborn</code> a la réponse: <a href="../appendices/doc_visualisation.html#seaborn-lmplot"><code>sns.lmplot()</code></a> permet de créer un axe par valeur dans une colonne catégorique et qui, en plus:</p>
+<ul>
+<li>Garde des échelles des <em>x</em> et <em>y</em> constant dans tous les axes, permettant une comparaison directe;</li>
+<li>Ajoute une droite de régression - que nous verrons plus en semaine 7.</li>
+</ul>
 <ol type="1">
-<li>Position, dispersion et asymétrie sont des propriétés différentes.</li>
-<li>La moyenne et l’écart-type utilisent les distances entre valeurs et sont sensibles aux extrêmes.</li>
-<li>La médiane est le 50e percentile ; l’IQR contient la moitié centrale des observations.</li>
-<li>Un boxplot visualise ces quantiles, mais n’identifie pas automatiquement les erreurs.</li>
+<li>Crée un panneau par champ et ajoute une droite descriptive sans intervalle.</li>
+</ol>
+<div id="exr-gres-correlation-groupes" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 6.8</strong></span> &nbsp;</p>
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>Évaluer ce que les groupes permettent
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Représentez les données avec <a href="../appendices/doc_visualisation.html#seaborn-lmplot"><code>sns.lmplot()</code></a>, utilisant la porosité en <em>x</em> et la perméabilité en <em>y</em>. Utilisez la colonne <code>field</code> pour créer trois colonnes et pour controller la couleur. Utilisez aussi les arguments suivants: <code>height=3</code>, <code>aspect=0.9</code> et <code>ci=None</code>. Les deux premiers controllent la taille du graphique, le dernier empêche la création d’un intervalle de confiance.</p>
+<p>Les trois panneaux couvrent-ils la même étendue de porosité et contiennent-ils assez d’échantillons pour comparer solidement leurs pentes? Quelle conclusion prudente peut-on néanmoins conserver?</p>
+</div>
+</div>
+<div id="sol-gres-correlation-groupes" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.8</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="4dc36c93" class="cell" data-execution_count="8">
+<div id="lst-gres-correlation-groupes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-groupes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.8: Examiner la relation séparément dans chaque champ.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-groupes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy"><code class="sourceCode python"><span id="annotated-cell-11-1"><a href="#annotated-cell-11-1"></a>sns.lmplot(</span>
+<span id="annotated-cell-11-2"><a href="#annotated-cell-11-2"></a>    data<span class="op">=</span>mesures,</span>
+<span id="annotated-cell-11-3"><a href="#annotated-cell-11-3"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
+<span id="annotated-cell-11-4"><a href="#annotated-cell-11-4"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md"</span>,</span>
+<span id="annotated-cell-11-5"><a href="#annotated-cell-11-5"></a>    col<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-11-6"><a href="#annotated-cell-11-6"></a>    hue<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-11-7"><a href="#annotated-cell-11-7"></a>    height<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="annotated-cell-11-8"><a href="#annotated-cell-11-8"></a>    aspect<span class="op">=</span><span class="fl">0.9</span>,</span>
+<span id="annotated-cell-11-9"><a href="#annotated-cell-11-9"></a>    ci<span class="op">=</span><span class="va">None</span>,</span>
+<span id="annotated-cell-11-10"><a href="#annotated-cell-11-10"></a>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="semaine_06_files/figure-html/cell-9-output-1.png" width="767" height="275" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Non. Les étendues et effectifs diffèrent, en particulier pour Grane. Une comparaison formelle des pentes serait fragile. On peut néanmoins vérifier que l’association positive globale n’est pas uniquement créée par un seul amas totalement séparé; la quantification principale reste celle des 34 échantillons réunis.</p>
+<p>Retour à la <a href="#exr-gres-correlation-groupes" class="quarto-xref">question&nbsp;<span>6.8</span></a></p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-gres-correlation-questions-supplementaires" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-gres-correlation-questions-supplementaires"><span class="header-section-number">6.3</span> Questions de recherche supplémentaires</h2>
+<ol type="1">
+<li>La densité des grains explique-t-elle une partie des écarts à la relation porosité–perméabilité?</li>
+<li>Le module d’incompressibilité des grains est-il associé à leur densité, et cette association est-elle la même dans les trois champs?</li>
+<li>Les quatre perméabilités sous la limite de détection se concentrent-elles dans un domaine particulier de porosité?</li>
+<li>Une corrélation calculée séparément dans chaque champ conserve-t-elle le même signe que la corrélation globale?</li>
 </ol>
 </section>
-<section id="conclusion-de-la-question-fil-rouge" class="level3">
-<h3 class="anchored" data-anchor-id="conclusion-de-la-question-fil-rouge">Conclusion de la question fil rouge</h3>
-<p>Les volumes documentés sont fortement asymétriques. La médiane et l’IQR décrivent mieux le centre et la dispersion de la majorité des cas que la moyenne et l’écart-type seuls. Une description scientifique solide associe néanmoins plusieurs résumés à la distribution complète plutôt que de chercher un unique « bon » nombre.</p>
-</section>
-<section id="aide-mémoire" class="level3">
-<h3 class="anchored" data-anchor-id="aide-mémoire">Aide-mémoire</h3>
+<section id="conclusion" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">6.4</span> Conclusion</h2>
+<p>La figure a précédé le coefficient et a déterminé l’échelle pertinente. Pearson a quantifié une association linéaire forte entre porosité et log-perméabilité; Spearman a confirmé que l’ordre des échantillons est également fortement monotone. Ces résultats sont cohérents avec le rôle du réseau poreux, mais la dispersion rappelle que la porosité ne décrit pas sa connectivité complète.</p>
+<p>Une corrélation résume une association symétrique; elle ne fournit ni équation de prédiction ni intervalle pour un nouvel échantillon. La <a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref">semaine 7&nbsp;<span>7.2.1</span></a> introduira la régression linéaire pour répondre à ces deux besoins.</p>
+<section id="aide-mémoire" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="aide-mémoire"><span class="header-section-number">6.4.1</span> Aide-mémoire</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -1155,33 +1461,50 @@ Listing&nbsp;7: Relier le boxplot aux quartiles des volumes.
 </thead>
 <tbody>
 <tr class="odd">
-<td>calculer la moyenne</td>
-<td><a href="../course/doc_pandas.html#pandas-mean"><code>s.mean()</code></a></td>
+<td><a href="../appendices/doc_visualisation.html#seaborn-scatterplot">représenter deux variables continues</a></td>
+<td><code>sns.scatterplot(data=df, x="x", y="y")</code></td>
 </tr>
 <tr class="even">
-<td>calculer la médiane</td>
-<td><a href="../course/doc_pandas.html#pandas-median"><code>s.median()</code></a></td>
+<td><a href="../appendices/doc_visualisation.html#seaborn-scatterplot">distinguer un contexte catégoriel</a></td>
+<td><code>sns.scatterplot(..., hue="field")</code></td>
 </tr>
 <tr class="odd">
-<td>calculer l’écart-type</td>
-<td><a href="../course/doc_pandas.html#pandas-std"><code>s.std()</code></a></td>
+<td><a href="../appendices/doc_numpy_scipy.html#numpy-log10">transformer une variable couvrant plusieurs ordres de grandeur</a></td>
+<td><code>df["log_y"] = np.log10(df["y"])</code></td>
 </tr>
 <tr class="even">
-<td>calculer les quartiles</td>
-<td><a href="../course/doc_pandas.html#pandas-quantile"><code>s.quantile([0.25, 0.50, 0.75])</code></a></td>
+<td><a href="../appendices/doc_numpy_scipy.html#scipy-pearsonr">mesurer une association linéaire</a></td>
+<td><code>stats.pearsonr(x, y)</code></td>
 </tr>
 <tr class="odd">
-<td>calculer l’IQR</td>
-<td><code>s.quantile(0.75) - s.quantile(0.25)</code></td>
+<td><a href="../appendices/doc_numpy_scipy.html#scipy-spearmanr">mesurer une association monotone par les rangs</a></td>
+<td><code>stats.spearmanr(x, y)</code></td>
 </tr>
 <tr class="even">
-<td>représenter un boxplot</td>
-<td><a href="../course/doc_visualisation.html#seaborn-boxplot"><code>sns.boxplot(x=s)</code></a></td>
+<td><a href="../appendices/doc_visualisation.html#seaborn-pairplot">explorer plusieurs paires de variables</a></td>
+<td><code>sns.pairplot(data=df, vars=variables)</code></td>
+</tr>
+<tr class="odd">
+<td><a href="../appendices/doc_pandas.html#pandas-corr">calculer une matrice de corrélation</a></td>
+<td><code>df[variables].corr()</code></td>
+</tr>
+<tr class="even">
+<td><a href="../appendices/doc_visualisation.html#seaborn-heatmap">représenter une matrice de corrélation</a></td>
+<td><code>sns.heatmap(correlations, annot=True)</code></td>
+</tr>
+<tr class="odd">
+<td><a href="../appendices/doc_visualisation.html#seaborn-lmplot">comparer visuellement plusieurs groupes</a></td>
+<td><code>sns.lmplot(..., col="field")</code></td>
 </tr>
 </tbody>
 </table>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-Qin2022" class="csl-entry" role="listitem">
+Qin X, Han D-H, Zhao L (2022) Measurement of Grain Bulk Modulus on Sandstone Samples from the Norwegian Continental Shelf. Journal of Geophysical Research: Solid Earth 127:e2022JB024550. <a href="https://doi.org/10.1029/2022JB024550">https://doi.org/10.1029/2022JB024550</a>
+</div>
+</div>
 </section>
 </section>
 
@@ -1419,6 +1742,127 @@ window.onload = function() {
   };
 })();
 </script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const questionNumbers = new Map(
+    Array.from(document.querySelectorAll(".callout-question.theorem"))
+      .map((callout) => {
+        const number = callout.querySelector(
+          ":scope > p:first-child > .theorem-title"
+        );
+        return [
+          callout.id.replace(/^exr-/, ""),
+          number ? number.textContent.trim() : "",
+        ];
+      })
+  );
+
+  const callouts = document.querySelectorAll(
+    ".callout-question.theorem, .callout-answer.solution"
+  );
+
+  callouts.forEach((callout) => {
+    const number = callout.querySelector(
+      ":scope > p:first-child > .theorem-title, " +
+      ":scope > p:first-child > .proof-title"
+    );
+    const title = callout.querySelector(
+      ":scope > .callout-header .callout-title-container"
+    );
+
+    if (!number || !title) return;
+
+    const numberLine = number.parentElement;
+    const screenReaderLabel = title.querySelector(".screen-reader-only");
+    if (screenReaderLabel) screenReaderLabel.remove();
+
+    let label = number.textContent
+      .trim()
+      .replace(/^Solution\b/, "Réponse");
+
+    if (callout.classList.contains("callout-answer")) {
+      const questionKey = callout.id.replace(/^sol-/, "");
+      const questionLabel = questionNumbers.get(questionKey);
+      if (questionLabel) {
+        label = questionLabel.replace(/^Question\b/, "Réponse");
+      }
+    }
+
+    let description = title.textContent.trim();
+
+    if (callout.classList.contains("callout-answer") &&
+        /^(Réponse|Answer)$/.test(description)) {
+      description = "";
+    }
+
+    title.textContent = description
+      ? `${label} : ${description}`
+      : label;
+    numberLine.remove();
+  });
+});
+</script>
+<script>
+(() => {
+  const normalizePath = (url) => {
+    const path = new URL(url, window.location.href).pathname;
+
+    return path
+      .replace(/\/index\.html$/, "/")
+      .replace(/\/+$/, "/");
+  };
+
+  const makeIndexPartClickable = () => {
+    const sidebar = document.querySelector("#quarto-sidebar");
+
+    if (!sidebar) return;
+
+    // Le titre du livre fournit l'adresse correcte de la page d'accueil,
+    // y compris depuis les pages placées dans un sous-dossier.
+    const homeLink = sidebar.querySelector(".sidebar-title a");
+
+    // index.qmd est déclaré comme première partie du livre. Quarto génère
+    // donc son libellé sous forme de <span> plutôt que de lien.
+    const indexPart = sidebar.querySelector(
+      ".sidebar-menu-container > ul > li.sidebar-item-section:first-child > span.sidebar-item-text"
+    );
+
+    if (!homeLink || !indexPart) return;
+
+    const container = document.createElement("div");
+    const link = document.createElement("a");
+
+    container.className = "sidebar-item-container";
+    link.href = homeLink.href;
+    link.className = "sidebar-item-text sidebar-link";
+    link.innerHTML = indexPart.innerHTML;
+
+    // Quarto peut attribuer la classe active au libellé de la partie sur
+    // toutes les pages. On la retire avant de recalculer l'état courant.
+    link.classList.remove("active");
+    link.removeAttribute("aria-current");
+
+    const currentPath = normalizePath(window.location.href);
+    const homePath = normalizePath(homeLink.href);
+
+    if (currentPath === homePath) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    }
+
+    container.appendChild(link);
+    indexPart.replaceWith(container);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", makeIndexPartClickable);
+  } else {
+    makeIndexPartClickable();
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1505,7 +1949,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outils-info-2\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1778,25 +2222,64 @@ window.onload = function() {
           }
         };
       }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
             }
-          });
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
         }
     const findCites = (el) => {
       const parentEl = el.parentElement;
@@ -1839,13 +2322,13 @@ window.onload = function() {
   </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../course/semaine_05.html" class="pagination-link" aria-label="Semaine 5">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Semaine 5</span>
+      <a href="../course/semaine_06-08_intro.html" class="pagination-link" aria-label="Semaines 6–8 — Statistiques bivariées">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Semaines 6–8 — Statistiques bivariées</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../course/data_geochimie.html" class="pagination-link" aria-label="Introduction et données géochimiques">
-        <span class="nav-page-text">Introduction et données géochimiques</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../course/semaine_07.html" class="pagination-link" aria-label="Décrire une relation par une régression linéaire">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Décrire une relation par une régression linéaire</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

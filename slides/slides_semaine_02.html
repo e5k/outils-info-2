@@ -13,7 +13,7 @@
   <meta name="generator" content="quarto-1.8.27">
 
   <meta name="author" content="Sébastien Biass">
-  <title>Outils informatiques pour les géosciences II</title>
+  <title>Semaine 2 — Lire et interroger des données avec pandas</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -31,72 +31,6 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
-    /* CSS for syntax highlighting */
-    html { -webkit-text-size-adjust: 100%; }
-    pre > code.sourceCode { white-space: pre; position: relative; }
-    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-    pre > code.sourceCode > span:empty { height: 1.2em; }
-    .sourceCode { overflow: visible; }
-    code.sourceCode > span { color: inherit; text-decoration: inherit; }
-    div.sourceCode { margin: 1em 0; }
-    pre.sourceCode { margin: 0; }
-    @media screen {
-    div.sourceCode { overflow: auto; }
-    }
-    @media print {
-    pre > code.sourceCode { white-space: pre-wrap; }
-    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-    }
-    pre.numberSource code
-      { counter-reset: source-line 0; }
-    pre.numberSource code > span
-      { position: relative; left: -4em; counter-increment: source-line; }
-    pre.numberSource code > span > a:first-child::before
-      { content: counter(source-line);
-        position: relative; left: -1em; text-align: right; vertical-align: baseline;
-        border: none; display: inline-block;
-        -webkit-touch-callout: none; -webkit-user-select: none;
-        -khtml-user-select: none; -moz-user-select: none;
-        -ms-user-select: none; user-select: none;
-        padding: 0 4px; width: 4em;
-      }
-    pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-    div.sourceCode
-      { color: #383a42;  }
-    @media screen {
-    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-    }
-    code span { color: #383a42; } /* Normal */
-    code span.al { color: #95da4c; background-color: #4d1f24; font-weight: bold; } /* Alert */
-    code span.an { color: #50a14f; } /* Annotation */
-    code span.at { color: #a626a4; } /* Attribute */
-    code span.bn { color: #986801; } /* BaseN */
-    code span.bu { color: #a626a4; } /* BuiltIn */
-    code span.cf { color: #a626a4; } /* ControlFlow */
-    code span.ch { color: #50a14f; } /* Char */
-    code span.cn { color: #986801; } /* Constant */
-    code span.co { color: #a0a1a7; font-style: italic; } /* Comment */
-    code span.cv { color: #e45649; font-style: italic; } /* CommentVar */
-    code span.do { color: #e45649; } /* Documentation */
-    code span.dt { color: #a626a4; } /* DataType */
-    code span.dv { color: #986801; } /* DecVal */
-    code span.er { color: #f44747; text-decoration: underline; } /* Error */
-    code span.ex { color: #4078f2; font-weight: bold; } /* Extension */
-    code span.fl { color: #986801; } /* Float */
-    code span.fu { color: #4078f2; } /* Function */
-    code span.im { color: #50a14f; } /* Import */
-    code span.in { color: #c45b00; } /* Information */
-    code span.kw { color: #a626a4; } /* Keyword */
-    code span.op { color: #a626a4; } /* Operator */
-    code span.ot { color: #27ae60; } /* Other */
-    code span.pp { color: #a626a4; } /* Preprocessor */
-    code span.re { color: #2980b9; background-color: #153042; } /* RegionMarker */
-    code span.sc { color: #0184bc; } /* SpecialChar */
-    code span.ss { color: #da4453; } /* SpecialString */
-    code span.st { color: #50a14f; } /* String */
-    code span.va { color: #e45649; } /* Variable */
-    code span.vs { color: #da4453; } /* VerbatimString */
-    code span.wa { color: #da4453; } /* Warning */
     /* CSS for citations */
     div.csl-bib-body { }
     div.csl-entry {
@@ -117,7 +51,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="slides_semaine_02_files/libs/revealjs/dist/theme/quarto-f98dde16cd6db769e1426ecd8e3d025d.css">
+  <link rel="stylesheet" href="slides_semaine_02_files/libs/revealjs/dist/theme/quarto-d48b06b10c2493297ef9b216b6d9b6df.css">
   <link href="slides_semaine_02_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_semaine_02_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_semaine_02_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -225,8 +159,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Outils informatiques pour les géosciences II</h1>
-  <p class="subtitle">Semaine 2: Lire et interroger des données avec pandas</p>
+  <h1 class="title">Semaine 2 — Lire et interroger des données avec pandas</h1>
+  <p class="subtitle">Outils informatiques pour les géosciences II</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -242,16 +176,35 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
     </div>
 </div>
 
-  <p class="date">25 septembre 2026</p>
+  <p class="date">16 octobre 2026</p>
 </section>
 <section>
-<section id="données-tabulaires" class="title-slide slide level1 center" data-background-color="#2F4647">
-<h1>Données tabulaires</h1>
+<section id="pandas-données-tabulaires" class="title-slide slide level1 center" data-background-color="#2F4647">
+<h1>Pandas &amp; données tabulaires</h1>
 
 </section>
-<section id="données-tabulaires-1" class="slide level2">
+<section id="données-tabulaires" class="slide level2">
 <h2>Données tabulaires</h2>
-<p><a href="img/semaine_02/pandas-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="img/semaine_02/pandas-1.png" style="width:94.0%"></a></p>
+<div style="width:100%; display:flex; justify-content:center; text-align: center">
+<p><a href="img/semaine_02/pandas-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="img/semaine_02/pandas-1.png" style="width:100.0%"></a></p>
+</div>
+<!-- BEGIN COL -->
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><strong>Structure</strong></p>
+<ul>
+<li><span class="alert">Ligne</span>: Observation</li>
+<li><span class="alert">Colonnes</span>: Propriétés de l’observation</li>
+</ul>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<p><strong>Format</strong></p>
+<ul>
+<li>Excel, csv, base de données, shapefiles</li>
+</ul>
+</div></div>
+<!-- END COL -->
 <aside class="notes">
 <p>Types de données:</p>
 <ul>
@@ -269,29 +222,30 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           display:block!important;
       }</style></aside>
 </section>
-<section id="pandas-plutôt-quexcel" class="slide level2">
-<h2>Pandas plutôt qu’Excel</h2>
-<p><code>pandas</code> est une bibliothèque Python conçue pour les données organisées en tableaux.</p>
-<p>Elle permet de transformer une question en une suite d’opérations explicites:</p>
+<section id="pandas" class="slide level2">
+<h2>Pandas</h2>
+<p><span style="font-size: 0.5em;"></span></p>
+<ul>
+<li><code>pandas</code> est une bibliothèque Python conçue pour <strong>les données organisées en tableaux</strong>.</li>
+</ul>
+<p><span style="font-size: 0.5em;"></span></p>
+<ul>
+<li><p>Elle permet de transformer une <strong>question</strong> en une <span class="alert">suite d’opérations explicites</span>:</p>
 <ul>
 <li>comprendre la structure des données</li>
 <li>choisir les observations et variables pertinentes</li>
 <li>produire un résultat reproductible</li>
 <li>conserver la trace des choix effectués</li>
+</ul></li>
 </ul>
-<div class="fragment">
-<p>→ Le but n’est pas de mémoriser toutes les fonctions. Le but est de savoir <strong>quelle opération répond à quelle question</strong>.</p>
-<div class="callout callout-tip callout-style-simple">
-<div class="callout-body">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-content">
-<p>Pensez aux <strong>cheat sheets</strong> et à la <strong>documentation simplifiée</strong></p>
-</div>
-</div>
-</div>
-</div>
+<!--::: {.fragment}
+→ Le but n’est pas de mémoriser toutes les fonctions. Le but est de savoir **quelle opération répond à quelle question**.
+
+::: {.callout-tip}
+Pensez aux **cheat sheets** et à la **documentation simplifiée**
+::: 
+
+:::-->
 <aside class="notes">
 <p>Présenter pandas comme un moyen de formaliser un raisonnement. La fonction vient après la question scientifique, pas avant.</p>
 <style type="text/css">
@@ -306,8 +260,9 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           display:block!important;
       }</style></aside>
 </section>
-<section id="de-la-question-au-résultat" class="slide level2">
-<h2>De la question au résultat</h2>
+<section id="raisonnement-scientifique" class="slide level2">
+<h2>Raisonnement scientifique</h2>
+<p>La capacité de <code>pandas</code> à traiter les données <span class="alert">épaule toutes les étapes du raisonnement scientifique</span>:</p>
 <ol type="1">
 <li><strong>Question</strong>: quel phénomène voulons-nous décrire?</li>
 <li><strong>Données</strong>: que représente une ligne et quelles variables sont disponibles?</li>
@@ -315,9 +270,6 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <li><strong>Résultat</strong>: que montre le tableau obtenu?</li>
 <li><strong>Discussion</strong>: quelle conclusion reste compatible avec les limites du catalogue?</li>
 </ol>
-<div class="fragment">
-<p>Le code rend chaque choix <span class="alert">visible et vérifiable</span>.</p>
-</div>
 <aside class="notes">
 <p>Insister sur le fait que la sélection constitue déjà une décision scientifique. Un filtre mal défini peut produire un résultat techniquement correct mais scientifiquement inadéquat.</p>
 <style type="text/css">
@@ -333,41 +285,14 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
       }</style></aside>
 </section>
 <section id="cinq-actions-sur-les-données" class="slide level2">
-<h2>Cinq actions sur les données</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Action</th>
-<th>Question scientifique associée</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Inspecter</strong></td>
-<td>Que contient réellement le fichier?</td>
-</tr>
-<tr class="even">
-<td><strong>Sélectionner</strong></td>
-<td>Quelles variables sont nécessaires?</td>
-</tr>
-<tr class="odd">
-<td><strong>Filtrer</strong></td>
-<td>Quelles observations appartiennent au groupe étudié?</td>
-</tr>
-<tr class="even">
-<td><strong>Trier</strong></td>
-<td>Quelles observations occupent les positions extrêmes?</td>
-</tr>
-<tr class="odd">
-<td><strong>Transformer</strong></td>
-<td>Les variables utilisent-elles une représentation adaptée?</td>
-</tr>
-</tbody>
-</table>
+<h2>Cinq actions sur les <span class="alert">données</span></h2>
+<ul>
+<li><strong>Inspecter</strong>: Que contient le fichier? <em>→ types de variables, valeurs manquantes</em></li>
+<li><strong>Sélectionner</strong>: Quelles variables sont nécessaires?</li>
+<li><strong>Filtrer</strong>: Quelles observations appartiennent au groupe étudié?</li>
+<li><strong>Trier</strong>: Quelles observations occupent les positions extrêmes?</li>
+<li><strong>Transformer</strong>: Les variables utilisent-elles une représentation adaptée?</li>
+</ul>
 <aside class="notes">
 <p>Ce vocabulaire structure toute la séance. Chaque fonction technique présentée plus tard correspond à l’une de ces actions.</p>
 <style type="text/css">
@@ -384,17 +309,39 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </section>
 <section id="anatomie-dun-dataframe" class="slide level2">
 <h2>Anatomie d’un <code>DataFrame</code></h2>
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><a href="img/semaine_02/pandas-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Les lignes représentent des observations et les colonnes des variables."><img data-src="img/semaine_02/pandas-1.png" style="width:94.0%" alt="Les lignes représentent des observations et les colonnes des variables."></a></p>
-<figcaption>Les lignes représentent des observations et les colonnes des variables.</figcaption>
-</figure>
+<div class="r-stack stack-top">
+<div class="fragment fade-out" data-fragment-index="1">
+<p><a href="img/semaine_02/pandas-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="img/semaine_02/pandas-1.png" style="width:100.0%"></a></p>
 </div>
+<div class="fragment" data-fragment-index="1">
+<p><a href="img/semaine_02/pandas-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="img/semaine_02/pandas-2.png" style="width:100.0%"></a></p>
+</div>
+</div>
+<p><span style="font-size: 0.5em;"></span></p>
 <ul>
-<li><strong>Ligne</strong> → observation (généralement)</li>
-<li><strong>Colonne</strong> → variable</li>
-<li><strong>Index</strong> → identifie les lignes</li>
+<li><strong>Ligne</strong>: une <span class="alert">observation</span>, une <span class="alert">mesure</span>, un <span class="alert">échantillon</span> ou un <span class="alert">événement</span>;</li>
+<li><strong>Colonne</strong>: une <span class="alert">variable</span>/<span class="alert">propriété</span> décrivant les observations;</li>
 </ul>
+<div class="r-stack stack-top">
+<div class="fragment fade-out" data-fragment-index="1">
+<div class="callout callout-caution callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>En Python, l’<span class="alert">indexation</span> commence à <strong>0</strong></p>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li><strong>Index</strong> contient les <em>labels</em> des lignes;</li>
+<li><strong>Nom des colonnes</strong> sont les <em>labels</em> des variables.</li>
+</ul>
+</div>
+</div>
 <aside class="notes">
 <p>Faire identifier une ligne, une colonne et l’index directement sur l’image. En Python, les positions commencent à zéro.</p>
 <style type="text/css">
@@ -409,77 +356,126 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           display:block!important;
       }</style></aside>
 </section>
-<section id="que-représente-une-ligne" class="slide level2">
-<h2>Que représente une ligne?</h2>
-<p>Avant de compter ou de comparer des lignes, il faut identifier leur unité scientifique.</p>
-<div class="columns">
-<div class="column" style="width:48%;">
-<p>Une ligne peut représenter:</p>
+<section id="principaux-types-de-données" class="slide level2">
+<h2>Principaux types de données</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Type dans <code>pandas</code></th>
+<th>Exemple</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>int64</code></td>
+<td>année, nombre d’événements</td>
+<td>quantitative discrète ou catégorielle</td>
+</tr>
+<tr class="even">
+<td><code>float64</code></td>
+<td>latitude, altitude</td>
+<td>quantitative continue</td>
+</tr>
+<tr class="odd">
+<td><code>bool</code></td>
+<td>actif: vrai ou faux</td>
+<td>catégorielle binaire</td>
+</tr>
+<tr class="even">
+<td><code>string</code> / <code>object</code></td>
+<td>contexte tectonique, nom du volcan</td>
+<td>catégorielle ou texte libre</td>
+</tr>
+<tr class="odd">
+<td><code>datetime64</code></td>
+<td>date d’une éruption</td>
+<td>temporelle et ordonnée</td>
+</tr>
+<tr class="even">
+<td><code>geometry</code> (GeoPandas)</td>
+<td>point, ligne ou polygone</td>
+<td>spatiale: position ou forme</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li>un volcan</li>
-<li>une éruption</li>
-<li>un échantillon</li>
-<li>une mesure répétée</li>
+<li>Variable <strong>quantitative</strong>: mesure une quantité sur laquelle les opérations numériques ont un sens</li>
+<li>Variable <strong>catégorique</strong>: distingue des groupes</li>
 </ul>
-</div><div class="column" style="width:4%;">
+<aside class="notes">
+<p>Insister sur la distinction entre le stockage informatique et le sens scientifique. Le type statistique détermine ensuite les résumés et les représentations graphiques pertinents.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<!-- 
 
-</div><div class="column" style="width:48%;">
-<p>Ces unités ne répondent pas aux mêmes questions et ne sont pas nécessairement indépendantes.</p>
-<div class="callout callout-warning callout-style-simple">
-<div class="callout-body">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-content">
-<p>Compter les lignes sans comprendre leur signification peut conduire à compter plusieurs fois le même phénomène.</p>
-</div>
-</div>
-</div>
-</div></div>
-<aside class="notes">
-<p>Dans le fichier de cette semaine, une ligne représente un volcan. La semaine suivante montrera un catalogue où une ligne ne correspond pas nécessairement à un événement indépendant.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="une-première-lecture-prudente" class="slide level2">
-<h2>Une première lecture prudente</h2>
-<p>Un tableau permet d’observer:</p>
-<ul>
-<li>le nombre de lignes et de variables</li>
-<li>les catégories présentes</li>
-<li>les valeurs extrêmes</li>
-<li>les données manquantes</li>
-</ul>
-<div class="fragment">
-<p>Il ne permet pas, à lui seul, de déterminer si:</p>
-<ul>
-<li>une valeur est <strong>exacte</strong></li>
-<li>si le catalogue est <strong>complet</strong></li>
-<li>si une relation est <strong>causale</strong></li>
-</ul>
-</div>
-<aside class="notes">
-<p>Distinguer la structure technique du fichier de sa qualité scientifique. La première inspection révèle ce qui est disponible, pas ce qui est vrai.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+## Que représente une ligne?
+
+Avant de compter ou de comparer des lignes, il faut identifier leur unité scientifique.
+
+:::: {.columns}
+::: {.column width="48%"}
+
+Une ligne peut représenter:
+
+- un volcan
+- une éruption
+- un échantillon
+- une mesure répétée
+
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="48%"}
+
+Ces unités ne répondent pas aux mêmes questions et ne sont pas nécessairement indépendantes.
+
+::: {.callout-warning}
+Compter les lignes sans comprendre leur signification peut conduire à compter plusieurs fois le même phénomène.
+:::
+
+:::
+::::
+
+::: {.notes}
+Dans le fichier de cette semaine, une ligne représente un volcan. La semaine suivante montrera un catalogue où une ligne ne correspond pas nécessairement à un événement indépendant.
+:::
+
+
+## Une première lecture prudente
+
+Un tableau permet d’observer:
+
+- le nombre de lignes et de variables
+- les catégories présentes
+- les valeurs extrêmes
+- les données manquantes
+
+::: {.fragment}
+Il ne permet pas, à lui seul, de déterminer si:
+
+- une valeur est **exacte**
+- si le catalogue est **complet**
+- si une relation est **causale**
+:::
+
+::: {.notes}
+Distinguer la structure technique du fichier de sa qualité scientifique. La première inspection révèle ce qui est disponible, pas ce qui est vrai.
+::: -->
 </section></section>
 <section>
 <section id="les-données-et-les-questions" class="title-slide slide level1 center" data-background-color="#2F4647">
@@ -492,61 +488,14 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <p>Le fichier du cours contient:</p>
 <ul>
 <li><strong>678 volcans</strong></li>
-<li>un identifiant GVP utilisé comme index</li>
-<li><strong>13 variables descriptives</strong></li>
+<li><strong>13 variables descriptives</strong>
+<ul>
+<li>latitude, longitude, morphologie, altitude, tectonique, etc…</li>
+</ul></li>
 <li>uniquement les volcans dont l’année numérique de la dernière éruption connue est supérieure ou égale à 0</li>
 </ul>
 <aside class="notes">
 <p>Le filtre temporel exclut les volcans dont la dernière éruption connue est antérieure à notre ère ou inconnue. Le nombre de volcans dépend aussi de l’histoire des observations et des critères du GVP.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="les-dimensions-décrites" class="slide level2">
-<h2>Les dimensions décrites</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Dimension</th>
-<th>Variables disponibles</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Localisation</td>
-<td>pays, région, latitude, longitude</td>
-</tr>
-<tr class="even">
-<td>Morphologie</td>
-<td>forme de l’édifice, type principal, altitude</td>
-</tr>
-<tr class="odd">
-<td>Contexte géologique</td>
-<td>cadre tectonique, roche dominante</td>
-</tr>
-<tr class="even">
-<td>Activité</td>
-<td>type de preuve, année de la dernière éruption connue</td>
-</tr>
-</tbody>
-</table>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<div class="fragment">
-<ul>
-<li>Une colonne <span class="alert">catégorielle</span> résume une classification/interpretation</li>
-<li>Une colonne <span class="alert">numérique</span> représente une mesure ou une valeur codée.</li>
-</ul>
-</div>
-<aside class="notes">
-<p>Préciser que Dominant Rock Type résume une composition dominante et ne correspond pas à une analyse chimique individuelle. Elevation mesure l’altitude du sommet, pas nécessairement la hauteur de l’édifice depuis sa base.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -603,21 +552,25 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </tbody>
 </table>
 <div class="fragment">
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
+<p><span style="font-size: 0.5em;"></span></p>
 <h3 id="localisation-et-activité">Localisation et activité</h3>
-<blockquote>
-<p>Quels volcans indonésiens ont une dernière éruption connue depuis 1900?</p>
-</blockquote>
-<blockquote>
+<ul>
+<li><blockquote>
+<p>Quels volcans indonésiens ont une éruption depuis 1900?</p>
+</blockquote></li>
+<li><blockquote>
 <p>Combien de volcans du catalogue se trouvent dans l’hémisphère sud?</p>
-</blockquote>
+</blockquote></li>
+</ul>
 <h3 id="morphologie-et-altitude">Morphologie et altitude</h3>
-<blockquote>
+<ul>
+<li><blockquote>
 <p>Quels volcans de l’hémisphère sud ont les sommets les plus élevés?</p>
-</blockquote>
-<blockquote>
-<p>Quels types d’édifices apparaissent aux deux extrêmes du classement?</p>
-</blockquote>
+</blockquote></li>
+<li><blockquote>
+<p>Comment la morphologie varie-t-elle avec le contexte tectonique?</p>
+</blockquote></li>
+</ul>
 </div>
 <aside class="notes">
 <p>Demander ce que représente une ligne et identifier une variable textuelle, une variable catégorielle et une variable numérique. Les valeurs proviennent du fichier de cours et peuvent évoluer avec la version du catalogue.</p>
@@ -635,10 +588,12 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </section>
 <section id="une-question-plusieurs-opérations" class="slide level2">
 <h2>Une question, plusieurs opérations</h2>
+<p><span style="font-size: 0.5em;"></span></p>
 <h3 id="question">Question:</h3>
 <blockquote>
 <p>Quels volcans de l’hémisphère sud ont les sommets les plus élevés?</p>
 </blockquote>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
 <h3 id="raisonnement">Raisonnement:</h3>
 <p><strong>Décomposer</strong> en opérations simples avant de coder:</p>
 <div class="fragment" style="font-size: 0.8em;">
@@ -663,47 +618,34 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section></section>
+<section>
+<section id="aujourdhui" class="title-slide slide level1 center" data-background-color="#2F4647">
+<h1>Aujourd’hui</h1>
+
 </section>
-<section id="résultat-descriptif" class="slide level2">
-<h2>Résultat descriptif</h2>
-<h3 id="résultats">Résultats</h3>
-<ul>
-<li>Le fichier contient <strong>239 volcans</strong> au sud de l’équateur. Parmi eux, <strong>28</strong> atteignent au moins 4 000 m d’altitude.</li>
-</ul>
-<div class="fragment">
+<section id="a-vous" class="slide level2">
+<h2>A vous</h2>
 <p><span style="font-size: 0.5em;"></span></p>
-<h3 id="interpretation-discussion">Interpretation / discussion</h3>
+<ol type="1">
+<li>Créez un notebook <code>semaine_02.ipynb</code> dans le dossier <code>outils_info</code></li>
+<li>Téléchargez les données et placez-les dans le dossier <code>outils_info/data</code></li>
+<li>Suivre <span class="alert">Semaine 2</span> depuis le site
 <ul>
-<li><p>Ces nombres décrivent le <strong>catalogue filtré</strong>.</p></li>
-<li><p>Ils ne permettent pas de conclure que l’hémisphère sud résulte en un risque volcanique plus élevé, car il faudrait comparer la fréquence d’éruption des volcans</p></li>
-</ul>
-</div>
-<p><span style="font-size: 0.5em;"></span></p>
-<div class="fragment">
-<h3 id="perspectives">Perspectives</h3>
-<ul>
-<li>Estimer fréquence d’éruptions et exposition</li>
-</ul>
-</div>
-<aside class="notes">
-<p>Utiliser cet exemple pour distinguer observation et interprétation. Le filtre répond correctement à la question informatique, mais une comparaison géologique demanderait un plan d’analyse plus complet.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+<li>Copier/coller le code fournit (tout en expérimentant!)</li>
+<li>Répondez aux <span class="alert">questions</span></li>
+</ul></li>
+<li>Utilisez les <span class="alert">cheat sheets</span> et la <span class="alert">documentation simplifiée</span> pour experimenter et découvrir de nouvelles fonctionnalités</li>
+<li>Répondez à la <span class="alert">Mini investigation</span> et documentez votre code avec Markdown</li>
+</ol>
 </section>
 <section id="question-fil-rouge" class="slide level2">
 <h2>Question fil rouge</h2>
+<p><span style="font-size: 0.5em;"></span></p>
 <blockquote>
-<p>Comment appréhender des données et conduire une première interprétation scientifique prudente?</p>
+<p>Comment réaliser une première exploration de données et les interroger dans un contexte de question de recherche?</p>
 </blockquote>
+<p><span style="font-size: 0.5em;"></span></p>
 <p>À la fin de la séance, le notebook devra contenir:</p>
 <ul>
 <li>une question précise</li>
@@ -725,474 +667,6 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section></section>
-<section>
-<section id="la-boîte-à-outils-pandas" class="title-slide slide level1 center" data-background-color="#2F4647">
-<h1>La boîte à outils <code>pandas</code></h1>
-
-</section>
-<section id="charger-le-fichier" class="slide level2">
-<h2>Charger le fichier</h2>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1">1</button><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd                  <span class="co"># bibliothèque pandas</span></span>
-<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3"></a>df <span class="op">=</span> pd.read_csv(                    <span class="co"># lire le CSV</span></span>
-<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4"></a>    <span class="st">"data/GVP_Volcanoes.csv"</span>,  <span class="co"># fichier</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3">3</button><span id="annotated-cell-1-5" class="code-annotation-target"><a href="#annotated-cell-1-5"></a>    index_col<span class="op">=</span><span class="dv">0</span>,                     <span class="co"># index</span></span>
-<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="1" data-code-annotation="1">Importe la bibliothèque <code>pandas</code> sous l’abréviation conventionnelle <code>pd</code>.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="3,4" data-code-annotation="2">Lit le fichier CSV et enregistre le tableau dans la variable <code>df</code>.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="5" data-code-annotation="3">Utilise l’identifiant GVP de la première colonne comme index du tableau.</span>
-</dd>
-</dl>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<p><code>df</code> contient désormais le catalogue sous forme de <code>DataFrame</code>.</p>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<div class="callout callout-tip callout-style-simple">
-<div class="callout-body">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-content">
-<p>Le chargement réussi ne garantit pas que les colonnes possèdent les bons types ni que toutes les valeurs sont présentes.</p>
-</div>
-</div>
-</div>
-<aside class="notes">
-<p>Dans le notebook fourni aux étudiants, le chemin utilisé depuis le dossier course sera data/GVP_Volcanoes.csv. Ici, le chemin reflète l’emplacement de la présentation dans slides.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="inspecter-avant-danalyser" class="slide level2">
-<h2>Inspecter avant d’analyser</h2>
-<!-- BEGIN COL -->
-<div class="columns">
-<div class="column" style="width:48%;">
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a>df.head()              </span>
-<span id="cb1-2"><a href=""></a>df.shape               </span>
-<span id="cb1-3"><a href=""></a>df.columns.tolist()    </span>
-<span id="cb1-4"><a href=""></a>df.info()              </span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width:4%;">
-
-</div><div class="column" style="width:48%;">
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Outil</th>
-<th>Vérifie:</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>head()</code></td>
-<td>la signification apparente des lignes</td>
-</tr>
-<tr class="even">
-<td><code>shape</code></td>
-<td>la taille du tableau</td>
-</tr>
-<tr class="odd">
-<td><code>columns</code></td>
-<td>les variables disponibles</td>
-</tr>
-<tr class="even">
-<td><code>info()</code></td>
-<td>les types et les valeurs manquantes</td>
-</tr>
-</tbody>
-</table>
-</div></div>
-<!-- END COL -->
-<aside class="notes">
-<p>Faire formuler la différence entre voir une colonne et savoir si elle est complète. info donne le nombre de valeurs non nulles, pas leur exactitude scientifique.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="sélectionner-les-variables-utiles" class="slide level2">
-<h2>Sélectionner les variables utiles</h2>
-<p>Une question scientifique mobilise rarement toutes les colonnes.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>variables <span class="op">=</span> [                    <span class="co"># variables utiles</span></span>
-<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2"></a>    <span class="st">"Volcano Name"</span>,</span>
-<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3"></a>    <span class="st">"Country"</span>,</span>
-<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4"></a>    <span class="st">"Last Known Eruption"</span>,</span>
-<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5"></a>    <span class="st">"Elevation (m)"</span>,</span>
-<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6"></a>]</span>
-<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2">2</button><span id="annotated-cell-2-8" class="code-annotation-target"><a href="#annotated-cell-2-8"></a>df[variables].head()             <span class="co"># vérifier</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Regroupe dans une liste les variables nécessaires à la question.</span>
-</dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="8" data-code-annotation="2">Sélectionne ces colonnes et vérifie les premières lignes du résultat.</span>
-</dd>
-</dl>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<div class="callout callout-tip callout-style-simple">
-<div class="callout-body">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-content">
-<p>Sélectionner les colonnes clarifie l’analyse. Les variables écartées ne participeront pas à l’interprétation.</p>
-</div>
-</div>
-</div>
-<aside class="notes">
-<p>Introduire la liste Python comme une collection ordonnée de noms de colonnes. Les crochets externes sélectionnent les données et la liste interne contient les variables demandées.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="sélection-par-label-et-par-position" class="slide level2">
-<h2>Sélection par label et par position</h2>
-<div class="columns">
-<div class="column" style="width:48%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><a href="img/semaine_02/pandas_loc.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title=".loc utilise les labels."><img data-src="img/semaine_02/pandas_loc.png" style="width:100.0%" alt=".loc utilise les labels."></a></p>
-<figcaption><code>.loc</code> utilise les labels.</figcaption>
-</figure>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-8-1"><a href="#annotated-cell-8-1"></a>volcans.loc[</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-2" class="code-annotation-target"><a href="#annotated-cell-8-2"></a>    [<span class="st">"Calbuco"</span>, <span class="st">"Taal"</span>],               <span class="co"># lignes</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2">2</button><span id="annotated-cell-8-3" class="code-annotation-target"><a href="#annotated-cell-8-3"></a>    [<span class="st">"Country"</span>, <span class="st">"Elevation (m)"</span>],      <span class="co"># colonnes</span></span>
-<span id="annotated-cell-8-4"><a href="#annotated-cell-8-4"></a>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="2" data-code-annotation="1">Sélectionne deux lignes à partir du nom des volcans.</span>
-</dd>
-<dt data-target-cell="annotated-cell-8" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="3" data-code-annotation="2">Retourne uniquement le pays et l’altitude.</span>
-</dd>
-</dl>
-</div><div class="column" style="width:4%;">
-
-</div><div class="column" style="width:48%;">
-<div class="quarto-figure quarto-figure-center">
-<figure>
-<p><a href="img/semaine_02/pandas_iloc.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title=".iloc utilise les positions."><img data-src="img/semaine_02/pandas_iloc.png" style="width:100.0%" alt=".iloc utilise les positions."></a></p>
-<figcaption><code>.iloc</code> utilise les positions.</figcaption>
-</figure>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>df.iloc[<span class="dv">0</span>:<span class="dv">5</span>, <span class="dv">0</span>:<span class="dv">3</span>]  <span class="co"># sélection par position</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-9" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-9" data-code-lines="1" data-code-annotation="1">Sélectionne les cinq premières lignes et les trois premières colonnes à partir de leurs positions.</span>
-</dd>
-</dl>
-</div></div>
-<aside class="notes">
-<p>loc convient lorsqu’un identifiant explicite est connu. iloc sert à inspecter une portion du tableau. Une position change lorsque l’ordre des lignes change et ne constitue donc pas un identifiant scientifique stable.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="trier-les-observations" class="slide level2">
-<h2>Trier les observations</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-3-1"><a href="#annotated-cell-3-1"></a>(</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2"></a>    df                              <span class="co"># tableau</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2">2</button><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3"></a>    .sort_values(                   <span class="co"># trier</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3">3</button><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4"></a>        <span class="st">"Elevation (m)"</span>,            <span class="co"># variable</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="4">4</button><span id="annotated-cell-3-5" class="code-annotation-target"><a href="#annotated-cell-3-5"></a>        ascending<span class="op">=</span><span class="va">False</span>,            <span class="co"># décroissant</span></span>
-<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6"></a>    )</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="5">5</button><span id="annotated-cell-3-7" class="code-annotation-target"><a href="#annotated-cell-3-7"></a>    .head()                         <span class="co"># afficher</span></span>
-<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="2" data-code-annotation="1">Utilise le tableau <code>df</code>.</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="2">Applique la méthode <code>sort_values()</code> pour réorganiser ses lignes.</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="4" data-code-annotation="3">Utilise l’altitude comme variable de tri.</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="4">Trie les valeurs par ordre décroissant.</span>
-</dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="5">5</dt>
-<dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="7" data-code-annotation="5">Affiche les cinq premières lignes du tableau trié.</span>
-</dd>
-</dl>
-<ul>
-<li><code>sort_values()</code> réorganise les lignes.</li>
-<li><code>ascending=False</code> place les altitudes les plus élevées en premier.</li>
-</ul>
-<div class="callout callout-tip callout-style-simple">
-<div class="callout-body">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-content">
-<p><span style="font-size: 0.5em;"></span></p>
-<p>Un tri repère rapidement les extrêmes, mais un extrême peut être une <strong>observation valide</strong>, une <strong>erreur</strong> ou une <strong>valeur exprimée dans une autre convention</strong>.</p>
-</div>
-</div>
-</div>
-<aside class="notes">
-<p>Lire le code comme une phrase: prendre df, trier selon l’altitude en ordre décroissant, puis afficher les premières lignes. Les parenthèses autorisent l’écriture sur plusieurs lignes.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="une-condition-produit-un-masque" class="slide level2">
-<h2>Une condition produit un masque</h2>
-<p>La comparaison retourne une série de valeurs <code>True</code> et <code>False</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>df[<span class="st">"Latitude"</span>] <span class="op">&lt;</span> <span class="dv">0</span>  <span class="co"># tester la latitude</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="1" data-code-annotation="1">Teste chaque latitude et retourne <code>True</code> pour les volcans situés au sud de l’équateur.</span>
-</dd>
-</dl>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<p>Filtrer conserve les lignes pour lesquelles la condition précédente vaut <code>True</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy"><code class="sourceCode python"><span id="annotated-cell-5-1"><a href="#annotated-cell-5-1"></a>sud <span class="op">=</span> df[df[<span class="st">"Latitude"</span>] <span class="op">&lt;</span> <span class="dv">0</span>]  <span class="co"># conserver</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<div class="callout callout-tip callout-style-simple">
-<div class="callout-body">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-content">
-<p>Un filtre traduit une définition scientifique en une règle explicite</p>
-<p>Ici, <strong>hémisphère sud</strong> → <code>Latitude &lt; 0</code>.</p>
-</div>
-</div>
-</div>
-<aside class="notes">
-<p>Présenter le masque booléen comme une colonne temporaire de décisions. Chaque ligne est soit conservée, soit écartée selon la condition.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="combiner-plusieurs-conditions" class="slide level2">
-<h2>Combiner plusieurs conditions</h2>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-6-1"><a href="#annotated-cell-6-1"></a>indonesie_recente <span class="op">=</span> df[</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-2" class="code-annotation-target"><a href="#annotated-cell-6-2"></a>    (df[<span class="st">"Country"</span>] <span class="op">==</span> <span class="st">"Indonesia"</span>)        <span class="co"># pays</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2">2</button><span id="annotated-cell-6-3" class="code-annotation-target"><a href="#annotated-cell-6-3"></a>    <span class="op">&amp;</span> (df[<span class="st">"Last Known Eruption"</span>] <span class="op">&gt;=</span> <span class="dv">1900</span>)  <span class="co"># année</span></span>
-<span id="annotated-cell-6-4"><a href="#annotated-cell-6-4"></a>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="2" data-code-annotation="1">Identifie les volcans dont le pays est l’Indonésie.</span>
-</dd>
-<dt data-target-cell="annotated-cell-6" data-target-annotation="2">2</dt>
-<dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="3" data-code-annotation="2">Exige également une dernière éruption connue datée de 1900 ou plus tard.</span>
-</dd>
-</dl>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<ul>
-<li><code>==</code> teste l’égalité</li>
-<li><code>&gt;=</code> teste un seuil inclusif</li>
-<li><code>&amp;</code> exige que les deux conditions soient vraies</li>
-<li>les parenthèses séparent chaque condition</li>
-</ul>
-<aside class="notes">
-<p>Le résultat dépend entièrement de la définition choisie. Une dernière éruption connue depuis 1900 ne signifie ni que le volcan est actuellement en éruption ni que les observations antérieures sont absentes.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-<!-- 
-## Transformer une variable
-
-Deux conventions peuvent décrire la même longitude: de −180° à 180°, ou de 0° à 360° E.
-
-```python
-df["Longitude_E"] = df["Longitude"]  # copier       # <1>
-
-ouest = df["Longitude"] < 0           # repérer       # <2>
-df.loc[ouest, "Longitude_E"] = (
-    360 + df.loc[ouest, "Longitude"]  # convertir     # <3>
-)
-```
-
-1.  Crée une nouvelle colonne en conservant les longitudes originales.
-2.  Repère les longitudes négatives, situées à l’ouest du méridien de Greenwich.
-3.  Convertit uniquement ces valeurs vers la convention de 0 à 360° E.
-
-::: {.fragment}
-La transformation change la **représentation numérique**, pas la position réelle des volcans.
-:::
-
-::: {.notes}
-Conserver la colonne originale permet de vérifier la transformation. Expliquer pourquoi une convention commune peut devenir nécessaire avant une visualisation ou une combinaison de jeux de données.
-::: -->
-<!-- 
-## Une mini-investigation complète
-
-<span style="font-size: 0.5em;"></span>
-
-Combiner un **filtre**, un **tri**, une **sélection de variables** et une **inspection** du résultat:
-
-<span style="font-size: 0.5em;"></span>
-
-
-```python
-volcans_sud = (
-    df[df["Latitude"] < 0]                         # filtrer      # <1>
-    .sort_values("Elevation (m)", ascending=False) # trier        # <2>
-    [[                                               # sélectionner # <3>
-        "Volcano Name",
-        "Country",
-        "Elevation (m)",
-        "Last Known Eruption",
-    ]]
-)
-
-volcans_sud.head(10)                                # inspecter     # <4>
-```
-
-1.  Conserve les volcans situés au sud de l’équateur.
-2.  Trie les volcans par altitude décroissante.
-3.  Sélectionne les variables nécessaires à l’interprétation.
-4.  Affiche les dix premières lignes du résultat.
-
-
-
-::: {.notes}
-Demander aux étudiants de séparer ensuite observation, interprétation et limite. Le sommet le plus élevé du sous-ensemble est Nevados Ojos del Salado, mais le classement seul n’explique pas pourquoi les volcans andins atteignent ces altitudes.
-::: -->
-</section>
-<section id="aide-mémoire" class="slide level2">
-<h2>Aide-mémoire</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Objectif</th>
-<th>Expression</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>charger</td>
-<td><code>pd.read_csv(...)</code></td>
-</tr>
-<tr class="even">
-<td>inspecter</td>
-<td><code>head()</code>, <code>shape</code>, <code>columns</code>, <code>info()</code></td>
-</tr>
-<tr class="odd">
-<td>sélectionner des colonnes</td>
-<td><code>df[["colonne_1", "colonne_2"]]</code></td>
-</tr>
-<tr class="even">
-<td>sélectionner par label</td>
-<td><code>df.loc[lignes, colonnes]</code></td>
-</tr>
-<tr class="odd">
-<td>sélectionner par position</td>
-<td><code>df.iloc[lignes, colonnes]</code></td>
-</tr>
-<tr class="even">
-<td>filtrer</td>
-<td><code>df[condition]</code></td>
-</tr>
-<tr class="odd">
-<td>trier</td>
-<td><code>df.sort_values(...)</code></td>
-</tr>
-</tbody>
-</table>
-<aside class="notes">
-<p>Cette table sert de carte, pas de liste à mémoriser. La documentation simplifiée du cours contient les arguments et des exemples supplémentaires.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section></section>
-<section>
-<section id="aujourdhui" class="title-slide slide level1 center" data-background-color="#2F4647">
-<h1>Aujourd’hui</h1>
-
 </section>
 <section id="objectifs" class="slide level2">
 <h2>Objectifs</h2>
@@ -1205,20 +679,6 @@ Demander aux étudiants de séparer ensuite observation, interprétation et limi
 <li><label><input type="checkbox" checked="">Relier chaque opération à une question précise</label></li>
 <li><label><input type="checkbox" checked="">Distinguer le résultat obtenu de son interprétation scientifique</label></li>
 </ul>
-<div class="fragment">
-<p>La semaine 3 appliquera les mêmes gestes à un catalogue où l’unité d’analyse devient plus difficile à définir.</p>
-</div>
-</section>
-<section id="a-vous" class="slide level2">
-<h2>A vous!</h2>
-<p><span style="font-size: 0.5em;">&nbsp;</span></p>
-<ol type="1">
-<li>Créer un notebook <code>semaine_02.ipynb</code> dans le dossier <code>outils_info</code></li>
-<li>Télécharger les données et les placer dans le dossier <code>outils_info/data</code></li>
-<li>Suivre <code>Semaine 02</code></li>
-<li><strong>Lisez la documentation</strong> simplifiée de chaque fonction pour experimenter et découvrir de nouvelles fonctionnalités</li>
-<li>Répondez aux questions et documentez votre code avec des cellules Markdown</li>
-</ol>
 </section>
 <section id="references" class="slide level2 smaller scrollable">
 <h2>References</h2>

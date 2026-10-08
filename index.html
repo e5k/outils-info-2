@@ -8,7 +8,7 @@
 
 <meta name="author" content="Sébastien Biass">
 
-<title>Outils informatiques pour les géosciences II – Outils informatiques appliqués aux géosciences II</title>
+<title>Outils informatiques appliqués aux géosciences II</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -50,7 +50,7 @@ div.csl-indent {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./introduction.html" rel="next">
+<link href="./course/semaine_01_intro.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
@@ -63,9 +63,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-2a367172f4fe7d9182ebf8e09f85cb4e.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-3a5152645a92dd9dca49d04624f0508a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5663d6d8744ce0fde1006f87edfd5909.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-3a5152645a92dd9dca49d04624f0508a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-05fd3b2c43771801963e4106b10cfe89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c5c61e0acef2fd5b058002a9d8c917ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-05fd3b2c43771801963e4106b10cfe89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
@@ -79,6 +79,7 @@ div.csl-indent {
     "/",
     "s"
   ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "Pas de résultats",
     "search-matching-documents-text": "documents trouvés",
@@ -110,21 +111,14 @@ div.csl-indent {
     document.body.classList.add('hypothesis-enabled');
   });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    .querySelectorAll('.quarto-other-links a[href$=".ipynb"]')
+    .forEach((link) => link.setAttribute("download", ""));
+});
+</script>
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -137,6 +131,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -317,7 +325,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Accueil</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Outils informatiques appliquées aux géosciences II</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
@@ -334,12 +342,8 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Outils informatiques appliqués aux géosciences II</a> 
         <div class="sidebar-tools-main">
+    <a href="https://github.com/e5k/outils-info-2" title="Code source" class="quarto-navigation-tool px-1" aria-label="Code source"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Basculer le mode sombre"><i class="bi"></i></a>
-  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Basculer en mode lecteur">
-  <div class="quarto-reader-toggle-btn">
-  <i class="bi"></i>
-  </div>
-</a>
 </div>
     </div>
       </div>
@@ -350,45 +354,14 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
         </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Accueil</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 1</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./introduction.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./intro_python.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Configurer Python</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./intro_jupyter.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Intro à Jupyter</span></a>
-  </div>
-</li>
-      </ul>
+      <span class="sidebar-item-text sidebar-link text-start">
+ <span class="menu-text">Outils informatiques appliquées aux géosciences II</span></span>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 2</span></a>
+            <a href="./course/semaine_01_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 1 — Introduction</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -396,22 +369,16 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
       <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./course/data_volcano.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Données volcans</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./course/semaine_02.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Semaine 2</span></a>
+  <a href="./course/semaine_01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Installer et configurer Python</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 3–6 — Décrire une variable</span></a>
+            <a href="./course/semaine_02_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaine 2 — Lire et interroger des données</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
@@ -419,88 +386,112 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
       <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./course/data_tsunami.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Données tsunami</span></a>
+  <a href="./course/semaine_02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Premier pas avec Pandas</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 7–9 — Comparer des contextes</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./course/data_geochimie.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Introduction et données géochimiques</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Semaines 10–11 — Quantifier une relation</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
- <span class="menu-text">Documentation</span></a>
+ <span class="menu-text">Annexes</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./intro_markdown.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Markdown</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./course/doc_pandas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Pandas</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./course/doc_visualisation.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Matplotlib et Seaborn</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./course/doc_numpy_scipy.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">NumPy et SciPy</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
+          <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
- <span class="menu-text">Annexes</span></a>
+ <span class="menu-text">Documentation</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Basculer la section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/intro_markdown.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Markdown pour Jupyter</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/doc_pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Pandas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/doc_visualisation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Matplotlib et Seaborn</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/doc_numpy_scipy.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">NumPy et SciPy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/doc_statsmodels.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Statsmodels</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false">
+ <span class="menu-text">Préparation des données</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/data_volcano.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Semaine 2 — Préparer le catalogue des volcans</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/data_landslides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">G</span>&nbsp; <span class="chapter-title">Semaines 3–5 — Préparer les données de glissements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/data_sandstones.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">H</span>&nbsp; <span class="chapter-title">Semaines 6–8 — Préparer les données des grès</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Autres</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./intro_0013.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Python / Salle 0013</span></a>
+ <span class="menu-text">Configurer VS Code en salle 0013</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Références</span></a>
   </div>
 </li>
       </ul>
@@ -542,7 +533,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Outils informatiques pour les géosciences II</h1>
+<h1 class="title">Outils informatiques appliqués aux géosciences II</h1>
 <p class="subtitle lead">3ème année Bachelor, Département des Sciences de la Terre, UNIGE</p>
 </div>
 
@@ -576,17 +567,17 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p>Cette page rassemble le matériel du cours <strong>Outils informatiques pour les géosciences II</strong>, destiné aux étudiant·es de 3ème année Bachelor en Sciences de la Terre à l’Université de Genève.</p>
 <section id="objectifs-et-philosophie-du-cours" class="level2">
 <h2 class="anchored" data-anchor-id="objectifs-et-philosophie-du-cours">Objectifs et philosophie du cours</h2>
-<p>Le cours vise à renforcer l’autonomie avec Python pour l’analyse de données scientifiques en géosciences. Le but n’est pas de devenir programmeur ou programmeuse, mais d’apprendre, à partir de jeux de données réels, à <strong>formuler une question de recherche</strong>, <strong>extraire de l’information de la masse de données disponible</strong> et <strong>répondre à cette question</strong>.</p>
-<p>Chaque cours est articulé autour d’un jeu de données existant. Bien qu’en réalité la démarche scientifique suive souvent une logique <em>formulation d’une question</em> → <em>recherche de données</em> → <em>analyse</em>, ici nous partirons de données pour apprendre à formuler des questions de recherche. Nous utiliserons des jeux de données variés sur les <a href="./course/data_volcano.html">volcans</a>, les <a href="./course/data_tsunami.html">tsunamis</a> et la <a href="./course/data_geochimie.html">géochimie</a> afin d’entraîner notre capacité à poser de nouvelles questions scientifiques. Chaque cours suivra la même structure:</p>
+<p>Le cours vise à renforcer l’autonomie avec Python pour l’analyse de données scientifiques en géosciences. Le but n’est pas de devenir programmeur ou programmeuse, mais d’apprendre, à partir de jeux de données réels, à <strong>formuler une question de recherche</strong>, <strong>extraire de l’information de la masse de données disponible</strong> et <strong>répondre à cette question</strong>. En faisant cela, nous allons aussi développer les bases de la <strong>pensée statistique</strong>: comment <em>décrire</em> et <em>quantifier</em> des données, puis comment <em>inférer</em> si les données peuvent nous apprendre quelque chose sur les mécanismes qui nous intéressent,</p>
+<p>Chaque cours est articulé autour d’un jeu de données existant. Bien qu’en réalité la démarche scientifique suive souvent une logique <em>formulation d’une question</em> → <em>recherche de données</em> → <em>analyse</em>, ici nous partirons de données pour apprendre à formuler des questions de recherche. Nous utiliserons des jeux de données sur des <a href="./course/semaine_02_intro.html">volcans</a>, des glissements ayant déclenché un tsunami et des propriétés de grès afin d’entraîner notre capacité à poser de nouvelles questions scientifiques. Chaque cours suivra la même structure:</p>
 <ol type="1">
 <li>Une introduction théorique sur les données et les méthodes que nous allons utiliser dans l’exercise;</li>
 <li>Une exploration initiale des données;</li>
-<li>La formulation d’une question de recherche basé sur ces données;</li>
+<li>La formulation d’une question de recherche basée sur ces données;</li>
 <li>Une analyse pour y répondre.</li>
 </ol>
 <section id="structure-du-cours" class="level3">
 <h3 class="anchored" data-anchor-id="structure-du-cours">Structure du cours</h3>
-<p>Le cours se déroule sur <strong>14 semaines</strong>:</p>
+<p>Le cours se déroule sur <strong>11 semaines</strong>:</p>
 <ul>
 <li><strong>Horaire</strong>: Vendredi après-midi, 13h15-15h00</li>
 <li><strong>Lieu</strong>: Salle 0013, Sciences III</li>
@@ -602,87 +593,69 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">18/9/2026</td>
-<td style="text-align: left;"><a href="./introduction.html">Semaine 1</a></td>
+<td style="text-align: left;">9/10/2026</td>
+<td style="text-align: left;"><a href="./course/semaine_01_intro.html">Semaine 1</a></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;">Introduction, configuration de Python</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">25/9/2026</td>
-<td style="text-align: left;"><a href="./course/data_volcano.html">Semaine 2</a></td>
-<td style="text-align: left;"></td>
+<td style="text-align: left;">16/10/2026</td>
+<td style="text-align: left;"><a href="./course/semaine_02.html">Semaine 2</a></td>
+<td style="text-align: left;"><a href="./course/semaine_02_intro.html">Intro aux données tabulaires</a></td>
 <td style="text-align: left;">Lire et interroger des données avec <code>pandas</code></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">2/10/2026</td>
-<td style="text-align: left;">Semaine 3</td>
-<td style="text-align: left;"><a href="./course/data_tsunami.html">Bloc 1</a></td>
-<td style="text-align: left;">Comprendre la structure d’un catalogue scientifique</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">9/10/2026</td>
-<td style="text-align: left;">Semaine 4</td>
-<td style="text-align: left;"><a href="./course/data_tsunami.html">Bloc 1</a></td>
-<td style="text-align: left;">Construire un échantillon analysable</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">16/10/2026</td>
-<td style="text-align: left;">Semaine 5</td>
-<td style="text-align: left;"><a href="./course/data_tsunami.html">Bloc 1</a></td>
-<td style="text-align: left;">Passer des données aux figures</td>
-</tr>
-<tr class="even">
 <td style="text-align: left;">23/10/2026</td>
-<td style="text-align: left;">Semaine 6</td>
-<td style="text-align: left;"><a href="./course/data_tsunami.html">Bloc 1</a></td>
-<td style="text-align: left;">Décrire une distribution</td>
+<td style="text-align: left;">Semaine 3</td>
+<td style="text-align: left;">Statistiques univariées</td>
+<td style="text-align: left;">Du catalogue à l’échantillon analysable</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">30/10/2026</td>
-<td style="text-align: left;">Semaine 7</td>
-<td style="text-align: left;"><a href="./course/data_geochimie.html">Bloc 2</a></td>
-<td style="text-align: left;">Comparer deux populations géochimiques</td>
+<td style="text-align: left;">Semaine 4</td>
+<td style="text-align: left;">Statistiques univariées</td>
+<td style="text-align: left;">Visualiser et décrire une distribution</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">6/11/2026</td>
-<td style="text-align: left;">Semaine 8</td>
-<td style="text-align: left;"><a href="./course/data_geochimie.html">Bloc 2</a></td>
-<td style="text-align: left;">Estimer et tester une différence</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">13/11/2026</td>
-<td style="text-align: left;">Semaine 9</td>
-<td style="text-align: left;"><a href="./course/data_geochimie.html">Bloc 2</a></td>
-<td style="text-align: left;">Visualiser une signature multidimensionnelle</td>
+<td style="text-align: left;">Semaine 5</td>
+<td style="text-align: left;">Statistiques univariées</td>
+<td style="text-align: left;">De l’échantillon à la population</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">20/11/2026</td>
-<td style="text-align: left;">Semaine 10</td>
-<td style="text-align: left;"><a href="./course/data_geochimie.html">Bloc 2</a></td>
-<td style="text-align: left;">Quantifier une association</td>
+<td style="text-align: left;">13/11/2026</td>
+<td style="text-align: left;">Semaine 6</td>
+<td style="text-align: left;">Statistiques bivariées</td>
+<td style="text-align: left;">Visualiser et quantifier une association</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">27/11/2026</td>
-<td style="text-align: left;">Semaine 11</td>
-<td style="text-align: left;"><a href="./course/data_geochimie.html">Bloc 2</a></td>
+<td style="text-align: left;">20/11/2026</td>
+<td style="text-align: left;">Semaine 7</td>
+<td style="text-align: left;">Statistiques bivariées</td>
 <td style="text-align: left;">Décrire une relation par une régression linéaire</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">4/12/2026</td>
-<td style="text-align: left;">Semaine 12</td>
-<td style="text-align: left;">Bloc 4</td>
-<td style="text-align: left;">Projet personnel</td>
+<td style="text-align: left;">27/11/2026</td>
+<td style="text-align: left;">Semaine 8</td>
+<td style="text-align: left;">Statistiques bivariées</td>
+<td style="text-align: left;">Diagnostiquer et évaluer un modèle</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">11/12/2026</td>
-<td style="text-align: left;">Semaine 13</td>
-<td style="text-align: left;">Bloc 4</td>
-<td style="text-align: left;">Présentations</td>
+<td style="text-align: left;">4/12/2026</td>
+<td style="text-align: left;">Semaine 9</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Projet personnel</td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">11/12/2026</td>
+<td style="text-align: left;">Semaine 10</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Présentations</td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">18/12/2026</td>
-<td style="text-align: left;">Semaine 14</td>
-<td style="text-align: left;">Bloc 4</td>
+<td style="text-align: left;">Semaine 11</td>
+<td style="text-align: left;"></td>
 <td style="text-align: left;">Résumé et questions</td>
 </tr>
 </tbody>
@@ -697,7 +670,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <li>Copier, executer et expérimenter les blocks de code décrits dans l’exercise;</li>
 <li>Résoudre les questions posées dans l’exercise.</li>
 </ol>
-<p>Il est impératif d’apprendre à documenter son code. Dans le contexte de Jupyter notebooks, <a href="./intro_markdown.html">Markdown</a> est un langage simple, efficace et élégant pour formater du texte.</p>
+<p>Il est impératif d’apprendre à documenter son code. Dans le contexte de Jupyter notebooks, <a href="./appendices/intro_markdown.html">Markdown</a> est un langage simple, efficace et élégant pour formater du texte.</p>
 </section>
 <section id="examen" class="level3">
 <h3 class="anchored" data-anchor-id="examen">Examen</h3>
@@ -718,9 +691,9 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <li><strong>Résultats</strong>: Visualisation et quantification de l’analyse</li>
 <li><strong>Discussion &amp; conclusion</strong>: Dans quelle mesure l’analyse répond-elle à la question initiale?</li>
 </ol></li>
-<li>D’une présentation en <strong>Semaine 13</strong> à toute la classe. La présentation suivra la même logique que le notebook</li>
+<li>D’une présentation en <strong>Semaine 10</strong> à toute la classe. La présentation suivra la même logique que le notebook</li>
 </ul>
-<p>La note sera composée de notes attribuées au notebook et à la présentation à parts égales. Une session de travail dédiée au projet est prévue en <strong>Semaine 12</strong>.</p>
+<p>La note sera composée de notes attribuées au notebook et à la présentation à parts égales. Une session de travail dédiée au projet est prévue en <strong>Semaine 9</strong>.</p>
 </section>
 <section id="support-du-cours" class="level3">
 <h3 class="anchored" data-anchor-id="support-du-cours">Support du cours</h3>
@@ -732,8 +705,8 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <h4 class="anchored" data-anchor-id="livres">Livres</h4>
 <p>Plusieurs livres de référence offrent une bonne introduction à Python pour les géosciences, tous consultables à la bibliothèque ou <a href="https://unigech-my.sharepoint.com/:f:/g/personal/sebastien_biasse_unige_ch/IgB63HHYH1MkQ6ZXASUZ3E_PATF6FA5Hy-xdHTmyt-irm-8?e=QR0glf">ici</a>:</p>
 <ul>
-<li><span class="citation" data-cites="Petrelli2021a">Petrelli (<a href="#ref-Petrelli2021a" role="doc-biblioref">2021</a>)</span>: <strong>Introduction to Python in Earth Science Data Analysis: From Descriptive Statistics to Machine Learning</strong>. Springer International Publishing</li>
-<li><span class="citation" data-cites="Trauth2022">Trauth (<a href="#ref-Trauth2022" role="doc-biblioref">2022</a>)</span>: Trauth MH (2022) Python Recipes for Earth Sciences. Springer International Publishing</li>
+<li><span class="citation" data-cites="Petrelli2021a">Petrelli (<a href="references.html#ref-Petrelli2021a" role="doc-biblioref">2021</a>)</span>: <strong>Introduction to Python in Earth Science Data Analysis: From Descriptive Statistics to Machine Learning</strong>. Springer International Publishing</li>
+<li><span class="citation" data-cites="Trauth2022">Trauth (<a href="references.html#ref-Trauth2022" role="doc-biblioref">2022</a>)</span>: Trauth MH (2022) Python Recipes for Earth Sciences. Springer International Publishing</li>
 </ul>
 </section>
 <section id="cheat-sheets" class="level4">
@@ -758,6 +731,12 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 </section>
 <section id="documentation" class="level4">
 <h4 class="anchored" data-anchor-id="documentation">Documentation</h4>
+<p>Des versions simplifiées des documentations des diverses bibliothèques utilisées dans le cours sont disponibles:</p>
+<ul>
+<li><a href="./appendices/doc_pandas.html">Pandas</a></li>
+<li><a href="./appendices/doc_visualisation.html">Matplotlib &amp; Seabborn</a></li>
+<li><a href="./appendices/doc_numpy_scipy.html">Numpy &amp; Scipy</a></li>
+</ul>
 </section>
 </section>
 </section>
@@ -767,14 +746,14 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <h3 class="anchored" data-anchor-id="une-note-sur-lutilisation-des-grands-modèles-de-langage">Une note sur l’utilisation des grands modèles de langage</h3>
 <p>Nous savons que vous utiliserez tôt ou tard des grands modèles de langage (<em>Large Language Models</em>, ou <strong>LLM</strong>) pour programmer — et peut-être déjà pendant ce cours. Il serait hypocrite de prétendre que nous ne les utilisons jamais nous-mêmes. La différence essentielle se situe entre <strong>utiliser un LLM pour gagner du temps</strong> et <strong>l’utiliser pour obtenir une réponse sans la comprendre</strong>.</p>
 <p>Gagner du temps suppose que vous puissiez lire le code produit, en expliquer le fonctionnement, l’exécuter avec discernement et le réviser de manière critique. À l’inverse, accepter une réponse provenant d’une boîte noire empêche de vérifier si le code répond réellement à la question scientifique.</p>
-<p>Python est utilisé dans de nombreux domaines — analyse scientifique, développement web, cybersécurité, finance ou développement logiciel — qui possèdent chacun leurs propres bibliothèques. Une même tâche peut donc être réalisée de plusieurs façons. Des bibliothèques issues d’un même écosystème sont généralement conçues pour fonctionner ensemble ; combiner aveuglément des outils provenant de contextes différents peut produire un code inutilement complexe ou incohérent.</p>
-<p>Pour ce cours, limitez l’usage des LLM tant que vous ne vous sentez pas capable de lire et d’évaluer le code proposé. Si vous les utilisez, transformez chaque réponse en occasion d’enquête :</p>
+<p>Python est utilisé dans de nombreux domaines — analyse scientifique, développement web, cybersécurité, finance ou développement logiciel — qui possèdent chacun leurs propres bibliothèques. Une même tâche peut donc être réalisée de plusieurs façons. Des bibliothèques issues d’un même écosystème sont généralement conçues pour fonctionner ensemble; combiner aveuglément des outils provenant de contextes différents peut produire un code inutilement complexe ou incohérent.</p>
+<p>Pour ce cours, limitez l’usage des LLM tant que vous ne vous sentez pas capable de lire et d’évaluer le code proposé. Si vous les utilisez, transformez chaque réponse en occasion d’enquête:</p>
 <ul>
-<li>quelles fonctions sont utilisées ?</li>
-<li>quels sont leurs arguments ?</li>
-<li>que représente chaque variable ?</li>
-<li>pourquoi cette approche répond-elle à la question scientifique ?</li>
-<li>comment pouvez-vous vérifier le résultat ?</li>
+<li>quelles fonctions sont utilisées?</li>
+<li>quels sont leurs arguments?</li>
+<li>que représente chaque variable?</li>
+<li>pourquoi cette approche répond-elle à la question scientifique?</li>
+<li>comment pouvez-vous vérifier le résultat?</li>
 </ul>
 <p>Nous discuterons volontiers en classe des usages utiles, des limites et des désaccords possibles autour de ces outils.</p>
 </section>
@@ -783,18 +762,18 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <p>Sauf indication contraire, le matériel pédagogique est publié sous licence <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr">Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International</a>.</p>
 
 
-
-</section>
-</section>
-
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Les références</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
 <div id="ref-Petrelli2021a" class="csl-entry" role="listitem">
 Petrelli M (2021) <a href="https://doi.org/10.1007/978-3-030-78055-5">Introduction to <span>Python</span> in <span>Earth Science Data Analysis</span>: <span>From Descriptive Statistics</span> to <span>Machine Learning</span></a>. Springer International Publishing
 </div>
 <div id="ref-Trauth2022" class="csl-entry" role="listitem">
 Trauth MH (2022) <a href="https://doi.org/10.1007/978-3-031-07719-7">Python <span>Recipes</span> for <span>Earth Sciences</span></a>. Springer International Publishing, Cham
 </div>
-</div></section></div></main> <!-- /main -->
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
 <script>
 
 /*
@@ -1028,6 +1007,127 @@ window.onload = function() {
   };
 })();
 </script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const questionNumbers = new Map(
+    Array.from(document.querySelectorAll(".callout-question.theorem"))
+      .map((callout) => {
+        const number = callout.querySelector(
+          ":scope > p:first-child > .theorem-title"
+        );
+        return [
+          callout.id.replace(/^exr-/, ""),
+          number ? number.textContent.trim() : "",
+        ];
+      })
+  );
+
+  const callouts = document.querySelectorAll(
+    ".callout-question.theorem, .callout-answer.solution"
+  );
+
+  callouts.forEach((callout) => {
+    const number = callout.querySelector(
+      ":scope > p:first-child > .theorem-title, " +
+      ":scope > p:first-child > .proof-title"
+    );
+    const title = callout.querySelector(
+      ":scope > .callout-header .callout-title-container"
+    );
+
+    if (!number || !title) return;
+
+    const numberLine = number.parentElement;
+    const screenReaderLabel = title.querySelector(".screen-reader-only");
+    if (screenReaderLabel) screenReaderLabel.remove();
+
+    let label = number.textContent
+      .trim()
+      .replace(/^Solution\b/, "Réponse");
+
+    if (callout.classList.contains("callout-answer")) {
+      const questionKey = callout.id.replace(/^sol-/, "");
+      const questionLabel = questionNumbers.get(questionKey);
+      if (questionLabel) {
+        label = questionLabel.replace(/^Question\b/, "Réponse");
+      }
+    }
+
+    let description = title.textContent.trim();
+
+    if (callout.classList.contains("callout-answer") &&
+        /^(Réponse|Answer)$/.test(description)) {
+      description = "";
+    }
+
+    title.textContent = description
+      ? `${label} : ${description}`
+      : label;
+    numberLine.remove();
+  });
+});
+</script>
+<script>
+(() => {
+  const normalizePath = (url) => {
+    const path = new URL(url, window.location.href).pathname;
+
+    return path
+      .replace(/\/index\.html$/, "/")
+      .replace(/\/+$/, "/");
+  };
+
+  const makeIndexPartClickable = () => {
+    const sidebar = document.querySelector("#quarto-sidebar");
+
+    if (!sidebar) return;
+
+    // Le titre du livre fournit l'adresse correcte de la page d'accueil,
+    // y compris depuis les pages placées dans un sous-dossier.
+    const homeLink = sidebar.querySelector(".sidebar-title a");
+
+    // index.qmd est déclaré comme première partie du livre. Quarto génère
+    // donc son libellé sous forme de <span> plutôt que de lien.
+    const indexPart = sidebar.querySelector(
+      ".sidebar-menu-container > ul > li.sidebar-item-section:first-child > span.sidebar-item-text"
+    );
+
+    if (!homeLink || !indexPart) return;
+
+    const container = document.createElement("div");
+    const link = document.createElement("a");
+
+    container.className = "sidebar-item-container";
+    link.href = homeLink.href;
+    link.className = "sidebar-item-text sidebar-link";
+    link.innerHTML = indexPart.innerHTML;
+
+    // Quarto peut attribuer la classe active au libellé de la partie sur
+    // toutes les pages. On la retire avant de recalculer l'état courant.
+    link.classList.remove("active");
+    link.removeAttribute("aria-current");
+
+    const currentPath = normalizePath(window.location.href);
+    const homePath = normalizePath(homeLink.href);
+
+    if (currentPath === homePath) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    }
+
+    container.appendChild(link);
+    indexPart.replaceWith(container);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", makeIndexPartClickable);
+  } else {
+    makeIndexPartClickable();
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -1114,7 +1214,7 @@ window.onload = function() {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/e5k\.github\.io\/outils-info-2\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1387,25 +1487,64 @@ window.onload = function() {
           }
         };
       }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
+        const annoteTargets = window.document.querySelectorAll('.code-annotation-anchor');
+        for (let i=0; i<annoteTargets.length; i++) {
+          const annoteTarget = annoteTargets[i];
+          const targetCell = annoteTarget.getAttribute("data-target-cell");
+          const targetAnnotation = annoteTarget.getAttribute("data-target-annotation");
+          const contentFn = () => {
+            const content = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+            if (content) {
+              const tipContent = content.cloneNode(true);
+              tipContent.classList.add("code-annotation-tip-content");
+              return tipContent.outerHTML;
             }
-          });
+          }
+          const config = {
+            allowHTML: true,
+            content: contentFn,
+            onShow: (instance) => {
+              selectCodeLines(instance.reference);
+              instance.reference.classList.add('code-annotation-active');
+              window.tippy.hideAll();
+            },
+            onHide: (instance) => {
+              unselectCodeLines();
+              instance.reference.classList.remove('code-annotation-active');
+            },
+            maxWidth: 300,
+            delay: [50, 0],
+            duration: [200, 0],
+            offset: [5, 10],
+            arrow: true,
+            appendTo: function(el) {
+              return el.parentElement.parentElement.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'quarto',
+            placement: 'right',
+            popperOptions: {
+              modifiers: [
+              {
+                name: 'flip',
+                options: {
+                  flipVariations: false, // true by default
+                  allowedAutoPlacements: ['right'],
+                  fallbackPlacements: ['right', 'top', 'top-start', 'top-end', 'bottom', 'bottom-start', 'bottom-end', 'left'],
+                },
+              },
+              {
+                name: 'preventOverflow',
+                options: {
+                  mainAxis: false,
+                  altAxis: false
+                }
+              }
+              ]        
+            }      
+          };
+          window.tippy(annoteTarget, config); 
         }
     const findCites = (el) => {
       const parentEl = el.parentElement;
@@ -1450,8 +1589,8 @@ window.onload = function() {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./introduction.html" class="pagination-link" aria-label="Introduction">
-        <span class="nav-page-text">Introduction</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./course/semaine_01_intro.html" class="pagination-link" aria-label="Semaine 1 — Introduction">
+        <span class="nav-page-text">Semaine 1 — Introduction</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
