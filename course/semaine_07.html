@@ -628,7 +628,7 @@ Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
 <li><span class="math inline">\(\varepsilon_i\)</span> l’écart propre à l’échantillon, non décrit par la droite.</li>
 </ul>
 <p>Les coefficients inconnus sont estimés par les moindres carrés: la droite choisie minimise la somme des résidus au carré. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) recharge les données; <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>), <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-tables" class="quarto-xref"><span>Section 3.2.5</span></a>) et <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.2</span></a>) reproduisent exactement l’échantillon défini en <a href="semaine_06.html#sec-gres-correlation-log" class="quarto-xref">semaine 6&nbsp;<span>6.2.2.1</span></a>. <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> construit ensuite le modèle à partir d’une formule, puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>.fit()</code></a> estime ses coefficients.</p>
-<div id="7d8193e2" class="cell" data-execution_count="1">
+<div id="caa40ba3" class="cell" data-execution_count="1">
 <div id="lst-gres-regression-preparer" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-preparer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -735,7 +735,7 @@ dtype: float64</code></pre>
 \frac{\widehat{k}(\phi+1)}{\widehat{k}(\phi)}=10^{\widehat{\beta}_1}.
 \tag{7.2}\]</span></span></p>
 <p>L’ordonnée à l’origine correspond à la valeur prédite pour une porosité nulle. Comme 0 % est loin du domaine observé, elle sert à positionner mathématiquement la droite mais ne doit pas être interprétée comme une mesure de roche compacte.</p>
-<div id="ad4d438f" class="cell" data-execution_count="2">
+<div id="66a55e0c" class="cell" data-execution_count="2">
 <div id="lst-gres-regression-pente" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -807,7 +807,7 @@ Facteur multiplicatif : 1.51</code></pre>
 e_i=Y_i-\widehat{Y}_i,
 \tag{7.3}\]</span></span></p>
 <p>où <span class="math inline">\(Y_i\)</span> est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse. Les attributs <code>.fittedvalues</code> et <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>.resid</code></a> donnent ces deux quantités. <a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) affiche les mesures et <a href="../appendices/doc_visualisation.html#seaborn-lineplot"><code>sns.lineplot()</code></a> trace les valeurs ajustées après leur tri.</p>
-<div id="5badc71d" class="cell" data-execution_count="3">
+<div id="5965f441" class="cell" data-execution_count="3">
 <div id="lst-gres-regression-droite-residus" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-droite-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -968,7 +968,7 @@ R^2=1-\frac{\sum_{i=1}^{n}(Y_i-\widehat{Y}_i)^2}
 \tag{7.4}\]</span></span></p>
 <p>où <span class="math inline">\(\bar{Y}\)</span> est la moyenne des log-perméabilités. <span class="math inline">\(R^2\)</span> mesure la proportion de la variation <strong>observée dans cet échantillon</strong> que la droite décrit mieux qu’une prédiction constante égale à la moyenne.</p>
 <p>Ce résultat doit être relié à la <a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref">corrélation de Pearson calculée en semaine 6&nbsp;<span>6.2.4.1</span></a>. Dans une régression linéaire simple avec un seul prédicteur et une ordonnée à l’origine, <span class="math inline">\(R^2=r^2\)</span>. Nous avions trouvé <span class="math inline">\(r\approx0.90\)</span>; son carré vaut environ 0.81. Les nombres diffèrent parce qu’ils répondent à deux questions: <span class="math inline">\(r\)</span> conserve le signe et mesure la force d’une association linéaire, tandis que <span class="math inline">\(R^2\)</span> est positif et mesure la proportion de variation de la réponse décrite par la droite.</p>
-<div id="c19a5be8" class="cell" data-execution_count="4">
+<div id="57ae19fd" class="cell" data-execution_count="4">
 <div id="lst-gres-regression-r2" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1033,7 +1033,7 @@ n = 34</code></pre>
 <section id="sec-gres-regression-ic-pente" class="level3" data-number="7.2.5">
 <h3 data-number="7.2.5" class="anchored" data-anchor-id="sec-gres-regression-ic-pente"><span class="header-section-number">7.2.5</span> Estimer l’incertitude sur la pente</h3>
 <p>La pente calculée dépend des échantillons disponibles. Son intervalle de confiance décrit les valeurs de la pente de population compatibles avec le modèle et les données. La méthode <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>.conf_int()</code></a> renvoie les intervalles de tous les coefficients.</p>
-<div id="fb4cdb3e" class="cell" data-execution_count="5">
+<div id="e7ca3be4" class="cell" data-execution_count="5">
 <div id="lst-gres-regression-ic-pente" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-ic-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1115,7 +1115,7 @@ Facteur par point de porosité : [1.41, 1.63]</code></pre>
 <li>l’<strong>intervalle de prédiction</strong> encadre une nouvelle roche individuelle et ajoute donc la dispersion des résidus autour de la moyenne.</li>
 </ul>
 <p>L’intervalle de prédiction est nécessairement plus large. <a href="../appendices/doc_numpy_scipy.html#numpy-linspace"><code>np.linspace()</code></a> crée une grille limitée aux porosités observées; <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>pd.DataFrame()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>) la place dans une table et <a href="../appendices/doc_statsmodels.html#statsmodels-prediction"><code>get_prediction().summary_frame()</code></a> calcule les deux intervalles. <a href="../appendices/doc_visualisation.html#matplotlib-plot"><code>ax.plot()</code></a> trace la moyenne et <a href="../appendices/doc_visualisation.html#matplotlib-fill-between"><code>ax.fill_between()</code></a> colore les intervalles.</p>
-<div id="487a6e14" class="cell" data-execution_count="6">
+<div id="07d9d94c" class="cell" data-execution_count="6">
 <div id="lst-gres-regression-intervalles" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-intervalles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1243,7 +1243,7 @@ Listing&nbsp;7.6: Représenter la moyenne ajustée et les deux types d’interva
 <section id="sec-gres-regression-predire" class="level3" data-number="7.2.7">
 <h3 data-number="7.2.7" class="anchored" data-anchor-id="sec-gres-regression-predire"><span class="header-section-number">7.2.7</span> Prévoir sans extrapoler</h3>
 <p>La régression permet une prédiction numérique, mais seulement dans le domaine où le modèle a été confronté aux données. Un tableau à une ligne fournit ici la porosité cible; la retransformation <code>10 ** valeur</code> rend le résultat dans l’unité originale.</p>
-<div id="af55db64" class="cell" data-execution_count="7">
+<div id="67a8c22a" class="cell" data-execution_count="7">
 <div id="lst-gres-regression-predire" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-predire-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

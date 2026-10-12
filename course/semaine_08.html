@@ -139,20 +139,6 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -165,6 +151,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -616,7 +616,7 @@ window.Quarto = {
 <section id="sec-gres-diagnostic-reproduire" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="sec-gres-diagnostic-reproduire"><span class="header-section-number">8.2.1</span> Reconstruire exactement le modèle évalué</h3>
 <p>Un diagnostic doit porter sur le même échantillon, la même transformation et la même équation que le modèle original. Modifier silencieusement l’une de ces étapes empêcherait de relier les erreurs aux résultats de la <a href="semaine_07.html#sec-gres-regression-pente" class="quarto-xref">semaine 7&nbsp;<span>7.2.2</span></a>. Nous réutilisons donc <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>), <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>), <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-tables" class="quarto-xref"><span>Section 3.2.5</span></a>) et <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.2</span></a>) tels qu’ils ont été documentés dans la <a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref">préparation du modèle&nbsp;<span>7.2.1</span></a>, puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.2.1</span></a>) ajuste la même formule.</p>
-<div id="58a6f7e2" class="cell" data-execution_count="1">
+<div id="c6738c27" class="cell" data-execution_count="1">
 <div id="lst-gres-diagnostic-modele" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-modele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -712,7 +712,7 @@ Listing&nbsp;8.1: Reproduire le modèle porosité–log-perméabilité.
 <p>Le graphique résidus–valeurs ajustées confronte directement les erreurs à la réponse prédite. Pour un modèle linéaire raisonnable, les résidus doivent former un nuage sans courbure systématique autour de zéro et avec une dispersion approximativement stable. Une forme en arc indique une relation moyenne non linéaire; un entonnoir suggère que la variance des erreurs change avec la prédiction.</p>
 <p>Cette vérification complète deux résultats antérieurs: la <a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref">corrélation de Pearson&nbsp;<span>6.2.4.1</span></a> mesurait une association globale de <span class="math inline">\(r\approx0.90\)</span>, puis la <a href="semaine_07.html#sec-gres-regression-r2" class="quarto-xref">régression simple&nbsp;<span>7.2.4</span></a> donnait <span class="math inline">\(R^2\approx0.81=r^2\)</span>. Ces valeurs élevées ne montrent pas <strong>où</strong> le modèle échoue. Comme elles résument tout l’échantillon par un seul nombre, une courbure locale, une variance croissante ou un groupe systématiquement décalé peuvent rester invisibles. Les résidus replacent donc la qualité globale du modèle dans la structure réelle des erreurs.</p>
 <p><a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) représente les erreurs et <a href="../appendices/doc_visualisation.html#matplotlib-axhline"><code>ax.axhline()</code></a> marque l’absence d’écart.</p>
-<div id="34a10460" class="cell" data-execution_count="2">
+<div id="6918ce29" class="cell" data-execution_count="2">
 <div id="lst-gres-diagnostic-residus" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -812,7 +812,7 @@ Avertissement&nbsp;8.1: Hypothèses utilisées pour l’inférence
 <section id="sec-gres-diagnostic-distribution" class="level3" data-number="8.2.3">
 <h3 data-number="8.2.3" class="anchored" data-anchor-id="sec-gres-diagnostic-distribution"><span class="header-section-number">8.2.3</span> Examiner la distribution des erreurs</h3>
 <p>Une distribution très asymétrique ou dominée par quelques erreurs extrêmes peut rendre les intervalles fondés sur un petit échantillon fragiles. L’histogramme décrit la forme; le graphique quantile–quantile compare les résidus ordonnés aux quantiles d’une distribution normale. <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>statsmodels.api.qqplot()</code></a> fournit ce second diagnostic.</p>
-<div id="a83635f5" class="cell" data-execution_count="3">
+<div id="c1bd8ff2" class="cell" data-execution_count="3">
 <div id="lst-gres-diagnostic-distribution" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -908,7 +908,7 @@ Listing&nbsp;8.3: Comparer la distribution des résidus à une référence norma
 <section id="sec-gres-diagnostic-champs" class="level3" data-number="8.2.4">
 <h3 data-number="8.2.4" class="anchored" data-anchor-id="sec-gres-diagnostic-champs"><span class="header-section-number">8.2.4</span> Tester l’existence d’une structure géologique résiduelle</h3>
 <p>Si les résidus d’un champ sont systématiquement positifs ou négatifs, la porosité seule n’en capture peut-être pas toutes les propriétés. Un boxplot par champ permet d’explorer cette possibilité. Il faut cependant conserver les limites identifiées en <a href="semaine_06.html#sec-gres-correlation-groupes" class="quarto-xref">semaine 6&nbsp;<span>6.2.6</span></a>: les champs n’ont ni les mêmes effectifs ni exactement le même domaine de porosité.</p>
-<div id="9b98997f" class="cell" data-execution_count="4">
+<div id="501fd2cc" class="cell" data-execution_count="4">
 <div id="lst-gres-diagnostic-residus-champs" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-residus-champs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1009,7 +1009,7 @@ Listing&nbsp;8.4: Comparer les résidus entre champs sans confondre exploration 
 <h3 data-number="8.2.5" class="anchored" data-anchor-id="sec-gres-diagnostic-influence"><span class="header-section-number">8.2.5</span> Identifier les observations influentes</h3>
 <p>Une observation peut avoir un grand résidu, une porosité extrême, ou les deux. La <strong>distance de Cook</strong> combine ces informations pour mesurer combien l’ajustement global changerait si l’observation était retirée. Elle sert à prioriser une vérification, jamais à justifier automatiquement une suppression.</p>
 <p><a href="../appendices/doc_statsmodels.html#statsmodels-influence"><code>get_influence().summary_frame()</code></a> calcule les diagnostics de chaque ligne. Nous retenons ici <code>cooks_d</code> et l’associons à l’identifiant de la carotte. <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> (<a href="semaine_02.html#sec-volcans-trier-observations" class="quarto-xref"><span>Section 2.2.2.4</span></a>) classe les observations, puis <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a> (<a href="semaine_02.html#sec-volcans-inspecter-tableau" class="quarto-xref"><span>Section 2.2.2</span></a>) conserve les cinq premières.</p>
-<div id="32664e71" class="cell" data-execution_count="5">
+<div id="275c289d" class="cell" data-execution_count="5">
 <div id="lst-gres-diagnostic-cook" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-cook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1157,7 +1157,7 @@ Listing&nbsp;8.5: Repérer les observations qui influencent le plus la droite.
 <section id="sec-gres-diagnostic-sensibilite" class="level3" data-number="8.2.6">
 <h3 data-number="8.2.6" class="anchored" data-anchor-id="sec-gres-diagnostic-sensibilite"><span class="header-section-number">8.2.6</span> Quantifier la sensibilité de la conclusion</h3>
 <p>Une analyse de sensibilité ne cherche pas la version donnant le résultat préféré. Elle demande si la conclusion principale dépend d’une seule observation. <a href="../appendices/doc_pandas.html#pandas-idxmax"><code>idxmax()</code></a> repère l’index de la plus grande distance et <a href="../appendices/doc_pandas.html#pandas-drop"><code>drop()</code></a> crée le scénario sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et <span class="math inline">\(R^2\)</span> dans un <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>DataFrame</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>).</p>
-<div id="5ee4eadd" class="cell" data-execution_count="6">
+<div id="6643c53b" class="cell" data-execution_count="6">
 <div id="lst-gres-diagnostic-sensibilite" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-sensibilite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

@@ -154,20 +154,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -180,6 +166,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -614,8 +614,8 @@ window.Quarto = {
 </section>
 <section id="sec-data-gres-lecture" class="level2" data-number="H.2">
 <h2 data-number="H.2" class="anchored" data-anchor-id="sec-data-gres-lecture"><span class="header-section-number">H.2</span> Lire et renommer les variables</h2>
-<p><a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> charge les 38 lignes sans filtre. <a href="../appendices/doc_pandas.html#pandas-rename"><code>rename()</code></a> remplace ensuite les en-têtes longs par des noms qui conservent explicitement les unités.</p>
-<div id="1c99aac1" class="cell" data-execution_count="1">
+<p><a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> charge les 38 lignes sans filtre. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html"><code>rename()</code></a> remplace ensuite les en-têtes longs par des noms qui conservent explicitement les unités.</p>
+<div id="69dbe34a" class="cell" data-execution_count="1">
 <div id="lst-python-charger-volcans-gres-lecture" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-gres-lecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -666,8 +666,8 @@ k_{\mathrm{mD}}
 =
 \frac{k_{\mathrm{source}}\times10^{-15}}{9.869233\times10^{-16}}.
 \tag{H.1}\]</span></span></p>
-<p>Dans <a href="#eq-data-gres-module-sec" class="quarto-xref">Équation&nbsp;<span>H.1</span></a>, <span class="math inline">\(k_{\mathrm{source}}\)</span> est la valeur numérique fournie dans l’unité <span class="math inline">\(10^{-15}\)</span> m², <span class="math inline">\(9.869233\times10^{-16}\)</span> m² est la valeur d’un millidarcy et <span class="math inline">\(k_{\mathrm{mD}}\)</span> est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne <code>permeability_detected</code> signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. <a href="../appendices/doc_pandas.html#pandas-insert"><code>insert()</code></a> place les nouvelles variables à proximité de la colonne dont elles dérivent, <a href="../appendices/doc_pandas.html#pandas-rename"><code>rename()</code></a> remplace le nom temporaire après la conversion et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.</p>
-<div id="07ecda3b" class="cell" data-execution_count="2">
+<p>Dans <a href="#eq-data-gres-module-sec" class="quarto-xref">Équation&nbsp;<span>H.1</span></a>, <span class="math inline">\(k_{\mathrm{source}}\)</span> est la valeur numérique fournie dans l’unité <span class="math inline">\(10^{-15}\)</span> m², <span class="math inline">\(9.869233\times10^{-16}\)</span> m² est la valeur d’un millidarcy et <span class="math inline">\(k_{\mathrm{mD}}\)</span> est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne <code>permeability_detected</code> signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.insert.html"><code>insert()</code></a> place les nouvelles variables à proximité de la colonne dont elles dérivent, <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html"><code>rename()</code></a> remplace le nom temporaire après la conversion et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.</p>
+<div id="62c890bd" class="cell" data-execution_count="2">
 <div id="lst-python-charger-volcans-gres-variables-derivees" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-gres-variables-derivees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -727,7 +727,7 @@ Listing&nbsp;H.2: Dériver le champ, la porosité en pourcentage et la perméabi
 </section>
 <section id="sec-data-gres-export" class="level2" data-number="H.4">
 <h2 data-number="H.4" class="anchored" data-anchor-id="sec-data-gres-export"><span class="header-section-number">H.4</span> Écrire et contrôler le fichier pédagogique</h2>
-<div id="b51b160c" class="cell" data-execution_count="3">
+<div id="24a645dc" class="cell" data-execution_count="3">
 <div id="lst-python-charger-volcans-gres-export" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-gres-export-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

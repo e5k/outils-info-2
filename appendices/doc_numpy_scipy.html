@@ -556,21 +556,12 @@ window.Quarto = {
   <li><a href="#numpy-abs" id="toc-numpy-abs" class="nav-link" data-scroll-target="#numpy-abs"><code>np.abs()</code></a></li>
   <li><a href="#numpy-log10" id="toc-numpy-log10" class="nav-link" data-scroll-target="#numpy-log10"><code>np.log10()</code></a></li>
   <li><a href="#numpy-linspace" id="toc-numpy-linspace" class="nav-link" data-scroll-target="#numpy-linspace"><code>np.linspace()</code></a></li>
-  <li><a href="#numpy-column-stack" id="toc-numpy-column-stack" class="nav-link" data-scroll-target="#numpy-column-stack"><code>np.column_stack()</code></a></li>
-  <li><a href="#numpy-lstsq" id="toc-numpy-lstsq" class="nav-link" data-scroll-target="#numpy-lstsq"><code>np.linalg.lstsq()</code></a></li>
-  <li><a href="#numpy-polyfit" id="toc-numpy-polyfit" class="nav-link" data-scroll-target="#numpy-polyfit"><code>np.polyfit()</code></a></li>
-  <li><a href="#numpy-polyval" id="toc-numpy-polyval" class="nav-link" data-scroll-target="#numpy-polyval"><code>np.polyval()</code></a></li>
-  <li><a href="#numpy-mean" id="toc-numpy-mean" class="nav-link" data-scroll-target="#numpy-mean"><code>np.mean()</code></a></li>
-  <li><a href="#numpy-sqrt" id="toc-numpy-sqrt" class="nav-link" data-scroll-target="#numpy-sqrt"><code>np.sqrt()</code></a></li>
-  <li><a href="#numpy-where" id="toc-numpy-where" class="nav-link" data-scroll-target="#numpy-where"><code>np.where()</code></a></li>
   </ul></li>
   <li><a href="#scipy-stats" id="toc-scipy-stats" class="nav-link" data-scroll-target="#scipy-stats">SciPy — <code>stats</code></a>
   <ul>
   <li><a href="#scipy-pearsonr" id="toc-scipy-pearsonr" class="nav-link" data-scroll-target="#scipy-pearsonr"><code>stats.pearsonr()</code></a></li>
   <li><a href="#scipy-spearmanr" id="toc-scipy-spearmanr" class="nav-link" data-scroll-target="#scipy-spearmanr"><code>stats.spearmanr()</code></a></li>
-  <li><a href="#scipy-linregress" id="toc-scipy-linregress" class="nav-link" data-scroll-target="#scipy-linregress"><code>stats.linregress()</code></a></li>
   <li><a href="#scipy-ttest-ind" id="toc-scipy-ttest-ind" class="nav-link" data-scroll-target="#scipy-ttest-ind"><code>stats.ttest_ind()</code></a></li>
-  <li><a href="#scipy-t-ppf" id="toc-scipy-t-ppf" class="nav-link" data-scroll-target="#scipy-t-ppf"><code>stats.t.ppf()</code></a></li>
   </ul></li>
   </ul>
 </nav>
@@ -612,7 +603,7 @@ window.Quarto = {
 <li><code>x</code> (<code>Series</code> ou tableau numérique): valeurs dont le signe doit être supprimé.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="c3e6f10d" class="cell" data-execution_count="1">
+<div id="631085fb" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>distance_equateur <span class="op">=</span> np.<span class="bu">abs</span>(df[<span class="st">"Latitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -634,7 +625,7 @@ window.Quarto = {
 <li><code>x</code> (<code>Series</code> ou tableau numérique): valeurs strictement positives à transformer en logarithmes décimaux.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="3ed2f68c" class="cell" data-execution_count="2">
+<div id="34bdc2f7" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>df[<span class="st">"log_aire"</span>] <span class="op">=</span> np.log10(df[<span class="st">"aire"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -658,7 +649,7 @@ window.Quarto = {
 <li><code>num</code> (<code>int</code>): nombre total de valeurs régulièrement espacées à créer.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="d7ab0e06" class="cell" data-execution_count="3">
+<div id="314b13a6" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>grille <span class="op">=</span> np.linspace(aire.<span class="bu">min</span>(), aire.<span class="bu">max</span>(), <span class="dv">200</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -670,168 +661,6 @@ window.Quarto = {
 </div>
 </div>
 <p><strong>À retenir</strong>: une grille sert à tracer le modèle; elle ne crée pas de nouvelles observations.</p>
-</section>
-<section id="numpy-column-stack" class="level3">
-<h3 class="anchored" data-anchor-id="numpy-column-stack"><code>np.column_stack()</code></h3>
-<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.column_stack.html">Documentation officielle</a></p>
-<p><strong>Objectif</strong>: assembler plusieurs vecteurs en colonnes d’une matrice.</p>
-<p><strong>Arguments principaux</strong>:</p>
-<ul>
-<li><code>tup</code> (<code>list</code> de <code>Series</code> ou de tableaux numériques): vecteurs de même longueur à assembler en colonnes.</li>
-</ul>
-<p><strong>Exemple</strong>:</p>
-<div id="1f2760c4" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>X <span class="op">=</span> np.column_stack([np.ones(<span class="bu">len</span>(df)), df[<span class="st">"log_aire"</span>], df[<span class="st">"log_relief"</span>]])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">Construire l’intercept et les deux prédicteurs d’une régression multiple.</span>
-</dd>
-</dl>
-</div>
-</div>
-<p><strong>À retenir</strong>: chaque ligne de <code>X</code> doit correspondre à la même observation que la ligne de <code>y</code>.</p>
-</section>
-<section id="numpy-lstsq" class="level3">
-<h3 class="anchored" data-anchor-id="numpy-lstsq"><code>np.linalg.lstsq()</code></h3>
-<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html">Documentation officielle</a></p>
-<p><strong>Objectif</strong>: estimer les coefficients minimisant les résidus carrés de <span class="math inline">\(X\beta\approx y\)</span>.</p>
-<p><strong>Arguments principaux</strong>:</p>
-<ul>
-<li><code>a</code> (<code>ndarray</code> à deux dimensions): matrice <code>X</code> contenant une ligne par observation et une colonne par coefficient;</li>
-<li><code>b</code> (<code>Series</code> ou tableau numérique): vecteur réponse <code>y</code> ayant une valeur par observation;</li>
-<li><code>rcond</code> (<code>None</code>): seuil utilisé pour ignorer les valeurs singulières très faibles; <code>None</code> conserve le réglage recommandé.</li>
-</ul>
-<p><strong>Exemple</strong>:</p>
-<div id="b9c22372" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>coefficients <span class="op">=</span> np.linalg.lstsq(X, y, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Conserver le premier résultat, qui contient les coefficients.</span>
-</dd>
-</dl>
-</div>
-</div>
-<p><strong>À retenir</strong>: cette fonction estime le modèle, mais ne fournit pas à elle seule intervalles, tests ou diagnostics.</p>
-</section>
-<section id="numpy-polyfit" class="level3">
-<h3 class="anchored" data-anchor-id="numpy-polyfit"><code>np.polyfit()</code></h3>
-<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.polyfit.html">Documentation officielle</a></p>
-<p><strong>Objectif</strong>: ajuster un polynôme par moindres carrés.</p>
-<p><strong>Arguments principaux</strong>:</p>
-<ul>
-<li><code>x</code> (<code>Series</code> ou tableau numérique): valeurs du prédicteur;</li>
-<li><code>y</code> (<code>Series</code> ou tableau numérique): valeurs de la réponse associées à <code>x</code>;</li>
-<li><code>deg</code> (<code>int</code>): degré du polynôme, par exemple <code>2</code> pour une relation quadratique.</li>
-</ul>
-<p><strong>Exemple</strong>:</p>
-<div id="bba853c0" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>coefficients <span class="op">=</span> np.polyfit(aire, magnitude, deg<span class="op">=</span><span class="dv">2</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-7" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-7" data-code-lines="1" data-code-annotation="1">Estimer les coefficients de <span class="math inline">\(\beta_2x^2+\beta_1x+\beta_0\)</span>.</span>
-</dd>
-</dl>
-</div>
-</div>
-<p><strong>À retenir</strong>: un degré plus élevé améliore presque toujours l’ajustement interne et augmente le risque de surajustement.</p>
-</section>
-<section id="numpy-polyval" class="level3">
-<h3 class="anchored" data-anchor-id="numpy-polyval"><code>np.polyval()</code></h3>
-<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.polyval.html">Documentation officielle</a></p>
-<p><strong>Objectif</strong>: évaluer un polynôme déjà ajusté.</p>
-<p><strong>Arguments principaux</strong>:</p>
-<ul>
-<li><code>p</code> (<code>ndarray</code>): coefficients du polynôme, généralement produits par <code>np.polyfit()</code>;</li>
-<li><code>x</code> (<code>Series</code> ou tableau numérique): valeurs auxquelles évaluer le polynôme.</li>
-</ul>
-<p><strong>Exemple</strong>:</p>
-<div id="ac59c098" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>prediction <span class="op">=</span> np.polyval(coefficients, aire_test)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="1" data-code-annotation="1">Produire des prédictions sans réestimer les coefficients.</span>
-</dd>
-</dl>
-</div>
-</div>
-<p><strong>À retenir</strong>: utilisez les coefficients d’apprentissage pour prédire le test.</p>
-</section>
-<section id="numpy-mean" class="level3">
-<h3 class="anchored" data-anchor-id="numpy-mean"><code>np.mean()</code></h3>
-<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.mean.html">Documentation officielle</a></p>
-<p><strong>Objectif</strong>: calculer une moyenne arithmétique.</p>
-<p><strong>Arguments principaux</strong>:</p>
-<ul>
-<li><code>a</code> (<code>Series</code> ou tableau numérique): valeurs dont calculer la moyenne;</li>
-<li><code>axis</code> (<code>int</code> ou <code>None</code>): dimension le long de laquelle calculer la moyenne; <code>None</code> utilise toutes les valeurs.</li>
-</ul>
-<p><strong>Exemple</strong>:</p>
-<div id="c43820c4" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>rmse <span class="op">=</span> np.sqrt(np.mean((observe <span class="op">-</span> predit) <span class="op">**</span> <span class="dv">2</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-9" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-9" data-code-lines="1" data-code-annotation="1">Calculer la racine de l’erreur quadratique moyenne.</span>
-</dd>
-</dl>
-</div>
-</div>
-<p><strong>À retenir</strong>: la RMSE dépend de l’échelle de la variable et pénalise fortement les grands écarts.</p>
-</section>
-<section id="numpy-sqrt" class="level3">
-<h3 class="anchored" data-anchor-id="numpy-sqrt"><code>np.sqrt()</code></h3>
-<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.sqrt.html">Documentation officielle</a></p>
-<p><strong>Objectif</strong>: calculer la racine carrée de nombres non négatifs.</p>
-<p><strong>Arguments principaux</strong>:</p>
-<ul>
-<li><code>x</code> (<code>Series</code> ou tableau numérique): valeurs non négatives dont calculer la racine carrée.</li>
-</ul>
-<p><strong>Exemple</strong>:</p>
-<div id="f95b92f9" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1">1</button><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1"></a>erreur_type <span class="op">=</span> np.sqrt(variance_a <span class="op">/</span> n_a <span class="op">+</span> variance_b <span class="op">/</span> n_b)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-10" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="1" data-code-annotation="1">Calculer l’erreur-type d’une différence de moyennes indépendantes.</span>
-</dd>
-</dl>
-</div>
-</div>
-<p><strong>À retenir</strong>: vérifiez le sens scientifique de la quantité placée sous la racine; une formule correcte syntaxiquement peut combiner des grandeurs incompatibles.</p>
-</section>
-<section id="numpy-where" class="level3">
-<h3 class="anchored" data-anchor-id="numpy-where"><code>np.where()</code></h3>
-<p><a href="https://numpy.org/doc/stable/reference/generated/numpy.where.html">Documentation officielle</a></p>
-<p><strong>Objectif</strong>: choisir une valeur lorsque la condition est vraie et une autre lorsqu’elle est fausse.</p>
-<p><strong>Arguments principaux</strong>:</p>
-<ul>
-<li><code>condition</code> (<code>Series</code> ou tableau de booléens): règle évaluée pour chaque observation;</li>
-<li><code>x</code> (<code>str</code>, nombre ou tableau): valeur choisie lorsque la condition est vraie;</li>
-<li><code>y</code> (<code>str</code>, nombre ou tableau): valeur choisie lorsque la condition est fausse.</li>
-</ul>
-<p><strong>Exemple</strong>:</p>
-<div id="a8616ffb" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1">1</button><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1"></a>df[<span class="st">"classe"</span>] <span class="op">=</span> np.where(df[<span class="st">"rapport"</span>] <span class="op">&gt;=</span> seuil, <span class="st">"au-dessus"</span>, <span class="st">"en dessous"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-11" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-11" data-code-lines="1" data-code-annotation="1">Traduire une comparaison numérique en deux catégories explicites.</span>
-</dd>
-</dl>
-</div>
-</div>
-<p><strong>À retenir</strong>: le seuil doit être justifié scientifiquement; <code>np.where()</code> applique la règle mais ne la valide pas.</p>
 </section>
 </section>
 <section id="scipy-stats" class="level2">
@@ -846,13 +675,13 @@ window.Quarto = {
 <li><code>y</code> (<code>Series</code> ou tableau numérique): valeurs de la seconde variable, dans le même ordre et de même longueur que <code>x</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="122dbd1e" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1">1</button><span id="annotated-cell-12-1" class="code-annotation-target"><a href="#annotated-cell-12-1"></a>resultat <span class="op">=</span> stats.pearsonr(df[<span class="st">"aire"</span>], df[<span class="st">"magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="de420523" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>resultat <span class="op">=</span> stats.pearsonr(df[<span class="st">"aire"</span>], df[<span class="st">"magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-12" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-12" data-code-lines="1" data-code-annotation="1">Accéder ensuite à <code>resultat.statistic</code> et <code>resultat.pvalue</code>.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">Accéder ensuite à <code>resultat.statistic</code> et <code>resultat.pvalue</code>.</span>
 </dd>
 </dl>
 </div>
@@ -870,41 +699,18 @@ window.Quarto = {
 <li><code>nan_policy</code> (<code>str</code>): traitement des valeurs manquantes; <code>"omit"</code> les exclut du calcul.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="94f0dc5c" class="cell" data-execution_count="12">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-13"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="1">1</button><span id="annotated-cell-13-1" class="code-annotation-target"><a href="#annotated-cell-13-1"></a>resultat <span class="op">=</span> stats.spearmanr(df[<span class="st">"aire"</span>], df[<span class="st">"magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="3bb83b06" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>resultat <span class="op">=</span> stats.spearmanr(df[<span class="st">"aire"</span>], df[<span class="st">"magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-13" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-13" data-code-lines="1" data-code-annotation="1">Comparer l’ordre relatif des observations plutôt que leurs distances brutes.</span>
+<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Comparer l’ordre relatif des observations plutôt que leurs distances brutes.</span>
 </dd>
 </dl>
 </div>
 </div>
 <p><strong>À retenir</strong>: Spearman tolère une courbure monotone, mais reste sensible aux regroupements et à la non-indépendance.</p>
-</section>
-<section id="scipy-linregress" class="level3">
-<h3 class="anchored" data-anchor-id="scipy-linregress"><code>stats.linregress()</code></h3>
-<p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.linregress.html">Documentation officielle</a></p>
-<p><strong>Objectif</strong>: ajuster une régression linéaire simple.</p>
-<p><strong>Arguments principaux</strong>:</p>
-<ul>
-<li><code>x</code> (<code>Series</code> ou tableau numérique): valeurs du prédicteur;</li>
-<li><code>y</code> (<code>Series</code> ou tableau numérique): valeurs de la réponse associées à <code>x</code>.</li>
-</ul>
-<p><strong>Exemple</strong>:</p>
-<div id="f8354813" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1">1</button><span id="annotated-cell-14-1" class="code-annotation-target"><a href="#annotated-cell-14-1"></a>modele <span class="op">=</span> stats.linregress(df[<span class="st">"log_aire"</span>], df[<span class="st">"log_magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-14" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-14" data-code-lines="1" data-code-annotation="1">Obtenir <code>slope</code>, <code>intercept</code>, <code>rvalue</code>, <code>pvalue</code> et <code>stderr</code>.</span>
-</dd>
-</dl>
-</div>
-</div>
-<p><strong>À retenir</strong>: examinez aussi la figure et les résidus; <span class="math inline">\(R^2 = rvalue**2\)</span> pour une régression simple avec intercept.</p>
 </section>
 <section id="scipy-ttest-ind" class="level3">
 <h3 class="anchored" data-anchor-id="scipy-ttest-ind"><code>stats.ttest_ind()</code></h3>
@@ -918,64 +724,41 @@ window.Quarto = {
 <li><code>confidence_level</code> (<code>float</code>): niveau transmis ensuite à <code>confidence_interval()</code>, sous forme de proportion, par exemple <code>0.95</code> pour un intervalle à 95 %.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="7ebe6c06" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-15"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="1">1</button><span id="annotated-cell-15-1" class="code-annotation-target"><a href="#annotated-cell-15-1"></a>test <span class="op">=</span> stats.ttest_ind(groupe_a, groupe_b, equal_var<span class="op">=</span><span class="va">False</span>)</span>
-<span id="annotated-cell-15-2"><a href="#annotated-cell-15-2"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="2">2</button><span id="annotated-cell-15-3" class="code-annotation-target"><a href="#annotated-cell-15-3"></a>t <span class="op">=</span> test.statistic</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="3">3</button><span id="annotated-cell-15-4" class="code-annotation-target"><a href="#annotated-cell-15-4"></a>p <span class="op">=</span> test.pvalue</span>
-<span id="annotated-cell-15-5"><a href="#annotated-cell-15-5"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="4">4</button><span id="annotated-cell-15-6" class="code-annotation-target"><a href="#annotated-cell-15-6"></a>intervalle <span class="op">=</span> test.confidence_interval(confidence_level<span class="op">=</span><span class="fl">0.95</span>)</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="5">5</button><span id="annotated-cell-15-7" class="code-annotation-target"><a href="#annotated-cell-15-7"></a>borne_basse <span class="op">=</span> intervalle.low</span>
-<span id="annotated-cell-15-8"><a href="#annotated-cell-15-8"></a>borne_haute <span class="op">=</span> intervalle.high</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e58192b9" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>test <span class="op">=</span> stats.ttest_ind(groupe_a, groupe_b, equal_var<span class="op">=</span><span class="va">False</span>)</span>
+<span id="annotated-cell-7-2"><a href="#annotated-cell-7-2"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="2">2</button><span id="annotated-cell-7-3" class="code-annotation-target"><a href="#annotated-cell-7-3"></a>t <span class="op">=</span> test.statistic</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="3">3</button><span id="annotated-cell-7-4" class="code-annotation-target"><a href="#annotated-cell-7-4"></a>p <span class="op">=</span> test.pvalue</span>
+<span id="annotated-cell-7-5"><a href="#annotated-cell-7-5"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="4">4</button><span id="annotated-cell-7-6" class="code-annotation-target"><a href="#annotated-cell-7-6"></a>intervalle <span class="op">=</span> test.confidence_interval(confidence_level<span class="op">=</span><span class="fl">0.95</span>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="5">5</button><span id="annotated-cell-7-7" class="code-annotation-target"><a href="#annotated-cell-7-7"></a>borne_basse <span class="op">=</span> intervalle.low</span>
+<span id="annotated-cell-7-8"><a href="#annotated-cell-7-8"></a>borne_haute <span class="op">=</span> intervalle.high</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-15" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-15" data-code-lines="1" data-code-annotation="1">Utiliser Welch lorsque les variances ou effectifs peuvent différer; le test de Student classique suppose une même variance dans les deux populations.</span>
+<span data-code-cell="annotated-cell-7" data-code-lines="1" data-code-annotation="1">Utiliser Welch lorsque les variances ou effectifs peuvent différer; le test de Student classique suppose une même variance dans les deux populations.</span>
 </dd>
-<dt data-target-cell="annotated-cell-15" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-15" data-code-lines="3" data-code-annotation="2">Accéder à la statistique <span class="math inline">\(t\)</span> avec l’attribut <code>.statistic</code>.</span>
+<span data-code-cell="annotated-cell-7" data-code-lines="3" data-code-annotation="2">Accéder à la statistique <span class="math inline">\(t\)</span> avec l’attribut <code>.statistic</code>.</span>
 </dd>
-<dt data-target-cell="annotated-cell-15" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-15" data-code-lines="4" data-code-annotation="3">Accéder à la valeur <span class="math inline">\(p\)</span> avec l’attribut <code>.pvalue</code>.</span>
+<span data-code-cell="annotated-cell-7" data-code-lines="4" data-code-annotation="3">Accéder à la valeur <span class="math inline">\(p\)</span> avec l’attribut <code>.pvalue</code>.</span>
 </dd>
-<dt data-target-cell="annotated-cell-15" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-15" data-code-lines="6" data-code-annotation="4">Calculer ici l’intervalle de confiance à 95 % de la différence moyenne <code>groupe_a - groupe_b</code>.</span>
+<span data-code-cell="annotated-cell-7" data-code-lines="6" data-code-annotation="4">Calculer ici l’intervalle de confiance à 95 % de la différence moyenne <code>groupe_a - groupe_b</code>.</span>
 </dd>
-<dt data-target-cell="annotated-cell-15" data-target-annotation="5">5</dt>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-15" data-code-lines="7,8" data-code-annotation="5">Accéder aux bornes inférieure et supérieure avec les attributs <code>.low</code> et <code>.high</code>.</span>
+<span data-code-cell="annotated-cell-7" data-code-lines="7,8" data-code-annotation="5">Accéder aux bornes inférieure et supérieure avec les attributs <code>.low</code> et <code>.high</code>.</span>
 </dd>
 </dl>
 </div>
 </div>
 <p><strong>À retenir</strong>: l’ordre des groupes détermine le signe de <span class="math inline">\(t\)</span> et de l’intervalle, car SciPy calcule <code>groupe_a - groupe_b</code>. Le test porte sur une différence de moyennes de population. Formulez les groupes et l’hypothèse avant de voir la valeur <span class="math inline">\(p\)</span>; rapportez aussi l’amplitude de la différence, son intervalle de confiance et les distributions.</p>
-</section>
-<section id="scipy-t-ppf" class="level3">
-<h3 class="anchored" data-anchor-id="scipy-t-ppf"><code>stats.t.ppf()</code></h3>
-<p><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.t.html">Documentation officielle</a></p>
-<p><strong>Objectif</strong>: obtenir un quantile de la loi <span class="math inline">\(t\)</span> de Student.</p>
-<p><strong>Arguments principaux</strong>:</p>
-<ul>
-<li><code>q</code> (<code>float</code>): probabilité cumulée comprise entre <code>0</code> et <code>1</code>, par exemple <code>0.975</code>;</li>
-<li><code>df</code> (<code>float</code>): nombre de degrés de liberté de la loi <span class="math inline">\(t\)</span>.</li>
-</ul>
-<p><strong>Exemple</strong>:</p>
-<div id="a69bf0a8" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-16"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1">1</button><span id="annotated-cell-16-1" class="code-annotation-target"><a href="#annotated-cell-16-1"></a>valeur_critique <span class="op">=</span> stats.t.ppf(<span class="fl">0.975</span>, df<span class="op">=</span>n <span class="op">-</span> <span class="dv">1</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-annotation">
-<dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-16" data-target-annotation="1">1</dt>
-<dd>
-<span data-code-cell="annotated-cell-16" data-code-lines="1" data-code-annotation="1">Obtenir la valeur critique bilatérale d’un intervalle à 95 %.</span>
-</dd>
-</dl>
-</div>
-</div>
-<p><strong>À retenir</strong>: la valeur critique appartient à une formule d’incertitude; elle ne remplace ni l’estimation ni son erreur-type.</p>
 
 
 </section>

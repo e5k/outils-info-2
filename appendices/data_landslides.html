@@ -615,7 +615,7 @@ window.Quarto = {
 <section id="sec-data-glissements-lecture" class="level2" data-number="G.2">
 <h2 data-number="G.2" class="anchored" data-anchor-id="sec-data-glissements-lecture"><span class="header-section-number">G.2</span> Lire la table et stabiliser ses colonnes</h2>
 <p>Le premier bloc localise l’en-tête au lieu de supposer silencieusement qu’il restera toujours à la même ligne. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> lit ensuite la partie tabulée. Les 31 noms explicites décrivent les colonnes originales sans encore transformer leurs valeurs.</p>
-<div id="dd9376a9" class="cell" data-execution_count="1">
+<div id="9c9d9250" class="cell" data-execution_count="1">
 <div id="lst-python-charger-volcans-glissements-lecture" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-glissements-lecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -683,8 +683,8 @@ Listing&nbsp;G.1: Extraire la table PANGAEA et attribuer des noms de colonnes st
 <section id="sec-data-glissements-categories" class="level2" data-number="G.3">
 <h2 data-number="G.3" class="anchored" data-anchor-id="sec-data-glissements-categories"><span class="header-section-number">G.3</span> Expliciter les dates et les catégories</h2>
 <p>La colonne <code>event_date_raw</code> est conservée telle quelle, car la précision historique varie d’un événement à l’autre. La fonction suivante extrait seulement l’information réellement présente: une année, un mois ou un jour. Elle ne fabrique donc pas un 1er janvier lorsque seule l’année est connue.</p>
-<p>Les dictionnaires traduisent ensuite les codes de milieu, de cause et de dommage. <a href="../appendices/doc_pandas.html#pandas-map"><code>map()</code></a> crée une nouvelle colonne descriptive sans supprimer le code source.</p>
-<div id="0f16a60f" class="cell" data-execution_count="2">
+<p>Les dictionnaires traduisent ensuite les codes de milieu, de cause et de dommage. <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html"><code>map()</code></a> crée une nouvelle colonne descriptive sans supprimer le code source.</p>
+<div id="c44fe080" class="cell" data-execution_count="2">
 <div id="lst-python-charger-volcans-glissements-categories" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-glissements-categories-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -774,8 +774,8 @@ Listing&nbsp;G.2: Décrire la précision des dates et traduire les catégories
 </section>
 <section id="sec-data-glissements-nettoyage" class="level2" data-number="G.4">
 <h2 data-number="G.4" class="anchored" data-anchor-id="sec-data-glissements-nettoyage"><span class="header-section-number">G.4</span> Convertir les mesures et documenter les décisions</h2>
-<p><a href="../appendices/doc_pandas.html#pandas-to-numeric"><code>pd.to_numeric()</code></a> garantit que les mesures sont numériques et transforme les textes incompatibles en valeurs manquantes. Un volume exactement égal à zéro ne représente pas ici un glissement sans volume: il signale une valeur non renseignée. Le remplacement est donc accompagné d’un indicateur qui permet de retrouver les lignes concernées.</p>
-<div id="cff534b0" class="cell" data-execution_count="3">
+<p><a href="https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html"><code>pd.to_numeric()</code></a> garantit que les mesures sont numériques et transforme les textes incompatibles en valeurs manquantes. Un volume exactement égal à zéro ne représente pas ici un glissement sans volume: il signale une valeur non renseignée. Le remplacement est donc accompagné d’un indicateur qui permet de retrouver les lignes concernées.</p>
+<div id="5672d5ee" class="cell" data-execution_count="3">
 <div id="lst-python-charger-volcans-glissements-nettoyage" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-glissements-nettoyage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -835,7 +835,7 @@ Listing&nbsp;G.3: Convertir les mesures et créer les indicateurs de contrôle
 </section>
 <section id="sec-data-glissements-export" class="level2" data-number="G.5">
 <h2 data-number="G.5" class="anchored" data-anchor-id="sec-data-glissements-export"><span class="header-section-number">G.5</span> Écrire et contrôler le catalogue pédagogique</h2>
-<div id="e91e2a80" class="cell" data-execution_count="4">
+<div id="1643e763" class="cell" data-execution_count="4">
 <div id="lst-python-charger-volcans-glissements-export" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-glissements-export-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -881,7 +881,7 @@ Listing&nbsp;G.4: Écrire et vérifier le catalogue utilisé en semaines 3 et 4
 <p>Dans <a href="#eq-data-glissements-volume-volcanique" class="quarto-xref">Équation&nbsp;<span>G.1</span></a> et <a href="#eq-data-glissements-volume-pluie" class="quarto-xref">Équation&nbsp;<span>G.2</span></a>, <span class="math inline">\(V_V\)</span> et <span class="math inline">\(V_P\)</span> sont les volumes en mètres cubes associés respectivement à l’activité volcanique et aux précipitations. Les tailles sont fixées à 60 et 90 observations. Les dispersions différentes sont intentionnelles: elles motivent l’emploi du test de Welch plutôt qu’un test supposant une variance commune.</p>
 <section id="sec-data-glissements-generation-synthetique" class="level3" data-number="G.6.1">
 <h3 data-number="G.6.1" class="anchored" data-anchor-id="sec-data-glissements-generation-synthetique"><span class="header-section-number">G.6.1</span> Génération reproductible</h3>
-<div id="32ba6e94" class="cell" data-execution_count="5">
+<div id="c7adf06f" class="cell" data-execution_count="5">
 <div id="lst-python-charger-volcans-glissements-generation-synthetique" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-glissements-generation-synthetique-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
