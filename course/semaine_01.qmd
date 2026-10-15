@@ -8,10 +8,10 @@ L'objectif est de vous guider pas à pas pour installer et configurer Python sur
 
 ### Pourquoi utiliser un "environnement virtuel" (Conda)?
 
-Chaque ordinateur vient avec Python installé sur son système d'exploitation. On ne veut néanmoins pas l'utiliser: si l'installation d'une bibliothèque venait à créer un conflit, on pourrait affecter tout le système de notre ordinateur. C'est pour cette raison que nous utilisons des **environnements virtuels**. Chaque environnement constitue une installation de Python unique dans un "atelier" fermé nous permettant d'experimenter aussi librement que l'on désire. Cela présente plusieurs avantages:
+Chaque ordinateur vient avec Python installé sur son système d'exploitation. On ne veut néanmoins pas l'utiliser: si l'installation d'une bibliothèque venait à créer un conflit, on pourrait affecter tout le système de notre ordinateur. C'est pour cette raison que nous utilisons des **environnements virtuels**. Chaque environnement constitue une installation de Python unique dans un "atelier" fermé nous permettant d'expérimenter aussi librement que l'on désire. Cela présente plusieurs avantages:
 
 -   On peut avoir plusieurs installations de Python avec des librairies différentes faites pour accomplir de différentes tâches;
--   Si un problème se créee dans un environnement, on le supprime et on en reconstruit un nouveau en quelques secondes, sans jamais toucher aux données, fichiers ou système.
+-   Si un problème se crée dans un environnement, on le supprime et on en reconstruit un nouveau en quelques secondes, sans jamais toucher aux données, fichiers ou système.
 
 On utilise ici un gestionnaire d'environnements qui s'appelle `miniconda`, et qu'on installe ci-dessous.
 
@@ -57,14 +57,12 @@ Une fois l'installation terminée, il faut dire à votre ordinateur comment util
 
 ### Création de l'environnement de travail
 
-Nous allons maintenant créer notre "atelier" dédié à ce cours, que nous nommerons `outils-info`. Nous utiliserons Python 3.10, qui est la version la plus stable et la mieux prise en charge par l'ensemble des bibliothèques scientifiques actuelles.
-
-Dans votre terminal (Anaconda Prompt pour windows, Terminal pour macOS), exécutez les commandes suivantes une par une:
+Nous allons maintenant créer notre "atelier" dédié à ce cours, que nous nommerons `outils-info`. Dans le terminal (Anaconda Prompt pour windows, Terminal pour macOS), exécutez les commandes suivantes une par une:
 
 1.  **Créer l'environnement**:
 
     ``` bash
-    conda create -n outils-info python=3.10 -y
+    conda create -n outils-info -y
     ```
 
 2.  **Activer l'environnement**:
@@ -100,7 +98,7 @@ conda install -c conda-forge pandas matplotlib numpy seaborn scikit-learn jupyte
 
 Visual Studio Code (VS Code) est l'éditeur de code que nous recommandons pour ce cours, notamment pour son support des Notebooks Jupyter (`.ipynb`).
 
-1.  **Crééez un dossier pour le cours**
+1.  **Créez un dossier pour le cours**
     -   Sur votre ordinateur, créez un nouveau dossier pour ce cours
     -   Dans ce dossier, créez un sous-dossier nommé `data`. Nous y ajouterons les données au fur et à mesure des semaines
 2.  **Téléchargez et installez** [Visual Studio Code](https://code.visualstudio.com/)
@@ -153,7 +151,7 @@ Vérifions que tout fonctionne correctement en créant notre premier notebook.
 
 4.  Si besoin, choisissez l'environment **`outils-info`** (il devrait indiquer quelque chose comme `Python 3.10.x ('outils-info': conda)`), soit:
 
-    -   Si il est automatiquement demandé
+    -   S'il est automatiquement demandé
     -   Ou en le choisissant manuellement (`ENV` dans @fig-jupyter-vscode)
 
 5.  Si le message de félicitations s'affiche sous la cellule et qu'un graphique à barres apparaît, **vous êtes prêt pour le cours!**
@@ -169,7 +167,7 @@ Vérifions que tout fonctionne correctement en créant notre premier notebook.
 ## Introduction aux Jupyter notebooks {#sec-jupyter-notebooks}
 
 
-Un notebook Jupyter est un moyen d'executer des fragments de code de façon interactive et de les documenter en [markdown](../appendices/intro_markdown.qmd). Nous utiliserons cette approche dans ce cours et, au besoin, pourrons discuter d'alternatives. L'important ici est d'apprendre à **documenter** vos notebooks: voyez-les comme un journal que vous tiendriez pour garder le fil de votre recherche.
+Un notebook Jupyter est un moyen d'exécuter des fragments de code de façon interactive et de les documenter en [markdown](../appendices/intro_markdown.qmd). Nous utiliserons cette approche dans ce cours et, au besoin, pourrons discuter d'alternatives. L'important ici est d'apprendre à **documenter** vos notebooks: voyez-les comme un journal que vous tiendriez pour garder le fil de votre recherche.
 
 Pour créer un nouveau notebook dans VS Code, ouvrez la palette de commande  (@tip-palette-commandes) et tapez "jupyter". Sélectionnez l'entrée la plus proche de `Créer un Jupyter Notebook`. @fig-jupyter-vscode illustre ce à quoi un notebook ressemble dans VS Code et identifie quelques fonctions utiles:
 
@@ -217,7 +215,7 @@ Pour gagner en efficacité, utilisez ces raccourcis (en vous assurant que la cel
 
 ## Bonnes pratiques pour ce cours {#sec-notebooks-bonnes-pratiques}
 
-1.  Explorer un fragment de code dans une cellule. Une fois que la cellule marche et que vous êtes satisfait-es du résultat, passez à la suivante. **Expérimentez!** Comme avec une nouvelle langue qu'on apprendrait, on ne formule pas une phrase parfaîte dès le début. Essayez des fonctions simples et analysez leurs résultats avant d'essayer d'exprimer des phrases plus compliquées.
+1.  Explorer un fragment de code dans une cellule. Une fois que la cellule marche et que vous êtes satisfait-es du résultat, passez à la suivante. **Expérimentez!** Comme avec une nouvelle langue qu'on apprendrait, on ne formule pas une phrase parfaite dès le début. Essayez des fonctions simples et analysez leurs résultats avant d'essayer d'exprimer des phrases plus compliquées.
 2.  **Commentez votre raisonnement**: Utilisez abondamment les cellules [Markdown](../appendices/intro_markdown.qmd) pour expliquer *pourquoi* vous écrivez tel bout de code. *Un bon notebook se lit comme un rapport scientifique*.
 3.  **Sauvegardez souvent**: `Ctrl + S` (ou `Cmd + S` sur Mac).
 

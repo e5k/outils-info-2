@@ -82,6 +82,10 @@ p {
   text-align: justify;
 }
 
+footer.footer .nav-footer-center p {
+  text-align: center;
+}
+
 table {
   font-size: 0.85em;
 }

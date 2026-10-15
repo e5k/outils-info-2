@@ -12,7 +12,7 @@ Les géosciences produisent des observations en quantité croissante: mesures in
 ## Le déluge de données
 
 Nous vivons dans un environnement où le volume, la diversité et la fréquence d’acquisition des données augmentent rapidement. Cette croissance résulte du développement de nouveaux instruments, de l’amélioration des résolutions et du retraitement des archives historiques. Elle est également amplifiée par les **politiques de science ouverte**:
-
+$$
 -   les agences de financement demandent un plan de gestion des données;
 -   les revues exigent de plus en plus que les données associées aux publications soient accessibles;
 -   les principes [FAIR](https://www.go-fair.org/fair-principles/) encouragent des données faciles à trouver, accessibles, interopérables et réutilisables;

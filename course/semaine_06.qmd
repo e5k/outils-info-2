@@ -18,7 +18,7 @@ Le [premier bloc](semaine_03-05_intro.qmd) étudiait une variable à la fois. No
 -   la **densité;**
 -   le **module d’incompressibilité des grains** mesure la résistance de la fraction solide de la roche à une compression uniforme. Il relie l’augmentation de pression à la diminution relative du volume: une valeur élevée indique que les constituants solides se compriment peu.
 
-Cette semaine vous confrontera à un nouveau jeu de données que vous devez **explorer**. Cette phase d'exploration initiale passe par une **description** de chaque variable ([Semaine 4](semaine_04.qmd)) et une **représentation graphique**, après quoi nous quantifirons des **corrélations** entre paires de variables. Il est important de se rappeler qu'une corrélation n'est pas une **causalité**. Un example notoire est la corrélation entre le nombre de vente de glaces et les noyades ou la corrélation entre le syndrome de la vache folle et le résultat du vote sur le Brexit (@fig-correlation-fortuite). L'objectif de ce cours est donc **d'identifier quelles variables présentent une corrélation** afin d'étudier, de modéliser et, peut-être, contraindre leur causalité physique.
+Cette semaine vous confrontera à un nouveau jeu de données que vous devez **explorer**. Cette phase d'exploration initiale passe par une **description** de chaque variable ([Semaine 4](semaine_04.qmd)) et une **représentation graphique**, après quoi nous quantifierons des **corrélations** entre paires de variables. Il est important de se rappeler qu'une corrélation n'est pas une **causalité**. Un exemple notoire est la corrélation entre le nombre de ventes de glaces et les noyades ou la corrélation entre le syndrome de la vache folle et le résultat du vote sur le Brexit (@fig-correlation-fortuite). L'objectif de ce cours est donc **d'identifier quelles variables présentent une corrélation** afin d'étudier, de modéliser et, peut-être, contraindre leur causalité physique.
 
 ![Corrélation entre le syndrome de la vache folle et le vote du Brexit (Source inconnue).](img/madcow.jpeg){#fig-correlation-fortuite fig-align="center" width="75%"}
 
@@ -210,7 +210,7 @@ La fonction [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairp
 - Utilisez [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairplot). Consultez la documentation pour:
   - Utiliser la variable `mesures` comme données (@lst-gres-correlation-log)
   - Utiliser la liste de colonnes que vous venez de créer
-  - Utiliser la colonne `field` pour controller la couleur des points
+  - Utiliser la colonne `field` pour contrôler la couleur des points
 - Utilisez aussi `corner=True` et `diag_kind="hist"`
 - Choisissez une association autre que porosité–perméabilité. Formulez une explication physique possible et au moins une explication alternative ou un facteur de confusion.
 :::
@@ -319,7 +319,7 @@ Retour à la @exr-gres-correlation-pearson
 ::::
 
 ::: {#wrn-pearson-hypotheses .callout-warning title="Quand Pearson convient-il?"}
-Pearson résume une relation linéaire entre paires indépendantes. Il est sensible aux observations extremes et peut être faible devant une relation forte mais courbe.
+Pearson résume une relation linéaire entre paires indépendantes. Il est sensible aux observations extrêmes et peut être faible devant une relation forte mais courbe.
 :::
 
 #### Coefficient de Spearman {#sec-gres-correlation-spearman}
@@ -415,7 +415,7 @@ Le but est donc de vérifier si la tendance globale décrit un mécanisme commun
 
 ::: {#exr-gres-correlation-groupes .question title="Évaluer ce que les groupes permettent"}
 
-Représentez les données avec [`sns.lmplot()`](../appendices/doc_visualisation.qmd#seaborn-lmplot), utilisant la porosité en *x* et la perméabilité en *y*. Utilisez la colonne `field` pour créer trois colonnes et pour controller la couleur. Utilisez aussi les arguments suivants: `height=3`, `aspect=0.9` et `ci=None`. Les deux premiers controllent la taille du graphique, le dernier empêche la création d'un intervalle de confiance.
+Représentez les données avec [`sns.lmplot()`](../appendices/doc_visualisation.qmd#seaborn-lmplot), utilisant la porosité en *x* et la perméabilité en *y*. Utilisez la colonne `field` pour créer trois colonnes et pour contrôler la couleur. Utilisez aussi les arguments suivants: `height=3`, `aspect=0.9` et `ci=None`. Les deux premiers contrôlent la taille du graphique, le dernier empêche la création d'un intervalle de confiance.
 
 Les trois panneaux couvrent-ils la même étendue de porosité et contiennent-ils assez d’échantillons pour comparer solidement leurs pentes? Quelle conclusion prudente peut-on néanmoins conserver?
 :::

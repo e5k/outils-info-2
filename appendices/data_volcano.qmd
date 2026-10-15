@@ -51,7 +51,7 @@ colonnes = [
 
 ## Convertir l’année et filtrer les volcans {#sec-data-volcans-traitement}
 
-[`pd.to_numeric()`](doc_pandas.qmd#pandas-to-numeric) convertit l’année en nombre; `errors="coerce"` transforme les libellés non numériques, notamment les dates inconnues, en valeurs manquantes. [`loc[]`](doc_pandas.qmd#pandas-loc) conserve ensuite les années supérieures ou égales à zéro et les colonnes définies précédemment.
+[`pd.to_numeric()`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html) convertit l’année en nombre; `errors="coerce"` transforme les libellés non numériques, notamment les dates inconnues, en valeurs manquantes. [`loc[]`](doc_pandas.qmd#pandas-loc) conserve ensuite les années supérieures ou égales à zéro et les colonnes définies précédemment.
 
 ```{python}
 #| lst-label: lst-python-charger-volcans-volcans-filtrage

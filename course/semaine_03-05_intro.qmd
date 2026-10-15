@@ -17,7 +17,7 @@ Dans ce bloc, nous passerons progressivement de la structure d’un catalogue à
 
 ## Données du bloc: glissements de terrain et tsunamis {#sec-univarie-donnees}
 
-Les semaines 3–5 utilisent un catalogue global de glissements de terrain ayant déclenché un tsunami (@Dohmen2025b). Une ligne correspond à un **glissement documenté**; plusieurs lignes peuvent appartenir au même tsunami. Les variables décrivent notamment la cause rapportée, le milieu aquatique, le volume du glissement et différentes mesures de l’impact du tsunami.
+Les semaines 3–5 utilisent un catalogue global de glissements de terrain ayant déclenché un tsunami [@Dohmen2025, @Dohmen2025b]. Une ligne correspond à un **glissement documenté**; plusieurs lignes peuvent appartenir au même tsunami. Les variables décrivent notamment la cause rapportée, le milieu aquatique, le volume du glissement et différentes mesures de l’impact du tsunami.
 
 Le fichier pédagogique `Dohmen_et-al_landslides_clean.csv` contient **355 lignes et 43 colonnes**. Il provient du fichier tabulé archivé dans [PANGAEA](https://www.pangaea.de), puis enrichi de colonnes explicites pour l’année, les catégories nettoyées et la validité de chaque entrée. Les colonnes appartiennent à quatre familles:
 

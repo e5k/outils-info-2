@@ -37,12 +37,12 @@ Nous travaillerons avec un sous-ensemble du catalogue de volcans du [Global Volc
 
 ### Pour commencer
 
-Pour chaque exercise, il faut:
+Pour chaque exercice, il faut:
 
 1. Créer un nouveau Jupyter notebook;
 2. Télécharger les données et les placer dans le dossier `data/`;
-3. Copier, executer et expérimenter les blocks de code décrits dans l'exercise;
-4. Résoudre les questions posées dans l'exercise.
+3. Copier, exécuter et expérimenter les blocs de code décrits dans l'exercice;
+4. Résoudre les questions posées dans l'exercice.
 
 Il est impératif d'apprendre à documenter son code. Dans le contexte de Jupyter notebooks, [Markdown](../appendices/intro_markdown.qmd) est un langage simple, efficace et élégant pour formater du texte.
 
@@ -66,10 +66,10 @@ Elle permet notamment de:
 
 `pandas` utilise principalement deux structures:
 
-1.  une **Series**, qui correspond à une série de valeurs associées à des labels;
-2.  un **DataFrame**, qui correspond à un tableau contenant plusieurs colonnes.
+1.  un **DataFrame** correspond à l'équivalent d'un tableau Excel en 2 dimensions contenant plusieurs colonnes.
+2.  une **Series**, qui correspond à *une seule* colonne d'un DataFrame (→ 1 dimension);
 
-Dans ce cours, nous travaillerons principalement avec des `DataFrame`.
+Dans ce cours, nous travaillerons principalement avec des `DataFrame`. Après le chargement du catalogue, @tip-series-vs-df montrera la différence entre ces deux structures.
 
 ![Anatomie d’un DataFrame pandas. Les lignes représentent des observations et les colonnes des variables.](img/pandas-1.png){#fig-dataframe-anatomie}
 
@@ -118,7 +118,7 @@ Le type informatique ne suffit pas à déterminer le sens scientifique. Une alti
 
 ### Charger les données {#sec-volcans-charger-donnees}
 
-Nous utilisons le fichier `GVP_Volcanoes.csv` [décrit précédemment](semaine_02_intro.qmd). @lst-volcans-importer-pandas illustre ce à quoi l'en-tête d'un notebook - ou sa premiere cellule - ressemble.
+Nous utilisons le fichier `GVP_Volcanoes.csv` [décrit précédemment](semaine_02_intro.qmd). @lst-volcans-importer-pandas illustre ce à quoi l'en-tête d'un notebook - ou sa première cellule - ressemble.
 
 - On commence par importer les bibliothèques. Ici `pandas` est abrégé en `pd` par convention.
 - [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) lit le fichier et enregistre son contenu dans la variable `df`.
@@ -140,7 +140,7 @@ df = pd.read_csv(        # <2>
 1. Importe la bibliothèque `pandas`. Par convention, `pandas` est abrégé en `pd`.
 2. Utilise [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) pour lire un fichier csv
 3. Le premier argument de [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) doit être le chemin vers le fichier
-4. L'argument `index_col=0` utilise la premiere colonne comme index
+4. L'argument `index_col=0` utilise la première colonne comme index
 
 
 ### Inspecter le tableau {#sec-volcans-inspecter-tableau}
@@ -165,6 +165,30 @@ On peut choisir le nombre de lignes à afficher:
 df.head(10)
 ```
 
+::: {#tip-series-vs-df .callout-tip title="Series ou DataFrame?"}
+
+La sélection d'une seule colonne peut produire deux objets différents. Les cellules suivantes affichent les deux premières lignes du même catalogue, d'abord sous forme de `Series` (une dimension):
+
+```{python}
+#| eval: true
+#| output: true
+
+df["Country"].head(2)
+```
+
+Puis sous forme de `DataFrame` (deux dimensions):
+
+```{python}
+#| eval: true
+#| output: true
+
+df[["Country"]].head(2)
+```
+
+Dans `df[["Country"]]`, les crochets intérieurs forment une **liste contenant un seul nom de colonne**. Les crochets extérieurs sélectionnent cette liste de colonnes et renvoient un `DataFrame`, même si la liste ne contient qu'un nom. Cela permet de conserver un tableau à deux dimensions lorsqu'une opération l'attend.
+
+:::
+
 De façon similaire, on peut afficher les dernières lignes avec [`tail()`](../appendices/doc_pandas.qmd#pandas-tail).
 
 ::: {#nte-volcans-interpretation-premieres-lignes .callout-note title="Que peut-on conclure?"}
@@ -174,7 +198,7 @@ Chaque ligne représente ici un volcan. Les colonnes décrivent notamment son no
 
 #### Examiner la taille et les labels
 
-Commencons par examiner la taille des donnée. L’attribut [`shape`](../appendices/doc_pandas.qmd#pandas-shape) indique combien d’observations et de variables sont disponibles. Les attributs [`index`](../appendices/doc_pandas.qmd#pandas-index) et [`columns`](../appendices/doc_pandas.qmd#pandas-columns) donnent les labels des lignes et des colonnes. La méthode [`.tolist()`](../appendices/doc_pandas.qmd#pandas-tolist) permet de convertir ces labels en liste Python (@tip-liste-python).
+Commençons par examiner la taille des données. L’attribut [`shape`](../appendices/doc_pandas.qmd#pandas-shape) indique combien d’observations et de variables sont disponibles. Les attributs [`index`](../appendices/doc_pandas.qmd#pandas-index) et [`columns`](../appendices/doc_pandas.qmd#pandas-columns) donnent les labels des lignes et des colonnes. La méthode [`.tolist()`](../appendices/doc_pandas.qmd#pandas-tolist) permet de convertir ces labels en liste Python (@tip-liste-python).
 
 ```{python}
 #| lst-label: lst-volcans-structure-tableau
@@ -291,7 +315,7 @@ Retour à la @exr-volcans-activite-recente
 
 #### Sélectionner des colonnes {#sec-volcans-selection-colonnes}
 
-Une question scientifique n’utilise généralement qu’une partie des variables. Sélectionner les colonnes utiles rend le tableau plus lisible et oblige à préciser les données nécessaires. Pour obtenir une colonne tout en conservant un `DataFrame`, on place son nom dans une liste (@tip-liste-python):
+Une question scientifique n’utilise généralement qu’une partie des variables. Sélectionner les colonnes utiles rend le tableau plus lisible et oblige à préciser les données nécessaires. Pour obtenir une colonne tout en conservant un `DataFrame` (@tip-series-vs-df), on place son nom dans une liste (@tip-liste-python):
 
 ```{python}
 #| lst-label: lst-volcans-selection-une-colonne
@@ -313,7 +337,7 @@ df[["Volcano Name", "Country", "Last Known Eruption", "Elevation (m)"]].head()
 
 ::: {#nte-volcans-interet-selection-colonnes .callout-note title="Pourquoi est-ce utile?"}
 
-Il est fréquent que seul un sous-ensemble de données nous intéresse. Trier les colonnes aide à garder une idée claire de l'analyse, particulièrement quand le volume de données augemente (par ex. plusieurs millions de lignes, ou *Big Data*). Cette sélection est déjà un choix scientifique en soi: les variables écartées ne participeront pas à l’interprétation.
+Il est fréquent que seul un sous-ensemble de données nous intéresse. Trier les colonnes aide à garder une idée claire de l'analyse, particulièrement quand le volume de données augmente (par ex. plusieurs millions de lignes, ou *Big Data*). Cette sélection est déjà un choix scientifique en soi: les variables écartées ne participeront pas à l’interprétation.
 :::
 
 ::: {#tip-liste-python .callout-tip title="Qu'est-ce qu'une liste Python?"}
@@ -555,9 +579,9 @@ Ces opérations peuvent être utiles, mais elles ne sont pas nécessaires pour t
 | convertir en minuscules avec [`.str.lower()`](../appendices/doc_pandas.qmd#pandas-string-methods) | `df["Country"].str.lower()` |
 | remplacer du texte avec [`.str.replace()`](../appendices/doc_pandas.qmd#pandas-string-methods) | `df["Country"].str.replace("USA", "United States")` |
 
-### Mini-investigation {#sec-volcans-mini-investigation}
+### Question indépendante {#sec-volcans-mini-investigation}
 
-::: {#exr-volcans-mini-investigation .question title="Construire une investigation autonome"}
+::: {#exr-volcans-mini-investigation .question title="Question indépendante"}
 Quels sont les volcans aux sommets les plus élevés dans l’hémisphère sud, et que nous apprend réellement ce classement?
 
 Pour répondre:
@@ -595,7 +619,7 @@ Retour à la @exr-volcans-mini-investigation
 
 ## Conclusion
 
-Ce cours a introduit la bibliothèque `pandas`, qui constituera l'outil de base pour les prochaines semaines. Pour l'instant, nous nous sommes concentré sur les bases de la **syntaxe** pour accomplir les taches suivantes:
+Ce cours a introduit la bibliothèque `pandas`, qui constituera l'outil de base pour les prochaines semaines. Pour l'instant, nous nous sommes concentrés sur les bases de la **syntaxe** pour accomplir les tâches suivantes:
 
 1.  définir ce que représentent une ligne et une colonne;
 2.  inspecter les variables et leurs types;

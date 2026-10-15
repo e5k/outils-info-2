@@ -41,7 +41,7 @@ def compress_pdf(pdf_file, dpi=150):
         return False
 
 
-def run_decktape(slide_stem):
+def run_decktape(slide_stem, compress=True):
     html_file = SLIDES_DIR / f"{slide_stem}.html"
     pdf_file = SLIDES_DIR / f"{slide_stem}.pdf"
     cmd = [
@@ -54,7 +54,7 @@ def run_decktape(slide_stem):
     try:
         subprocess.run(cmd, check=True, cwd=PROJECT_DIR, env=RENDER_ENV)
         print(f"PDF generated: {pdf_file.relative_to(PROJECT_DIR)}")
-        return compress_pdf(pdf_file, dpi=150)
+        return compress_pdf(pdf_file, dpi=150) if compress else True
     except subprocess.CalledProcessError as e:
         print(f"Error: {e}")
         return False
@@ -112,15 +112,18 @@ def normalize_selector(selector):
 def parse_args(args):
     """Read PDF and optional slide-selection arguments."""
     generate_pdf = True
+    compress = True
     selectors = []
 
     for argument in args:
         if argument == "--no-pdf":
             generate_pdf = False
+        elif argument == "--no-compress":
+            compress = False
         else:
             selectors.append(argument)
 
-    return generate_pdf, selectors
+    return generate_pdf, compress, selectors
 
 
 def main(args=None):
@@ -128,7 +131,7 @@ def main(args=None):
     if args is None:
         args = sys.argv[1:]
 
-    generate_pdf, selectors = parse_args(args)
+    generate_pdf, compress, selectors = parse_args(args)
 
     slide_files = find_slides(selectors)
     rendered_slides = [slide for slide in slide_files if process_slide(slide)]
@@ -137,7 +140,7 @@ def main(args=None):
         raise SystemExit("At least one presentation failed to render.")
 
     if generate_pdf:
-        pdf_results = [run_decktape(slide.stem) for slide in rendered_slides]
+        pdf_results = [run_decktape(slide.stem, compress=compress) for slide in rendered_slides]
         if not all(pdf_results):
             raise SystemExit("At least one presentation PDF failed to render.")
 

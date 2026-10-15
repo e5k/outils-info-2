@@ -16,7 +16,7 @@ lang: fr
 Poser la question
 
 - Quelle est leur expérience jusqu'à présent
-- Quels sont leurs blockages?
+- Quels sont leurs blocages?
 :::
 
 
@@ -39,7 +39,7 @@ Le problème n'est plus de **trouver des données** mais de savoir **y accéder*
 
 ::: {.notes}
 
-Jusqu'a présent en Géologie code = modélisation numérique → ecosysteme pour accedér, traiter, analyser les données
+Jusqu'à présent en géologie code = modélisation numérique → écosystème pour accéder, traiter, analyser les données
 
 
 Croissance ds données exponentielle → pas seulement de nouveaux instruments, aussi politiques de recherche ouverte:
@@ -114,7 +114,7 @@ Entre une observation brute et une conclusion, il faut:
 - **[Valider]{.alert} les données**: vérifier la robustesse, assurer reproductibilité et transparence;
 <span style="font-size: 0.5em;">&nbsp;</span>
 
-- **[Communiquer]{.alert} les résultats**: visualisation, documenter l'interpretation;
+- **[Communiquer]{.alert} les résultats**: visualisation, documenter l'interprétation;
 
 <span style="font-size: 0.5em;"></span>
 
@@ -238,7 +238,7 @@ Lire l’instruction à voix haute: trier le tableau selon l’altitude, de la p
 
 - Décrire et visualiser les données (stats [uni]{.alert} et [bivariées]{.alert})
 - Tester des hypothèses
-- Inferrer les propriétés d'une [population]{.alert} d'un [échantillon]{.alert}
+- Inférer les propriétés d'une [population]{.alert} à partir d'un [échantillon]{.alert}
 
 
 

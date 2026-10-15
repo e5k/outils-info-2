@@ -69,31 +69,6 @@ ax.plot(aire, prediction, color="tab:red", label="Modèle")  # <1>
 
 **À retenir**: trier `x` avant de tracer une courbe évite les zigzags artificiels.
 
-### `ax.scatter()` {#matplotlib-scatter}
-
-[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.scatter.html)
-
-**Objectif**: représenter une observation par point à partir de deux vecteurs numériques.
-
-**Arguments principaux**:
-
-- `x` (`Series` ou tableau numérique): coordonnées horizontales des points;
-- `y` (`Series` ou tableau numérique): coordonnées verticales des points;
-- `c` (`str` ou tableau de couleurs): couleur unique ou couleur attribuée à chaque point;
-- `s` (`float`): surface des marqueurs;
-- `alpha` (`float`): opacité comprise entre `0` et `1`;
-- `label` (`str`): texte affiché dans la légende.
-
-**Exemple**:
-
-```{python}
-ax.scatter(df["SiO2"], df["K2O"], alpha=0.4)  # <1>
-```
-
-1. Tracer directement les deux séries sans passer leur nom à Seaborn.
-
-**À retenir**: préférez `sns.scatterplot()` lorsque les couleurs, symboles ou tailles viennent de colonnes du tableau.
-
 ### `ax.axhline()` {#matplotlib-axhline}
 
 [Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.axhline.html)
@@ -138,37 +113,6 @@ ax.axvline(mediane, color="tab:orange", linestyle="--", label="Médiane")  # <1>
 1. Situer la médiane sur une distribution.
 
 **À retenir**: la ligne matérialise une valeur déjà calculée; elle ne constitue pas une nouvelle observation.
-
-### `ax.errorbar()` {#matplotlib-errorbar}
-
-[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.errorbar.html)
-
-**Objectif**: représenter une estimation accompagnée d’une incertitude verticale ou horizontale.
-
-**Arguments principaux**:
-
-- `x` (`Series` ou tableau numérique): positions horizontales des estimations;
-- `y` (`Series` ou tableau numérique): positions verticales des estimations;
-- `yerr` (`Series` ou tableau numérique): longueurs des incertitudes verticales;
-- `xerr` (`Series` ou tableau numérique): longueurs des incertitudes horizontales;
-- `fmt` (`str`): symbole utilisé pour les estimations, par exemple `"o"`;
-- `capsize` (`float`): largeur des extrémités des barres, en points.
-
-**Exemple**:
-
-```{python}
-ax.errorbar(  # <1>
-    x=resume.index,
-    y=resume["moyenne"],
-    yerr=resume["marge95"],
-    fmt="o",
-    capsize=5,
-)
-```
-
-1. Montrer chaque moyenne avec la marge de son intervalle à 95 %.
-
-**À retenir**: précisez toujours ce que les barres représentent — écart-type, erreur-type ou intervalle de confiance. Ces quantités ne sont pas interchangeables.
 
 ### `ax.fill_between()` {#matplotlib-fill-between}
 
@@ -318,56 +262,6 @@ sns.ecdfplot(data=df, x="hauteur_eau", ax=ax)  # <1>
 1. Tracer la distribution cumulative sans choisir de classes d’histogramme.
 
 **À retenir**: l’ECDF conserve chaque observation et permet de lire directement des proportions ou des quantiles.
-
-### `sns.countplot()` {#seaborn-countplot}
-
-[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.countplot.html)
-
-**Objectif**: compter les observations de chaque catégorie.
-
-**Arguments principaux**:
-
-- `data` (`DataFrame`): tableau contenant les observations;
-- `x` ou `y` (`str`): nom de la colonne catégorielle à compter;
-- `order` (`list[str]`): ordre d’affichage des catégories;
-- `hue` (`str`): nom d’une seconde colonne catégorielle utilisée pour subdiviser les effectifs;
-- `ax` (`Axes`): axe Matplotlib dans lequel tracer le graphique.
-
-**Exemple**:
-
-```{python}
-sns.countplot(data=df, y="eruption", order=ordre, ax=ax)  # <1>
-```
-
-1. Montrer les effectifs dans un ordre choisi explicitement.
-
-**À retenir**: utilisez `countplot` pour les observations brutes; utilisez `barplot` lorsque la hauteur est une statistique.
-
-### `sns.barplot()` {#seaborn-barplot}
-
-[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.barplot.html)
-
-**Objectif**: représenter une statistique résumée par catégorie.
-
-**Arguments principaux**:
-
-- `data` (`DataFrame`): tableau contenant les observations;
-- `x` (`str`): nom de la colonne catégorielle définissant les groupes;
-- `y` (`str`): nom de la colonne numérique résumée;
-- `estimator` (`str` ou fonction): statistique représentée par la hauteur, la moyenne par défaut;
-- `errorbar` (`str`): incertitude affichée, par exemple `"sd"` pour l’écart-type;
-- `hue` (`str`): nom d’une seconde colonne catégorielle;
-- `ax` (`Axes`): axe Matplotlib dans lequel tracer le graphique.
-
-**Exemple**:
-
-```{python}
-sns.barplot(data=df, x="eruption", y="SiO2", errorbar="sd", ax=ax)  # <1>
-```
-
-1. Tracer la moyenne de SiO₂ et un écart-type par éruption.
-
-**À retenir**: un barplot masque la distribution; accompagnez-le d’effectifs ou préférez boxplot/stripplot.
 
 ### `sns.boxplot()` {#seaborn-boxplot}
 
@@ -526,33 +420,6 @@ sns.scatterplot(  # <1>
 
 **À retenir**: chaque encodage doit répondre à une question; trop de dimensions rendent la figure illisible.
 
-### `sns.regplot()` {#seaborn-regplot}
-
-[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.regplot.html)
-
-**Objectif**: montrer les observations et une tendance de régression.
-
-**Arguments principaux**:
-
-- `data` (`DataFrame`): tableau contenant les observations;
-- `x` (`str`): nom de la colonne utilisée comme prédicteur;
-- `y` (`str`): nom de la colonne utilisée comme réponse;
-- `order` (`int`): degré du polynôme ajusté; `1` produit une droite;
-- `ci` (`int` ou `None`): niveau de l’intervalle de confiance en pourcentage, ou `None` pour le masquer;
-- `scatter_kws` (`dict`): propriétés graphiques transmises aux points;
-- `line_kws` (`dict`): propriétés graphiques transmises à la ligne;
-- `ax` (`Axes`): axe Matplotlib dans lequel tracer le graphique.
-
-**Exemple**:
-
-```{python}
-sns.regplot(data=df, x="log_aire", y="log_magnitude", ax=ax)  # <1>
-```
-
-1. Ajuster visuellement une droite sur les variables déjà transformées.
-
-**À retenir**: cette figure explore une tendance; elle ne vérifie ni causalité, ni indépendance, ni adéquation des résidus.
-
 ### `sns.lineplot()` {#seaborn-lineplot}
 
 [Documentation officielle](https://seaborn.pydata.org/generated/seaborn.lineplot.html)
@@ -579,36 +446,6 @@ sns.lineplot(data=df, x="porosity_pct", y="prediction", ax=ax)  # <1>
 1. Trace les valeurs prédites dans l’ordre de la variable en abscisse.
 
 **À retenir**: triez explicitement les valeurs de `x` lorsque la ligne doit représenter une fonction ajustée.
-
-### `sns.relplot()` {#seaborn-relplot}
-
-[Documentation officielle](https://seaborn.pydata.org/generated/seaborn.relplot.html)
-
-**Objectif**: construire des nuages ou lignes séparés en facettes.
-
-**Arguments principaux**:
-
-- `data` (`DataFrame`): tableau contenant les observations;
-- `x` (`str`): nom de la colonne placée en abscisse;
-- `y` (`str`): nom de la colonne placée en ordonnée;
-- `hue` (`str`): nom d’une colonne utilisée pour la couleur;
-- `col` (`str`): nom d’une colonne catégorielle créant un panneau par modalité;
-- `row` (`str`): nom d’une colonne catégorielle créant une ligne de panneaux;
-- `col_wrap` (`int`): nombre maximal de panneaux par ligne;
-- `kind` (`str`): type de graphique, par exemple `"scatter"` ou `"line"`.
-
-**Exemple**:
-
-```{python}
-grille = sns.relplot(  # <1>
-    data=df, x="SiO2", y="K2O",
-    col="eruption", col_wrap=3, kind="scatter",
-)
-```
-
-1. Répéter le même repère pour chaque éruption.
-
-**À retenir**: conservez des axes partagés lorsque l’objectif est de comparer les groupes.
 
 ### `sns.lmplot()` {#seaborn-lmplot}
 

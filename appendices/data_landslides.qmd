@@ -71,7 +71,7 @@ df.columns = colonnes_source  # <3>
 
 La colonne `event_date_raw` est conservée telle quelle, car la précision historique varie d’un événement à l’autre. La fonction suivante extrait seulement l’information réellement présente: une année, un mois ou un jour. Elle ne fabrique donc pas un 1er janvier lorsque seule l’année est connue.
 
-Les dictionnaires traduisent ensuite les codes de milieu, de cause et de dommage. [`map()`](doc_pandas.qmd#pandas-map) crée une nouvelle colonne descriptive sans supprimer le code source.
+Les dictionnaires traduisent ensuite les codes de milieu, de cause et de dommage. [`map()`](https://pandas.pydata.org/docs/reference/api/pandas.Series.map.html) crée une nouvelle colonne descriptive sans supprimer le code source.
 
 ```{python}
 #| lst-label: lst-python-charger-volcans-glissements-categories
@@ -145,7 +145,7 @@ df["damage_class"] = df["damage_class_code"].map({
 
 ## Convertir les mesures et documenter les décisions {#sec-data-glissements-nettoyage}
 
-[`pd.to_numeric()`](doc_pandas.qmd#pandas-to-numeric) garantit que les mesures sont numériques et transforme les textes incompatibles en valeurs manquantes. Un volume exactement égal à zéro ne représente pas ici un glissement sans volume: il signale une valeur non renseignée. Le remplacement est donc accompagné d’un indicateur qui permet de retrouver les lignes concernées.
+[`pd.to_numeric()`](https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html) garantit que les mesures sont numériques et transforme les textes incompatibles en valeurs manquantes. Un volume exactement égal à zéro ne représente pas ici un glissement sans volume: il signale une valeur non renseignée. Le remplacement est donc accompagné d’un indicateur qui permet de retrouver les lignes concernées.
 
 ```{python}
 #| lst-label: lst-python-charger-volcans-glissements-nettoyage

@@ -318,9 +318,9 @@ Cette question servira de mini-investigation à la fin de l’exercice. Elle mon
 1. Créez un notebook `semaine_02.ipynb` dans le dossier `outils_info`
 2. Téléchargez les données et placez-les dans le dossier `outils_info/data`
 3. Suivre [Semaine 2]{.alert} depuis le site
-   - Copier/coller le code fournit (tout en expérimentant!)
+   - Copier/coller le code fourni (tout en expérimentant!)
    - Répondez aux [questions]{.alert}
-4. Utilisez les [cheat sheets]{.alert} et la [documentation simplifiée]{.alert} pour experimenter et découvrir de nouvelles fonctionnalités
+4. Utilisez les [cheat sheets]{.alert} et la [documentation simplifiée]{.alert} pour expérimenter et découvrir de nouvelles fonctionnalités
 5. Répondez à la [Mini investigation]{.alert} et documentez votre code avec Markdown
 
 ## Question fil rouge
@@ -348,7 +348,7 @@ Rappeler la structure attendue du notebook: question, méthode, résultat et con
 <span style="font-size: 0.5em;">&nbsp;</span>
 
 
-A la fin de l'exercise, vous devriez pouvoir:
+À la fin de l'exercice, vous devriez pouvoir:
 
 - [x] Expliquer ce que représentent les lignes et les colonnes d’un tableau
 - [x] Vérifier la structure d’un fichier avant l’analyse

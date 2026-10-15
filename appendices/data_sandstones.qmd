@@ -18,7 +18,7 @@ Les semaines 6–8 utilisent le premier fichier. Les deux autres sont conservés
 
 ## Lire et renommer les variables {#sec-data-gres-lecture}
 
-[`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) charge les 38 lignes sans filtre. [`rename()`](doc_pandas.qmd#pandas-rename) remplace ensuite les en-têtes longs par des noms qui conservent explicitement les unités.
+[`pd.read_csv()`](doc_pandas.qmd#pandas-read-csv) charge les 38 lignes sans filtre. [`rename()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html) remplace ensuite les en-têtes longs par des noms qui conservent explicitement les unités.
 
 ```{python}
 #| lst-label: lst-python-charger-volcans-gres-lecture
@@ -59,7 +59,7 @@ k_{\mathrm{mD}}
 \frac{k_{\mathrm{source}}\times10^{-15}}{9.869233\times10^{-16}}.
 $$ {#eq-data-gres-module-sec}
 
-Dans @eq-data-gres-module-sec, $k_{\mathrm{source}}$ est la valeur numérique fournie dans l’unité $10^{-15}$ m², $9.869233\times10^{-16}$ m² est la valeur d’un millidarcy et $k_{\mathrm{mD}}$ est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne `permeability_detected` signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. [`insert()`](doc_pandas.qmd#pandas-insert) place les nouvelles variables à proximité de la colonne dont elles dérivent, [`rename()`](doc_pandas.qmd#pandas-rename) remplace le nom temporaire après la conversion et [`round()`](doc_pandas.qmd#pandas-round) limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.
+Dans @eq-data-gres-module-sec, $k_{\mathrm{source}}$ est la valeur numérique fournie dans l’unité $10^{-15}$ m², $9.869233\times10^{-16}$ m² est la valeur d’un millidarcy et $k_{\mathrm{mD}}$ est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne `permeability_detected` signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. [`insert()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.insert.html) place les nouvelles variables à proximité de la colonne dont elles dérivent, [`rename()`](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html) remplace le nom temporaire après la conversion et [`round()`](doc_pandas.qmd#pandas-round) limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.
 
 ```{python}
 #| lst-label: lst-python-charger-volcans-gres-variables-derivees

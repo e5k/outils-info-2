@@ -1,0 +1,523 @@
+---
+title: "Semaine 5 — De l'échantillon à la population"
+subtitle: "Outils informatiques pour les géosciences II"
+date: "6 novembre 2026"
+lang: fr
+---
+
+```{python}
+#| include: false
+
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from scipy import stats
+
+sns.set_context("talk")
+plt.style.use("../assets/plots.mplstyle")
+
+# Trois comparaisons fictives, distinctes du fichier utilisé en exercice.
+generateur = np.random.default_rng(8)
+groupe_a = generateur.normal(size=25)
+groupe_b = generateur.normal(size=25)
+groupe_a = (groupe_a - groupe_a.mean()) / groupe_a.std(ddof=1)
+groupe_b = (groupe_b - groupe_b.mean()) / groupe_b.std(ddof=1)
+
+cas = [
+    ("1 · Petit écart", groupe_a, groupe_b + 0.2),
+    ("2 · Grand écart", groupe_a, groupe_b + 1.2),
+    ("3 · Grand écart, dispersion", groupe_a, 3 * groupe_b + 1.2),
+]
+
+resultats = []
+for nom, a, b in cas:
+    test = stats.ttest_ind(b, a, equal_var=False)
+    resultats.append({
+        "nom": nom,
+        "difference": b.mean() - a.mean(),
+        "se": np.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b)),
+        "t": test.statistic,
+        "p": test.pvalue,
+        "ddl": test.df,
+        "ic": test.confidence_interval(confidence_level=0.95),
+    })
+
+
+def tracer_comparaisons(cas):
+    fig, axes = plt.subplots(3, 1, figsize=(3.5, 6), sharex=True, sharey=True)
+    for ax, (nom, a, b) in zip(axes, cas):
+        for position, valeurs, couleur in [(0, a, "#5b8aab"), (0.55, b, "darkorange")]:
+            ax.scatter(valeurs, position + np.linspace(-0.10, 0.10, len(valeurs)),
+                       color=couleur, s=28, alpha=0.8)
+            ax.plot([valeurs.mean(), valeurs.mean()], [position - 0.14, position + 0.14],
+                    color="#23373b", linewidth=3)
+        ax.set_title(nom, fontsize=14)
+        ax.set_xlim(-6, 6)
+        ax.set_ylim(-0.25, 0.80)
+        ax.set_yticks([0, 0.55], ["A", "B"])
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    axes[-1].set_xlabel("Valeur fictive", fontsize=14)
+    return fig
+
+```
+
+## Question
+
+- **Semaine passée**: Volumes de glissements de terrain [observés]{.alert}
+  - A l'échelle de [l'échantillon]{.alert}, par [mécanisme]{.alert} de génération
+
+<span style="font-size: 0.5em;"></span>
+
+- **Aujourd'hui**: [Inférer les propriétés]{.alert} + [comparer]{.alert} des **distributions**
+  - [Comparer]{.alert} les volumes de glissement de terrains générés par [différents mécanismes ]{.alert}
+
+<span style="font-size: 0.5em;"></span>
+
+- **Objectif**:
+  - Estimer des [différences]{.alert} entre les moyennes des populations
+  - [Tester un hypothèse]{.alert} et [interpréter]{.alert} les résultats
+  - Définir une [intervalle de confiance]{.alert}
+
+
+
+## Comparer deux mécanismes
+
+<!-- BEGIN COL -->
+:::: {.columns} 
+::: {.column width="60%"}
+
+Deux mécanismes physiques envisagés:
+
+- **Activité volcanique:** déformation, séismes, altération ou effondrement peuvent déstabiliser un édifice.
+- **Précipitations:** l'eau peut augmenter la pression dans les pores et réduire la résistance des matériaux.
+
+::: {.fragment }
+> Les glissements associés à l'activité volcanique et aux précipitations ont-ils des volumes typiques différents?
+:::
+
+
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="36%"}
+
+![](img/semaine_04/dohmen_2025_fig3b.png){width=100% .img-up-0 .lightbox}
+
+:::
+:::: 
+<!-- END COL -->
+
+::: {.notes}
+Ces mécanismes motivent la comparaison. Ils ne suffisent pas, à eux seuls, à prédire les volumes des glissements documentés. La séance porte sur la quantification d'une différence et de son incertitude, pas sur la démonstration d'une cause unique.
+:::
+
+
+
+## Données
+
+Deux modifications par rapport à la [semaine 4]{.alert}
+
+### 1. Simulations de données
+
+- Nombre de volumes limité dans le catalogue → [simulation]{.alert} de données
+- Sert à comprendre la [méthode]{.alert} → aucune nouvelle observation géologique
+
+::: {.fragment }
+### 2. Transformation en logarithme
+
+- Semaine 4 = [affichage]{.alert} en logarithme → aujourd'hui = [transformation]{.alert}
+- Création d'une nouvelle variable `log10_volume` utilisée pour [l'analyse]{.alert}
+- $10^6$ m³ devient 6; $10^7$ m³ devient 7 → une différence de 1 en log₁₀ correspond à un [rapport de 10]{.alert} entre les volumes
+
+::: {.notes}
+Les volumes sont tous strictement positifs. La transformation réduit la forte asymétrie et rend la comparaison des groupes plus adaptée à un test fondé sur des moyennes. Elle ne garantit pas à elle seule que  toutes les hypothèses du test sont satisfaites.
+:::
+:::
+
+
+## Trois comparaisons fictives
+
+:::: {.columns}
+::: {.column width="66%"}
+
+Deux échantillons **[A]{style="color: #5b8aab;"}** et **[B]{.alert}**, **25 valeurs** chacun
+
+1. Petit écart entre [moyennes]{.alert}, même [dispersion]{.alert}
+2. Grand écart entre [moyennes]{.alert}, même [dispersion]{.alert}
+3. Grand écart entre [moyennes]{.alert}, grande [dispersion]{.alert}
+
+:::
+::: {.column width="4%"}
+:::
+
+::: {.column width="30%"}
+
+:::: {.img-up-50}
+```{python}
+#| echo: false
+#| fig-class: nostretch
+
+fig = tracer_comparaisons(cas)
+plt.show()
+```
+::::
+
+:::
+::::
+
+
+::: {.notes}
+Les valeurs ont été construites pour isoler deux changements: du cas 1 au cas 2, l'écart entre les moyennes augmente sans changement de dispersion; du cas 2 au cas 3, cet écart reste constant, mais la dispersion du groupe B augmente. Il ne s'agit pas de résultats du jeu de données de la séance.
+:::
+
+# Mesurer l'écart {background-color="#2F4647"}
+
+## Le signal: la différence des moyennes
+
+
+:::: {.columns}
+::: {.column width="66%"}
+
+Différence entre les [moyennes]{.alert} des deux [échantillons]{.alert}:
+
+$$
+\widehat{\Delta}=\bar{x}_B-\bar{x}_A.
+$$
+
+::: {style="width:100%; display:flex; justify-content:center; text-align: center"}
+
+
+| Scénario | Différence $\widehat{\Delta}$ |
+|:------------|------------:|
+| 1 | 0.20 |
+| 2 | 1.20 |
+| 3 | 1.20 |
+
+:::
+
+:::
+::: {.column width="4%"}
+:::
+
+::: {.column width="30%"}
+
+:::: {.img-up-50}
+```{python}
+#| echo: false
+#| fig-class: nostretch
+
+fig = tracer_comparaisons(cas)
+plt.show()
+```
+::::
+
+:::
+::::
+
+
+
+::: {.notes}
+Le chapeau sur $\Delta$ rappelle que la différence est estimée à partir d'échantillons. Dans le cours, les moyennes porteront sur les log-volumes des groupes volcanique et précipitations. Leur différence pourra alors être retranscrite en facteur multiplicatif avec $10^{\widehat{\Delta}}$.
+:::
+
+## Le bruit: l'erreur-type de la différence
+
+
+:::: {.columns}
+::: {.column width="66%"}
+
+- **Erreur-type** $SE_{\widehat{\Delta}}$: variation de la [différence entre moyennes]{.alert} si [l'échantillonnage était répété]{.alert}.
+- Dépend de l'écart-type $s$ et du nombre d'observations $n$
+
+::::: {style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; font-size: 0.72em;"}
+
+:::: {}
+
+<!-- **Erreur-type de la différence** -->
+
+$$
+SE_{\widehat{\Delta}}=\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}
+$$
+
+::::
+
+:::: {}
+
+<!-- **Écart-type du groupe $g$** -->
+
+$$
+s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
+$$
+
+::::
+
+:::::
+
+
+
+
+<style>
+.table-erreur-type table { width: 50%; table-layout: fixed; }
+</style>
+
+::: {.table-erreur-type style="width:100%; display:flex; justify-content:center; text-align: center"}
+
+| Scénario | $\widehat{\Delta}$ | $SE_{\widehat{\Delta}}$ |
+|:------------------------------|----------------------:|----------------------:|
+| 1  | 0.20 | 0.28 |
+| 2  | 1.20 | 0.28 |
+| 3  | 1.20 | 0.63 |
+
+:::
+
+:::
+::: {.column width="4%"}
+:::
+
+::: {.column width="30%"}
+
+:::: {.img-up-50}
+```{python}
+#| echo: false
+#| fig-class: nostretch
+
+fig = tracer_comparaisons(cas)
+plt.show()
+```
+::::
+
+:::
+::::
+
+
+
+
+::: {.notes}
+
+- L’écart-type décrit la dispersion des valeurs dans chaque groupe.
+- L'erreur-type décrit l'incertitude sur une différence de moyennes, et non la dispersion des valeurs individuelles. Les cas 2 et 3 partagent le même écart moyen, mais la plus forte dispersion du groupe B dans le cas 3 augmente l'erreur-type.
+
+:::
+
+## La statistique t: l'écart rapporté à l'erreur-type
+
+:::: {.columns}
+::: {.column width="66%"}
+
+La statistique $t$ exprime la différence observée **en nombre d'erreurs-types**:
+
+$$
+t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
+$$
+
+<style>
+.table-statistique-t table { width: 100%; table-layout: fixed; }
+</style>
+
+::: {.table-statistique-t style="width:100%;"}
+
+| Scénario | $\widehat{\Delta}$ | $SE_{\widehat{\Delta}}$ | $t$ |
+|:--------|-------------------:|------------------------:|----:|
+| 1 | 0.20 | 0.28 | 0.71 |
+| 2 | 1.20 | 0.28 | 4.24 |
+| 3 | 1.20 | 0.63 | 1.90 |
+
+:::
+
+
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="30%"}
+
+:::: {.img-up-50}
+```{python}
+#| echo: false
+#| fig-class: nostretch
+
+fig = tracer_comparaisons(cas)
+plt.show()
+```
+::::
+
+:::
+::::
+
+::: {.notes}
+La statistique $t$ est sans unité. Son signe donne le sens de l'écart entre B et A. Elle ne donne pas une probabilité: pour juger si une telle valeur serait inhabituelle, il faudra d'abord formuler une hypothèse sur les populations et préciser la distribution attendue de $t$ sous cette hypothèse. Les trois valeurs affichées proviennent uniquement des jeux fictifs.
+:::
+
+# Tester une hypothèse {background-color="#2F4647"}
+
+## Les deux hypothèses
+
+Nous passons de l'écart **observé** dans les échantillons à une question sur les moyennes des **populations**:
+
+$$
+\begin{aligned}
+H_0 &: \mu_B-\mu_A=0 \\
+H_1 &: \mu_B-\mu_A\ne0
+\end{aligned}
+$$
+
+$H_0$ suppose une différence moyenne nulle. $H_1$ suppose une différence moyenne non nulle. Le test demande si nos données sont compatibles avec $H_0$, compte tenu de la variabilité d'échantillonnage.
+
+::: {.notes}
+$\mu_A$ et $\mu_B$ désignent les moyennes des populations fictives, distinctes des moyennes observées $\bar{x}_A$ et $\bar{x}_B$. Dans le cours, A et B seront remplacés par les groupes de glissements associés aux précipitations et à l'activité volcanique. Le test est bilatéral.
+:::
+
+## Pourquoi le test de Welch?
+
+Le test de Student classique suppose une **variance commune** aux deux populations comparées.
+
+Le test de **Welch** compare les moyennes sans imposer l'égalité des variances. Il convient donc aussi au cas 3, où le groupe B est plus dispersé. Il suppose toujours des observations indépendantes et une comparaison adaptée à la question scientifique.
+
+::: {.fragment}
+
+Le choix du test découle de la structure des données. Il précède la lecture de la valeur $p$.
+
+:::
+
+::: {.notes}
+Welch n'élimine pas les autres hypothèses: indépendance des observations, qualité de la mesure et adéquation de la comparaison restent nécessaires.
+:::
+
+## Que signifie la valeur $p$?
+
+Supposons que $H_0$ soit vraie et que les hypothèses du test tiennent. La valeur $p$ est la probabilité d'obtenir, par échantillonnage, une statistique **au moins aussi éloignée de zéro** que celle observée. Dans un test bilatéral, on considère les deux côtés de la distribution.
+
+::: {.fragment}
+
+Cette valeur **n'est pas** la probabilité que $H_0$ soit vraie. Elle **ne mesure pas** non plus l'amplitude de la différence.
+
+:::
+
+::: {.notes}
+La valeur observée à comparer est la statistique $t$, pas le volume d'un glissement individuel. Le test bilatéral compte les écarts aussi extrêmes dans les deux directions.
+:::
+
+## Les trois valeurs $p$
+
+Chaque courbe représente les valeurs possibles de $t$ **si $H_0$ était vraie**, selon le test de Welch appliqué au cas fictif. Les deux zones colorées représentent les résultats au moins aussi éloignés de zéro que le $t$ observé.
+
+```{python}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.8
+#| out-width: 95%
+#| fig-class: nostretch
+
+x = np.linspace(-5, 5, 600)
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.8), sharey=True)
+
+for ax, resultat in zip(axes, resultats):
+    t_observe = abs(resultat["t"])
+    densite = stats.t.pdf(x, df=resultat["ddl"])
+    ax.plot(x, densite, color="#23373b")
+    ax.fill_between(x, densite, where=np.abs(x) >= t_observe, color="darkorange")
+    ax.axvline(t_observe, color="#23373b", linestyle="--")
+    ax.axvline(-t_observe, color="#23373b", linestyle="--")
+    p_texte = "p < 0.001" if resultat["p"] < 0.001 else f'p = {resultat["p"]:.3f}'
+    ax.set_title(f'{resultat["nom"][0]} · {p_texte}', fontsize=12)
+    ax.set_xlabel("$t$ sous $H_0$")
+    ax.set_xlim(-5, 5)
+    ax.set_ylim(bottom=0)
+    ax.spines[["top", "right"]].set_visible(False)
+axes[0].set_ylabel("Densité sous $H_0$")
+fig.tight_layout()
+```
+
+Dans les cas 1 et 3, un résultat aussi extrême reste relativement plausible sous $H_0$. Dans le cas 2, il serait rare. **La différence observée est pourtant identique dans les cas 2 et 3.**
+
+::: {.notes}
+Les distributions et les valeurs $p$ sont calculées pour les trois jeux fictifs. Les courbes représentent la distribution théorique de $t$ sous $H_0$ avec les degrés de liberté propres à chaque test de Welch. La surface colorée est une probabilité conditionnelle, pas la probabilité que $H_0$ soit vraie.
+:::
+
+## Décision statistique et conclusion scientifique
+
+Fixons $\alpha=0.05$ pour les trois exemples. Dans le **cas 2**, $p<\alpha$: l'écart observé est difficile à expliquer par la seule variabilité d'échantillonnage prévue sous $H_0$. Dans les **cas 1 et 3**, nous ne rejetons pas $H_0$.
+
+Ne pas rejeter $H_0$ ne prouve **pas** que les moyennes des populations sont égales. Dans le cas 3, le signal est aussi grand que dans le cas 2, mais les données plus dispersées laissent davantage d'incertitude.
+
+::: {.notes}
+Le seuil $\alpha$ contrôle le taux de faux positifs à long terme lorsque $H_0$ et les hypothèses du test sont vraies. Il ne donne pas la probabilité que la conclusion tirée de cet échantillon soit fausse. Ces décisions concernent uniquement les jeux fictifs.
+:::
+
+# Estimer et discuter {background-color="#2F4647"}
+
+## Le test ne donne pas toute la réponse
+
+Le test compare la différence moyenne à **une seule valeur hypothétique: zéro**.
+
+L'**intervalle de confiance** fournit une plage de différences compatibles avec les données et le modèle du test. Il complète l'estimation ponctuelle en indiquant sa précision.
+
+::: {.notes}
+Éviter de présenter l'intervalle comme la probabilité que le paramètre fixe se trouve entre deux bornes déjà calculées. Avec cette méthode, 95 % des intervalles construits sur des échantillons répétés couvriraient la différence de population.
+:::
+
+## Lire un intervalle de confiance
+
+Le point représente la différence estimée entre B et A. Le segment montre l'**intervalle de confiance à 95 %** de cette différence, calculé avec la méthode de Welch. La ligne verticale marque zéro.
+
+```{python}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 4
+#| out-width: 90%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(10, 4))
+for position, resultat in zip([3, 2, 1], resultats):
+    centre = resultat["difference"]
+    borne_basse, borne_haute = resultat["ic"].low, resultat["ic"].high
+    ax.errorbar(centre, position,
+                xerr=[[centre - borne_basse], [borne_haute - centre]],
+                fmt="o", color="darkorange", capsize=5, linewidth=2)
+ax.axvline(0, color="#23373b", linestyle="--")
+ax.set_yticks([3, 2, 1], ["1 · Petit écart", "2 · Grand écart", "3 · Plus dispersé"])
+ax.set_xlabel("Différence entre les moyennes (unité fictive)")
+ax.set_xlim(-0.8, 3.0)
+ax.set_ylim(0.5, 3.5)
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+
+Dans le **cas 2**, l'intervalle exclut zéro. Dans les **cas 1 et 3**, zéro reste compatible avec les données. L'intervalle du cas 3 est beaucoup plus large que celui du cas 2, malgré leur même différence estimée.
+
+Dans le cours, vous calculerez l'intervalle sur les **log-volumes** du jeu de données de la séance, puis retranscrirez ses bornes en facteurs multiplicatifs.
+
+::: {.notes}
+Un intervalle de confiance ne signifie pas qu'il y a 95 % de chances que le paramètre fixe se trouve entre les deux bornes calculées. Avec cette méthode, 95 % des intervalles construits sur des échantillons répétés couvriraient la différence de population. Les trois intervalles concernent uniquement les exemples fictifs.
+:::
+
+## Retour au catalogue naturel
+
+Les trois exemples fictifs isolent l'effet de l'**écart entre groupes** et de leur **dispersion**. Le fichier synthétique de l'exercice est distinct: ses résultats restent à établir par les étudiants.
+
+Le catalogue réel contient moins de volumes par cause. Il rassemble des événements publiés, dont la disponibilité des mesures peut dépendre du contexte et de la taille de l'événement.
+
+::: {.fragment}
+
+Une petite valeur $p$ dans un exemple simulé ne prouve **aucune relation universelle** entre mécanisme déclencheur et volume des glissements naturels.
+
+:::
+
+::: {.notes}
+Les trois exemples et le fichier d'exercice constituent des démonstrations de méthode, pas des découvertes géologiques. Un retour au catalogue réel demanderait de revoir effectifs, comparabilité des mesures, indépendance et biais de documentation.
+:::
+
+# Aujourd'hui {background-color="#2F4647"}
+
+## Votre investigation
+
+1. Visualisez les deux groupes en volumes bruts, puis en log-volumes. Expliquez pourquoi la seconde comparaison est plus lisible.
+2. Estimez la différence moyenne et traduisez-la en facteur multiplicatif.
+3. Formulez $H_0$ et $H_1$, réalisez le test de Welch et interprétez $t$ et $p$.
+4. Calculez l'intervalle à 95 % et discutez **l'amplitude**, **la précision** et **la portée** de votre conclusion.
+
+**Livrable:** une réponse qui sépare clairement résultat observé, décision statistique et limites de généralisation.
+
+::: {.notes}
+Renvoyer à la semaine 5 du livre pour les questions, les indices et la documentation des fonctions. Les méthodes de corrélation de la semaine 6 introduiront une autre question: comment deux propriétés numériques varient-elles ensemble?
+:::

@@ -1,4 +1,7 @@
-"""Build every artifact required before publishing the Quarto book."""
+"""Build every artifact required before publishing the Quarto book.
+
+Use --no-compress to skip PDF compression, keeping the usual PDF filenames.
+"""
 
 from __future__ import annotations
 

@@ -19,7 +19,7 @@ Nous allons ici nous concentrer sur les volumes des glissements associés à deu
 
 Nous allons formuler une question parmis d'autres possibles: les volumes des glissements générés par les précipitations sont-ils les mêmes que ceux générés par l'activité volcanique? Il ne s'agira pas seulement de répondre par *oui* ou *non*, mais de quantifier cette différence afin de justifier et de pouvoir défendre notre argument. La démarche suivra deux étapes. Nous mesurerons d’abord l’amplitude de la différence observée entre les échantillons. Nous introduirons ensuite un **test d’hypothèse** qui nous permettra de définir si cette différence est assez grande, par rapport à la variabilité des données, pour justifier si les volumes générés par les différent mécanismes sont les mêmes ou sont différents.
 
-Le catalogue réel contient peu d’observations dans certaines catégories. Pour démontrer le raisonnement statistique avec un effectif plus adapté, **nous avons produit un jeu de données synthétique** qui conserve les ordres de grandeur et l’asymétrie des volumes observés. Sa [génération est entièrement reproductible @sec-data-glissements-generation-synthetique] à la suite de la préparation du catalogue réel.
+Le catalogue réel contient peu d’observations dans certaines catégories. Pour démontrer le raisonnement statistique avec un effectif plus adapté, **nous avons produit un jeu de données synthétique** qui conserve les ordres de grandeur et l’asymétrie des volumes observés. Sa [génération](@sec-data-glissements-generation-synthetique) est entièrement reproductible.
 
 
 ### Question fil rouge
@@ -275,7 +275,7 @@ Vous effectuez le test et calculez **une valeur $t$ de 3,2**. Cela signifie que 
 
 **2. La p-value (La probabilité d'un coup de chance)**
 
-Le logiciel statistique traduit cette valeur $t$ de 3,2 en une **p-value de 0.01**. 
+Le test statistique traduit cette valeur $t$ de 3,2 en une **p-value de 0.01**. 
 
 > "S'il n'y avait réellement **aucune** différence de niveau d'arsenic entre ces sites (l'hypothèse nulle), il n'y aurait qu'**1 % de chances** que le pur hasard de l'échantillonnage génère une valeur $t$ de 3,2 ou plus."
 
@@ -289,7 +289,7 @@ Avant même de prélever les échantillons de sol, vous deviez décider du risqu
 
 Maintenant, vous comparez simplement votre probabilité observée de coup de chance (p-value) à votre probabilité maximale tolérée (alpha).
 
--  **Est-ce que $0.01 \le 0.05$?** Oui. 
+-  **Est-ce que $0.01 \le 0.05$?** → Oui. 
 -  **Conclusion:** La valeur $t$ observée de 3,2 est *trop extrême* pour être simplement attribuée à la chance. Elle franchit votre ligne rouge. Vous **rejetez l'hypothèse nulle** et déclarez que la différence est **statistiquement significative**.
 
 ---
@@ -425,7 +425,7 @@ Retour à la @exr-tsunamis-inference-intervalle
 
 ### Note: Revenir au petit échantillon réel {#sec-tsunamis-inference-petit-n}
 
-Dans ce jeu de données, nous avons considéré des données *simulées* afin d'augmenter la taille du catalogue à disposition et de rendre les conclusions évidentes. Le fichier réel sauvegardé en [semaine 3 @sec-tsunamis-preparation-sauvegarder] contient peu d’événements pour certaines causes et résulte d’un catalogue de cas publiés. 
+Dans ce jeu de données, nous avons considéré des données *simulées* afin d'augmenter la taille du catalogue à disposition et de rendre les conclusions évidentes. Le fichier réel sauvegardé en [semaine 3](@sec-tsunamis-preparation-sauvegarder) contient peu d’événements pour certaines causes et résulte d’un catalogue de cas publiés. 
 
 Un petit effectif ne rend pas le test de Welch invalide par définition, mais il rend la forme des populations et l’influence d’un événement extrême difficiles à évaluer. Un [bootstrap](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html) ou un [test de permutation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html) peuvent compléter l’analyse si leurs hypothèses sont défendables. Aucun test ne compense un catalogue biaisé, des événements dépendants ou des volumes mesurés de façon non comparable.
 
@@ -443,7 +443,7 @@ Les échantillons synthétiques permettent bien de dire quelque chose sur les po
 
 Cette conclusion ne s’étend pas directement à tous les glissements naturels. Le catalogue réel n’est pas un échantillon aléatoire des phénomènes terrestres et ses groupes sont petits. La séance montre ainsi la fonction exacte de l’inférence: relier un échantillon à une population **définie**, tout en séparant l’amplitude estimée, l’incertitude et les limites de généralisation.
 
-La [semaine 6 @sec-gres-correlation-charger-donnees] changera de problème: nous étudierons comment deux propriétés continues varient ensemble dans des grès.
+La [semaine 6](semaine_06-08_intro.qmd) changera de problème: nous étudierons comment deux propriétés continues varient ensemble dans des grès provenant de forages.
 
 ### Aide-mémoire
 

@@ -21,11 +21,11 @@ from pywebexercises.exercises import longmcq, torf
 
 Cette séance ouvre le bloc consacré aux [statistiques univariées](semaine_03-05_intro.qmd). Nous poursuivons l’introduction à `pandas` commencée en [semaine 2](semaine_02.qmd) avec un nouveau catalogue de données: les tsunamis déclenchés par des glissements de terrain, associés à une synthèse récente publiée dans *Natural Hazards* [@Dohmen2025; @Dohmen2025b]. Ces événements sont rares à l’échelle globale, mais ils peuvent produire des hauteurs d’eau considérables dans les fjords, les lacs et les réservoirs. L’[introduction du bloc](semaine_03-05_intro.qmd) décrit la source, la structure et les limites des données.
 
-Avant d'analyser aveuglement un nouveau jeu de données, il faut réaliser une *analyse exploratoire* qui a plusieurs objectifs:
+Avant d'analyser aveuglément un nouveau jeu de données, il faut réaliser une *analyse exploratoire* qui a plusieurs objectifs:
 
 1.  inspecter la structure du fichier;
 2.  identifier ce que représente une ligne (par exemple glissements vs tsunamis);
-3.  examiner catégories et valeurs manquantes et les valeurs extremes;
+3.  examiner les catégories, les valeurs manquantes et les valeurs extrêmes;
 4.  construire les échantillons utilisés pendant la suite du bloc.
 
 ### Questions fil rouge
@@ -99,7 +99,7 @@ df[["landslide_distance_m"]].info()  # <5>
 2.  Renvoie le nombre de lignes et de colonnes.
 3.  Transforme les noms de colonnes en une liste lisible.
 4.  Résume les types et le nombre de valeurs disponibles dans chaque colonne.
-5.  Conserve cette colonne sous forme de tableau et affiche son nombre de valeurs non manquantes.
+5.  Conserve cette colonne sous forme de `DataFrame` (@tip-series-vs-df) et affiche son nombre de valeurs non manquantes.
 
 Le catalogue contient de nombreuses variables, mais elles ne sont pas toutes complètes. Sa taille indique le nombre d’enregistrements, pas encore le nombre de phénomènes indépendants.
 :::
@@ -479,7 +479,7 @@ Pourquoi faut-il connaître l’effectif total de chaque cause avant de comparer
 :::
 
 ::: {#tip-construire-dataframe .callout-tip title="Comment créer un nouveau *DataFrame*?"}
-En Python, un dictionnaire s'écrit entre **accolades** `{}`. Chaque paire clé-valeur est séparée par un **deux-points** `:`, et les paires sont séparées par des **virgules** `,`. La **clé** est généralement une chaîne de caractères (entre guillemets). La **valeur** peut être n'importe quoi : une variable, une liste, un nombre, etc. Par exemple:
+En Python, un dictionnaire s'écrit entre **accolades** `{}`. Chaque paire clé-valeur est séparée par un **deux-points** `:`, et les paires sont séparées par des **virgules** `,`. La **clé** est généralement une chaîne de caractères (entre guillemets). La **valeur** peut être n'importe quoi: une variable, une liste, un nombre, etc. Par exemple:
 
 ``` python
 {

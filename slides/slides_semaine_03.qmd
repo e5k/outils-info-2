@@ -1,6 +1,6 @@
 ---
-title: "Semaine 3 — Statistiques univariées"
-subtitle: "Du catalogue à l’échantillon analysable"
+title: "Semaine 3 — Du catalogue à l’échantillon analysable"
+subtitle: "Outils informatiques pour les géosciences II"
 date: "23 octobre 2026"
 lang: fr
 ---
@@ -56,8 +56,10 @@ Les **statistiques univariées** décrivent [une seule variable]{.alert} à la f
 
 import numpy as np
 import matplotlib.pyplot as plt
+import seaborn as sns
+sns.set_context("talk")
+plt.style.use("../assets/plots.mplstyle")
 
-plt.xkcd(scale=1, length=100, randomness=2)
 
 rng = np.random.default_rng(3)
 n = 2_000
@@ -464,7 +466,7 @@ La disponibilité dépend aussi de la cause et du contexte. Les glissements sous
 3. Suivre [Semaine 3]{.alert} depuis le site
    - Copier/coller le code fournit (tout en expérimentant!)
    - Répondez aux [questions]{.alert}
-4. Utilisez les [cheat sheets]{.alert} et la [documentation simplifiée]{.alert} pour experimenter et découvrir de nouvelles fonctionnalités
+4. Utilisez les [cheat sheets]{.alert} et la [documentation simplifiée]{.alert} pour expérimenter et découvrir de nouvelles fonctionnalités
 5. Répondez à la [Mini investigation]{.alert} et documentez votre code avec Markdown
 6. Sauvegardez la table préparée pour la semaine 4
 

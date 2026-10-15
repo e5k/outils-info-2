@@ -1,0 +1,757 @@
+---
+title: "Semaine 4 — Visualiser et décrire une distribution"
+subtitle: "Outils informatiques pour les géosciences II"
+date: "30 octobre 2026"
+lang: fr
+---
+
+```{python}
+#| include: false
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.read_csv("../course/data/Dohmen_et-al_landslides_valid.csv")
+volume = df["landslide_volume_m3"].dropna()
+volume = volume[volume > 0]
+q1, mediane, q3 = volume.quantile([0.25, 0.50, 0.75])
+moyenne = volume.mean()
+
+volume_cause = df[df["landslide_volume_m3"] > 0].copy()
+volume_cause["cause_fr"] = volume_cause["landslide_cause"].replace({
+    "earthquake": "Séisme",
+    "unknown": "Inconnue",
+    "paraglacial conditions": "Paraglaciaire",
+    "anthropogenic activity": "Anthropique",
+    "volcanic activity": "Volcanisme",
+    "precipitation": "Précipitations",
+})
+ordre_causes = [
+    "Séisme", "Inconnue", "Paraglaciaire", "Anthropique",
+    "Volcanisme", "Précipitations",
+]
+effectifs_causes = volume_cause["cause_fr"].value_counts()
+etiquettes_causes = [
+    f"{cause} (n={effectifs_causes[cause]})" for cause in ordre_causes
+]
+
+sns.set_context("talk")
+plt.style.use("../assets/plots.mplstyle")
+```
+
+## Question
+
+- **Semaine passée**: [Données brutes]{.alert} → [catalogue utilisable]{.alert}
+  - Chargement, sélection de colonnes, filtre, analyse de données manquantes
+
+<span style="font-size: 0.5em;"></span>
+
+- **Aujourd'hui**: [Exploratory data analysis]{.alert} + [statistiques univariées]{.alert}
+  - *Quantification* → Statistiques descriptives
+  - *Visualisation* → Figures
+
+<span style="font-size: 0.5em;"></span>
+
+- **Objectif**:
+  - Comparaison
+  - Communication
+
+::: {.notes}
+Le catalogue et la préparation de l'échantillon ont déjà été présentés en semaine 3. Repartir directement du fichier validé; ne pas reprendre l'histoire du catalogue.
+:::
+
+
+## Données
+
+<span style="font-size: 0.5em;"></span>
+
+| Famille | Variables du catalogue | Rôle dans cette séance |
+|:---|:-------|:-------|
+| **Identifiants** | `landslide_id`, `tsunami_id` | distinguer glissements et tsunamis |
+| **Catégories** | `landslide_cause`, type, plan d'eau | définir des groupes |
+| **Mesures** | volume, hauteur d'eau, distance | décrire des distributions |
+
+<span style="font-size: 0.5em;"></span>
+
+- Un **identifiant**, même écrit comme un entier, ne [mesure aucune grandeur physique]{.alert}.
+- Une variable **catégorielle** [définit des groupes]{.alert}.
+- Une variable **numérique** peut être représentée comme [distribution]{.alert}.
+
+
+::: {.notes}
+Ce rappel porte sur la structure utile à l'analyse, sans répéter l'origine ni la préparation du catalogue. Une ligne représente un glissement documenté. Les 111 volumes positifs forment l'échantillon analysé sur les premières figures.
+:::
+
+## Trois propriétés d'une distribution
+
+<span style="font-size: 0.5em;"></span>
+
+| Propriété | Question | Outils de la séance |
+|:---|:--------|:--------|
+| **Position** | Où se situent les valeurs? | moyenne, médiane |
+| **Dispersion** | Quelle est leur variabilité? | écart-type, IQR |
+| **Forme** | Comment se répartissent-elles? | symétrie, queue |
+
+
+<span style="font-size: 0.5em;"></span>
+
+```{python}
+#| echo: false
+#| fig-width: 12
+#| fig-height: 3
+#| out-width: 100%
+#| fig-class: nostretch
+
+rng = np.random.default_rng(3)
+n = 2_000
+distributions = [
+    rng.normal(loc=0, scale=1.4, size=n),
+    rng.normal(loc=1.5, scale=0.45, size=n),
+    -rng.lognormal(mean=0, sigma=1, size=n),
+]
+distributions[2] -= np.median(distributions[2])
+
+fig, axes = plt.subplots(1, 3, figsize=(12, 3), sharex=True, sharey=True)
+bins = np.linspace(-4.5, 4.5, 20)
+for ax, valeurs in zip(axes, distributions):
+    ax.hist(valeurs, bins=bins, color="darkorange", edgecolor="#fafafa")
+    ax.spines[["top", "right"]].set_visible(False)
+axes[0].set_ylabel("Fréquence")
+axes[1].set_xlabel("Valeur")
+fig.tight_layout()
+```
+
+::: {.notes}
+Reprendre les trois distributions schématiques de la semaine 3. À gauche: centre proche de zéro et forte dispersion. Au milieu: décalage vers la droite, dispersion faible. À droite: centre proche de zéro et longue queue vers la gauche. L'histogramme permet de voir ces trois propriétés avant de choisir des résumés numériques.
+:::
+
+<!-- ## Avant de choisir une figure
+
+Une variable **numérique**, comme le volume en m³, se prête à une distribution.
+
+Une variable **catégorielle**, comme la cause documentée du glissement, définit des groupes.
+
+Un **identifiant**, même écrit comme un entier, ne mesure aucune grandeur physique.
+
+::: {.fragment}
+
+**Question:** un histogramme de `tsunami_id` aurait-il une interprétation scientifique?
+
+:::
+
+::: {.notes}
+Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à relier les enregistrements, pas à mesurer les tsunamis. Renvoyer aux types conceptuels vus en semaine 2.
+::: -->
+
+## Histogramme
+
+- Un histogramme compte les observations dans des *intervalles* ([bins]{.alert})
+- Le [nombre de bins]{.alert} change le **niveau de détail**
+
+:::: {.columns .img-up-50}
+::: {.column width="50%"}
+```{python}
+#| echo: false
+#| fig-width: 5.5
+#| fig-height: 3.7
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(5.5, 3.7))
+sns.histplot(x=volume, bins=25, color="darkorange", ax=ax)
+ax.set_title("Échelle linéaire")
+ax.set_xlabel("Volume (m³)")
+ax.set_ylabel("Nombre de glissements")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+::: {.column width="50%"}
+
+
+::: {.fragment data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 5.5
+#| fig-height: 3.7
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(5.5, 3.7))
+sns.histplot(x=volume, bins=25, log_scale=True, color="darkorange", ax=ax)
+ax.set_title("Échelle logarithmique")
+ax.set_xlabel("Volume (m³)")
+ax.set_ylabel("")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+:::
+::::
+
+::: {.fragment data-fragment-index="1" .img-up-50}
+→ Les volumes couvrent **plusieurs ordres de grandeur** → échelle logarithmique
+:::
+
+
+::: {.notes}
+
+**Bins**:
+
+- trop peu de classes masquent la structure; trop de classes produisent une image irrégulière.
+- Demander ce qui devrait rester stable lorsque l'on passe de 10 à 100 classes. Le nombre de petits pics peut changer, mais la forte asymétrie des volumes reste visible.
+
+
+
+Il s'agit exactement des mêmes observations. Sur l'échelle linéaire, quelques volumes extrêmes étirent l'axe. Sur l'échelle logarithmique, les ordres de grandeur deviennent comparables. `log_scale=True` construit aussi les classes dans l'espace logarithmique: changer seulement l'affichage de l'axe après calcul des classes ne donnerait pas la même figure.
+:::
+
+# Quantifier la distribution {background-color="#2F4647"}
+
+## Échantillon et population
+
+| | Ensemble considéré | Résumés |
+|:---|:---|:---|
+| **Échantillon** | observations disponibles | moyenne $\bar{x}$, écart-type $s$ |
+| **Population** | ensemble auquel on voudrait généraliser | moyenne $\mu$, écart-type $\sigma$ |
+
+En **data science**, les données utilisées pour entraîner un modèle sont un échantillon; les nouveaux cas auxquels on souhaite l'appliquer forment la population visée.
+
+Ici, les statistiques décrivent d'abord les **111 volumes documentés**. Le catalogue ne représente pas nécessairement tous les glissements de terrain.
+
+::: {.notes}
+Ce rappel précède volontairement la moyenne et l'écart-type. Les valeurs calculées à partir du catalogue sont des statistiques d'échantillon. L'exemple de data science montre que la population dépend de la question: elle n'est pas simplement « toutes les lignes du fichier ».
+:::
+
+## Position
+
+- **Moyenne**: quel volume obtiendrait-on si le volume total était [réparti également entre les événements documentés]{.alert}?
+- **Médiane**: quel volume partage les observations ordonnées [en deux moitiés]{.alert}?
+
+::: {.fragment }
+
+```{python}
+#| echo: false
+#| out-width: 100%
+#| fig-class: nostretch
+#| fig-align: center
+
+fig, ax = plt.subplots(figsize=(9, 4))
+sns.histplot(x=volume, bins=25, log_scale=True, color="darkorange", ax=ax)
+ax.axvline(moyenne, color="tab:red", linestyle="--", label="Moyenne")
+ax.axvline(mediane, color="tab:blue", label="Médiane")
+ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")
+ax.set_ylabel("Nombre de glissements")
+ax.legend(frameon=False)
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+
+:::
+
+::: {.notes}
+Revenir à la forme de l'histogramme. La moyenne tient compte de la grandeur des extrêmes; la médiane dépend de l'ordre des observations. Dans cet échantillon, la moyenne est très supérieure à la médiane.
+:::
+
+
+## Dispersion
+
+- **Étendue**: Distance entre minimum et maximum
+  - *Sensibilité aux extrêmes* → très forte
+- **Écart-type**: Écarts de toutes les valeurs à la moyenne
+  - *Sensibilité aux extrêmes* → forte
+- **Interquartile range** (IQR): Espace entre 25ème ($Q_1$) et 75ème ($Q_3$) *percentiles*
+  - *Sensibilité aux extrêmes* → faible
+
+
+::: {.fragment}
+
+Une grande moyenne et un grand écart-type peuvent résulter de quelques glissements immenses. La **médiane et l'IQR** décrivent mieux le centre de cette distribution asymétrique.
+
+:::
+
+::: {.notes}
+IQR = Q3 - Q1. La notion d'écart-type est abordée dans le cours avec l'équation calculée sur l'échantillon. Le choix d'un résumé dépend de la question et de la forme observée.
+:::
+
+## Empirical cumulative density function (ECDF)
+
+L'**ECDF** est une forme *cumulée* de l'histogramme. Il indique, pour chaque volume, la proportion des observations qui lui sont inférieures ou égales.
+
+:::: {.img-up-50}
+```{python}
+#| include: false
+
+def tracer_ecdf(nombre_quartiles):
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+    sns.ecdfplot(x=volume, color="black", ax=ax)
+    ax.set_xscale("log")
+    ax.set_xlim(volume.min() / 1.2, volume.max() * 1.2)
+    ax.set_ylim(0, 1)
+    x_left = ax.get_xlim()[0]
+
+    quartiles = [
+        (0.25, q1, "tab:orange", "Q1 (25 %)"),
+        (0.50, mediane, "tab:blue", "Médiane (50 %)"),
+        (0.75, q3, "tab:green", "Q3 (75 %)"),
+    ]
+    for proportion, quantile, couleur, nom in quartiles[:nombre_quartiles]:
+        ax.plot(
+            [x_left, quantile], [proportion, proportion], color=couleur,
+            marker=">", markevery=[1], label=nom,
+        )
+        ax.plot(
+            [quantile, quantile], [proportion, 0], color=couleur,
+            marker="v", markevery=[1],
+        )
+
+    ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")
+    ax.set_ylabel("Proportion cumulée")
+    if nombre_quartiles:
+        ax.legend(frameon=False, loc="lower right")
+    fig.tight_layout(pad=0.2)
+    return fig
+
+def comparer_formes_ecdf():
+    rng = np.random.default_rng(4)
+    moitie = np.abs(rng.normal(size=250))
+    symetrique = np.r_[-moitie, moitie]
+    asymetrique_droite = rng.lognormal(mean=0, sigma=0.8, size=500) - 1.4
+    asymetrique_gauche = -asymetrique_droite
+    distributions = [symetrique, asymetrique_gauche, asymetrique_droite]
+    fig, axes = plt.subplots(2, 3, figsize=(12, 5.4), sharex="col", sharey="row")
+    for colonne, donnees in enumerate(distributions):
+        ax_hist = axes[0, colonne]
+        ax_ecdf = axes[1, colonne]
+        sns.histplot(x=donnees, bins=np.linspace(-8, 8, 33), color="#b8c4c6", ax=ax_hist)
+        sns.ecdfplot(x=donnees, color="#23373b", ax=ax_ecdf)
+        ax_ecdf.set_ylim(0, 1)
+        for proportion, couleur in [(0.25, "tab:orange"), (0.5, "tab:blue"), (0.75, "tab:green")]:
+            quantile = np.quantile(donnees, proportion)
+            ax_hist.axvline(quantile, color=couleur)
+            ax_ecdf.plot([-8, quantile], [proportion, proportion], color=couleur)
+            ax_ecdf.plot([quantile, quantile], [proportion, 0], color=couleur)
+        ax_hist.set_xlim(-8, 8)
+        # ax_ecdf.set_xlabel("Valeur")
+        for ax in (ax_hist, ax_ecdf):
+            ax.spines[["top", "right"]].set_visible(False)
+    axes[0, 0].set_ylabel("Fréquence")
+    axes[1, 0].set_ylabel("Proportion cumulée")
+    axes[1, 1].set_xlabel("Valeur")
+    fig.tight_layout(pad=0.3, h_pad=0.5)
+    return fig
+```
+
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.5
+#| out-width: 95%
+#| fig-class: nostretch
+
+tracer_ecdf(0);
+```
+:::
+::: {.fragment .fade-in-then-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.5
+#| out-width: 95%
+#| fig-class: nostretch
+
+tracer_ecdf(1);
+```
+:::
+::: {.fragment .fade-in-then-out data-fragment-index="2"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.5
+#| out-width: 95%
+#| fig-class: nostretch
+
+tracer_ecdf(2);
+```
+:::
+::: {.fragment .fade-in-then-out data-fragment-index="3"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.5
+#| out-width: 95%
+#| fig-class: nostretch
+
+tracer_ecdf(3);
+```
+:::
+::: {.fragment data-fragment-index="4"}
+```{python}
+#| echo: false
+#| fig-width: 12
+#| fig-height: 5.4
+#| out-width: 100%
+#| fig-class: nostretch
+
+comparer_formes_ecdf();
+```
+:::
+:::
+::::
+
+::: {.notes}
+À Q1, 25 % des volumes sont inférieurs ou égaux à cette valeur. À la médiane, 50 %; à Q3, 75 %. La distance de Q1 à Q3 sur l'échelle originale est l'IQR. Les trois distributions finales sont schématiques. Chaque colonne montre les mêmes données en histogramme et en ECDF; les traits colorés marquent les quartiles. Le code complet et annoté sur les volumes réels se trouve dans la semaine 4.
+:::
+
+# Choisir une représentation {background-color="#2F4647"}
+
+## Boxplot: comparer les centres et les quartiles
+
+Le [boxplot]{.alert} résume une distribution par médiane et quartiles ($Q_1$ à $Q_3$). Les moustaches représentent 1.5 fois l'IQR.
+
+:::: {.columns}
+::: {.column width="65%"}
+
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(8, 5))
+sns.boxplot(x=volume, log_scale=True, color="darkorange", ax=ax)
+ax.set_ylim(-3, 3)
+ax.set_yticks([])
+ax.set_xlabel("Volume (m³, échelle logarithmique)")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+::: {.fragment data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(8, 5))
+sns.boxplot(
+    data=volume_cause,
+    x="landslide_volume_m3",
+    y="cause_fr",
+    order=ordre_causes,
+    log_scale=True,
+    color="darkorange",
+    ax=ax,
+)
+ax.set_yticklabels(etiquettes_causes)
+ax.set_xlabel("Volume (m³, échelle logarithmique)")
+ax.set_ylabel("")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+:::
+:::
+::: {.column width="35%"}
+
+
+- [Atouts]{.alert}: Médiane et quartiles comparables; valeurs éloignées visibles.
+- [Limite]{.alert}: Forme détaillée et effectifs masqués.
+
+:::
+::::
+
+::: {.notes}
+Une observation éloignée n'est pas automatiquement une erreur: un glissement rare de très grand volume peut être scientifiquement important. Les groupes sont inégaux en taille; une différence descriptive ne prouve pas que la cause détermine le volume.
+:::
+
+## Violinplot: voir la forme estimée
+
+Le [violinplot]{.alert} représente une **densité lissée**. Il aide à repérer les concentrations d'observations.
+
+:::: {.columns}
+::: {.column width="65%"}
+
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(8, 5))
+sns.violinplot(x=volume, log_scale=True, cut=0, inner="quart", color="darkorange", ax=ax)
+ax.set_ylim(-3, 3)
+ax.set_yticks([])
+ax.set_xlabel("Volume (m³, échelle logarithmique)")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+::: {.fragment data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(8, 5))
+sns.violinplot(
+    data=volume_cause,
+    x="landslide_volume_m3",
+    y="cause_fr",
+    order=ordre_causes,
+    log_scale=True,
+    cut=0,
+    inner="quart",
+    color="darkorange",
+    ax=ax,
+)
+ax.set_yticklabels(etiquettes_causes)
+ax.set_xlabel("Volume (m³, échelle logarithmique)")
+ax.set_ylabel("")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+:::
+:::
+::: {.column width="35%"}
+
+
+- [Atout]{.alert}: Forme estimée et concentrations possibles visibles.
+- [Limites]{.alert}: Le lissage peut créer une bosse trompeuse, surtout dans un petit groupe.
+
+:::
+::::
+
+## Boxenplot: détailler les queues
+
+Le [boxenplot]{.alert} ajoute des quantiles au-delà de $Q_1$ et $Q_3$: il montre davantage de structure dans les **queues** des distributions.
+
+:::: {.columns}
+::: {.column width="65%"}
+
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(8, 5))
+sns.boxenplot(x=volume, log_scale=True, color="darkorange", ax=ax)
+ax.set_ylim(-3, 3)
+ax.set_yticks([])
+ax.set_xlabel("Volume (m³, échelle logarithmique)")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+::: {.fragment data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(8, 5))
+sns.boxenplot(
+    data=volume_cause,
+    x="landslide_volume_m3",
+    y="cause_fr",
+    order=ordre_causes,
+    log_scale=True,
+    color="darkorange",
+    ax=ax,
+)
+ax.set_yticklabels(etiquettes_causes)
+ax.set_xlabel("Volume (m³, échelle logarithmique)")
+ax.set_ylabel("")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+:::
+:::
+::: {.column width="35%"}
+
+
+- [Atout]{.alert}: Décrit plus finement les queues qu'un boxplot.
+- [Limites]{.alert}: Lecture moins immédiate; quantiles extrêmes fragiles dans les petits groupes.
+
+:::
+::::
+
+::: {.notes}
+Les effectifs des volumes exploitables vont de 7 à 32 observations selon la cause. Le boxenplot est surtout utile pour le groupe le plus fourni; ne pas surinterpréter les rectangles des groupes peu représentés.
+:::
+
+## Stripplot: montrer les observations
+
+Superposer un [stripplot]{.alert} affiche les volumes individuels, y compris les observations très éloignées. 
+
+:::: {.columns}
+::: {.column width="65%"}
+
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(8, 5))
+sns.boxplot(x=volume, log_scale=True, color="darkorange", showfliers=False, ax=ax)
+sns.stripplot(x=volume, log_scale=True, color="black", alpha=0.5, size=3, jitter=0.2, ax=ax)
+ax.set_ylim(-3, 3)
+ax.set_yticks([])
+ax.set_xlabel("Volume (m³, échelle logarithmique)")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+::: {.fragment data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: 100%
+#| fig-class: nostretch
+
+fig, ax = plt.subplots(figsize=(8, 5))
+sns.boxplot(
+    data=volume_cause,
+    x="landslide_volume_m3",
+    y="cause_fr",
+    order=ordre_causes,
+    log_scale=True,
+    color="darkorange",
+    showfliers=False,
+    ax=ax,
+)
+sns.stripplot(
+    data=volume_cause,
+    x="landslide_volume_m3",
+    y="cause_fr",
+    order=ordre_causes,
+    log_scale=True,
+    color="black",
+    alpha=0.5,
+    size=3,
+    jitter=0.2,
+    ax=ax,
+)
+ax.set_yticklabels(etiquettes_causes)
+ax.set_xlabel("Volume (m³, échelle logarithmique)")
+ax.set_ylabel("")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+:::
+:::
+:::
+::: {.column width="35%"}
+
+
+- [Atout]{.alert} Montre le résumé et les observations, dont les valeurs extrêmes.
+- [Limites]{.alert}: Les points se recouvrent dans les groupes nombreux: leur densité visuelle ne mesure pas directement l'effectif.
+
+:::
+::::
+
+::: {.notes}
+Les points extrêmes du boxplot sont masqués car le stripplot affiche déjà toutes les observations. Le décalage vertical des points facilite leur lecture; il ne représente pas une variable supplémentaire. Faire remarquer que le groupe « Séisme » comporte beaucoup plus d'événements que le groupe « Précipitations », même si des points se superposent.
+:::
+
+## Une figure doit rester interprétable
+
+Pour chaque groupe, vérifier:
+
+1. **l'effectif**: combien de volumes documentés?
+2. **l'unité et l'échelle**: m³, linéaire ou logarithmique?
+3. **les limites du catalogue**: quels événements n'ont pas de volume publié?
+
+
+Le graphique décrit les **événements observés et retenus**. Il ne suffit pas à généraliser aux glissements non documentés.
+<!-- 
+
+## Le code minimal de la séance
+
+```{python}
+#| eval: false
+#| echo: true
+
+fig, ax = plt.subplots()                         # <1>
+sns.histplot(x=volume, log_scale=True, ax=ax)   # <2>
+ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <3>
+ax.set_ylabel("Nombre de glissements")           # <3>
+```
+
+1. Créer la figure et son axe avec `plt.subplots()`.
+2. Représenter la distribution avec `sns.histplot()`; `ax=ax` désigne le panneau.
+3. Nommer les axes et conserver l'unité physique.
+
+::: {.notes}
+Montrer que Seaborn dessine sur l'axe fourni par Matplotlib. Les statistiques et les autres graphiques du cours réemploient cette structure.
+::: -->
+
+# Aujourd'hui {background-color="#2F4647"}
+
+## À vous
+
+<span style="font-size: 0.5em;"></span>
+
+1. Créez un notebook `semaine_04.ipynb` dans le dossier `outils_info`.
+2. Chargez la table préparée à la fin de la semaine 3.
+3. Suivez la [Semaine 4]{.alert} sur le site: exécutez le code, modifiez les graphiques et répondez aux [questions]{.alert}.
+4. Utilisez l'[aide-mémoire]{.alert} lorsque vous découvrez une fonction ou un argument.
+5. Réalisez l'[investigation finale]{.alert} sur une autre variable du catalogue. Documentez vos choix et votre conclusion avec Markdown.
+
+## Question fil rouge
+
+La question *technique* est:
+
+> Comment choisir une échelle, un graphique et des statistiques qui décrivent la distribution sans masquer les observations extrêmes?
+
+La question *scientifique* est:
+
+> Comment les volumes des glissements documentés se répartissent-ils et que peut-on observer en les comparant selon leur cause enregistrée?
+
+À la fin du notebook, nous devrons pouvoir expliquer:
+
+- pourquoi l'échelle linéaire ou logarithmique change ce que la figure rend visible;
+- ce que moyenne, médiane, quartiles et écart-type disent de ces volumes;
+- quelles comparaisons entre causes sont possibles avec les effectifs disponibles.
+
+## Objectifs
+
+À la fin de l'exercice, vous devriez pouvoir:
+
+- [x] reconnaître le centre, la dispersion et l'asymétrie d'une distribution;
+- [x] choisir une échelle adaptée aux volumes observés;
+- [x] calculer et interpréter moyenne, médiane, écart-type et quartiles;
+- [x] lire les quartiles sur une ECDF;
+- [x] comparer les distributions de plusieurs catégories avec un graphique adapté;
+- [x] formuler une conclusion qui distingue l'échantillon étudié des glissements non documentés.
+
+::: {.notes}
+Renvoyer à la semaine 4 du livre pour le code annoté et les questions. L'investigation finale demande de choisir une autre variable du catalogue, de justifier l'échantillon et de relier la figure aux statistiques calculées. La séance prépare la comparaison statistique des mécanismes de la semaine 5.
+:::

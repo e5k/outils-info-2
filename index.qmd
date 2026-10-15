@@ -16,11 +16,11 @@ Cette page rassemble le matériel du cours **Outils informatiques pour les géos
 
 ## Objectifs et philosophie du cours
 
-Le cours vise à renforcer l’autonomie avec Python pour l’analyse de données scientifiques en géosciences. Le but n'est pas de devenir programmeur ou programmeuse, mais d'apprendre, à partir de jeux de données réels, à **formuler une question de recherche**, **extraire de l'information de la masse de données disponible** et **répondre à cette question**. En faisant cela, nous allons aussi développer les bases de la **pensée statistique**: comment *décrire* et *quantifier* des données, puis comment *inférer* si les données peuvent nous apprendre quelque chose sur les mécanismes qui nous intéressent,
+Le cours vise à renforcer l’autonomie avec Python pour l’analyse de données scientifiques en géosciences. Le but n'est pas de devenir programmeur ou programmeuse, mais d'apprendre, à partir de jeux de données réels, à **formuler une question de recherche**, **extraire de l'information de la masse de données disponible** et **répondre à cette question**. En faisant cela, nous allons aussi développer les bases de la **pensée statistique**: comment *décrire* et *quantifier* des données, puis comment *inférer* si les données peuvent nous apprendre quelque chose sur les mécanismes qui nous intéressent.
 
 Chaque cours est articulé autour d'un jeu de données existant. Bien qu'en réalité la démarche scientifique suive souvent une logique *formulation d'une question* → *recherche de données* → *analyse*, ici nous partirons de données pour apprendre à formuler des questions de recherche. Nous utiliserons des jeux de données sur des [volcans](course/semaine_02_intro.qmd), des [glissements ayant déclenché un tsunami](course/semaine_03-05_intro.qmd) et des [propriétés de grès](course/semaine_06-08_intro.qmd) afin d'entraîner notre capacité à poser de nouvelles questions scientifiques. Chaque cours suivra la même structure:
 
-1. Une introduction théorique sur les données et les méthodes que nous allons utiliser dans l'exercise;
+1. Une introduction théorique sur les données et les méthodes que nous allons utiliser dans l'exercice;
 2. Une exploration initiale des données;
 3. La formulation d'une question de recherche basée sur ces données;
 4. Une analyse pour y répondre.
@@ -49,25 +49,25 @@ Le cours se déroule sur **11 semaines**:
 
 ### Déroulement du cours
 
-Le cours est structuré en deux parties: une première donne une introduction rapide sur les données utilisées ce jour, sur la théorie "scientifique" et sur les libraries que nous utiliserons ce jour-là pour formuler et répondre aux questions de recherche. Une deuxième consiste en un exercise guidé qui, au fur et à mesure des semaines, renforcera votre autonomie pour analyser toute donnée scientifique. Les exercises ne sont pas seulement des exercices de syntaxe. Ils sont conçus pour apprendre à passer d’une question géoscientifique à un choix de données défendable, puis à une analyse reproductible, une figure claire et une interprétation critique.
+Le cours est structuré en deux parties: une première donne une introduction rapide sur les données utilisées ce jour, sur la théorie "scientifique" et sur les bibliothèques que nous utiliserons ce jour-là pour formuler et répondre aux questions de recherche. Une deuxième consiste en un exercice guidé qui, au fur et à mesure des semaines, renforcera votre autonomie pour analyser toute donnée scientifique. Les exercices ne sont pas seulement des exercices de syntaxe. Ils sont conçus pour apprendre à passer d’une question géoscientifique à un choix de données défendable, puis à une analyse reproductible, une figure claire et une interprétation critique.
 
-Pour chaque exercise, il faut:
+Pour chaque exercice, il faut:
 
 1. Créer un nouveau Jupyter notebook;
-2. Copier, executer et expérimenter les blocks de code décrits dans l'exercise;
-3. Résoudre les questions posées dans l'exercise.
+2. Copier, exécuter et expérimenter les blocs de code décrits dans l'exercice;
+3. Résoudre les questions posées dans l'exercice.
 
 Il est impératif d'apprendre à documenter son code. Dans le contexte de Jupyter notebooks, [Markdown](appendices/intro_markdown.qmd) est un langage simple, efficace et élégant pour formater du texte.
 
 ### Examen
 
-Chaque cours est articulé autour d'un fil rouge de questions de recherche, et de nouvelles questions seront identifiées à la fin de chaque cours. Le but de l'examen n'est pas de tester votre capacité à apprendre par coeur des fonctions Python, mais votre **capacité à identifier et répondre** à des questions de recherche basé sur les méthodes que nous aurons survolé pendant ce cours.
+Chaque cours est articulé autour d'un fil rouge de questions de recherche, et de nouvelles questions seront identifiées à la fin de chaque cours. Le but de l'examen n'est pas de tester votre capacité à apprendre par cœur des fonctions Python, mais votre **capacité à identifier et répondre** à des questions de recherche basées sur les méthodes que nous aurons survolées pendant ce cours.
 
 La note finale consistera en une recherche personnelle consistant à:
 
 - Identifier une question basée sur votre intérêt
 - Trouver un jeu de données
-- Effectuer une analyse basé sur le contenu du cours
+- Effectuer une analyse basée sur le contenu du cours
 
 Cette recherche devra être accompagnée:
 
@@ -84,7 +84,7 @@ La note sera composée de notes attribuées au notebook et à la présentation �
 
 ### Support du cours
 
-Ce site constitue le "text book" du cours, ou chaque exercise fait office de support théorique. Le site utilise [Hypothesis](https://hypothes.is), qui est un plateforme gratuite permettant de **surligner**, **commenter** et **poser des questions**. Vous êtes encouragé-e à créer un compte, ce qui vous permettra d'utiliser les fonctionnalités [Hypothesis](https://hypothes.is) soit pour usage personnel, soit pour l'ensemble des participants du cours en [rejoignant le groupe dédié](https://hypothes.is/groups/8bipwd5v/outils-informatiques-2026).
+Ce site constitue le manuel du cours, où chaque exercice fait office de support théorique. Le site utilise [Hypothesis](https://hypothes.is), qui est une plateforme gratuite permettant de **surligner**, **commenter** et **poser des questions**. Vous êtes encouragé-e à créer un compte, ce qui vous permettra d'utiliser les fonctionnalités [Hypothesis](https://hypothes.is) soit pour usage personnel, soit pour l'ensemble des participants du cours en [rejoignant le groupe dédié](https://hypothes.is/groups/8bipwd5v/outils-informatiques-2026).
 
 ### Références
 
@@ -121,8 +121,8 @@ Plusieurs *cheat sheets* existent pour les bibliothèques que nous allons utilis
 Des versions simplifiées des documentations des diverses bibliothèques utilisées dans le cours sont disponibles:
 
 - [Pandas](appendices/doc_pandas.qmd)
-- [Matplotlib & Seabborn](appendices/doc_visualisation.qmd)
-- [Numpy & Scipy](appendices/doc_numpy_scipy.qmd)
+- [Matplotlib & Seaborn](appendices/doc_visualisation.qmd)
+- [NumPy & SciPy](appendices/doc_numpy_scipy.qmd)
 
 
 
@@ -150,4 +150,4 @@ Nous discuterons volontiers en classe des usages utiles, des limites et des dés
 
 ### Réutilisation
 
-Sauf indication contraire, le matériel pédagogique est publié sous licence [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr).
+Sauf indication contraire, le matériel pédagogique original est publié sous licence [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr), et les scripts sous licence [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.en.html#license-text). Ces licences ne couvrent pas le matériel référencé, dont la licence appartient aux auteurs.
