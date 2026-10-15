@@ -632,7 +632,7 @@ window.Quarto = {
 <li>la <strong>densité;</strong></li>
 <li>le <strong>module d’incompressibilité des grains</strong> mesure la résistance de la fraction solide de la roche à une compression uniforme. Il relie l’augmentation de pression à la diminution relative du volume: une valeur élevée indique que les constituants solides se compriment peu.</li>
 </ul>
-<p>Cette semaine vous confrontera à un nouveau jeu de données que vous devez <strong>explorer</strong>. Cette phase d’exploration initiale passe par une <strong>description</strong> de chaque variable (Semaine 4) et une <strong>représentation graphique</strong>, après quoi nous quantifirons des <strong>corrélations</strong> entre paires de variables. Il est important de se rappeler qu’une corrélation n’est pas une <strong>causalité</strong>. Un example notoire est la corrélation entre le nombre de vente de glaces et les noyades ou la corrélation entre le syndrome de la vache folle et le résultat du vote sur le Brexit (<a href="#fig-correlation-fortuite" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>). L’objectif de ce cours est donc <strong>d’identifier quelles variables présentent une corrélation</strong> afin d’étudier, de modéliser et, peut-être, contraindre leur causalité physique.</p>
+<p>Cette semaine vous confrontera à un nouveau jeu de données que vous devez <strong>explorer</strong>. Cette phase d’exploration initiale passe par une <strong>description</strong> de chaque variable (Semaine 4) et une <strong>représentation graphique</strong>, après quoi nous quantifierons des <strong>corrélations</strong> entre paires de variables. Il est important de se rappeler qu’une corrélation n’est pas une <strong>causalité</strong>. Un exemple notoire est la corrélation entre le nombre de ventes de glaces et les noyades ou la corrélation entre le syndrome de la vache folle et le résultat du vote sur le Brexit (<a href="#fig-correlation-fortuite" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>). L’objectif de ce cours est donc <strong>d’identifier quelles variables présentent une corrélation</strong> afin d’étudier, de modéliser et, peut-être, contraindre leur causalité physique.</p>
 <div id="fig-correlation-fortuite" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-correlation-fortuite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -676,7 +676,7 @@ Figure&nbsp;6.1: Corrélation entre le syndrome de la vache folle et le vote du 
 <li>Sélectionnez les colonnes <code>"porosity_pct","permeability_md"</code> et utilisez <a href="../appendices/doc_pandas.html#pandas-describe"><code>describe()</code></a> pour afficher un aperçu rapide des distributions</li>
 <li>Affichez les histogrammes des deux distributions (<a href="semaine_04.html#sec-tsunamis-description-distribution" class="quarto-xref"><span>Section 4.2.2</span></a>)</li>
 </ul>
-<div id="5c7bfe85" class="cell" data-execution_count="1">
+<div id="3d6be77b" class="cell" data-execution_count="1">
 <div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -789,7 +789,7 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 <li>L’axe des <code>y</code> représente la perméabilité</li>
 <li>La couleur (<code>hue</code>) représente le champ d’origine comme troisième dimension visuelle.</li>
 </ul>
-<div id="efc68a7e" class="cell" data-execution_count="2">
+<div id="e49141c3" class="cell" data-execution_count="2">
 <div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-scatter-brut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -883,7 +883,7 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 <li>Ajoutez une nouvelle colonne <code>log10_permeability_md</code> à la variable <code>mesures</code> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.2</span></a>)</li>
 <li>Affichez le nouveau nuage de point</li>
 </ul>
-<div id="bd861d25" class="cell" data-execution_count="3">
+<div id="a4997c97" class="cell" data-execution_count="3">
 <div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1001,7 +1001,7 @@ Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et l
 <ul>
 <li>Utiliser la variable <code>mesures</code> comme données (<a href="#lst-gres-correlation-log" class="quarto-xref">Listing&nbsp;<span>6.3</span></a>)</li>
 <li>Utiliser la liste de colonnes que vous venez de créer</li>
-<li>Utiliser la colonne <code>field</code> pour controller la couleur des points</li>
+<li>Utiliser la colonne <code>field</code> pour contrôler la couleur des points</li>
 </ul></li>
 <li>Utilisez aussi <code>corner=True</code> et <code>diag_kind="hist"</code></li>
 <li>Choisissez une association autre que porosité–perméabilité. Formulez une explication physique possible et au moins une explication alternative ou un facteur de confusion.</li>
@@ -1021,7 +1021,7 @@ Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et l
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="39fc511e" class="cell" data-execution_count="4">
+<div id="4525fe17" class="cell" data-execution_count="4">
 <div id="lst-gres-correlation-pairplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pairplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1145,7 +1145,7 @@ Note&nbsp;6.1: Qu’est-ce que la covariance?
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="2931eb68" class="cell" data-execution_count="5">
+<div id="862efd72" class="cell" data-execution_count="5">
 <div id="lst-gres-correlation-pearson" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1194,7 +1194,7 @@ Avertissement&nbsp;6.1: Quand Pearson convient-il?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Pearson résume une relation linéaire entre paires indépendantes. Il est sensible aux observations extremes et peut être faible devant une relation forte mais courbe.</p>
+<p>Pearson résume une relation linéaire entre paires indépendantes. Il est sensible aux observations extrêmes et peut être faible devant une relation forte mais courbe.</p>
 </div>
 </div>
 </section>
@@ -1232,7 +1232,7 @@ Avertissement&nbsp;6.1: Quand Pearson convient-il?
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="401acc5a" class="cell" data-execution_count="6">
+<div id="a7a109e6" class="cell" data-execution_count="6">
 <div id="lst-gres-correlation-spearman" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1308,7 +1308,7 @@ p = 2.98e-13</code></pre>
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="55f65d0d" class="cell" data-execution_count="7">
+<div id="1cd07266" class="cell" data-execution_count="7">
 <div id="lst-gres-correlation-heatmap" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1385,7 +1385,7 @@ Listing&nbsp;6.7: Représenter les corrélations entre plusieurs propriétés de
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Représentez les données avec <a href="../appendices/doc_visualisation.html#seaborn-lmplot"><code>sns.lmplot()</code></a>, utilisant la porosité en <em>x</em> et la perméabilité en <em>y</em>. Utilisez la colonne <code>field</code> pour créer trois colonnes et pour controller la couleur. Utilisez aussi les arguments suivants: <code>height=3</code>, <code>aspect=0.9</code> et <code>ci=None</code>. Les deux premiers controllent la taille du graphique, le dernier empêche la création d’un intervalle de confiance.</p>
+<p>Représentez les données avec <a href="../appendices/doc_visualisation.html#seaborn-lmplot"><code>sns.lmplot()</code></a>, utilisant la porosité en <em>x</em> et la perméabilité en <em>y</em>. Utilisez la colonne <code>field</code> pour créer trois colonnes et pour contrôler la couleur. Utilisez aussi les arguments suivants: <code>height=3</code>, <code>aspect=0.9</code> et <code>ci=None</code>. Les deux premiers contrôlent la taille du graphique, le dernier empêche la création d’un intervalle de confiance.</p>
 <p>Les trois panneaux couvrent-ils la même étendue de porosité et contiennent-ils assez d’échantillons pour comparer solidement leurs pentes? Quelle conclusion prudente peut-on néanmoins conserver?</p>
 </div>
 </div>
@@ -1402,7 +1402,7 @@ Listing&nbsp;6.7: Représenter les corrélations entre plusieurs propriétés de
 </div>
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="de8ec57d" class="cell" data-execution_count="8">
+<div id="51ead6fc" class="cell" data-execution_count="8">
 <div id="lst-gres-correlation-groupes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-groupes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

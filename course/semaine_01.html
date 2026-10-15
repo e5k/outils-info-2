@@ -584,10 +584,10 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <h2 data-number="1.1" class="anchored" data-anchor-id="configurer-python"><span class="header-section-number">1.1</span> Configurer Python</h2>
 <section id="pourquoi-utiliser-un-environnement-virtuel-conda" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="pourquoi-utiliser-un-environnement-virtuel-conda"><span class="header-section-number">1.1.1</span> Pourquoi utiliser un “environnement virtuel” (Conda)?</h3>
-<p>Chaque ordinateur vient avec Python installé sur son système d’exploitation. On ne veut néanmoins pas l’utiliser: si l’installation d’une bibliothèque venait à créer un conflit, on pourrait affecter tout le système de notre ordinateur. C’est pour cette raison que nous utilisons des <strong>environnements virtuels</strong>. Chaque environnement constitue une installation de Python unique dans un “atelier” fermé nous permettant d’experimenter aussi librement que l’on désire. Cela présente plusieurs avantages:</p>
+<p>Chaque ordinateur vient avec Python installé sur son système d’exploitation. On ne veut néanmoins pas l’utiliser: si l’installation d’une bibliothèque venait à créer un conflit, on pourrait affecter tout le système de notre ordinateur. C’est pour cette raison que nous utilisons des <strong>environnements virtuels</strong>. Chaque environnement constitue une installation de Python unique dans un “atelier” fermé nous permettant d’expérimenter aussi librement que l’on désire. Cela présente plusieurs avantages:</p>
 <ul>
 <li>On peut avoir plusieurs installations de Python avec des librairies différentes faites pour accomplir de différentes tâches;</li>
-<li>Si un problème se créee dans un environnement, on le supprime et on en reconstruit un nouveau en quelques secondes, sans jamais toucher aux données, fichiers ou système.</li>
+<li>Si un problème se crée dans un environnement, on le supprime et on en reconstruit un nouveau en quelques secondes, sans jamais toucher aux données, fichiers ou système.</li>
 </ul>
 <p>On utilise ici un gestionnaire d’environnements qui s’appelle <code>miniconda</code>, et qu’on installe ci-dessous.</p>
 </section>
@@ -684,7 +684,7 @@ Astuce&nbsp;1.1: Indicateur de réussite
 <h2 data-number="1.2" class="anchored" data-anchor-id="configuration-de-vs-code"><span class="header-section-number">1.2</span> Configuration de VS Code</h2>
 <p>Visual Studio Code (VS Code) est l’éditeur de code que nous recommandons pour ce cours, notamment pour son support des Notebooks Jupyter (<code>.ipynb</code>).</p>
 <ol type="1">
-<li><strong>Crééez un dossier pour le cours</strong>
+<li><strong>Créez un dossier pour le cours</strong>
 <ul>
 <li>Sur votre ordinateur, créez un nouveau dossier pour ce cours</li>
 <li>Dans ce dossier, créez un sous-dossier nommé <code>data</code>. Nous y ajouterons les données au fur et à mesure des semaines</li>
@@ -755,7 +755,7 @@ Figure&nbsp;1.1: Fenêtre Jupyter Notebook dans VS Code
 <li><p><strong>Exécutez la cellule</strong> en cliquant sur la petite flèche “Play” (▶) située à gauche de la cellule (<code>C</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>), ou en utilisant le raccourci clavier <code>Shift + Entrée</code>.</p></li>
 <li><p>Si besoin, choisissez l’environment <strong><code>outils-info</code></strong> (il devrait indiquer quelque chose comme <code>Python 3.10.x ('outils-info': conda)</code>), soit:</p>
 <ul>
-<li>Si il est automatiquement demandé</li>
+<li>S’il est automatiquement demandé</li>
 <li>Ou en le choisissant manuellement (<code>ENV</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>)</li>
 </ul></li>
 <li><p>Si le message de félicitations s’affiche sous la cellule et qu’un graphique à barres apparaît, <strong>vous êtes prêt pour le cours!</strong></p></li>
@@ -769,7 +769,7 @@ Figure&nbsp;1.1: Fenêtre Jupyter Notebook dans VS Code
 </section>
 <section id="sec-jupyter-notebooks" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="sec-jupyter-notebooks"><span class="header-section-number">1.3</span> Introduction aux Jupyter notebooks</h2>
-<p>Un notebook Jupyter est un moyen d’executer des fragments de code de façon interactive et de les documenter en <a href="../appendices/intro_markdown.html">markdown</a>. Nous utiliserons cette approche dans ce cours et, au besoin, pourrons discuter d’alternatives. L’important ici est d’apprendre à <strong>documenter</strong> vos notebooks: voyez-les comme un journal que vous tiendriez pour garder le fil de votre recherche.</p>
+<p>Un notebook Jupyter est un moyen d’exécuter des fragments de code de façon interactive et de les documenter en <a href="../appendices/intro_markdown.html">markdown</a>. Nous utiliserons cette approche dans ce cours et, au besoin, pourrons discuter d’alternatives. L’important ici est d’apprendre à <strong>documenter</strong> vos notebooks: voyez-les comme un journal que vous tiendriez pour garder le fil de votre recherche.</p>
 <p>Pour créer un nouveau notebook dans VS Code, ouvrez la palette de commande (<a href="#tip-palette-commandes" class="quarto-xref">Tip&nbsp;<span>1.2</span></a>) et tapez “jupyter”. Sélectionnez l’entrée la plus proche de <code>Créer un Jupyter Notebook</code>. <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> illustre ce à quoi un notebook ressemble dans VS Code et identifie quelques fonctions utiles:</p>
 <ul>
 <li><code>I</code>: Ajouter une cellule de code</li>
@@ -825,7 +825,7 @@ Important&nbsp;1.2: Règle d’or
 <section id="sec-notebooks-bonnes-pratiques" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="sec-notebooks-bonnes-pratiques"><span class="header-section-number">1.4</span> Bonnes pratiques pour ce cours</h2>
 <ol type="1">
-<li>Explorer un fragment de code dans une cellule. Une fois que la cellule marche et que vous êtes satisfait-es du résultat, passez à la suivante. <strong>Expérimentez!</strong> Comme avec une nouvelle langue qu’on apprendrait, on ne formule pas une phrase parfaîte dès le début. Essayez des fonctions simples et analysez leurs résultats avant d’essayer d’exprimer des phrases plus compliquées.</li>
+<li>Explorer un fragment de code dans une cellule. Une fois que la cellule marche et que vous êtes satisfait-es du résultat, passez à la suivante. <strong>Expérimentez!</strong> Comme avec une nouvelle langue qu’on apprendrait, on ne formule pas une phrase parfaite dès le début. Essayez des fonctions simples et analysez leurs résultats avant d’essayer d’exprimer des phrases plus compliquées.</li>
 <li><strong>Commentez votre raisonnement</strong>: Utilisez abondamment les cellules <a href="../appendices/intro_markdown.html">Markdown</a> pour expliquer <em>pourquoi</em> vous écrivez tel bout de code. <em>Un bon notebook se lit comme un rapport scientifique</em>.</li>
 <li><strong>Sauvegardez souvent</strong>: <code>Ctrl + S</code> (ou <code>Cmd + S</code> sur Mac).</li>
 </ol>

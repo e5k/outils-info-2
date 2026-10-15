@@ -644,7 +644,7 @@ window.Quarto = {
 <li>Aucun argument n’est requis; la méthode s’applique à chaque valeur numérique de la <code>Series</code> ou du <code>DataFrame</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="6585dd39" class="cell" data-execution_count="1">
+<div id="4a9f39f0" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1"></a>resultats[<span class="st">"ecart"</span>] <span class="op">=</span> (</span>
 <span id="annotated-cell-1-2"><a href="#annotated-cell-1-2"></a>    resultats[<span class="st">"rho_spearman"</span>] <span class="op">-</span> rho</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1">1</button><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3"></a>).<span class="bu">abs</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -669,7 +669,7 @@ window.Quarto = {
 <li><code>nom_resultat=("colonne", "fonction")</code> (<code>tuple[str, str]</code>): syntaxe nommée indiquant la colonne source et le résumé à calculer après <code>groupby()</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="d4638866" class="cell" data-execution_count="2">
+<div id="b108b854" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1"></a>resume <span class="op">=</span> (</span>
 <span id="annotated-cell-2-2"><a href="#annotated-cell-2-2"></a>    df</span>
 <span id="annotated-cell-2-3"><a href="#annotated-cell-2-3"></a>    .groupby(<span class="st">"water_body"</span>)</span>
@@ -699,7 +699,7 @@ window.Quarto = {
 <li><code>deep</code> (<code>bool</code>): <code>True</code> crée une copie indépendante des données et de leur index.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="ac3ccfba" class="cell" data-execution_count="3">
+<div id="635fa3fd" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>df_valides <span class="op">=</span> df[df[<span class="st">"is_valid_entry"</span>]].copy()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -722,7 +722,7 @@ window.Quarto = {
 <li><code>upper</code> (<code>float</code>): valeur maximale autorisée; les valeurs plus élevées sont remplacées par cette borne.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="4ed83cb4" class="cell" data-execution_count="4">
+<div id="0f104659" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>df[<span class="st">"VEI_limite"</span>] <span class="op">=</span> df[<span class="st">"VEI"</span>].clip(lower<span class="op">=</span><span class="dv">0</span>, upper<span class="op">=</span><span class="dv">8</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -745,7 +745,7 @@ window.Quarto = {
 <li><code>numeric_only</code> (<code>bool</code>): limiter la matrice aux colonnes numériques du <code>DataFrame</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="13a80c83" class="cell" data-execution_count="5">
+<div id="5574edf7" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-5-1"><a href="#annotated-cell-5-1"></a>correlation <span class="op">=</span> df[</span>
 <span id="annotated-cell-5-2"><a href="#annotated-cell-5-2"></a>    [<span class="st">"landslide_volume_m3"</span>, <span class="st">"max_water_height_m"</span>]</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-3" class="code-annotation-target"><a href="#annotated-cell-5-3"></a>].corr(method<span class="op">=</span><span class="st">"spearman"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -769,7 +769,7 @@ window.Quarto = {
 <li>Aucun argument: <code>.columns</code> est un attribut qui renvoie l’<code>Index</code> contenant les noms des colonnes.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="cb58e2f4" class="cell" data-execution_count="6">
+<div id="ffa5d9d2" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>df.columns</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -792,7 +792,7 @@ window.Quarto = {
 <li><code>columns</code> (<code>list[str]</code>): noms et ordre des colonnes à conserver.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="f899ea2e" class="cell" data-execution_count="7">
+<div id="ea958375" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>resultats <span class="op">=</span> pd.DataFrame(resultats)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -815,7 +815,7 @@ window.Quarto = {
 <li><code>percentiles</code> (<code>list[float]</code>): quantiles à afficher, exprimés entre <code>0</code> et <code>1</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="36be9fbe" class="cell" data-execution_count="8">
+<div id="6d1e557e" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>df[[<span class="st">"max_water_height_m"</span>, <span class="st">"landslide_volume_m3"</span>]].describe()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -839,7 +839,7 @@ window.Quarto = {
 <li><code>inplace</code> (<code>bool</code>): <code>False</code> renvoie un nouveau tableau sans modifier l’original.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="6eda4a19" class="cell" data-execution_count="9">
+<div id="a4004f97" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-9-1"><a href="#annotated-cell-9-1"></a>i_max <span class="op">=</span> df[[<span class="st">"max_water_height_m"</span>]].idxmax().iloc[<span class="dv">0</span>]</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-2" class="code-annotation-target"><a href="#annotated-cell-9-2"></a>df_sans_max <span class="op">=</span> df.drop(index<span class="op">=</span>i_max)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
@@ -863,7 +863,7 @@ window.Quarto = {
 <li><code>keep</code> (<code>str</code> ou <code>bool</code>): <code>"first"</code> conserve la première occurrence, <code>"last"</code> la dernière et <code>False</code> supprime toutes les occurrences dupliquées.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="592a6611" class="cell" data-execution_count="10">
+<div id="ddd37dba" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-10-1"><a href="#annotated-cell-10-1"></a>tsunamis <span class="op">=</span> (</span>
 <span id="annotated-cell-10-2"><a href="#annotated-cell-10-2"></a>    df</span>
 <span id="annotated-cell-10-3"><a href="#annotated-cell-10-3"></a>    .sort_values([<span class="st">"tsunami_id"</span>, <span class="st">"landslide_id"</span>])</span>
@@ -891,7 +891,7 @@ window.Quarto = {
 <li><code>how</code> (<code>str</code>): <code>"any"</code> retire une ligne dès qu’une valeur est manquante; <code>"all"</code> exige que toutes le soient.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="4df29691" class="cell" data-execution_count="11">
+<div id="5e1a7d4b" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1">1</button><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1"></a>hauteurs <span class="op">=</span> df.dropna(subset<span class="op">=</span>[<span class="st">"max_water_height_m"</span>]).copy()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -915,7 +915,7 @@ window.Quarto = {
 <li><code>observed</code> (<code>bool</code>): <code>True</code> conserve uniquement les catégories réellement observées.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="ce5d78a6" class="cell" data-execution_count="12">
+<div id="c5888c82" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-12-1"><a href="#annotated-cell-12-1"></a>resume <span class="op">=</span> (</span>
 <span id="annotated-cell-12-2"><a href="#annotated-cell-12-2"></a>    df</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1">1</button><span id="annotated-cell-12-3" class="code-annotation-target"><a href="#annotated-cell-12-3"></a>    .groupby(<span class="st">"landslide_cause"</span>, dropna<span class="op">=</span><span class="va">False</span>)</span>
@@ -941,7 +941,7 @@ window.Quarto = {
 <li>Aucun argument: après <code>groupby()</code>, la méthode renvoie le nombre de lignes de chaque groupe sous la forme d’une <code>Series</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="1ab8d572" class="cell" data-execution_count="13">
+<div id="f3983703" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-13"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="1">1</button><span id="annotated-cell-13-1" class="code-annotation-target"><a href="#annotated-cell-13-1"></a>effectifs <span class="op">=</span> df.groupby(<span class="st">"contexte"</span>).size()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -963,7 +963,7 @@ window.Quarto = {
 <li><code>n</code> (<code>int</code>): nombre de premières lignes à renvoyer; la valeur par défaut est <code>5</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="769b8609" class="cell" data-execution_count="14">
+<div id="47641337" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1">1</button><span id="annotated-cell-14-1" class="code-annotation-target"><a href="#annotated-cell-14-1"></a>df.head(<span class="dv">10</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -985,7 +985,7 @@ window.Quarto = {
 <li><code>n</code> (<code>int</code>): nombre de dernières lignes à renvoyer; la valeur par défaut est <code>5</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="6bfa0e30" class="cell" data-execution_count="15">
+<div id="1213044b" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-15"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="1">1</button><span id="annotated-cell-15-1" class="code-annotation-target"><a href="#annotated-cell-15-1"></a>df.tail(<span class="dv">10</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1007,7 +1007,7 @@ window.Quarto = {
 <li><code>axis</code> (<code>int</code>): <code>0</code> recherche l’étiquette de la valeur maximale dans chaque colonne.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="5fcb330f" class="cell" data-execution_count="16">
+<div id="b76469c8" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-16"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1">1</button><span id="annotated-cell-16-1" class="code-annotation-target"><a href="#annotated-cell-16-1"></a>i_max <span class="op">=</span> df[[<span class="st">"max_water_height_m"</span>]].idxmax().iloc[<span class="dv">0</span>]</span>
 <span id="annotated-cell-16-2"><a href="#annotated-cell-16-2"></a>ligne_max <span class="op">=</span> df.loc[i_max]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
@@ -1031,7 +1031,7 @@ window.Quarto = {
 <li><code>columns</code> (<code>int</code> ou <code>slice</code>): position(s) numériques des colonnes, placées après la virgule.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="e2f7e09a" class="cell" data-execution_count="17">
+<div id="ede2ef8e" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-17"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-17" data-target-annotation="1">1</button><span id="annotated-cell-17-1" class="code-annotation-target"><a href="#annotated-cell-17-1"></a>rho <span class="op">=</span> df[[<span class="st">"landslide_volume_m3"</span>, <span class="st">"max_water_height_m"</span>]].corr(method<span class="op">=</span><span class="st">"spearman"</span>).iloc[<span class="dv">0</span>, <span class="dv">1</span>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1054,7 +1054,7 @@ window.Quarto = {
 <li><code>show_counts</code> (<code>bool</code>): <code>True</code> affiche le nombre de valeurs non manquantes par colonne.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="75bc82da" class="cell" data-execution_count="18">
+<div id="9e1e4863" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-18"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="1">1</button><span id="annotated-cell-18-1" class="code-annotation-target"><a href="#annotated-cell-18-1"></a>df.info()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1076,7 +1076,7 @@ window.Quarto = {
 <li>Aucun argument: <code>.index</code> est un attribut qui renvoie les étiquettes des lignes sous la forme d’un <code>Index</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="cdca66a9" class="cell" data-execution_count="19">
+<div id="b8a4d754" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-19"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-19" data-target-annotation="1">1</button><span id="annotated-cell-19-1" class="code-annotation-target"><a href="#annotated-cell-19-1"></a>df.index</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1098,7 +1098,7 @@ window.Quarto = {
 <li><code>obj</code> (<code>DataFrame</code>, <code>Series</code>, <code>list</code> ou <code>str</code>): objet dont compter le nombre d’éléments.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="289d329a" class="cell" data-execution_count="20">
+<div id="12719317" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-20"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-20" data-target-annotation="1">1</button><span id="annotated-cell-20-1" class="code-annotation-target"><a href="#annotated-cell-20-1"></a>n <span class="op">=</span> <span class="bu">len</span>(df)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1122,7 +1122,7 @@ window.Quarto = {
 <li><code>end</code> (<code>str</code>): texte ajouté à la fin de l’affichage, <code>"\n"</code> par défaut.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="9477d5fa" class="cell" data-execution_count="21">
+<div id="b2317ca8" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-21"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="1">1</button><span id="annotated-cell-21-1" class="code-annotation-target"><a href="#annotated-cell-21-1"></a><span class="bu">print</span>(<span class="st">"Nombre de provinces :"</span>, <span class="bu">len</span>(df))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1145,7 +1145,7 @@ window.Quarto = {
 <li><code>columns</code> (<code>str</code> ou <code>list[str]</code>): colonne(s) sélectionnées après la virgule.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="aff656f7" class="cell" data-execution_count="22">
+<div id="266caf4e" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-22"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-22-1"><a href="#annotated-cell-22-1"></a>i_max <span class="op">=</span> df[[<span class="st">"max_water_height_m"</span>]].idxmax().iloc[<span class="dv">0</span>]</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-22" data-target-annotation="1">1</button><span id="annotated-cell-22-2" class="code-annotation-target"><a href="#annotated-cell-22-2"></a>ligne_max <span class="op">=</span> df.loc[i_max]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
@@ -1169,7 +1169,7 @@ window.Quarto = {
 <li><code>skipna</code> (<code>bool</code>): <code>True</code> ignore les valeurs manquantes.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="4228605a" class="cell" data-execution_count="23">
+<div id="900d8338" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-23"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-23" data-target-annotation="1">1</button><span id="annotated-cell-23-1" class="code-annotation-target"><a href="#annotated-cell-23-1"></a>df[[<span class="st">"max_water_height_m"</span>, <span class="st">"landslide_volume_m3"</span>]].<span class="bu">max</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1192,7 +1192,7 @@ window.Quarto = {
 <li><code>skipna</code> (<code>bool</code>): <code>True</code> ignore les valeurs manquantes.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="298f619d" class="cell" data-execution_count="24">
+<div id="2e344c61" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-24"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-24" data-target-annotation="1">1</button><span id="annotated-cell-24-1" class="code-annotation-target"><a href="#annotated-cell-24-1"></a>df[[<span class="st">"max_water_height_m"</span>, <span class="st">"landslide_volume_m3"</span>]].mean()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1215,7 +1215,7 @@ window.Quarto = {
 <li><code>skipna</code> (<code>bool</code>): <code>True</code> ignore les valeurs manquantes.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="73896631" class="cell" data-execution_count="25">
+<div id="347fbbff" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-25"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-25" data-target-annotation="1">1</button><span id="annotated-cell-25-1" class="code-annotation-target"><a href="#annotated-cell-25-1"></a>df[[<span class="st">"max_water_height_m"</span>, <span class="st">"landslide_volume_m3"</span>]].median()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1238,7 +1238,7 @@ window.Quarto = {
 <li><code>skipna</code> (<code>bool</code>): <code>True</code> ignore les valeurs manquantes.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="f7e1709f" class="cell" data-execution_count="26">
+<div id="b2e8c37e" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-26"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-26" data-target-annotation="1">1</button><span id="annotated-cell-26-1" class="code-annotation-target"><a href="#annotated-cell-26-1"></a>df[[<span class="st">"max_water_height_m"</span>, <span class="st">"landslide_volume_m3"</span>]].<span class="bu">min</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1260,7 +1260,7 @@ window.Quarto = {
 <li><code>other</code> (<code>float</code>, <code>Series</code> ou <code>DataFrame</code>): valeur ou objet aligné par lequel multiplier les données.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="e6b9278b" class="cell" data-execution_count="27">
+<div id="93976e7c" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-27"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-27" data-target-annotation="1">1</button><span id="annotated-cell-27-1" class="code-annotation-target"><a href="#annotated-cell-27-1"></a>pourcentages <span class="op">=</span> df[[<span class="st">"landslide_volume_m3"</span>, <span class="st">"max_water_height_m"</span>]].notna().mean().mul(<span class="dv">100</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1282,7 +1282,7 @@ window.Quarto = {
 <li>Aucun argument: la méthode teste chaque valeur et renvoie des booléens, avec <code>True</code> pour une valeur présente.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="ccb2d843" class="cell" data-execution_count="28">
+<div id="af1ac916" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-28"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="1">1</button><span id="annotated-cell-28-1" class="code-annotation-target"><a href="#annotated-cell-28-1"></a>disponibilite <span class="op">=</span> df[[<span class="st">"landslide_volume_m3"</span>, <span class="st">"max_water_height_m"</span>]].notna().mean()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1305,7 +1305,7 @@ window.Quarto = {
 <li><code>axis</code> (<code>int</code>): <code>0</code> effectue le comptage séparément dans chaque colonne d’un <code>DataFrame</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="3682a2d8" class="cell" data-execution_count="29">
+<div id="aaca2167" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-29"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-29" data-target-annotation="1">1</button><span id="annotated-cell-29-1" class="code-annotation-target"><a href="#annotated-cell-29-1"></a>df[[<span class="st">"landslide_id"</span>, <span class="st">"tsunami_id"</span>]].nunique()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1328,7 +1328,7 @@ window.Quarto = {
 <li><code>numeric_only</code> (<code>bool</code>): <code>True</code> limite le calcul aux colonnes numériques d’un <code>DataFrame</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="784be54f" class="cell" data-execution_count="30">
+<div id="7b9a0f78" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-30"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="1">1</button><span id="annotated-cell-30-1" class="code-annotation-target"><a href="#annotated-cell-30-1"></a>df[[<span class="st">"max_water_height_m"</span>]].quantile(<span class="fl">0.75</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1353,7 +1353,7 @@ window.Quarto = {
 <li><code>dtype</code> (<code>dict</code>): type imposé à certaines colonnes, sous la forme <code>{"colonne": "type"}</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="b830a3b7" class="cell" data-execution_count="31">
+<div id="1a1632ac" class="cell" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-31"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-31" data-target-annotation="1">1</button><span id="annotated-cell-31-1" class="code-annotation-target"><a href="#annotated-cell-31-1"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/Dohmen_et-al_landslides_clean.csv"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1376,7 +1376,7 @@ window.Quarto = {
 <li><code>names</code> (<code>str</code>): nom donné à la colonne créée à partir de l’index.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="a1736d8a" class="cell" data-execution_count="32">
+<div id="ce7f70e7" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-32"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-32" data-target-annotation="1">1</button><span id="annotated-cell-32-1" class="code-annotation-target"><a href="#annotated-cell-32-1"></a>resume <span class="op">=</span> resume.reset_index()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1398,7 +1398,7 @@ window.Quarto = {
 <li><code>decimals</code> (<code>int</code> ou <code>dict[str, int]</code>): nombre de décimales appliqué à toutes les valeurs ou séparément à chaque colonne.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="d85f9b90" class="cell" data-execution_count="33">
+<div id="b931717f" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-33"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-33" data-target-annotation="1">1</button><span id="annotated-cell-33-1" class="code-annotation-target"><a href="#annotated-cell-33-1"></a>resume.<span class="bu">round</span>(<span class="dv">2</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1422,7 +1422,7 @@ window.Quarto = {
 <li><code>inplace</code> (<code>bool</code>): <code>False</code> renvoie un nouveau tableau sans modifier l’original.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="80bfcb3e" class="cell" data-execution_count="34">
+<div id="e27a382d" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-34"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="1">1</button><span id="annotated-cell-34-1" class="code-annotation-target"><a href="#annotated-cell-34-1"></a>volcans <span class="op">=</span> df.set_index(<span class="st">"Name"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1444,7 +1444,7 @@ window.Quarto = {
 <li>Aucun argument: <code>.shape</code> est un attribut qui renvoie un <code>tuple[int, int]</code> contenant le nombre de lignes et de colonnes.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="0bf0a09c" class="cell" data-execution_count="35">
+<div id="655717d9" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-35"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-35" data-target-annotation="1">1</button><span id="annotated-cell-35-1" class="code-annotation-target"><a href="#annotated-cell-35-1"></a>df.shape</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1467,7 +1467,7 @@ window.Quarto = {
 <li><code>ascending</code> (<code>bool</code> ou <code>list[bool]</code>): <code>True</code> trie par ordre croissant et <code>False</code> par ordre décroissant.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="e4023f88" class="cell" data-execution_count="36">
+<div id="a2dbc75e" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-36"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-36" data-target-annotation="1">1</button><span id="annotated-cell-36-1" class="code-annotation-target"><a href="#annotated-cell-36-1"></a>df2 <span class="op">=</span> df.sort_values(<span class="st">"max_water_height_m"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1492,7 +1492,7 @@ window.Quarto = {
 <li><code>.str.replace(pat, repl)</code> (<code>str</code>, <code>str</code>): remplace le texte ou motif <code>pat</code> par <code>repl</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="81c006bd" class="cell" data-execution_count="37">
+<div id="713fb36c" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-37"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-37" data-target-annotation="1">1</button><span id="annotated-cell-37-1" class="code-annotation-target"><a href="#annotated-cell-37-1"></a>df[<span class="st">"pays_minuscule"</span>] <span class="op">=</span> df[<span class="st">"country"</span>].<span class="bu">str</span>.lower()</span>
 <span id="annotated-cell-37-2"><a href="#annotated-cell-37-2"></a>df[df[<span class="st">"event_label"</span>].<span class="bu">str</span>.contains(<span class="st">"Bay"</span>, na<span class="op">=</span><span class="va">False</span>)]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
@@ -1516,7 +1516,7 @@ window.Quarto = {
 <li><code>skipna</code> (<code>bool</code>): <code>True</code> ignore les valeurs manquantes.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="d8083856" class="cell" data-execution_count="38">
+<div id="9da7be61" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-38"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-38" data-target-annotation="1">1</button><span id="annotated-cell-38-1" class="code-annotation-target"><a href="#annotated-cell-38-1"></a>df[[<span class="st">"is_valid_entry"</span>, <span class="st">"is_multiple_landslide_tsunami"</span>]].<span class="bu">sum</span>()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1539,7 +1539,7 @@ window.Quarto = {
 <li><code>ddof</code> (<code>int</code>): correction des degrés de liberté; <code>1</code> produit l’écart-type d’échantillon avec le dénominateur <span class="math inline">\(n-1\)</span>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="1f3b87b3" class="cell" data-execution_count="39">
+<div id="a3ad3ace" class="cell" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-39"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-39" data-target-annotation="1">1</button><span id="annotated-cell-39-1" class="code-annotation-target"><a href="#annotated-cell-39-1"></a>ecart_type <span class="op">=</span> df[<span class="st">"hauteur"</span>].std()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1561,7 +1561,7 @@ window.Quarto = {
 <li>Aucun argument: la méthode convertit les valeurs de la <code>Series</code> ou du tableau NumPy en <code>list</code> Python.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="5b1962fb" class="cell" data-execution_count="40">
+<div id="a3ae429d" class="cell" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-40"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-40" data-target-annotation="1">1</button><span id="annotated-cell-40-1" class="code-annotation-target"><a href="#annotated-cell-40-1"></a>colonnes <span class="op">=</span> df.columns.tolist()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1586,7 +1586,7 @@ window.Quarto = {
 <li><code>sort</code> (<code>bool</code>): <code>True</code> classe les résultats par fréquence décroissante.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="a41c2bb4" class="cell" data-execution_count="41">
+<div id="d0e22f1a" class="cell" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-41"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="1">1</button><span id="annotated-cell-41-1" class="code-annotation-target"><a href="#annotated-cell-41-1"></a>df[[<span class="st">"water_body"</span>]].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1607,7 +1607,7 @@ window.Quarto = {
 <li><code>inclusive</code> (<code>str</code>): <code>"both"</code> inclut les deux bornes.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="d600ab0e" class="cell" data-execution_count="42">
+<div id="31ccf412" class="cell" data-execution_count="42">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-42"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="1">1</button><span id="annotated-cell-42-1" class="code-annotation-target"><a href="#annotated-cell-42-1"></a>df[<span class="st">"total"</span>].between(<span class="dv">90</span>, <span class="dv">102</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1629,7 +1629,7 @@ window.Quarto = {
 <li><code>values</code> (<code>list</code>, <code>set</code> ou <code>Series</code>): ensemble des valeurs considérées comme appartenant à la sélection.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="b4fc8d80" class="cell" data-execution_count="43">
+<div id="f79ce39a" class="cell" data-execution_count="43">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-43"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-43" data-target-annotation="1">1</button><span id="annotated-cell-43-1" class="code-annotation-target"><a href="#annotated-cell-43-1"></a>df[df[<span class="st">"eruption"</span>].isin(groupes)]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1653,7 +1653,7 @@ window.Quarto = {
 <li><code>random_state</code> (<code>int</code>): graine rendant le tirage reproductible.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="ea699a01" class="cell" data-execution_count="44">
+<div id="51e3f345" class="cell" data-execution_count="44">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-44"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-44" data-target-annotation="1">1</button><span id="annotated-cell-44-1" class="code-annotation-target"><a href="#annotated-cell-44-1"></a>test <span class="op">=</span> df.sample(frac<span class="op">=</span><span class="fl">0.2</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1677,7 +1677,7 @@ window.Quarto = {
 <li><code>columns</code> (<code>list[str]</code>): colonnes à exporter et ordre dans lequel les écrire.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="686759bf" class="cell" data-execution_count="45">
+<div id="6970dc4f" class="cell" data-execution_count="45">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-45"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-45" data-target-annotation="1">1</button><span id="annotated-cell-45-1" class="code-annotation-target"><a href="#annotated-cell-45-1"></a>df.to_csv(</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-45" data-target-annotation="2">2</button><span id="annotated-cell-45-2" class="code-annotation-target"><a href="#annotated-cell-45-2"></a>    <span class="st">"data/echantillon.csv"</span>,</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-45" data-target-annotation="3">3</button><span id="annotated-cell-45-3" class="code-annotation-target"><a href="#annotated-cell-45-3"></a>    index<span class="op">=</span><span class="va">False</span>,</span>

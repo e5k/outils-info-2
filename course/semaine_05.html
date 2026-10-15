@@ -606,7 +606,7 @@ window.Quarto = {
 <li>L’<strong>activité volcanique</strong> peut déstabiliser un édifice par déformation, séisme, altération hydrothermale ou effondrement.</li>
 </ul>
 <p>Nous allons formuler une question parmis d’autres possibles: les volumes des glissements générés par les précipitations sont-ils les mêmes que ceux générés par l’activité volcanique? Il ne s’agira pas seulement de répondre par <em>oui</em> ou <em>non</em>, mais de quantifier cette différence afin de justifier et de pouvoir défendre notre argument. La démarche suivra deux étapes. Nous mesurerons d’abord l’amplitude de la différence observée entre les échantillons. Nous introduirons ensuite un <strong>test d’hypothèse</strong> qui nous permettra de définir si cette différence est assez grande, par rapport à la variabilité des données, pour justifier si les volumes générés par les différent mécanismes sont les mêmes ou sont différents.</p>
-<p>Le catalogue réel contient peu d’observations dans certaines catégories. Pour démontrer le raisonnement statistique avec un effectif plus adapté, <strong>nous avons produit un jeu de données synthétique</strong> qui conserve les ordres de grandeur et l’asymétrie des volumes observés. Sa <a href="../appendices/data_landslides.html#sec-data-glissements-generation-synthetique" class="quarto-xref">génération est entièrement reproductible&nbsp;<span>G.6.1</span></a> à la suite de la préparation du catalogue réel.</p>
+<p>Le catalogue réel contient peu d’observations dans certaines catégories. Pour démontrer le raisonnement statistique avec un effectif plus adapté, <strong>nous avons produit un jeu de données synthétique</strong> qui conserve les ordres de grandeur et l’asymétrie des volumes observés. Sa <a href="@sec-data-glissements-generation-synthetique">génération</a> est entièrement reproductible.</p>
 <section id="question-fil-rouge" class="level3" data-number="5.1.1">
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="question-fil-rouge"><span class="header-section-number">5.1.1</span> Question fil rouge</h3>
 <blockquote class="blockquote">
@@ -633,7 +633,7 @@ window.Quarto = {
 <section id="sec-tsunamis-inference-echantillons" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-tsunamis-inference-echantillons"><span class="header-section-number">5.2.1</span> Charger les données</h3>
 <p>Une ligne du fichier représente un volume simulé. La colonne <code>landslide_cause</code> indique la population dont il a été tiré et <code>landslide_volume_m3</code> contient sa valeur en mètres cubes. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge le fichier, tandis que <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-categories" class="quarto-xref"><span>Section 3.2.4</span></a>) vérifie la taille des deux échantillons.</p>
-<div id="6e329525" class="cell" data-execution_count="1">
+<div id="cd93714c" class="cell" data-execution_count="1">
 <div id="lst-tsunamis-inference-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -728,7 +728,7 @@ Astuce&nbsp;5.1: Indice
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="6cbcfd49" class="cell" data-execution_count="2">
+<div id="df1b9b5b" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-inference-volumes-bruts" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-volumes-bruts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -809,7 +809,7 @@ Listing&nbsp;5.2: Comparer les volumes dans leur unité physique.
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="80749c3d" class="cell" data-execution_count="3">
+<div id="1470c596" class="cell" data-execution_count="3">
 <div id="lst-tsunamis-inference-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -954,7 +954,7 @@ Astuce&nbsp;5.2: Indice
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="0b48761c" class="cell" data-execution_count="4">
+<div id="802552f3" class="cell" data-execution_count="4">
 <div id="lst-tsunamis-inference-resume" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-resume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1053,7 +1053,7 @@ Note&nbsp;5.3: Un exemple concret
 <p><strong>1. Le résultat observé (Le signal)</strong></p>
 <p>Vous effectuez le test et calculez <strong>une valeur <span class="math inline">\(t\)</span> de 3,2</strong>. Cela signifie que la différence entre les moyennes des deux sites est 3,2 fois plus grande que le “bruit” de fond attendu, c’est-à-dire l’erreur standard.</p>
 <p><strong>2. La p-value (La probabilité d’un coup de chance)</strong></p>
-<p>Le logiciel statistique traduit cette valeur <span class="math inline">\(t\)</span> de 3,2 en une <strong>p-value de 0.01</strong>.</p>
+<p>Le test statistique traduit cette valeur <span class="math inline">\(t\)</span> de 3,2 en une <strong>p-value de 0.01</strong>.</p>
 <blockquote class="blockquote">
 <p>“S’il n’y avait réellement <strong>aucune</strong> différence de niveau d’arsenic entre ces sites (l’hypothèse nulle), il n’y aurait qu’<strong>1 % de chances</strong> que le pur hasard de l’échantillonnage génère une valeur <span class="math inline">\(t\)</span> de 3,2 ou plus.”</p>
 </blockquote>
@@ -1065,7 +1065,7 @@ Note&nbsp;5.3: Un exemple concret
 <p><strong>4. La décision (Comparer la p-value à l’alpha)</strong></p>
 <p>Maintenant, vous comparez simplement votre probabilité observée de coup de chance (p-value) à votre probabilité maximale tolérée (alpha).</p>
 <ul>
-<li><strong>Est-ce que <span class="math inline">\(0.01 \le 0.05\)</span>?</strong> Oui.</li>
+<li><strong>Est-ce que <span class="math inline">\(0.01 \le 0.05\)</span>?</strong> → Oui.</li>
 <li><strong>Conclusion:</strong> La valeur <span class="math inline">\(t\)</span> observée de 3,2 est <em>trop extrême</em> pour être simplement attribuée à la chance. Elle franchit votre ligne rouge. Vous <strong>rejetez l’hypothèse nulle</strong> et déclarez que la différence est <strong>statistiquement significative</strong>.</li>
 </ul>
 <hr>
@@ -1127,7 +1127,7 @@ La comparaison de $p$ et $\alpha$ guide la décision statistique, mais ne mesure
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="93c88278" class="cell" data-execution_count="5">
+<div id="89659c17" class="cell" data-execution_count="5">
 <div id="lst-tsunamis-inference-welch" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-welch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1186,7 +1186,7 @@ Note&nbsp;5.4: Un exemple concret
 </div>
 </div>
 <p>Pour calculer l’intervalle de confiance, on peut utiliser la fonction <a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind"><code>confidence_interval()</code></a> directement depuis la variable retournée par le test de Welch (ici <code>welch</code> selon <a href="#sec-tsunamis-inference-welch" class="quarto-xref"><span>Section 5.2.4</span></a>). Ce processus est illustré dans <a href="#lst-tsunamis-inference-intervalle" class="quarto-xref">Listing&nbsp;<span>5.6</span></a></p>
-<div id="a5a71270" class="cell" data-execution_count="6">
+<div id="14996ac0" class="cell" data-execution_count="6">
 <div id="lst-tsunamis-inference-intervalle" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1252,7 +1252,7 @@ Rapport plausible : [1.38, 7.21]</code></pre>
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="634434dd" class="cell" data-execution_count="7">
+<div id="63ff5730" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a><span class="bu">print</span>(<span class="ss">f"Différence : </span><span class="sc">{</span>difference_moyenne<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2"></a><span class="bu">print</span>(<span class="ss">f"IC 95 % : [</span><span class="sc">{</span>ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3"></a><span class="bu">print</span>(<span class="ss">f"Rapport plausible : [</span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1270,7 +1270,7 @@ Rapport plausible : [1.38, 7.21]</code></pre>
 </section>
 <section id="sec-tsunamis-inference-petit-n" class="level3" data-number="5.2.6">
 <h3 data-number="5.2.6" class="anchored" data-anchor-id="sec-tsunamis-inference-petit-n"><span class="header-section-number">5.2.6</span> Note: Revenir au petit échantillon réel</h3>
-<p>Dans ce jeu de données, nous avons considéré des données <em>simulées</em> afin d’augmenter la taille du catalogue à disposition et de rendre les conclusions évidentes. Le fichier réel sauvegardé en <a href="semaine_03.html#sec-tsunamis-preparation-sauvegarder" class="quarto-xref">semaine 3&nbsp;<span>3.2.5.1</span></a> contient peu d’événements pour certaines causes et résulte d’un catalogue de cas publiés.</p>
+<p>Dans ce jeu de données, nous avons considéré des données <em>simulées</em> afin d’augmenter la taille du catalogue à disposition et de rendre les conclusions évidentes. Le fichier réel sauvegardé en <a href="@sec-tsunamis-preparation-sauvegarder">semaine 3</a> contient peu d’événements pour certaines causes et résulte d’un catalogue de cas publiés.</p>
 <p>Un petit effectif ne rend pas le test de Welch invalide par définition, mais il rend la forme des populations et l’influence d’un événement extrême difficiles à évaluer. Un <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html">bootstrap</a> ou un <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html">test de permutation</a> peuvent compléter l’analyse si leurs hypothèses sont défendables. Aucun test ne compense un catalogue biaisé, des événements dépendants ou des volumes mesurés de façon non comparable.</p>
 </section>
 </section>
@@ -1287,7 +1287,7 @@ Rapport plausible : [1.38, 7.21]</code></pre>
 <h2 data-number="5.4" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">5.4</span> Conclusion</h2>
 <p>Les échantillons synthétiques permettent bien de dire quelque chose sur les populations <strong>définies par la simulation</strong>: leur différence moyenne de log-volume est estimée à 0.50, l’hypothèse d’une différence nulle est peu compatible avec les données, et un facteur d’environ 1.4 à 7.2 reste plausible entre leurs moyennes géométriques. L’objectif annoncé dans l’introduction est donc atteint, mais dans un domaine précisément délimité.</p>
 <p>Cette conclusion ne s’étend pas directement à tous les glissements naturels. Le catalogue réel n’est pas un échantillon aléatoire des phénomènes terrestres et ses groupes sont petits. La séance montre ainsi la fonction exacte de l’inférence: relier un échantillon à une population <strong>définie</strong>, tout en séparant l’amplitude estimée, l’incertitude et les limites de généralisation.</p>
-<p>La <a href="semaine_06.html#sec-gres-correlation-charger-donnees" class="quarto-xref">semaine 6&nbsp;<span>6.2.1</span></a> changera de problème: nous étudierons comment deux propriétés continues varient ensemble dans des grès.</p>
+<p>La semaine 6 changera de problème: nous étudierons comment deux propriétés continues varient ensemble dans des grès provenant de forages.</p>
 <section id="aide-mémoire" class="level3" data-number="5.4.1">
 <h3 data-number="5.4.1" class="anchored" data-anchor-id="aide-mémoire"><span class="header-section-number">5.4.1</span> Aide-mémoire</h3>
 <table class="caption-top table">
