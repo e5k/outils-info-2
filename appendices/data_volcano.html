@@ -598,7 +598,7 @@ Avertissement&nbsp;F.1: Une source à réarchiver
 <section id="sec-data-volcans-lecture" class="level2" data-number="F.2">
 <h2 data-number="F.2" class="anchored" data-anchor-id="sec-data-volcans-lecture"><span class="header-section-number">F.2</span> Lire l’export et sélectionner les colonnes</h2>
 <p><a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> lit l’export archivé. La liste <code>colonnes</code> fixe ensuite explicitement les variables distribuées: une modification future du catalogue ne changera donc pas silencieusement la structure du cours.</p>
-<div id="06e467e2" class="cell" data-execution_count="1">
+<div id="89db894b" class="cell" data-execution_count="1">
 <div id="lst-python-charger-volcans-volcans-lecture" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-volcans-lecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -647,7 +647,7 @@ Listing&nbsp;F.1: Lire l’export GVP et définir les variables conservées
 <section id="sec-data-volcans-traitement" class="level2" data-number="F.3">
 <h2 data-number="F.3" class="anchored" data-anchor-id="sec-data-volcans-traitement"><span class="header-section-number">F.3</span> Convertir l’année et filtrer les volcans</h2>
 <p><a href="https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html"><code>pd.to_numeric()</code></a> convertit l’année en nombre; <code>errors="coerce"</code> transforme les libellés non numériques, notamment les dates inconnues, en valeurs manquantes. <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> conserve ensuite les années supérieures ou égales à zéro et les colonnes définies précédemment.</p>
-<div id="dd285936" class="cell" data-execution_count="2">
+<div id="a4dcced9" class="cell" data-execution_count="2">
 <div id="lst-python-charger-volcans-volcans-filtrage" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-volcans-filtrage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -690,7 +690,7 @@ Listing&nbsp;F.2: Sélectionner les volcans dont la dernière éruption est dat�
 <section id="sec-data-volcans-export" class="level2" data-number="F.4">
 <h2 data-number="F.4" class="anchored" data-anchor-id="sec-data-volcans-export"><span class="header-section-number">F.4</span> Écrire et contrôler le fichier distribué</h2>
 <p><a href="../appendices/doc_pandas.html#pandas-to-csv"><code>to_csv()</code></a> écrit le fichier chargé par les étudiants. Les assertions vérifient sa structure actuelle et les propriétés imposées par la préparation.</p>
-<div id="fcba5267" class="cell" data-execution_count="3">
+<div id="c208a212" class="cell" data-execution_count="3">
 <div id="lst-python-charger-volcans-volcans-export" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-volcans-export-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

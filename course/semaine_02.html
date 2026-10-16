@@ -151,7 +151,13 @@ div.csl-indent {
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-<style>.quarto-other-links { display: none !important; }</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    .querySelectorAll('.quarto-other-links a[href$=".ipynb"]')
+    .forEach((link) => link.setAttribute("download", ""));
+});
+</script>
 <style>
 div.callout-answer.callout {
   border-left-color: #2e8b57;
@@ -609,6 +615,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 </header>
 
 
+<hr>
 <section id="introduction" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">2.1</span> Introduction</h2>
 <p><a href="data/GVP_Volcanoes.csv" class="btn btn-download" download="GVP_Volcanoes.csv"><i class="fa-solid fa-download" aria-label="download"></i> Télécharger les données</a> <a href="../slides/slides_semaine_02.html" class="btn btn-download" target="_blank"><i class="fa-solid fa-display" aria-label="display"></i> Présentation HTML</a> <a href="../slides/slides_semaine_02.pdf" class="btn btn-download" target="_blank"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Présentation PDF</a></p>
@@ -794,7 +801,7 @@ Table&nbsp;2.1: Correspondance habituelle entre les types informatiques et la na
 <li><a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> lit le fichier et enregistre son contenu dans la variable <code>df</code>.</li>
 <li><code>index_col=0</code> indique que la première colonne (<a href="#cau-indexation-zero" class="quarto-xref">Caution&nbsp;<span>2.1</span></a>) du fichier csv doit être utilisée comme index (<a href="#fig-dataframe-index-colonnes" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>).</li>
 </ul>
-<div id="a4f6b69b" class="cell" data-execution_count="1">
+<div id="ae7e7415" class="cell" data-execution_count="1">
 <div id="lst-volcans-importer-pandas" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-importer-pandas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -837,7 +844,7 @@ Listing&nbsp;2.1: Importer pandas et charger les fichers
 <section id="sec-volcans-premieres-lignes" class="level4" data-number="2.2.2.1">
 <h4 data-number="2.2.2.1" class="anchored" data-anchor-id="sec-volcans-premieres-lignes"><span class="header-section-number">2.2.2.1</span> Afficher les premières lignes</h4>
 <p>Commençons par afficher les premières lignes des données avec <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a>. Observer quelques lignes permet de comprendre ce que représente une observation, de repérer les principales variables et de détecter rapidement certaines erreurs d’importation.</p>
-<div id="57ca98af" class="cell" data-execution_count="2">
+<div id="a077704c" class="cell" data-execution_count="2">
 <div id="lst-volcans-premieres-lignes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-premieres-lignes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -850,7 +857,7 @@ Listing&nbsp;2.2: Afficher les cinq premières lignes
 </div>
 </div>
 <p>On peut choisir le nombre de lignes à afficher:</p>
-<div id="866a3fed" class="cell" data-execution_count="3">
+<div id="de56f629" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1"></a>df.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>De façon similaire, on peut afficher les dernières lignes avec <a href="../appendices/doc_pandas.html#pandas-tail"><code>tail()</code></a>.</p>
@@ -878,7 +885,7 @@ Astuce&nbsp;2.1: Series ou DataFrame?
 </div>
 <div class="callout-body-container callout-body">
 <p>La sélection d’une seule colonne peut produire deux objets différents. Les cellules suivantes affichent les deux premières lignes du même catalogue, d’abord sous forme de <code>Series</code> (une dimension):</p>
-<div id="15d2990c" class="cell" data-execution_count="4">
+<div id="7fff7d88" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1"></a>df[<span class="st">"Country"</span>].head(<span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>Volcano Number
@@ -888,7 +895,7 @@ Name: Country, dtype: object</code></pre>
 </div>
 </div>
 <p>Puis sous forme de <code>DataFrame</code> (deux dimensions):</p>
-<div id="33974534" class="cell" data-execution_count="5">
+<div id="d65c80bf" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1"></a>df[[<span class="st">"Country"</span>]].head(<span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
@@ -927,7 +934,7 @@ Name: Country, dtype: object</code></pre>
 <section id="examiner-la-taille-et-les-labels" class="level4" data-number="2.2.2.2">
 <h4 data-number="2.2.2.2" class="anchored" data-anchor-id="examiner-la-taille-et-les-labels"><span class="header-section-number">2.2.2.2</span> Examiner la taille et les labels</h4>
 <p>Commençons par examiner la taille des données. L’attribut <a href="../appendices/doc_pandas.html#pandas-shape"><code>shape</code></a> indique combien d’observations et de variables sont disponibles. Les attributs <a href="../appendices/doc_pandas.html#pandas-index"><code>index</code></a> et <a href="../appendices/doc_pandas.html#pandas-columns"><code>columns</code></a> donnent les labels des lignes et des colonnes. La méthode <a href="../appendices/doc_pandas.html#pandas-tolist"><code>.tolist()</code></a> permet de convertir ces labels en liste Python (<a href="#tip-liste-python" class="quarto-xref">Tip&nbsp;<span>2.2</span></a>).</p>
-<div id="6fb24f60" class="cell" data-execution_count="6">
+<div id="fe4a18e8" class="cell" data-execution_count="6">
 <div id="lst-volcans-structure-tableau" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-structure-tableau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -958,7 +965,7 @@ Listing&nbsp;2.3: Examiner la taille, l’index et les colonnes
 </div>
 </div>
 <p><a href="../appendices/doc_pandas.html#pandas-shape"><code>df.shape</code></a> retourne un tuple <code>(nombre_de_lignes, nombre_de_colonnes)</code>. On peut accéder aux résultats avec des crochets (<code>[ ]</code>). Souvenez-vous qu’en Python, le premier élément est <strong>0</strong> (<a href="#cau-indexation-zero" class="quarto-xref">Caution&nbsp;<span>2.1</span></a>)!</p>
-<div id="58a764c5" class="cell" data-execution_count="7">
+<div id="205bec30" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1"></a>df.shape[<span class="dv">0</span>]  <span class="co"># nombre de lignes</span></span>
 <span id="cb6-2"><a href="#cb6-2"></a>df.shape[<span class="dv">1</span>]  <span class="co"># nombre de colonnes</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -979,7 +986,7 @@ Note&nbsp;2.2: Que peut-on conclure?
 <section id="examiner-les-types-de-données" class="level4" data-number="2.2.2.3">
 <h4 data-number="2.2.2.3" class="anchored" data-anchor-id="examiner-les-types-de-données"><span class="header-section-number">2.2.2.3</span> Examiner les types de données</h4>
 <p>Le type informatique d’une colonne détermine les opérations possibles (<a href="#tbl-volcans-types-donnees" class="quarto-xref">Table&nbsp;<span>2.1</span></a>). Une date importée comme texte, par exemple, ne se comporte pas comme une véritable date. Une valeur numérique importée comme texte doit être convertie avant de pouvoir effectuer des opérations arithmétiques. <a href="../appendices/doc_pandas.html#pandas-info"><code>info()</code></a> affiche les types des colonnes (<code>dtype</code> pour <em>data type</em>) ainsi que leur nombre de valeurs valides (<code>Non-Null</code>).</p>
-<div id="3549d8af" class="cell" data-execution_count="8">
+<div id="f9052b0a" class="cell" data-execution_count="8">
 <div id="lst-volcans-types-donnees" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-types-donnees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1021,33 +1028,56 @@ Note&nbsp;2.3: Que peut-on conclure?
 </ol>
 </div>
 </div>
+<div id="sol-volcans-structure-catalogue" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 2.1</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="8d38f7a5" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1"></a><span class="bu">print</span>(<span class="st">"Nombre de lignes :"</span>, df.shape[<span class="dv">0</span>])</span>
+<span id="cb8-2"><a href="#cb8-2"></a><span class="bu">print</span>(<span class="st">"Nombre de colonnes :"</span>, df.shape[<span class="dv">1</span>])</span>
+<span id="cb8-3"><a href="#cb8-3"></a>df.info()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>Last Known Eruption</code> est une colonne d’entiers (<code>int64</code>). Les nombres de valeurs non manquantes ne sont pas identiques pour toutes les colonnes. La structure du tableau indique ce qui est techniquement disponible, mais elle ne suffit pas à déterminer quelles comparaisons sont scientifiquement pertinentes.</p>
+<p>Retour à la <a href="#exr-volcans-structure-catalogue" class="quarto-xref">question&nbsp;<span>2.1</span></a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-volcans-trier-observations" class="level4" data-number="2.2.2.4">
 <h4 data-number="2.2.2.4" class="anchored" data-anchor-id="sec-volcans-trier-observations"><span class="header-section-number">2.2.2.4</span> Trier les observations</h4>
 <p>Trier les valeurs est important lors de l’exploration initiale des données, car cela permet d’identifier des observations extrêmes. La méthode <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> permet de modifier l’ordre d’affichage en utilisant une (<a href="#lst-volcans-trier-altitude" class="quarto-xref">Listing&nbsp;<span>2.5</span></a>) ou plusieurs (<a href="#lst-volcans-trier-plusieurs-colonnes" class="quarto-xref">Listing&nbsp;<span>2.6</span></a>) colonnes.</p>
-<div id="d56ae5ac" class="cell" data-execution_count="10">
+<div id="024bf55d" class="cell" data-execution_count="10">
 <div id="lst-volcans-trier-altitude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-trier-altitude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;2.5: Trier les volcans selon leur altitude
 </figcaption>
 <div aria-describedby="lst-volcans-trier-altitude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1"></a>df.sort_values(<span class="st">"Elevation (m)"</span>).head()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a>df.sort_values(<span class="st">"Elevation (m)"</span>).head()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 </div>
-<div id="aa5e5284" class="cell" data-execution_count="11">
+<div id="d73e0bcc" class="cell" data-execution_count="11">
 <div id="lst-volcans-trier-plusieurs-colonnes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-trier-plusieurs-colonnes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;2.6: Trier les volcans selon plusieurs colonnes
 </figcaption>
 <div aria-describedby="lst-volcans-trier-plusieurs-colonnes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a>df.sort_values(</span>
-<span id="cb9-2"><a href="#cb9-2"></a>    [<span class="st">"Elevation (m)"</span>, <span class="st">"Volcano Name"</span>],</span>
-<span id="cb9-3"><a href="#cb9-3"></a>    ascending<span class="op">=</span>[<span class="va">False</span>, <span class="va">True</span>],</span>
-<span id="cb9-4"><a href="#cb9-4"></a>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1"></a>df.sort_values(</span>
+<span id="cb10-2"><a href="#cb10-2"></a>    [<span class="st">"Elevation (m)"</span>, <span class="st">"Volcano Name"</span>],</span>
+<span id="cb10-3"><a href="#cb10-3"></a>    ascending<span class="op">=</span>[<span class="va">False</span>, <span class="va">True</span>],</span>
+<span id="cb10-4"><a href="#cb10-4"></a>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -1066,6 +1096,30 @@ Listing&nbsp;2.6: Trier les volcans selon plusieurs colonnes
 <p>Quels sont les volcans qui ont eu une activité la plus récente?</p>
 </div>
 </div>
+<div id="sol-volcans-activite-recente" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 2.2</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="02f9ba36" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1"></a>df.sort_values(</span>
+<span id="cb11-2"><a href="#cb11-2"></a>    <span class="st">"Last Known Eruption"</span>,</span>
+<span id="cb11-3"><a href="#cb11-3"></a>    ascending<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb11-4"><a href="#cb11-4"></a>).head()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Le tri décroissant place en tête du tableau les volcans dont l’année de la dernière éruption connue est la plus récente. Il renseigne sur la chronologie documentée dans le catalogue, pas directement sur la probabilité d’une future éruption.</p>
+<p>Retour à la <a href="#exr-volcans-activite-recente" class="quarto-xref">question&nbsp;<span>2.2</span></a></p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="sélectionner-et-manipuler-les-données" class="level3" data-number="2.2.3">
@@ -1073,27 +1127,27 @@ Listing&nbsp;2.6: Trier les volcans selon plusieurs colonnes
 <section id="sec-volcans-selection-colonnes" class="level4" data-number="2.2.3.1">
 <h4 data-number="2.2.3.1" class="anchored" data-anchor-id="sec-volcans-selection-colonnes"><span class="header-section-number">2.2.3.1</span> Sélectionner des colonnes</h4>
 <p>Une question scientifique n’utilise généralement qu’une partie des variables. Sélectionner les colonnes utiles rend le tableau plus lisible et oblige à préciser les données nécessaires. Pour obtenir une colonne tout en conservant un <code>DataFrame</code> (<a href="#tip-series-vs-df" class="quarto-xref">Tip&nbsp;<span>2.1</span></a>), on place son nom dans une liste (<a href="#tip-liste-python" class="quarto-xref">Tip&nbsp;<span>2.2</span></a>):</p>
-<div id="90840528" class="cell" data-execution_count="13">
+<div id="dce9e877" class="cell" data-execution_count="13">
 <div id="lst-volcans-selection-une-colonne" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-selection-une-colonne-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;2.7: Sélectionner une colonne
 </figcaption>
 <div aria-describedby="lst-volcans-selection-une-colonne-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1"></a>df[[<span class="st">"Elevation (m)"</span>]].head()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1"></a>df[[<span class="st">"Elevation (m)"</span>]].head()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 </div>
 <p>Pour sélectionner plusieurs colonnes, on utilise une liste de noms (<a href="#tip-liste-python" class="quarto-xref">Tip&nbsp;<span>2.2</span></a>):</p>
-<div id="37131309" class="cell" data-execution_count="14">
+<div id="c93203e4" class="cell" data-execution_count="14">
 <div id="lst-volcans-selection-plusieurs-colonnes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-selection-plusieurs-colonnes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;2.8: Sélectionner plusieurs colonnes
 </figcaption>
 <div aria-describedby="lst-volcans-selection-plusieurs-colonnes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1"></a>df[[<span class="st">"Volcano Name"</span>, <span class="st">"Country"</span>, <span class="st">"Last Known Eruption"</span>, <span class="st">"Elevation (m)"</span>]].head()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1"></a>df[[<span class="st">"Volcano Name"</span>, <span class="st">"Country"</span>, <span class="st">"Last Known Eruption"</span>, <span class="st">"Elevation (m)"</span>]].head()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -1122,9 +1176,9 @@ Astuce&nbsp;2.2: Qu’est-ce qu’une liste Python?
 </div>
 <div class="callout-body-container callout-body">
 <p>Une <strong>liste Python</strong> est une collection ordonnée de valeurs regroupées dans une même variable. Elle s’écrit entre crochets <code>[]</code> et peut contenir des nombres, du texte ou d’autres objets séparés par des virgules.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1"></a>volcans <span class="op">=</span> [<span class="st">"Etna"</span>, <span class="st">"Vésuve"</span>, <span class="st">"Stromboli"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1"></a>volcans <span class="op">=</span> [<span class="st">"Etna"</span>, <span class="st">"Vésuve"</span>, <span class="st">"Stromboli"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Les éléments conservent leur ordre et sont accessibles par leur position, en commençant par l’indice <code>0</code> (<a href="#cau-indexation-zero" class="quarto-xref">Caution&nbsp;<span>2.1</span></a>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1"></a>volcans[<span class="dv">0</span>]  <span class="co"># "Etna"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1"></a>volcans[<span class="dv">0</span>]  <span class="co"># "Etna"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -1149,7 +1203,7 @@ Figure&nbsp;2.3: Sélection de lignes et de colonnes par leurs labels avec <code
 </figure>
 </div>
 <p>La sélection par label est utile lorsque l’observation recherchée <strong>possède un identifiant connu et explicite</strong>. Pour utiliser le nom du volcan comme label de ligne, on le définit comme index avec <a href="../appendices/doc_pandas.html#pandas-set-index"><code>.set_index()</code></a>. <a href="#lst-volcans-selection-loc" class="quarto-xref">Listing&nbsp;<span>2.9</span></a> illustre comment sélectionner une ou plusieurs lignes, et une ou un sous-ensemble des colonnes.</p>
-<div id="c00ec44e" class="cell" data-execution_count="15">
+<div id="097ae87f" class="cell" data-execution_count="15">
 <div id="lst-volcans-selection-loc" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-selection-loc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1198,14 +1252,14 @@ Figure&nbsp;2.4: Sélection de lignes et de colonnes par leur position avec <cod
 </figure>
 </div>
 <p>La sélection par position est utile pour inspecter une partie du tableau <strong>lorsque les labels ne sont pas connus</strong>. Dans <a href="#lst-volcans-selection-iloc" class="quarto-xref">Listing&nbsp;<span>2.10</span></a>, la borne finale est exclue: <code>0:5</code> sélectionne les positions 0 à 4.</p>
-<div id="072e2e3d" class="cell" data-execution_count="16">
+<div id="25b3efcd" class="cell" data-execution_count="16">
 <div id="lst-volcans-selection-iloc" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-selection-iloc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;2.10: Sélectionner les cinq premières lignes et trois colonnes
 </figcaption>
 <div aria-describedby="lst-volcans-selection-iloc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1"></a>df.iloc[<span class="dv">0</span>:<span class="dv">5</span>, <span class="dv">0</span>:<span class="dv">3</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1"></a>df.iloc[<span class="dv">0</span>:<span class="dv">5</span>, <span class="dv">0</span>:<span class="dv">3</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -1271,26 +1325,26 @@ Table&nbsp;2.2: Opérateurs de comparaison utilisés pour filtrer un tableau
 </div>
 </figure>
 </div>
-<div id="f5dc68bd" class="cell" data-execution_count="17">
+<div id="452f5d98" class="cell" data-execution_count="17">
 <div id="lst-volcans-masque-booleen" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-masque-booleen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;2.11: Identifier les volcans dont une éruption a été observée
 </figcaption>
 <div aria-describedby="lst-volcans-masque-booleen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1"></a>df[<span class="st">"Activity Evidence"</span>] <span class="op">==</span> <span class="st">"Eruption Observed"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1"></a>df[<span class="st">"Activity Evidence"</span>] <span class="op">==</span> <span class="st">"Eruption Observed"</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 </div>
-<div id="a3374423" class="cell" data-execution_count="18">
+<div id="5814b2d7" class="cell" data-execution_count="18">
 <div id="lst-volcans-filtrer-activite" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-filtrer-activite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;2.12: Conserver les volcans dont une éruption a été observée
 </figcaption>
 <div aria-describedby="lst-volcans-filtrer-activite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1"></a>df[df[<span class="st">"Activity Evidence"</span>] <span class="op">==</span> <span class="st">"Eruption Observed"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1"></a>df[df[<span class="st">"Activity Evidence"</span>] <span class="op">==</span> <span class="st">"Eruption Observed"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -1309,14 +1363,14 @@ Note&nbsp;2.5: Pourquoi est-ce important?
 </div>
 </div>
 <p>Le même principe s’applique au texte:</p>
-<div id="6239f2ff" class="cell" data-execution_count="19">
+<div id="2a14858c" class="cell" data-execution_count="19">
 <div id="lst-volcans-filtrer-pays" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-filtrer-pays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;2.13: Conserver les volcans d’Indonésie
 </figcaption>
 <div aria-describedby="lst-volcans-filtrer-pays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1"></a>df[df[<span class="st">"Country"</span>] <span class="op">==</span> <span class="st">"Indonesia"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1"></a>df[df[<span class="st">"Country"</span>] <span class="op">==</span> <span class="st">"Indonesia"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -1355,17 +1409,17 @@ Table&nbsp;2.3: Opérateurs de comparaison utilisés pour combiner plusieurs op�
 </div>
 </figure>
 </div>
-<div id="1779d25b" class="cell" data-execution_count="20">
+<div id="8f74743e" class="cell" data-execution_count="20">
 <div id="lst-volcans-filtre-combine" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-filtre-combine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;2.14: Combiner deux conditions
 </figcaption>
 <div aria-describedby="lst-volcans-filtre-combine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1"></a>df[</span>
-<span id="cb18-2"><a href="#cb18-2"></a>    (df[<span class="st">"Country"</span>] <span class="op">==</span> <span class="st">"Indonesia"</span>)</span>
-<span id="cb18-3"><a href="#cb18-3"></a>    <span class="op">&amp;</span> (df[<span class="st">"Last Known Eruption"</span>] <span class="op">&gt;=</span> <span class="dv">1900</span>)</span>
-<span id="cb18-4"><a href="#cb18-4"></a>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1"></a>df[</span>
+<span id="cb20-2"><a href="#cb20-2"></a>    (df[<span class="st">"Country"</span>] <span class="op">==</span> <span class="st">"Indonesia"</span>)</span>
+<span id="cb20-3"><a href="#cb20-3"></a>    <span class="op">&amp;</span> (df[<span class="st">"Last Known Eruption"</span>] <span class="op">&gt;=</span> <span class="dv">1900</span>)</span>
+<span id="cb20-4"><a href="#cb20-4"></a>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -1401,6 +1455,35 @@ Note&nbsp;2.6: Que peut-on conclure?
 </ol>
 </div>
 </div>
+<div id="sol-volcans-hemisphere-sud" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 2.3</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="6c1678a7" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1"></a>sud <span class="op">=</span> df[df[<span class="st">"Latitude"</span>] <span class="op">&lt;</span> <span class="dv">0</span>]</span>
+<span id="cb21-2"><a href="#cb21-2"></a>sud_4000 <span class="op">=</span> sud[sud[<span class="st">"Elevation (m)"</span>] <span class="op">&gt;=</span> <span class="dv">4000</span>]</span>
+<span id="cb21-3"><a href="#cb21-3"></a></span>
+<span id="cb21-4"><a href="#cb21-4"></a><span class="bu">print</span>(<span class="st">"Volcans dans l’hémisphère sud :"</span>, <span class="bu">len</span>(sud))</span>
+<span id="cb21-5"><a href="#cb21-5"></a><span class="bu">print</span>(<span class="st">"Volcans d’altitude ≥ 4 000 m :"</span>, <span class="bu">len</span>(sud_4000))</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Volcans dans l’hémisphère sud : 239
+Volcans d’altitude ≥ 4 000 m : 28</code></pre>
+</div>
+</div>
+<p>Ce décompte ne suffit pas pour comparer le volcanisme des deux hémisphères. Il dépend de la couverture du catalogue, et l’altitude d’un volcan n’est pas une mesure de son activité.</p>
+<p>Retour à la <a href="#exr-volcans-hemisphere-sud" class="quarto-xref">question&nbsp;<span>2.3</span></a></p>
+</div>
+</div>
+</div>
 <div id="exr-volcans-autres-filtres" class="callout callout-style-default callout-question callout-titled theorem exercise">
 <p><span class="theorem-title"><strong>Question 2.4</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
@@ -1417,6 +1500,1002 @@ Note&nbsp;2.6: Que peut-on conclure?
 <li>Filtrer toutes les volcans dont la dernière éruption a eu lieu entre 1990 et 2000 avec <a href="../appendices/doc_pandas.html#pandas-between"><code>.between()</code></a></li>
 <li>Filtrer les volcans ou le <code>Primary Volcano Type</code> est soit <code>Caldera</code> ou <code>Caldera(s)</code> avec <a href="../appendices/doc_pandas.html#pandas-isin"><code>.isin()</code></a></li>
 </ul>
+</div>
+</div>
+<div id="sol-volcans-autres-filtres" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 2.4</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-19-contents" aria-controls="callout-19" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-19" class="callout-19-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="6616836f" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1"></a>df[df[<span class="st">"Last Known Eruption"</span>].between(<span class="dv">1990</span>, <span class="dv">2000</span>)]</span>
+<span id="cb23-2"><a href="#cb23-2"></a></span>
+<span id="cb23-3"><a href="#cb23-3"></a>df[df[<span class="st">"Primary Volcano Type"</span>].isin([<span class="st">"Caldera"</span>, <span class="st">"Caldera(s)"</span>])]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Volcano Name</th>
+<th data-quarto-table-cell-role="th">Country</th>
+<th data-quarto-table-cell-role="th">Volcanic Region Group</th>
+<th data-quarto-table-cell-role="th">Volcanic Region</th>
+<th data-quarto-table-cell-role="th">Volcano Landform</th>
+<th data-quarto-table-cell-role="th">Primary Volcano Type</th>
+<th data-quarto-table-cell-role="th">Activity Evidence</th>
+<th data-quarto-table-cell-role="th">Last Known Eruption</th>
+<th data-quarto-table-cell-role="th">Latitude</th>
+<th data-quarto-table-cell-role="th">Longitude</th>
+<th data-quarto-table-cell-role="th">Elevation (m)</th>
+<th data-quarto-table-cell-role="th">Tectonic Setting</th>
+<th data-quarto-table-cell-role="th">Dominant Rock Type</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Volcano Number</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">211010</th>
+<td>Campi Flegrei</td>
+<td>Italy</td>
+<td>European Volcanic Regions</td>
+<td>Italian Peninsula Volcanic Provinces</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1538</td>
+<td>40.8270</td>
+<td>14.1390</td>
+<td>458</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Trachyte / Trachydacite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">221200</th>
+<td>Kone</td>
+<td>Ethiopia</td>
+<td>Eastern Africa Volcanic Regions</td>
+<td>Main Ethiopian Rift Volcanic Province</td>
+<td>Caldera</td>
+<td>Caldera(s)</td>
+<td>Eruption Observed</td>
+<td>1820</td>
+<td>8.8105</td>
+<td>39.6946</td>
+<td>1380</td>
+<td>Rift zone / Continental crust (&gt;25 km)</td>
+<td>Rhyolite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">222164</th>
+<td>Ngozi</td>
+<td>Tanzania</td>
+<td>Eastern Africa Volcanic Regions</td>
+<td>Rukwa Rift Volcanic Province</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>1450</td>
+<td>-9.0036</td>
+<td>33.5520</td>
+<td>2614</td>
+<td>Rift zone / Continental crust (&gt;25 km)</td>
+<td>Trachyte / Trachydacite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">234000</th>
+<td>Boomerang Seamount</td>
+<td>France</td>
+<td>Somalian-Antarctic Volcanic Regions</td>
+<td>Amsterdam-St. Paul Hotspot Volcano Group</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>1995</td>
+<td>-37.7216</td>
+<td>77.8221</td>
+<td>-650</td>
+<td>Rift zone / Oceanic crust (&lt; 15 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">241070</th>
+<td>Taupo</td>
+<td>New Zealand</td>
+<td>Tonga-Kermadec Volcanic Regions</td>
+<td>Taupo Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>260</td>
+<td>-38.7811</td>
+<td>175.8930</td>
+<td>760</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Rhyolite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">243040</th>
+<td>Hunga Tonga-Hunga Ha'apai</td>
+<td>Tonga</td>
+<td>Tonga-Kermadec Volcanic Regions</td>
+<td>Tofua Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2022</td>
+<td>-20.5532</td>
+<td>-175.3841</td>
+<td>114</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">243060</th>
+<td>Tofua</td>
+<td>Tonga</td>
+<td>Tonga-Kermadec Volcanic Regions</td>
+<td>Tofua Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2026</td>
+<td>-19.7500</td>
+<td>-175.0700</td>
+<td>515</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">252040</th>
+<td>Dakataua</td>
+<td>Papua New Guinea</td>
+<td>Southwestern Pacific Volcanic Regions</td>
+<td>Bismarck Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>1895</td>
+<td>-5.0455</td>
+<td>150.0996</td>
+<td>408</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">252080</th>
+<td>Witori</td>
+<td>Papua New Guinea</td>
+<td>Southwestern Pacific Volcanic Regions</td>
+<td>Bismarck Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2012</td>
+<td>-5.5745</td>
+<td>150.5161</td>
+<td>724</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">252130</th>
+<td>Lolobau</td>
+<td>Papua New Guinea</td>
+<td>Southwestern Pacific Volcanic Regions</td>
+<td>Bismarck Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1912</td>
+<td>-4.9156</td>
+<td>151.1617</td>
+<td>878</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">252140</th>
+<td>Rabaul</td>
+<td>Papua New Guinea</td>
+<td>Southwestern Pacific Volcanic Regions</td>
+<td>Bismarck Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2014</td>
+<td>-4.2459</td>
+<td>152.1937</td>
+<td>688</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">255011</th>
+<td>Billy Mitchell</td>
+<td>Papua New Guinea</td>
+<td>Southwestern Pacific Volcanic Regions</td>
+<td>Bougainville Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>1580</td>
+<td>-6.0898</td>
+<td>155.2254</td>
+<td>1544</td>
+<td>Subduction zone / Crustal thickness unknown</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">257070</th>
+<td>Kuwae</td>
+<td>Vanuatu</td>
+<td>Southwestern Pacific Volcanic Regions</td>
+<td>Vanuatu Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1974</td>
+<td>-16.8304</td>
+<td>168.5227</td>
+<td>-2</td>
+<td>Subduction zone / Intermediate crust (15-25 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">261070</th>
+<td>Singkut</td>
+<td>Indonesia</td>
+<td>Sunda-Banda Volcanic Regions</td>
+<td>Sunda Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera(s)</td>
+<td>Eruption Observed</td>
+<td>1881</td>
+<td>3.2379</td>
+<td>98.5127</td>
+<td>2181</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">261270</th>
+<td>Suoh</td>
+<td>Indonesia</td>
+<td>Sunda-Banda Volcanic Regions</td>
+<td>Sunda Volcanic Arc</td>
+<td>Cluster</td>
+<td>Caldera(s)</td>
+<td>Eruption Observed</td>
+<td>2024</td>
+<td>-5.2500</td>
+<td>104.2700</td>
+<td>1000</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>No Data (checked)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">262000</th>
+<td>Krakatau</td>
+<td>Indonesia</td>
+<td>Sunda-Banda Volcanic Regions</td>
+<td>Sunda Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2024</td>
+<td>-6.1009</td>
+<td>105.4233</td>
+<td>285</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">264010</th>
+<td>Batur</td>
+<td>Indonesia</td>
+<td>Sunda-Banda Volcanic Regions</td>
+<td>Sunda Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2000</td>
+<td>-8.2403</td>
+<td>115.3775</td>
+<td>1711</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">265090</th>
+<td>Banda Api</td>
+<td>Indonesia</td>
+<td>Sunda-Banda Volcanic Regions</td>
+<td>Inner Banda Volcanic Arc</td>
+<td>Composite</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1988</td>
+<td>-4.5230</td>
+<td>129.8810</td>
+<td>596</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">273070</th>
+<td>Taal</td>
+<td>Philippines</td>
+<td>Western Pacific Volcanic Regions</td>
+<td>Luzon Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2026</td>
+<td>14.0106</td>
+<td>120.9975</td>
+<td>311</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">282060</th>
+<td>Kikai</td>
+<td>Japan</td>
+<td>Western Pacific Volcanic Regions</td>
+<td>Ryukyu Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2025</td>
+<td>30.7930</td>
+<td>130.3050</td>
+<td>704</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Rhyolite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">282070</th>
+<td>Ata</td>
+<td>Japan</td>
+<td>Western Pacific Volcanic Regions</td>
+<td>Ryukyu Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera(s)</td>
+<td>Eruption Observed</td>
+<td>885</td>
+<td>31.1800</td>
+<td>130.5283</td>
+<td>924</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">282080</th>
+<td>Aira</td>
+<td>Japan</td>
+<td>Western Pacific Volcanic Regions</td>
+<td>Ryukyu Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2026</td>
+<td>31.5772</td>
+<td>130.6589</td>
+<td>1117</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">282110</th>
+<td>Asosan</td>
+<td>Japan</td>
+<td>Western Pacific Volcanic Regions</td>
+<td>Nankai Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2021</td>
+<td>32.8849</td>
+<td>131.0850</td>
+<td>1592</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">283200</th>
+<td>Naruko</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Northeast Japan Volcanic Arc</td>
+<td>Cluster</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>837</td>
+<td>38.7290</td>
+<td>140.7340</td>
+<td>470</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Rhyolite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">283271</th>
+<td>Towada</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Northeast Japan Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>915</td>
+<td>40.5100</td>
+<td>140.8800</td>
+<td>1011</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">284070</th>
+<td>Myojinsho</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Izu Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1970</td>
+<td>31.8880</td>
+<td>139.9180</td>
+<td>11</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">284080</th>
+<td>Sumisujima</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Izu Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1916</td>
+<td>31.4400</td>
+<td>140.0510</td>
+<td>136</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">284096</th>
+<td>Nishinoshima</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Ogasawara Volcanic Arc</td>
+<td>Composite</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2023</td>
+<td>27.2439</td>
+<td>140.8797</td>
+<td>160</td>
+<td>Subduction zone / Crustal thickness unknown</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">284120</th>
+<td>Ioto</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Ogasawara Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2025</td>
+<td>24.7503</td>
+<td>141.2892</td>
+<td>172</td>
+<td>Subduction zone / Crustal thickness unknown</td>
+<td>Trachyandesite / Basaltic Trachyandesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">285040</th>
+<td>Shikotsu</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Northeast Japan Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1981</td>
+<td>42.6880</td>
+<td>141.3800</td>
+<td>1320</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">285070</th>
+<td>Akan</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2026</td>
+<td>43.3864</td>
+<td>144.0086</td>
+<td>1499</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">285080</th>
+<td>Kussharo</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>1320</td>
+<td>43.6150</td>
+<td>144.4270</td>
+<td>574</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">285081</th>
+<td>Mashu</td>
+<td>Japan</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>1080</td>
+<td>43.5720</td>
+<td>144.5610</td>
+<td>857</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">290010</th>
+<td>Tomariyama [Golovnin]</td>
+<td>Japan - administered by Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1848</td>
+<td>43.8440</td>
+<td>145.5040</td>
+<td>535</td>
+<td>Subduction zone / Intermediate crust (15-25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">290150</th>
+<td>Chirpoi</td>
+<td>Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Composite</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2016</td>
+<td>46.5320</td>
+<td>150.8710</td>
+<td>742</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">290180</th>
+<td>Zavaritzki Caldera</td>
+<td>Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1957</td>
+<td>46.9178</td>
+<td>151.9518</td>
+<td>612</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">290210</th>
+<td>Ushishur</td>
+<td>Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1884</td>
+<td>47.5125</td>
+<td>152.8139</td>
+<td>357</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">290320</th>
+<td>Nemo Peak</td>
+<td>Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1938</td>
+<td>49.5641</td>
+<td>154.8126</td>
+<td>994</td>
+<td>Subduction zone / Intermediate crust (15-25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">300070</th>
+<td>Gorely</td>
+<td>Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Composite</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2010</td>
+<td>52.5549</td>
+<td>158.0358</td>
+<td>1799</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">300080</th>
+<td>Opala</td>
+<td>Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Kuril Volcanic Arc</td>
+<td>Composite</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1776</td>
+<td>52.5430</td>
+<td>157.3390</td>
+<td>2439</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">300140</th>
+<td>Maly Semyachik</td>
+<td>Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Eastern Kamchatka Volcanic Arc</td>
+<td>Composite</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1952</td>
+<td>54.1350</td>
+<td>159.6740</td>
+<td>1527</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">300170</th>
+<td>Uzon</td>
+<td>Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Eastern Kamchatka Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera(s)</td>
+<td>Eruption Dated</td>
+<td>200</td>
+<td>54.4885</td>
+<td>159.9741</td>
+<td>1617</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">300190</th>
+<td>Krasheninnikov</td>
+<td>Russia</td>
+<td>Northwestern Pacific Volcanic Regions</td>
+<td>Eastern Kamchatka Volcanic Arc</td>
+<td>Composite</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>2026</td>
+<td>54.5960</td>
+<td>160.2700</td>
+<td>1816</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">312090</th>
+<td>Aniakchak</td>
+<td>United States</td>
+<td>North America Volcanic Regions</td>
+<td>Alaska Peninsula Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1931</td>
+<td>56.8800</td>
+<td>-158.1700</td>
+<td>1341</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">312180</th>
+<td>Novarupta</td>
+<td>United States</td>
+<td>North America Volcanic Regions</td>
+<td>Alaska Peninsula Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1912</td>
+<td>58.2655</td>
+<td>-155.1588</td>
+<td>841</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Rhyolite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">343060</th>
+<td>Ilopango</td>
+<td>El Salvador</td>
+<td>Middle America-Caribbean Volcanic Regions</td>
+<td>Central America Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1880</td>
+<td>13.6720</td>
+<td>-89.0530</td>
+<td>450</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">344100</th>
+<td>Masaya</td>
+<td>Nicaragua</td>
+<td>Middle America-Caribbean Volcanic Regions</td>
+<td>Central America Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2026</td>
+<td>11.9844</td>
+<td>-86.1688</td>
+<td>594</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">352003</th>
+<td>Cuicocha</td>
+<td>Ecuador</td>
+<td>South America Volcanic Regions</td>
+<td>Northern Andean Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>650</td>
+<td>0.3080</td>
+<td>-78.3640</td>
+<td>3246</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">352011</th>
+<td>Pululahua</td>
+<td>Ecuador</td>
+<td>South America Volcanic Regions</td>
+<td>Northern Andean Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>290</td>
+<td>0.0464</td>
+<td>-78.4900</td>
+<td>3360</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">352022</th>
+<td>Chacana</td>
+<td>Ecuador</td>
+<td>South America Volcanic Regions</td>
+<td>Northern Andean Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1773</td>
+<td>-0.3750</td>
+<td>-78.2500</td>
+<td>4643</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Rhyolite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">352060</th>
+<td>Quilotoa</td>
+<td>Ecuador</td>
+<td>South America Volcanic Regions</td>
+<td>Northern Andean Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>1280</td>
+<td>-0.8592</td>
+<td>-78.9044</td>
+<td>3914</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Dacite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">357021</th>
+<td>Maipo</td>
+<td>Chile-Argentina</td>
+<td>South America Volcanic Regions</td>
+<td>Southern Andean Volcanic Arc</td>
+<td>Composite</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1912</td>
+<td>-34.1640</td>
+<td>-69.8320</td>
+<td>5323</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Trachyandesite / Basaltic Trachyandesite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">357111</th>
+<td>Sollipulli</td>
+<td>Chile</td>
+<td>South America Volcanic Regions</td>
+<td>Southern Andean Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Dated</td>
+<td>1240</td>
+<td>-38.9700</td>
+<td>-71.5200</td>
+<td>2282</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">358041</th>
+<td>Chaiten</td>
+<td>Chile</td>
+<td>South America Volcanic Regions</td>
+<td>Southern Andean Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2011</td>
+<td>-42.8349</td>
+<td>-72.6514</td>
+<td>1122</td>
+<td>Subduction zone / Continental crust (&gt;25 km)</td>
+<td>Rhyolite</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">360140</th>
+<td>Qualibou</td>
+<td>Saint Lucia</td>
+<td>Middle America-Caribbean Volcanic Regions</td>
+<td>Lesser Antilles Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1766</td>
+<td>13.8300</td>
+<td>-61.0500</td>
+<td>777</td>
+<td>Subduction zone / Oceanic crust (&lt; 15 km)</td>
+<td>Andesite / Basaltic Andesite</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">373010</th>
+<td>Grimsvotn</td>
+<td>Iceland</td>
+<td>Atlantic Ocean Volcanic Regions</td>
+<td>Iceland Neovolcanic Rift Volcanic Province</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>2011</td>
+<td>64.4160</td>
+<td>-17.3160</td>
+<td>1719</td>
+<td>Rift zone / Oceanic crust (&lt; 15 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">373080</th>
+<td>Krafla</td>
+<td>Iceland</td>
+<td>Atlantic Ocean Volcanic Regions</td>
+<td>Iceland Neovolcanic Rift Volcanic Province</td>
+<td>Cluster</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1984</td>
+<td>65.7150</td>
+<td>-16.7280</td>
+<td>800</td>
+<td>Rift zone / Oceanic crust (&lt; 15 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">390030</th>
+<td>Deception Island</td>
+<td>Antarctica</td>
+<td>Antarctic-Scotia Volcanic Regions</td>
+<td>South Shetlands Volcanic Arc</td>
+<td>Caldera</td>
+<td>Caldera</td>
+<td>Eruption Observed</td>
+<td>1970</td>
+<td>-62.9567</td>
+<td>-60.6367</td>
+<td>602</td>
+<td>Intraplate / Continental crust (&gt;25 km)</td>
+<td>Basalt / Picro-Basalt</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p><a href="../appendices/doc_pandas.html#pandas-between"><code>between(1990, 2000)</code></a> inclut les deux bornes. <a href="../appendices/doc_pandas.html#pandas-isin"><code>isin()</code></a> conserve les lignes dont la valeur correspond à l’une des catégories indiquées dans la liste (<a href="#tip-liste-python" class="quarto-xref">Tip&nbsp;<span>2.2</span></a>).</p>
+<p>Retour à la <a href="#exr-volcans-autres-filtres" class="quarto-xref">question&nbsp;<span>2.4</span></a></p>
+</div>
 </div>
 </div>
 </section>
@@ -1473,7 +2552,7 @@ Table&nbsp;2.4: Exemples d’opérations arithmétiques avec <code>pandas</code>
 </div>
 <p><a href="#lst-volcans-convertir-longitude" class="quarto-xref">Listing&nbsp;<span>2.15</span></a> convertit les longitudes négatives en valeurs comprises entre 0 et 360° E et ajoutons le résultat comme un nouvelle colonne à <code>df</code>. Pour ajouter une nouvelle colonne à un <code>DataFrame</code>, on lui attribue une valeur en indiquant son nom entre crochets. Cette valeur peut être une constante, une colonne existante ou le résultat d’un calcul. Chaque ligne reçoit alors une valeur calculée à partir de la ligne correspondante.</p>
 <p>Ici, nous créons <code>Longitude_E</code> en copiant d’abord <code>Longitude</code>. Nous modifions ensuite uniquement les lignes situées à l’ouest du méridien de Greenwich. La colonne originale est conservée, ce qui permet de comparer les deux conventions et de vérifier la transformation.</p>
-<div id="db6677d8" class="cell" data-execution_count="23">
+<div id="00dd810d" class="cell" data-execution_count="23">
 <div id="lst-volcans-convertir-longitude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-convertir-longitude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1576,6 +2655,161 @@ Note&nbsp;2.7: Que peut-on conclure?
 <li>sélectionnez les colonnes <code>Volcano Name</code>, <code>Country</code>, <code>Last Known Eruption</code>, <code>Elevation (m)</code>, <code>Primary Volcano Type</code> et <code>Latitude</code>;</li>
 <li>formulez une observation, une interprétation et une limite.</li>
 </ol>
+</div>
+</div>
+<div id="sol-volcans-mini-investigation" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 2.5</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="624f6c8b" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1"></a>volcans_sud <span class="op">=</span> (</span>
+<span id="cb24-2"><a href="#cb24-2"></a>    df[df[<span class="st">"Latitude"</span>] <span class="op">&lt;</span> <span class="dv">0</span>]</span>
+<span id="cb24-3"><a href="#cb24-3"></a>    .sort_values(<span class="st">"Elevation (m)"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb24-4"><a href="#cb24-4"></a>    [[</span>
+<span id="cb24-5"><a href="#cb24-5"></a>        <span class="st">"Volcano Name"</span>,</span>
+<span id="cb24-6"><a href="#cb24-6"></a>        <span class="st">"Country"</span>,</span>
+<span id="cb24-7"><a href="#cb24-7"></a>        <span class="st">"Last Known Eruption"</span>,</span>
+<span id="cb24-8"><a href="#cb24-8"></a>        <span class="st">"Elevation (m)"</span>,</span>
+<span id="cb24-9"><a href="#cb24-9"></a>        <span class="st">"Primary Volcano Type"</span>,</span>
+<span id="cb24-10"><a href="#cb24-10"></a>        <span class="st">"Latitude"</span>,</span>
+<span id="cb24-11"><a href="#cb24-11"></a>    ]]</span>
+<span id="cb24-12"><a href="#cb24-12"></a>)</span>
+<span id="cb24-13"><a href="#cb24-13"></a></span>
+<span id="cb24-14"><a href="#cb24-14"></a>volcans_sud.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Volcano Name</th>
+<th data-quarto-table-cell-role="th">Country</th>
+<th data-quarto-table-cell-role="th">Last Known Eruption</th>
+<th data-quarto-table-cell-role="th">Elevation (m)</th>
+<th data-quarto-table-cell-role="th">Primary Volcano Type</th>
+<th data-quarto-table-cell-role="th">Latitude</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Volcano Number</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">355130</th>
+<td>Ojos del Salado, Nevados</td>
+<td>Chile-Argentina</td>
+<td>750</td>
+<td>6879</td>
+<td>Stratovolcano</td>
+<td>-27.109</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">355110</th>
+<td>Llullaillaco</td>
+<td>Chile-Argentina</td>
+<td>1877</td>
+<td>6739</td>
+<td>Stratovolcano</td>
+<td>-24.720</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">355012</th>
+<td>Parinacota</td>
+<td>Chile-Bolivia</td>
+<td>290</td>
+<td>6336</td>
+<td>Stratovolcano</td>
+<td>-18.166</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">352071</th>
+<td>Chimborazo</td>
+<td>Ecuador</td>
+<td>550</td>
+<td>6261</td>
+<td>Stratovolcano</td>
+<td>-1.469</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">355020</th>
+<td>Guallatiri</td>
+<td>Chile</td>
+<td>1960</td>
+<td>6071</td>
+<td>Stratovolcano</td>
+<td>-18.420</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">357020</th>
+<td>San Jose</td>
+<td>Chile-Argentina</td>
+<td>1960</td>
+<td>6070</td>
+<td>Stratovolcano(es)</td>
+<td>-33.789</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">354006</th>
+<td>Sabancaya</td>
+<td>Peru</td>
+<td>2026</td>
+<td>5960</td>
+<td>Stratovolcano(es)</td>
+<td>-15.787</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">352050</th>
+<td>Cotopaxi</td>
+<td>Ecuador</td>
+<td>2023</td>
+<td>5911</td>
+<td>Stratovolcano</td>
+<td>-0.677</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">355090</th>
+<td>Putana</td>
+<td>Chile</td>
+<td>1810</td>
+<td>5884</td>
+<td>Stratovolcano</td>
+<td>-22.557</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">354040</th>
+<td>Tutupaca</td>
+<td>Peru</td>
+<td>1802</td>
+<td>5801</td>
+<td>Stratovolcano(es)</td>
+<td>-17.026</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Le résultat est un classement des volcans de l’hémisphère sud selon l’altitude de leur sommet. Il permet d’identifier les édifices les plus élevés du sous-ensemble, mais pas les volcans les plus actifs ou les plus dangereux. Une interprétation géologique demanderait notamment de considérer le contexte tectonique, la morphologie de l’édifice et la qualité du catalogue. Une étude de risque demanderait de considérer les aspects d’exposition et de vulnérabilité.</p>
+<p>Retour à la <a href="#exr-volcans-mini-investigation" class="quarto-xref">question&nbsp;<span>2.5</span></a></p>
+</div>
 </div>
 </div>
 </section>
