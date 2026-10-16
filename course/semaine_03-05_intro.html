@@ -120,20 +120,6 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -146,6 +132,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -483,15 +483,21 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
       <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../intro_0013.html" class="sidebar-item-text sidebar-link">
+  <a href="../appendices/intro_0013.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Configurer VS Code en salle 0013</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/intro_jupyter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Introduction à Jupyter Notebook</span></span></a>
   </div>
 </li>
       </ul>
   </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../references.html" class="sidebar-item-text sidebar-link">
+  <a href="../appendices/references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Références</span></a>
   </div>
 </li>
@@ -538,7 +544,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <section id="sec-univarie-importance" class="level2">
 <h2 class="anchored" data-anchor-id="sec-univarie-importance">Pourquoi décrire une variable?</h2>
 <p>Une grande partie des données en sciences de la Terre commence sous une forme simple: une série de mesures d’une même propriété. Il peut s’agir du volume d’un glissement de terrain, de la taille des grains d’un grès, de la concentration d’un élément ou de l’âge de cristaux. Pourtant, une colonne de nombres ne constitue pas encore une connaissance scientifique. Il faut déterminer ce que représente chaque ligne, rendre visibles la position, la dispersion et la forme de la distribution, puis décider quels résumés conservent l’information pertinente.</p>
-<p>Les statistiques univariées étudient une variable à la fois. Petrelli organise leur description autour de la <strong>position</strong>, de la <strong>dispersion</strong> et de l’<strong>asymétrie</strong> <span class="citation" data-cites="Petrelli2021a">(<a href="../references.html#ref-Petrelli2021a" role="doc-biblioref">Petrelli 2021</a>)</span>. Trauth replace ces résumés dans une démarche plus large: les observations forment un échantillon limité d’une population naturelle que l’on ne peut généralement pas mesurer dans son intégralité <span class="citation" data-cites="Trauth2022">(<a href="../references.html#ref-Trauth2022" role="doc-biblioref">Trauth 2022</a>)</span>. Décrire l’échantillon est donc la première étape; l’inférence cherche ensuite à quantifier ce qu’il permet de conclure sur la population définie par la méthode d’échantillonnage.</p>
+<p>Les statistiques univariées étudient une variable à la fois. Petrelli organise leur description autour de la <strong>position</strong>, de la <strong>dispersion</strong> et de l’<strong>asymétrie</strong> <span class="citation" data-cites="Petrelli2021a">(<a href="../appendices/references.html#ref-Petrelli2021a" role="doc-biblioref">Petrelli 2021</a>)</span>. Trauth replace ces résumés dans une démarche plus large: les observations forment un échantillon limité d’une population naturelle que l’on ne peut généralement pas mesurer dans son intégralité <span class="citation" data-cites="Trauth2022">(<a href="../appendices/references.html#ref-Trauth2022" role="doc-biblioref">Trauth 2022</a>)</span>. Décrire l’échantillon est donc la première étape; l’inférence cherche ensuite à quantifier ce qu’il permet de conclure sur la population définie par la méthode d’échantillonnage.</p>
 <p>Dans ce bloc, nous passerons progressivement de la structure d’un catalogue à une comparaison statistique:</p>
 <ol type="1">
 <li>Construire une unité d’analyse cohérente en semaine 3;</li>
@@ -548,7 +554,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 </section>
 <section id="sec-univarie-donnees" class="level2">
 <h2 class="anchored" data-anchor-id="sec-univarie-donnees">Données du bloc: glissements de terrain et tsunamis</h2>
-<p>Les semaines 3–5 utilisent un catalogue global de glissements de terrain ayant déclenché un tsunami <span class="citation" data-cites="Dohmen2025">Dohmen et al. (<a href="../references.html#ref-Dohmen2025b" role="doc-biblioref">2025b</a>)</span>. Une ligne correspond à un <strong>glissement documenté</strong>; plusieurs lignes peuvent appartenir au même tsunami. Les variables décrivent notamment la cause rapportée, le milieu aquatique, le volume du glissement et différentes mesures de l’impact du tsunami.</p>
+<p>Les semaines 3–5 utilisent un catalogue global de glissements de terrain ayant déclenché un tsunami <span class="citation" data-cites="Dohmen2025">Dohmen et al. (<a href="../appendices/references.html#ref-Dohmen2025b" role="doc-biblioref">2025b</a>)</span>. Une ligne correspond à un <strong>glissement documenté</strong>; plusieurs lignes peuvent appartenir au même tsunami. Les variables décrivent notamment la cause rapportée, le milieu aquatique, le volume du glissement et différentes mesures de l’impact du tsunami.</p>
 <p>Le fichier pédagogique <code>Dohmen_et-al_landslides_clean.csv</code> contient <strong>355 lignes et 43 colonnes</strong>. Il provient du fichier tabulé archivé dans <a href="https://www.pangaea.de">PANGAEA</a>, puis enrichi de colonnes explicites pour l’année, les catégories nettoyées et la validité de chaque entrée. Les colonnes appartiennent à quatre familles:</p>
 <div id="tbl-univarie-catalogue" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">

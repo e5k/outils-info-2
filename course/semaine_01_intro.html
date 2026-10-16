@@ -522,15 +522,21 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
       <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../intro_0013.html" class="sidebar-item-text sidebar-link">
+  <a href="../appendices/intro_0013.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Configurer VS Code en salle 0013</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/intro_jupyter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Introduction à Jupyter Notebook</span></span></a>
   </div>
 </li>
       </ul>
   </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../references.html" class="sidebar-item-text sidebar-link">
+  <a href="../appendices/references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Références</span></a>
   </div>
 </li>
@@ -716,13 +722,13 @@ Note&nbsp;1: Objectifs de développement durable
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Un exemple de l’application du DIKW vient des travaux de <a href="https://www.unige.ch/envirospace/people/giuliani">Gregory Giuliani</a> sur l’indicateur <a href="https://data.unccd.int/land-degradation">ODD 15.3.1</a>, qui mesure la proportion de terres dégradées <span class="citation" data-cites="Giuliani2020a">(<a href="../references.html#ref-Giuliani2020a" role="doc-biblioref">Giuliani et al. 2020</a>)</span>. Les <em>données</em> sont des séries d’images satellitaires — notamment Landsat, MODIS ou Sentinel — complétées par des données d’occupation du sol et de carbone organique. Elles deviennent de <em>l’information</em> lorsque des traitements permettent de cartographier trois sous-indicateurs: évolution de la productivité végétale, changements d’occupation du sol et évolution du carbone du sol. Ces résultats produisent de la <em>connaissance</em> lorsqu’ils sont combinés pour classer chaque pixel comme dégradé, stable ou en amélioration et localiser les changements dans l’espace et le temps. Cette connaissance peut enfin soutenir la <em>décision</em>: identifier les zones prioritaires pour la restauration, orienter les politiques d’aménagement et suivre les progrès vers la neutralité en matière de dégradation des terres.</p>
+<p>Un exemple de l’application du DIKW vient des travaux de <a href="https://www.unige.ch/envirospace/people/giuliani">Gregory Giuliani</a> sur l’indicateur <a href="https://data.unccd.int/land-degradation">ODD 15.3.1</a>, qui mesure la proportion de terres dégradées <span class="citation" data-cites="Giuliani2020a">(<a href="../appendices/references.html#ref-Giuliani2020a" role="doc-biblioref">Giuliani et al. 2020</a>)</span>. Les <em>données</em> sont des séries d’images satellitaires — notamment Landsat, MODIS ou Sentinel — complétées par des données d’occupation du sol et de carbone organique. Elles deviennent de <em>l’information</em> lorsque des traitements permettent de cartographier trois sous-indicateurs: évolution de la productivité végétale, changements d’occupation du sol et évolution du carbone du sol. Ces résultats produisent de la <em>connaissance</em> lorsqu’ils sont combinés pour classer chaque pixel comme dégradé, stable ou en amélioration et localiser les changements dans l’espace et le temps. Cette connaissance peut enfin soutenir la <em>décision</em>: identifier les zones prioritaires pour la restauration, orienter les politiques d’aménagement et suivre les progrès vers la neutralité en matière de dégradation des terres.</p>
 </div>
 </div>
 </section>
 <section id="pourquoi-utiliser-un-langage-de-programmation" class="level2">
 <h2 class="anchored" data-anchor-id="pourquoi-utiliser-un-langage-de-programmation">Pourquoi utiliser un langage de programmation?</h2>
-<p>Une façon de décrire l’évolution des sciences est au travers de quatre paradigmes complémentaires: la science <strong>empirique</strong>, fondée sur l’observation et l’expérimentation; la science <strong>théorique</strong>, qui formalise les phénomènes par des lois et des modèles; la science <strong>computationnelle</strong>, qui utilise le calcul pour simuler des systèmes complexes; et la science <strong>intensive en données</strong>, qui recherche des structures dans de grands volumes de données hétérogènes <span class="citation" data-cites="Hey2009">(<a href="../references.html#ref-Hey2009" role="doc-biblioref">Hey et al. 2009</a>)</span>. Ces paradigmes ne se remplacent pas. Une recherche en géosciences peut combiner des observations de terrain, un mécanisme théorique, une simulation numérique et l’analyse d’une archive contenant des millions de mesures. Le développement d’une science intensive en données rend cependant indispensables des méthodes permettant de sélectionner, combiner, contrôler, visualiser et analyser ces observations de manière reproductible.</p>
+<p>Une façon de décrire l’évolution des sciences est au travers de quatre paradigmes complémentaires: la science <strong>empirique</strong>, fondée sur l’observation et l’expérimentation; la science <strong>théorique</strong>, qui formalise les phénomènes par des lois et des modèles; la science <strong>computationnelle</strong>, qui utilise le calcul pour simuler des systèmes complexes; et la science <strong>intensive en données</strong>, qui recherche des structures dans de grands volumes de données hétérogènes <span class="citation" data-cites="Hey2009">(<a href="../appendices/references.html#ref-Hey2009" role="doc-biblioref">Hey et al. 2009</a>)</span>. Ces paradigmes ne se remplacent pas. Une recherche en géosciences peut combiner des observations de terrain, un mécanisme théorique, une simulation numérique et l’analyse d’une archive contenant des millions de mesures. Le développement d’une science intensive en données rend cependant indispensables des méthodes permettant de sélectionner, combiner, contrôler, visualiser et analyser ces observations de manière reproductible.</p>
 <p>Entre les données brutes et une conclusion se trouve une succession d’opérations: sélectionner les observations pertinentes, vérifier leur qualité, harmoniser les unités, calculer des indicateurs, produire des figures et tester la robustesse des résultats (<a href="#fig-workflow-data-science" class="quarto-xref">Figure&nbsp;<span>2</span></a>). Lorsque le volume et la diversité des données augmentent, effectuer manuellement chacune de ces opérations devient <strong>lent</strong>, <strong>difficile à vérifier</strong> et presque <strong>impossible à reproduire</strong> exactement.</p>
 <div id="fig-workflow-data-science" class="quarto-float quarto-figure quarto-figure-center anchored" alt="alt">
 <figure class="quarto-float quarto-float-fig figure">
@@ -730,7 +736,7 @@ Note&nbsp;1: Objectifs de développement durable
 <img src="img/data-science.png" class="img-fluid figure-img" alt="alt">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-workflow-data-science-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2: Workflow typique à la “data science” <span class="citation" data-cites="wickham2023">(<a href="../references.html#ref-wickham2023" role="doc-biblioref">Wickham et al. 2023</a>)</span>
+Figure&nbsp;2: Workflow typique à la “data science” <span class="citation" data-cites="wickham2023">(<a href="../appendices/references.html#ref-wickham2023" role="doc-biblioref">Wickham et al. 2023</a>)</span>
 </figcaption>
 </figure>
 </div>
@@ -809,9 +815,9 @@ Note&nbsp;2: Trois approches de la recherche scientifique
 <h2 class="anchored" data-anchor-id="sec-python-langage">Python comme langage</h2>
 <p>Dans les paragraphes, le nom d’une fonction renvoie directement à sa documentation simplifiée. Lorsqu’une fonction déjà expliquée est réutilisée dans une semaine ultérieure, un renvoi vers sa première introduction accompagne sa première occurrence.</p>
 <p>Un langage de programmation comme Python peut être comparé à une langue conçue pour formuler des instructions précises. Comme une langue naturelle, il possède un vocabulaire, une grammaire et une syntaxe. Il tolère cependant beaucoup moins l’ambiguïté: l’ordinateur exécute l’instruction écrite, pas celle que nous pensions écrire.</p>
-<p><a href="#lst-python-charger-volcans" class="quarto-xref">Listing&nbsp;<span>1</span></a> charge la table de données des volcans contenue dans le catalogue du <a href="https://volcano.si.edu">Global Volcanism Program</a> du <em>Smithsonian Institution</em> <span class="citation" data-cites="Simkin2010">(<a href="../references.html#ref-Simkin2010" role="doc-biblioref">Simkin et al. 2010</a>)</span>. <a href="#tbl-grammaire-python" class="quarto-xref">Table&nbsp;<span>3</span></a> compare des types de commandes Python au français. Les objets représentent les éléments dont nous parlons, les fonctions et les méthodes représentent les actions, et les arguments précisent comment ces actions doivent être réalisées.</p>
+<p><a href="#lst-python-charger-volcans" class="quarto-xref">Listing&nbsp;<span>1</span></a> charge la table de données des volcans contenue dans le catalogue du <a href="https://volcano.si.edu">Global Volcanism Program</a> du <em>Smithsonian Institution</em> <span class="citation" data-cites="Simkin2010">(<a href="../appendices/references.html#ref-Simkin2010" role="doc-biblioref">Simkin et al. 2010</a>)</span>. <a href="#tbl-grammaire-python" class="quarto-xref">Table&nbsp;<span>3</span></a> compare des types de commandes Python au français. Les objets représentent les éléments dont nous parlons, les fonctions et les méthodes représentent les actions, et les arguments précisent comment ces actions doivent être réalisées.</p>
 <p>Dans <a href="#lst-python-charger-volcans" class="quarto-xref">Listing&nbsp;<span>1</span></a>, <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> charge le catalogue, <a href="../appendices/doc_pandas.html#pandas-sample"><code>sample()</code></a> sélectionne cinq lignes pour l’affichage et <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> les trie. Le catalogue complet reste conservé dans <code>df</code> afin que les analyses suivantes portent sur toutes les observations.</p>
-<div id="7e703688" class="cell" data-execution_count="1">
+<div id="71c772ce" class="cell" data-execution_count="1">
 <div id="lst-python-charger-volcans" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1051,7 +1057,7 @@ Table&nbsp;3: Comparaison entre la grammaire française et la syntaxe Python.
 <section id="sec-python-construire-phrase" class="level3">
 <h3 class="anchored" data-anchor-id="sec-python-construire-phrase">Construire une phrase en Python</h3>
 <p>Nous pouvons maintenant utiliser le catalogue complet pour sélectionner les volcans dont la dernière éruption connue date de 2000 ou après. <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a> permet ensuite de contrôler les premières lignes du résultat.</p>
-<div id="edbd3c44" class="cell" data-execution_count="2">
+<div id="03c5a4a2" class="cell" data-execution_count="2">
 <div id="lst-python-volcans-recents" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-volcans-recents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1197,7 +1203,7 @@ Listing&nbsp;2: Sélectionner les volcans dont la dernière éruption connue dat
 <section id="le-verbe-et-ses-compléments" class="level3">
 <h3 class="anchored" data-anchor-id="le-verbe-et-ses-compléments">Le verbe et ses compléments</h3>
 <p>Un appel de fonction ressemble à un verbe appliqué à un objet:</p>
-<div id="635baac6" class="cell" data-execution_count="3">
+<div id="a5c8d1b1" class="cell" data-execution_count="3">
 <div id="lst-python-trier-volcans-altitude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-trier-volcans-altitude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

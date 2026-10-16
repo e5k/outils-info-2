@@ -528,15 +528,21 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../intro_0013.html" class="sidebar-item-text sidebar-link">
+  <a href="../appendices/intro_0013.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Configurer VS Code en salle 0013</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/intro_jupyter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Introduction à Jupyter Notebook</span></span></a>
   </div>
 </li>
       </ul>
   </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../references.html" class="sidebar-item-text sidebar-link">
+  <a href="../appendices/references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Références</span></a>
   </div>
 </li>
@@ -633,7 +639,7 @@ window.Quarto = {
 <section id="sec-tsunamis-inference-echantillons" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-tsunamis-inference-echantillons"><span class="header-section-number">5.2.1</span> Charger les données</h3>
 <p>Une ligne du fichier représente un volume simulé. La colonne <code>landslide_cause</code> indique la population dont il a été tiré et <code>landslide_volume_m3</code> contient sa valeur en mètres cubes. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge le fichier, tandis que <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-categories" class="quarto-xref"><span>Section 3.2.4</span></a>) vérifie la taille des deux échantillons.</p>
-<div id="cd93714c" class="cell" data-execution_count="1">
+<div id="306573ef" class="cell" data-execution_count="1">
 <div id="lst-tsunamis-inference-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -728,7 +734,7 @@ Astuce&nbsp;5.1: Indice
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="df1b9b5b" class="cell" data-execution_count="2">
+<div id="481aa1b6" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-inference-volumes-bruts" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-volumes-bruts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -809,7 +815,7 @@ Listing&nbsp;5.2: Comparer les volumes dans leur unité physique.
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="1470c596" class="cell" data-execution_count="3">
+<div id="4b8b808a" class="cell" data-execution_count="3">
 <div id="lst-tsunamis-inference-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -954,7 +960,7 @@ Astuce&nbsp;5.2: Indice
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="802552f3" class="cell" data-execution_count="4">
+<div id="a4b481d1" class="cell" data-execution_count="4">
 <div id="lst-tsunamis-inference-resume" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-resume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1030,7 +1036,7 @@ t
 </ul>
 <p>Plus <span class="math inline">\(t\)</span> est grand, plus cette différence est difficile à attribuer à la variabilité d’échantillonnage prévue sous <span class="math inline">\(H_0\)</span>. Introduisons maintenant la valeur de <span class="math inline">\(p\)</span> - qui est trop compliquée à calculer à la main mais que les fonctions Python que nous allons utiliser retournent. La valeur de <span class="math inline">\(p\)</span> répond à la question suivante:</p>
 <blockquote class="blockquote">
-<p>Si il n’y avait aucune différence entre les deux échantillons (hypothèse que <span class="math inline">\(H_0\)</span> est vraie), quelle serait la probabilité d’observer la valeur de <span class="math inline">\(t\)</span> calculée?</p>
+<p>Si il n’y avait aucune différence entre les deux populations (hypothèse que <span class="math inline">\(H_0\)</span> est vraie), quelle serait la probabilité d’observer la valeur de <span class="math inline">\(t\)</span> calculée?</p>
 </blockquote>
 <p>Dès lors, un valeur <span class="math inline">\(p\)</span> faible suggère que les deux échantillons proviennent de populations différentes, mais ne rejète pas encore <span class="math inline">\(H_0\)</span>. Pour cela, nous devons définir <span class="math inline">\(\alpha\)</span>, qui peut être vue comme une tolérance à l’erreur. Une valeur d’<span class="math inline">\(\alpha=0.05\)</span> traduit un risque de 5% de déclarer <em>a tort</em> que <span class="math inline">\(H_0\)</span> est fausse. Nous pouvons désormais exprimer une <strong>décision</strong>. Pour <span class="math inline">\(\alpha=0.05\)</span>:</p>
 <ul>
@@ -1127,7 +1133,7 @@ La comparaison de $p$ et $\alpha$ guide la décision statistique, mais ne mesure
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="89659c17" class="cell" data-execution_count="5">
+<div id="f898b027" class="cell" data-execution_count="5">
 <div id="lst-tsunamis-inference-welch" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-welch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1186,7 +1192,7 @@ Note&nbsp;5.4: Un exemple concret
 </div>
 </div>
 <p>Pour calculer l’intervalle de confiance, on peut utiliser la fonction <a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind"><code>confidence_interval()</code></a> directement depuis la variable retournée par le test de Welch (ici <code>welch</code> selon <a href="#sec-tsunamis-inference-welch" class="quarto-xref"><span>Section 5.2.4</span></a>). Ce processus est illustré dans <a href="#lst-tsunamis-inference-intervalle" class="quarto-xref">Listing&nbsp;<span>5.6</span></a></p>
-<div id="14996ac0" class="cell" data-execution_count="6">
+<div id="b633c744" class="cell" data-execution_count="6">
 <div id="lst-tsunamis-inference-intervalle" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1252,7 +1258,7 @@ Rapport plausible : [1.38, 7.21]</code></pre>
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="63ff5730" class="cell" data-execution_count="7">
+<div id="d3ae43de" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a><span class="bu">print</span>(<span class="ss">f"Différence : </span><span class="sc">{</span>difference_moyenne<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2"></a><span class="bu">print</span>(<span class="ss">f"IC 95 % : [</span><span class="sc">{</span>ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3"></a><span class="bu">print</span>(<span class="ss">f"Rapport plausible : [</span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>

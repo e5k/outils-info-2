@@ -189,16 +189,14 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <!-- BEGIN COL -->
 <div class="columns">
 <div class="column" style="width:60%;">
-<p>Deux mécanismes physiques envisagés:</p>
+<p>Deux mécanismes physiques considérés:</p>
 <ul>
 <li><strong>Activité volcanique:</strong> déformation, séismes, altération ou effondrement peuvent déstabiliser un édifice.</li>
 <li><strong>Précipitations:</strong> l’eau peut augmenter la pression dans les pores et réduire la résistance des matériaux.</li>
 </ul>
-<div class="fragment">
 <blockquote>
 <p>Les glissements associés à l’activité volcanique et aux précipitations ont-ils des volumes typiques différents?</p>
 </blockquote>
-</div>
 </div><div class="column" style="width:4%;">
 
 </div><div class="column" style="width:36%;">
@@ -263,7 +261,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="87afdf40" class="cell" data-fig-class="nostretch" data-execution_count="2">
+<div id="0b2febae" class="cell" data-fig-class="nostretch" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -329,7 +327,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="6654a662" class="cell" data-fig-class="nostretch" data-execution_count="3">
+<div id="7a1838cb" class="cell" data-fig-class="nostretch" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -416,7 +414,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="aa45e7f7" class="cell" data-fig-class="nostretch" data-execution_count="4">
+<div id="8e1a5f9b" class="cell" data-fig-class="nostretch" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -491,7 +489,7 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="203b9408" class="cell" data-fig-class="nostretch" data-execution_count="5">
+<div id="0ed5dd76" class="cell" data-fig-class="nostretch" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -503,7 +501,11 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 </div>
 </div></div>
 <aside class="notes">
-<p>La statistique <span class="math inline">\(t\)</span> est sans unité. Son signe donne le sens de l’écart entre B et A. Elle ne donne pas une probabilité: pour juger si une telle valeur serait inhabituelle, il faudra d’abord formuler une hypothèse sur les populations et préciser la distribution attendue de <span class="math inline">\(t\)</span> sous cette hypothèse. Les trois valeurs affichées proviennent uniquement des jeux fictifs.</p>
+<ul>
+<li>Une valeur de <span class="math inline">\(t\)</span> <strong>proche de 0</strong> indique que le <em>signal</em> — la différence entre les moyennes au numérateur — est faible par rapport à son incertitude d’échantillonnage au dénominateur;</li>
+<li>Plus <span class="math inline">\(|t|\)</span> augmente, plus la différence observée est grande relativement à son erreur-type. Une valeur de <span class="math inline">\(t=2.5\)</span> signifie que la différence observée se situe à 2.5 erreurs-types de zéro.</li>
+<li>La statistique <span class="math inline">\(t\)</span> est sans unité. Son signe donne le sens de l’écart entre B et A.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -520,6 +522,89 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 <section id="tester-une-hypothèse" class="title-slide slide level1 center" data-background-color="#2F4647">
 <h1>Tester une hypothèse</h1>
 
+</section>
+<section id="poser-les-hypothèses" class="slide level2">
+<h2>Poser les hypothèses</h2>
+<aside class="notes">
+<ol type="1">
+<li>Jusqu’à maintenant on a observé une différence entre les moyennes. Est-elle due au fait que les volumes proviennent de populations différentes (→ les mécanismes produisent des volumes différents), ou est-elle due au fait que la variabilité des volumes est grande et que l’échantillon observé est trop petit pour la capturer en entier (→ les mécanismes produisent des volumes équivalents, mais la variation observée provient d’un biais d’échantillonnage?).
+<ul>
+<li><strong>QUANTIFICATION</strong></li>
+</ul></li>
+<li>On pose des hypothèses sur les moyennes des <strong>populations</strong> (<span class="math inline">\(\mu\)</span>) et non plus des <strong>échantillons</strong> (<span class="math inline">\(x\)</span>)</li>
+<li>Test de Welsh: pas besoin d’équivalence des variances</li>
+</ol>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="la-valeur-p" class="slide level2">
+<h2>La valeur <em>p</em></h2>
+<div class="columns">
+<div class="column" style="width:66%;">
+<p>La valeur <span class="math inline">\(p\)</span> quantifie la <span class="alert">probabilité d’observer la valeur de <span class="math inline">\(t\)</span> calculée</span> s’il n’y avait <strong>aucune différence</strong> entre les deux populations (<span class="math inline">\(H_0\)</span> est vraie)</p>
+<style>
+.table-valeur-p table { width: 100%; table-layout: fixed; }
+</style>
+<div class="table-valeur-p" style="width:100%; font-size:0.85em;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Scénario</th>
+<th style="text-align: right;"><span class="math inline">\(\widehat{\Delta}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(SE_{\widehat{\Delta}}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.483</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">4.24</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">1.90</td>
+<td style="text-align: right;">0.068</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:30%;">
+<div class="img-up-50">
+<div id="d211cd44" class="cell" data-fig-class="nostretch" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-7-output-1.png" width="303" height="566"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div></div>
 </section>
 <section id="les-deux-hypothèses" class="slide level2">
 <h2>Les deux hypothèses</h2>
@@ -589,11 +674,11 @@ H_1 &amp;: \mu_B-\mu_A\ne0
 <section id="les-trois-valeurs-p" class="slide level2">
 <h2>Les trois valeurs <span class="math inline">\(p\)</span></h2>
 <p>Chaque courbe représente les valeurs possibles de <span class="math inline">\(t\)</span> <strong>si <span class="math inline">\(H_0\)</span> était vraie</strong>, selon le test de Welch appliqué au cas fictif. Les deux zones colorées représentent les résultats au moins aussi éloignés de zéro que le <span class="math inline">\(t\)</span> observé.</p>
-<div id="2219f165" class="cell" data-fig-class="nostretch" data-fig-height="3.8" data-fig-width="11" data-execution_count="6">
+<div id="16418630" class="cell" data-fig-class="nostretch" data-fig-height="3.8" data-fig-width="11" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-7-output-1.png" width="1030" height="329"></p>
+<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-8-output-1.png" width="1030" height="329"></p>
 </figure>
 </div>
 </div>
@@ -657,11 +742,11 @@ H_1 &amp;: \mu_B-\mu_A\ne0
 <section id="lire-un-intervalle-de-confiance" class="slide level2">
 <h2>Lire un intervalle de confiance</h2>
 <p>Le point représente la différence estimée entre B et A. Le segment montre l’<strong>intervalle de confiance à 95 %</strong> de cette différence, calculé avec la méthode de Welch. La ligne verticale marque zéro.</p>
-<div id="eb1cfffb" class="cell" data-fig-class="nostretch" data-fig-height="4" data-fig-width="10" data-execution_count="7">
+<div id="8f34eca5" class="cell" data-fig-class="nostretch" data-fig-height="4" data-fig-width="10" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-8-output-1.png" width="927" height="351"></p>
+<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-9-output-1.png" width="927" height="351"></p>
 </figure>
 </div>
 </div>

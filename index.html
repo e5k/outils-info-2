@@ -119,20 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -145,6 +131,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -482,15 +482,21 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
       <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./intro_0013.html" class="sidebar-item-text sidebar-link">
+  <a href="./appendices/intro_0013.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Configurer VS Code en salle 0013</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/intro_jupyter.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">I</span>&nbsp; <span class="chapter-title">Introduction à Jupyter Notebook</span></span></a>
   </div>
 </li>
       </ul>
   </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./references.html" class="sidebar-item-text sidebar-link">
+  <a href="./appendices/references.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Références</span></a>
   </div>
 </li>
@@ -705,8 +711,8 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
 <h4 class="anchored" data-anchor-id="livres">Livres</h4>
 <p>Plusieurs livres de référence offrent une bonne introduction à Python pour les géosciences, tous consultables à la bibliothèque ou <a href="https://unigech-my.sharepoint.com/:f:/g/personal/sebastien_biasse_unige_ch/IgB63HHYH1MkQ6ZXASUZ3E_PATF6FA5Hy-xdHTmyt-irm-8?e=QR0glf">ici</a>:</p>
 <ul>
-<li><span class="citation" data-cites="Petrelli2021a">Petrelli (<a href="references.html#ref-Petrelli2021a" role="doc-biblioref">2021</a>)</span>: <strong>Introduction to Python in Earth Science Data Analysis: From Descriptive Statistics to Machine Learning</strong>. Springer International Publishing</li>
-<li><span class="citation" data-cites="Trauth2022">Trauth (<a href="references.html#ref-Trauth2022" role="doc-biblioref">2022</a>)</span>: Trauth MH (2022) Python Recipes for Earth Sciences. Springer International Publishing</li>
+<li><span class="citation" data-cites="Petrelli2021a">Petrelli (<a href="appendices/references.html#ref-Petrelli2021a" role="doc-biblioref">2021</a>)</span>: <strong>Introduction to Python in Earth Science Data Analysis: From Descriptive Statistics to Machine Learning</strong>. Springer International Publishing</li>
+<li><span class="citation" data-cites="Trauth2022">Trauth (<a href="appendices/references.html#ref-Trauth2022" role="doc-biblioref">2022</a>)</span>: Trauth MH (2022) Python Recipes for Earth Sciences. Springer International Publishing</li>
 </ul>
 </section>
 <section id="cheat-sheets" class="level4">
