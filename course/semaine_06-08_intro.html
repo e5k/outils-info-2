@@ -120,20 +120,6 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -146,6 +132,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -532,6 +532,7 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   <ul>
   <li><a href="#sec-bivarie-importance" id="toc-sec-bivarie-importance" class="nav-link active" data-scroll-target="#sec-bivarie-importance">Pourquoi étudier deux variables ensemble?</a></li>
   <li><a href="#sec-bivarie-donnees" id="toc-sec-bivarie-donnees" class="nav-link" data-scroll-target="#sec-bivarie-donnees">Données du bloc: propriétés de grès norvégiens</a></li>
+  <li><a href="#réalité-géologique" id="toc-réalité-géologique" class="nav-link" data-scroll-target="#réalité-géologique">Réalité géologique</a></li>
   </ul>
 </nav>
     </div>
@@ -560,7 +561,7 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
 
 <section id="sec-bivarie-importance" class="level2">
 <h2 class="anchored" data-anchor-id="sec-bivarie-importance">Pourquoi étudier deux variables ensemble?</h2>
-<p>Les géosciences cherchent souvent à comprendre comment deux propriétés varient ensemble: la porosité et la perméabilité d’une roche, la profondeur et l’âge d’un sédiment, ou la composition de deux éléments partageant un processus géologique. Les statistiques univariées du <a href="semaine_03-05_intro.html#sec-univarie-importance" class="quarto-xref">bloc précédent&nbsp;<span>Pourquoi décrire une variable?</span></a> décrivent séparément chaque distribution, mais elles ne montrent pas si les grandes valeurs d’une variable sont systématiquement associées aux grandes ou petites valeurs d’une autre.</p>
+<p>Les géosciences cherchent souvent à comprendre comment deux propriétés varient ensemble: la porosité et la perméabilité d’une roche, la profondeur et l’âge d’un sédiment, ou la composition de deux éléments partageant un processus géologique. Les statistiques <a href="@sec-univarie-importance">univariées</a> décrivent séparément chaque distribution, mais elles ne montrent pas si les grandes valeurs d’une variable sont systématiquement associées aux grandes ou petites valeurs d’une autre.</p>
 <p>Petrelli introduit l’analyse bivariée par le nuage de points, puis distingue covariance, corrélation et régression <span class="citation" data-cites="Petrelli2021a">(<a href="../appendices/references.html#ref-Petrelli2021a" role="doc-biblioref">Petrelli 2021</a>)</span>. Trauth insiste sur une étape supplémentaire: une droite ajustée ne devient crédible qu’après examen des résidus, de l’incertitude et de la capacité de prédiction <span class="citation" data-cites="Trauth2022">(<a href="../appendices/references.html#ref-Trauth2022" role="doc-biblioref">Trauth 2022</a>)</span>. Nous suivrons cette progression sans confondre ses trois objectifs: <strong>observer une association</strong>, <strong>décrire une relation</strong> et <strong>évaluer un modèle</strong>.</p>
 <p>Le bloc répondra successivement à trois questions:</p>
 <ol type="1">
@@ -651,8 +652,51 @@ Table&nbsp;1: Structure du fichier utilisé pendant les semaines 6 à 8.
 <p>Le type informatique doit être distingué du rôle scientifique de chaque colonne (<a href="semaine_02.html#tbl-volcans-types-donnees" class="quarto-xref">Table&nbsp;<span>2.1</span></a>). <code>field</code> définit des groupes, tandis que la porosité, la perméabilité et les propriétés mécaniques mesurent des quantités.</p>
 <p>D’un point de vue physique, nous allons investiguer la structure de la relation entre différent paramètres. La <strong>porosité</strong> mesure la fraction du volume occupée par des pores. La <strong>perméabilité</strong> mesure la facilité avec laquelle un fluide traverse le réseau de pores connectés. Davantage d’espace poreux peut favoriser la circulation, mais une porosité élevée ne suffit pas: des pores isolés ou reliés par des goulots étroits peuvent conserver une faible perméabilité.</p>
 <p>Le <strong>module d’incompressibilité des grains</strong> mesure la résistance de la fraction solide de la roche à une compression uniforme. Il relie l’augmentation de pression à la diminution relative du volume des grains: une valeur élevée indique que les constituants solides se compriment peu. Contrairement à la porosité et à la perméabilité, il dépend principalement de la composition minéralogique des grains et du ciment. Une association avec la porosité peut donc révéler des différences de composition entre les échantillons, mais elle ne signifie pas nécessairement que les pores modifient directement les propriétés élastiques des minéraux.</p>
-<p>Ce mécanisme permet de formuler une attente sans garantir le résultat: les échantillons les plus poreux devraient généralement être plus perméables, avec une dispersion reflétant la géométrie du réseau poreux et d’autres propriétés de la roche. Les 38 observations suffisent pour une corrélation et une régression simples, mais pas pour construire des modèles complexes séparés dans chacun des trois champs.</p>
-<p>Quatre perméabilités sont rapportées comme nulles dans la source. Elles sont conservées et signalées: elles ne peuvent pas être placées sur une échelle logarithmique et ne doivent pas être transformées silencieusement en petites valeurs positives. Les analyses logarithmiques portent donc sur 34 mesures, tandis que le fichier source et les descriptions générales conservent les 38 échantillons.</p>
+</section>
+<section id="réalité-géologique" class="level2">
+<h2 class="anchored" data-anchor-id="réalité-géologique">Réalité géologique</h2>
+<p>La porosité et la perméabilité déterminent la qualité d’un grès en tant que réservoir. Elles dépendent à la fois de ses caractéristiques sédimentaires initiales et des transformations qu’il subit après son dépôt, appelées diagenèse (Figures <a href="#fig-worden" class="quarto-xref">Figure&nbsp;<span>1</span></a>, <a href="#fig-dia2" class="quarto-xref">Figure&nbsp;<span>2</span></a>).</p>
+<p>La taille des grains, leur degré de tri, la composition des minéraux détritiques et la quantité de matrice sont définis lors du dépôt. Peu après, la bioturbation, l’infiltration de particules, l’altération des minéraux réactifs et la déformation du sédiment encore meuble peuvent modifier ces propriétés. Ensemble, ces caractéristiques conditionnent la manière dont le sédiment évoluera pendant son enfouissement.</p>
+<p>La diagenèse comprend notamment la compaction, d’abord mécanique puis chimique, la croissance de nouveaux minéraux et, parfois, la dissolution de grains qui crée des pores secondaires. En général, la porosité et la perméabilité diminuent à mesure que la diagenèse progresse.</p>
+<div id="nte-dia1" class="callout callout-style-default callout-note callout-titled" title="Worden &amp; Richard (2022)">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note&nbsp;1: Worden &amp; Richard (2022)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<div id="fig-worden" class="quarto-float quarto-figure quarto-figure-center anchored" alt="alt">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-worden-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/worden.jpeg" class="img-fluid figure-img" alt="alt">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-worden-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Effet de la diagenèse d’après <span class="citation" data-cites="Worden2022">Worden et Utley (<a href="../appendices/references.html#ref-Worden2022" role="doc-biblioref">2022</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<blockquote class="blockquote">
+<p>Porosité mesurée sur carotte en fonction de la perméabilité mesurée sur carotte pour des grès. Au moment du dépôt (grand point noir), ces deux propriétés dépendent du degré de tri des grains, illustré par un schéma. La perméabilité du sable et du grès dépend également de la taille des grains: un grès grossier est généralement plus perméable qu’un grès fin.</p>
+</blockquote>
+<p>L’enfouissement de sables propres, contenant peu de grains ductiles ou de matrice (zone jaune pâle), réduit leur porosité à environ 26 % sous l’effet du réarrangement des grains, qui adoptent un empilement compact rhomboédrique. La perméabilité diminue elle aussi; dans ce diagramme, cette diminution est modélisée par une équation de Kozeny–Carman modifiée pour tenir compte de la tortuosité (<strong>Tiab et Donaldson, 2015</strong>).</p>
+<p>Les sables riches en grains peu résistants et ductiles ou en matrice (zone verte), ainsi que ceux qui présentent une cimentation argileuse précoce, perdent leur porosité plus rapidement avec la profondeur que les sables composés uniquement de grains résistants. La présence d’argile dans les étranglements entre les pores peut entraîner une très faible perméabilité, même lorsque la porosité avoisine 20 %. Les sables cimentés par la calcite acquièrent généralement ce ciment peu après le dépôt et présentent une porosité et une perméabilité très faibles (zone bleue).</p>
+<p>Lorsque la température dépasse environ 80 °C, les sables propres subissent une compaction chimique et une cimentation par le quartz (zone jaune vif), accompagnées d’une diminution plus progressive de la porosité et de la perméabilité (<strong>Bourbié et Zinszner, 1985</strong>). Des revêtements de chlorite, de microquartz ou de sidérite autour des grains peuvent freiner la croissance du ciment de quartz (ovale noir en pointillés). La porosité peut alors rester proche du minimum imposé par la seule compaction mécanique, tandis que la perméabilité demeure relativement élevée, même à grande profondeur dans les bassins sédimentaires.</p>
+<p>Enfin, la croissance de ciments argileux ou carbonatés à un stade intermédiaire ou tardif (zone brun pâle), pendant ou après la compaction mécanique, est typique des grès subarkosiques et sublithiques (<strong>Primmer et al., 1997</strong>). Elle abaisse la porosité sous 26 % et réduit fortement la perméabilité.</p>
+</div>
+</div>
+<div id="fig-dia2" class="quarto-float quarto-figure quarto-figure-center anchored" alt="alt">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dia2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="img/Sediment_Compaction_and_Diagenesis.jpg" class="img-fluid figure-img" alt="alt">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dia2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Grain-scale diagenetic changes to a sandstone caused largely by compaction and cementation. Source: <a href="https://commons.wikimedia.org/wiki/User:Page_Quinton">Page Quinton</a>
+</figcaption>
+</figure>
+</div>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
@@ -664,6 +708,9 @@ Qin X, Han D-H, Zhao L (2022) Measurement of Grain Bulk Modulus on Sandstone Sam
 </div>
 <div id="ref-Trauth2022" class="csl-entry" role="listitem">
 Trauth MH (2022) <a href="https://doi.org/10.1007/978-3-031-07719-7">Python <span>Recipes</span> for <span>Earth Sciences</span></a>. Springer International Publishing, Cham
+</div>
+<div id="ref-Worden2022" class="csl-entry" role="listitem">
+Worden RH, Utley JEP (2022) Automated Mineralogy (<span>SEM-EDS</span>) Approach to Sandstone Reservoir Quality and Diagenesis. Frontiers in Earth Science 10:794266. <a href="https://doi.org/10.3389/feart.2022.794266">https://doi.org/10.3389/feart.2022.794266</a>
 </div>
 </div>
 </section>

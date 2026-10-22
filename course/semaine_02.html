@@ -818,7 +818,7 @@ Table&nbsp;2.1: Correspondance habituelle entre les types informatiques et la na
 <li><a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> lit le fichier et enregistre son contenu dans la variable <code>df</code>.</li>
 <li><code>index_col=0</code> indique que la première colonne (<a href="#cau-indexation-zero" class="quarto-xref">Caution&nbsp;<span>2.1</span></a>) du fichier csv doit être utilisée comme index (<a href="#fig-dataframe-index-colonnes" class="quarto-xref">Figure&nbsp;<span>2.2</span></a>).</li>
 </ul>
-<div id="e79ed068" class="cell" data-execution_count="1">
+<div id="71f1dc69" class="cell" data-execution_count="1">
 <div id="lst-volcans-importer-pandas" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-importer-pandas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -861,7 +861,7 @@ Listing&nbsp;2.1: Importer pandas et charger les fichers
 <section id="sec-volcans-premieres-lignes" class="level4" data-number="2.2.2.1">
 <h4 data-number="2.2.2.1" class="anchored" data-anchor-id="sec-volcans-premieres-lignes"><span class="header-section-number">2.2.2.1</span> Afficher les premières lignes</h4>
 <p>Commençons par afficher les premières lignes des données avec <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a>. Observer quelques lignes permet de comprendre ce que représente une observation, de repérer les principales variables et de détecter rapidement certaines erreurs d’importation.</p>
-<div id="94a24372" class="cell" data-execution_count="2">
+<div id="6ea00ed2" class="cell" data-execution_count="2">
 <div id="lst-volcans-premieres-lignes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-premieres-lignes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -874,7 +874,7 @@ Listing&nbsp;2.2: Afficher les cinq premières lignes
 </div>
 </div>
 <p>On peut choisir le nombre de lignes à afficher:</p>
-<div id="f396f9a3" class="cell" data-execution_count="3">
+<div id="bb11a2c6" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1"></a>df.head(<span class="dv">10</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>De façon similaire, on peut afficher les dernières lignes avec <a href="../appendices/doc_pandas.html#pandas-tail"><code>tail()</code></a>.</p>
@@ -902,7 +902,7 @@ Astuce&nbsp;2.1: Series ou DataFrame?
 </div>
 <div class="callout-body-container callout-body">
 <p>La sélection d’une seule colonne peut produire deux objets différents. Les cellules suivantes affichent les deux premières lignes du même catalogue, d’abord sous forme de <code>Series</code> (une dimension):</p>
-<div id="116f7aac" class="cell" data-execution_count="4">
+<div id="a65e7d98" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1"></a>df[<span class="st">"Country"</span>].head(<span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>Volcano Number
@@ -912,7 +912,7 @@ Name: Country, dtype: object</code></pre>
 </div>
 </div>
 <p>Puis sous forme de <code>DataFrame</code> (deux dimensions):</p>
-<div id="f100d1b3" class="cell" data-execution_count="5">
+<div id="ad8609ce" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1"></a>df[[<span class="st">"Country"</span>]].head(<span class="dv">2</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
@@ -951,7 +951,7 @@ Name: Country, dtype: object</code></pre>
 <section id="examiner-la-taille-et-les-labels" class="level4" data-number="2.2.2.2">
 <h4 data-number="2.2.2.2" class="anchored" data-anchor-id="examiner-la-taille-et-les-labels"><span class="header-section-number">2.2.2.2</span> Examiner la taille et les labels</h4>
 <p>Commençons par examiner la taille des données. L’attribut <a href="../appendices/doc_pandas.html#pandas-shape"><code>shape</code></a> indique combien d’observations et de variables sont disponibles. Les attributs <a href="../appendices/doc_pandas.html#pandas-index"><code>index</code></a> et <a href="../appendices/doc_pandas.html#pandas-columns"><code>columns</code></a> donnent les labels des lignes et des colonnes. La méthode <a href="../appendices/doc_pandas.html#pandas-tolist"><code>.tolist()</code></a> permet de convertir ces labels en liste Python (<a href="#tip-liste-python" class="quarto-xref">Tip&nbsp;<span>2.2</span></a>).</p>
-<div id="97b27533" class="cell" data-execution_count="6">
+<div id="eec0722e" class="cell" data-execution_count="6">
 <div id="lst-volcans-structure-tableau" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-structure-tableau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -982,7 +982,7 @@ Listing&nbsp;2.3: Examiner la taille, l’index et les colonnes
 </div>
 </div>
 <p><a href="../appendices/doc_pandas.html#pandas-shape"><code>df.shape</code></a> retourne un tuple <code>(nombre_de_lignes, nombre_de_colonnes)</code>. On peut accéder aux résultats avec des crochets (<code>[ ]</code>). Souvenez-vous qu’en Python, le premier élément est <strong>0</strong> (<a href="#cau-indexation-zero" class="quarto-xref">Caution&nbsp;<span>2.1</span></a>)!</p>
-<div id="72142298" class="cell" data-execution_count="7">
+<div id="991297a8" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1"></a>df.shape[<span class="dv">0</span>]  <span class="co"># nombre de lignes</span></span>
 <span id="cb6-2"><a href="#cb6-2"></a>df.shape[<span class="dv">1</span>]  <span class="co"># nombre de colonnes</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1003,7 +1003,7 @@ Note&nbsp;2.2: Que peut-on conclure?
 <section id="examiner-les-types-de-données" class="level4" data-number="2.2.2.3">
 <h4 data-number="2.2.2.3" class="anchored" data-anchor-id="examiner-les-types-de-données"><span class="header-section-number">2.2.2.3</span> Examiner les types de données</h4>
 <p>Le type informatique d’une colonne détermine les opérations possibles (<a href="#tbl-volcans-types-donnees" class="quarto-xref">Table&nbsp;<span>2.1</span></a>). Une date importée comme texte, par exemple, ne se comporte pas comme une véritable date. Une valeur numérique importée comme texte doit être convertie avant de pouvoir effectuer des opérations arithmétiques. <a href="../appendices/doc_pandas.html#pandas-info"><code>info()</code></a> affiche les types des colonnes (<code>dtype</code> pour <em>data type</em>) ainsi que leur nombre de valeurs valides (<code>Non-Null</code>).</p>
-<div id="8f3fa2d8" class="cell" data-execution_count="8">
+<div id="8531fe8d" class="cell" data-execution_count="8">
 <div id="lst-volcans-types-donnees" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-types-donnees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1058,7 +1058,7 @@ Note&nbsp;2.3: Que peut-on conclure?
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="d1f5c048" class="cell" data-execution_count="9">
+<div id="20f533cf" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1"></a><span class="bu">print</span>(<span class="st">"Nombre de lignes :"</span>, df.shape[<span class="dv">0</span>])</span>
 <span id="cb8-2"><a href="#cb8-2"></a><span class="bu">print</span>(<span class="st">"Nombre de colonnes :"</span>, df.shape[<span class="dv">1</span>])</span>
 <span id="cb8-3"><a href="#cb8-3"></a>df.info()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1072,7 +1072,7 @@ Note&nbsp;2.3: Que peut-on conclure?
 <section id="sec-volcans-trier-observations" class="level4" data-number="2.2.2.4">
 <h4 data-number="2.2.2.4" class="anchored" data-anchor-id="sec-volcans-trier-observations"><span class="header-section-number">2.2.2.4</span> Trier les observations</h4>
 <p>Trier les valeurs est important lors de l’exploration initiale des données, car cela permet d’identifier des observations extrêmes. La méthode <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> permet de modifier l’ordre d’affichage en utilisant une (<a href="#lst-volcans-trier-altitude" class="quarto-xref">Listing&nbsp;<span>2.5</span></a>) ou plusieurs (<a href="#lst-volcans-trier-plusieurs-colonnes" class="quarto-xref">Listing&nbsp;<span>2.6</span></a>) colonnes.</p>
-<div id="61874ebd" class="cell" data-execution_count="10">
+<div id="c8d2a8e7" class="cell" data-execution_count="10">
 <div id="lst-volcans-trier-altitude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-trier-altitude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1084,7 +1084,7 @@ Listing&nbsp;2.5: Trier les volcans selon leur altitude
 </figure>
 </div>
 </div>
-<div id="88eef40d" class="cell" data-execution_count="11">
+<div id="33a43baf" class="cell" data-execution_count="11">
 <div id="lst-volcans-trier-plusieurs-colonnes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-trier-plusieurs-colonnes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1126,7 +1126,7 @@ Listing&nbsp;2.6: Trier les volcans selon plusieurs colonnes
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="b9e41db8" class="cell" data-execution_count="12">
+<div id="d0a2f85f" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1"></a>df.sort_values(</span>
 <span id="cb11-2"><a href="#cb11-2"></a>    <span class="st">"Last Known Eruption"</span>,</span>
 <span id="cb11-3"><a href="#cb11-3"></a>    ascending<span class="op">=</span><span class="va">False</span>,</span>
@@ -1144,7 +1144,7 @@ Listing&nbsp;2.6: Trier les volcans selon plusieurs colonnes
 <section id="sec-volcans-selection-colonnes" class="level4" data-number="2.2.3.1">
 <h4 data-number="2.2.3.1" class="anchored" data-anchor-id="sec-volcans-selection-colonnes"><span class="header-section-number">2.2.3.1</span> Sélectionner des colonnes</h4>
 <p>Une question scientifique n’utilise généralement qu’une partie des variables. Sélectionner les colonnes utiles rend le tableau plus lisible et oblige à préciser les données nécessaires. Pour obtenir une colonne tout en conservant un <code>DataFrame</code> (<a href="#tip-series-vs-df" class="quarto-xref">Tip&nbsp;<span>2.1</span></a>), on place son nom dans une liste (<a href="#tip-liste-python" class="quarto-xref">Tip&nbsp;<span>2.2</span></a>):</p>
-<div id="c810abca" class="cell" data-execution_count="13">
+<div id="724ff487" class="cell" data-execution_count="13">
 <div id="lst-volcans-selection-une-colonne" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-selection-une-colonne-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1157,7 +1157,7 @@ Listing&nbsp;2.7: Sélectionner une colonne
 </div>
 </div>
 <p>Pour sélectionner plusieurs colonnes, on utilise une liste de noms (<a href="#tip-liste-python" class="quarto-xref">Tip&nbsp;<span>2.2</span></a>):</p>
-<div id="b9cd1191" class="cell" data-execution_count="14">
+<div id="473cf053" class="cell" data-execution_count="14">
 <div id="lst-volcans-selection-plusieurs-colonnes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-selection-plusieurs-colonnes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1220,7 +1220,7 @@ Figure&nbsp;2.3: Sélection de lignes et de colonnes par leurs labels avec <code
 </figure>
 </div>
 <p>La sélection par label est utile lorsque l’observation recherchée <strong>possède un identifiant connu et explicite</strong>. Pour utiliser le nom du volcan comme label de ligne, on le définit comme index avec <a href="../appendices/doc_pandas.html#pandas-set-index"><code>.set_index()</code></a>. <a href="#lst-volcans-selection-loc" class="quarto-xref">Listing&nbsp;<span>2.9</span></a> illustre comment sélectionner une ou plusieurs lignes, et une ou un sous-ensemble des colonnes.</p>
-<div id="ebe088cf" class="cell" data-execution_count="15">
+<div id="3809f51d" class="cell" data-execution_count="15">
 <div id="lst-volcans-selection-loc" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-selection-loc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1269,7 +1269,7 @@ Figure&nbsp;2.4: Sélection de lignes et de colonnes par leur position avec <cod
 </figure>
 </div>
 <p>La sélection par position est utile pour inspecter une partie du tableau <strong>lorsque les labels ne sont pas connus</strong>. Dans <a href="#lst-volcans-selection-iloc" class="quarto-xref">Listing&nbsp;<span>2.10</span></a>, la borne finale est exclue: <code>0:5</code> sélectionne les positions 0 à 4.</p>
-<div id="972222a0" class="cell" data-execution_count="16">
+<div id="63dfae8c" class="cell" data-execution_count="16">
 <div id="lst-volcans-selection-iloc" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-selection-iloc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1342,7 +1342,7 @@ Table&nbsp;2.2: Opérateurs de comparaison utilisés pour filtrer un tableau
 </div>
 </figure>
 </div>
-<div id="92d975a2" class="cell" data-execution_count="17">
+<div id="4108484e" class="cell" data-execution_count="17">
 <div id="lst-volcans-masque-booleen" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-masque-booleen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1354,7 +1354,7 @@ Listing&nbsp;2.11: Identifier les volcans dont une éruption a été observée
 </figure>
 </div>
 </div>
-<div id="6f01750a" class="cell" data-execution_count="18">
+<div id="412ecbd1" class="cell" data-execution_count="18">
 <div id="lst-volcans-filtrer-activite" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-filtrer-activite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1380,7 +1380,7 @@ Note&nbsp;2.5: Pourquoi est-ce important?
 </div>
 </div>
 <p>Le même principe s’applique au texte:</p>
-<div id="09b71969" class="cell" data-execution_count="19">
+<div id="a1015b1c" class="cell" data-execution_count="19">
 <div id="lst-volcans-filtrer-pays" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-filtrer-pays-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1426,7 +1426,7 @@ Table&nbsp;2.3: Opérateurs de comparaison utilisés pour combiner plusieurs op�
 </div>
 </figure>
 </div>
-<div id="1b15db74" class="cell" data-execution_count="20">
+<div id="63634759" class="cell" data-execution_count="20">
 <div id="lst-volcans-filtre-combine" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-filtre-combine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1485,7 +1485,7 @@ Note&nbsp;2.6: Que peut-on conclure?
 </div>
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="9091f0c2" class="cell" data-execution_count="21">
+<div id="eac21d26" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1"></a>sud <span class="op">=</span> df[df[<span class="st">"Latitude"</span>] <span class="op">&lt;</span> <span class="dv">0</span>]</span>
 <span id="cb21-2"><a href="#cb21-2"></a>sud_4000 <span class="op">=</span> sud[sud[<span class="st">"Elevation (m)"</span>] <span class="op">&gt;=</span> <span class="dv">4000</span>]</span>
 <span id="cb21-3"><a href="#cb21-3"></a></span>
@@ -1532,7 +1532,7 @@ Volcans d’altitude ≥ 4 000 m : 28</code></pre>
 </div>
 <div id="callout-19" class="callout-19-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="61cacfb3" class="cell" data-execution_count="22">
+<div id="487f4e79" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1"></a>df[df[<span class="st">"Last Known Eruption"</span>].between(<span class="dv">1990</span>, <span class="dv">2000</span>)]</span>
 <span id="cb23-2"><a href="#cb23-2"></a></span>
 <span id="cb23-3"><a href="#cb23-3"></a>df[df[<span class="st">"Primary Volcano Type"</span>].isin([<span class="st">"Caldera"</span>, <span class="st">"Caldera(s)"</span>])]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2569,7 +2569,7 @@ Table&nbsp;2.4: Exemples d’opérations arithmétiques avec <code>pandas</code>
 </div>
 <p><a href="#lst-volcans-convertir-longitude" class="quarto-xref">Listing&nbsp;<span>2.15</span></a> convertit les longitudes négatives en valeurs comprises entre 0 et 360° E et ajoutons le résultat comme un nouvelle colonne à <code>df</code>. Pour ajouter une nouvelle colonne à un <code>DataFrame</code>, on lui attribue une valeur en indiquant son nom entre crochets. Cette valeur peut être une constante, une colonne existante ou le résultat d’un calcul. Chaque ligne reçoit alors une valeur calculée à partir de la ligne correspondante.</p>
 <p>Ici, nous créons <code>Longitude_E</code> en copiant d’abord <code>Longitude</code>. Nous modifions ensuite uniquement les lignes situées à l’ouest du méridien de Greenwich. La colonne originale est conservée, ce qui permet de comparer les deux conventions et de vérifier la transformation.</p>
-<div id="99e73e45" class="cell" data-execution_count="23">
+<div id="e77773fc" class="cell" data-execution_count="23">
 <div id="lst-volcans-convertir-longitude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-volcans-convertir-longitude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2687,7 +2687,7 @@ Note&nbsp;2.7: Que peut-on conclure?
 </div>
 <div id="callout-22" class="callout-22-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="53ba17a1" class="cell" data-execution_count="24">
+<div id="244e4b85" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1"></a>volcans_sud <span class="op">=</span> (</span>
 <span id="cb24-2"><a href="#cb24-2"></a>    df[df[<span class="st">"Latitude"</span>] <span class="op">&lt;</span> <span class="dv">0</span>]</span>
 <span id="cb24-3"><a href="#cb24-3"></a>    .sort_values(<span class="st">"Elevation (m)"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>

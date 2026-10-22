@@ -693,14 +693,14 @@ Figure&nbsp;6.1: Corrélation entre le syndrome de la vache folle et le vote du 
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="sec-gres-correlation-charger-donnees"><span class="header-section-number">6.2.1</span> Charger les données</h3>
 <p>Commencez par:</p>
 <ul>
-<li>Importer les différentes bibliothèques: <code>pandas</code>, <code>numpy</code>, <code>matplotlib.pyplot</code>, <code>seaborn</code> et le module <code>stats</code> de <code>scipy</code> (<a href="semaine_05.html#sec-tsunamis-inference-echantillons" class="quarto-xref"><span>Section 5.2.1</span></a>)</li>
+<li>Importez les différentes bibliothèques: <code>pandas</code>, <code>numpy</code>, <code>matplotlib.pyplot</code>, <code>seaborn</code> et le module <code>stats</code> de <code>scipy</code> (<a href="semaine_05.html#sec-tsunamis-inference-echantillons" class="quarto-xref"><span>Section 5.2.1</span></a>)</li>
 <li>Chargez le fichier <code>"data/sandstones_norway.csv"</code> dans une variable nommée <code>df</code></li>
-<li>Afficher les premières lignes pour les colonnes suivantes: <code>"sample_id","field","porosity_pct","permeability_md"</code> (<a href="semaine_02.html#sec-volcans-premieres-lignes" class="quarto-xref"><span>Section 2.2.2.1</span></a>; <a href="semaine_02.html#sec-volcans-selection-colonnes" class="quarto-xref"><span>Section 2.2.3.1</span></a>)</li>
+<li>Affichez les premières lignes pour les colonnes suivantes: <code>"sample_id","field","porosity_pct","permeability_md"</code> (<a href="semaine_02.html#sec-volcans-premieres-lignes" class="quarto-xref"><span>Section 2.2.2.1</span></a>; <a href="semaine_02.html#sec-volcans-selection-colonnes" class="quarto-xref"><span>Section 2.2.3.1</span></a>)</li>
 <li>Sélectionnez les colonnes <code>"porosity_pct","permeability_md"</code> et utilisez <a href="../appendices/doc_pandas.html#pandas-describe"><code>describe()</code></a> pour afficher un aperçu rapide des distributions</li>
 <li>Affichez les histogrammes des deux distributions (<a href="semaine_04.html#sec-tsunamis-description-distribution" class="quarto-xref"><span>Section 4.2.2</span></a>)</li>
 </ul>
-<div id="fdd64f6e" class="cell" data-execution_count="1">
-<div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
+<div id="be8ecb9b" class="cell" data-execution_count="1">
+<div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables principales.
@@ -734,23 +734,23 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="1,2,3,4,5" data-code-annotation="1">Importe les bibliothèques utilisées dans la séance.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="1,2,3,4,5" data-code-annotation="1">Importez les bibliothèques utilisées dans la séance.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="2">Charge le tableau préparé à partir des fichiers originaux.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="2">Chargez le tableau préparé à partir des fichiers originaux.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="9" data-code-annotation="3">Vérifie l’identifiant, le contexte géographique et les deux propriétés.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="9" data-code-annotation="3">Vérifiez l’identifiant, le contexte géographique et les deux propriétés.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="11" data-code-annotation="4">Contrôle leurs ordres de grandeur et leurs étendues.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="11" data-code-annotation="4">Contrôlez leurs ordres de grandeur et leurs étendues.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="13,14,15,16,17,18" data-code-annotation="5">Affiche des histogrammes</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="13,14,15,16,17,18" data-code-annotation="5">Affichez des histogrammes</span>
 </dd>
 </dl>
 </div>
@@ -812,8 +812,8 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 <li>L’axe des <code>y</code> représente la perméabilité</li>
 <li>La couleur (<code>hue</code>) représente le champ d’origine comme troisième dimension visuelle.</li>
 </ul>
-<div id="26b62ed3" class="cell" data-execution_count="2">
-<div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
+<div id="ca227cb6" class="cell" data-execution_count="2">
+<div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-scatter-brut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
@@ -841,19 +841,19 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Crée une figure et un axe.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Créez une figure et un axe.</span>
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2">Place la porosité en abscisse, la perméabilité en ordonnée et distingue les champs.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2">Placez la porosité en abscisse, la perméabilité en ordonnée et distinguez les champs.</span>
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="10,11" data-code-annotation="3">Indique les grandeurs et leurs unités.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="10,11" data-code-annotation="3">Indiquez les grandeurs et leurs unités.</span>
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="12" data-code-annotation="4">Identifie la variable catégorielle utilisée comme couleur.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="12" data-code-annotation="4">Identifiez la variable catégorielle utilisée comme couleur.</span>
 </dd>
 </dl>
 </div>
@@ -906,8 +906,8 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 <li>Ajoutez une nouvelle colonne <code>log10_permeability_md</code> à la variable <code>mesures</code> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.2</span></a>)</li>
 <li>Affichez le nouveau nuage de point</li>
 </ul>
-<div id="2fe688a0" class="cell" data-execution_count="3">
-<div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
+<div id="de36327d" class="cell" data-execution_count="3">
+<div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et les transformer.
@@ -938,23 +938,23 @@ Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et l
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Conserve les mesures strictement positives signalées dans la préparation.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Conservez les mesures strictement positives signalées dans la préparation.</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="2">Transforme la perméabilité en ordre de grandeur décimal.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="2">Transformez la perméabilité en ordre de grandeur décimal.</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="3">Crée la figure.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="3">Créez la figure.</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="6" data-code-annotation="4">Représente la relation sur l’échelle adaptée.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="6" data-code-annotation="4">Représentez la relation sur l’échelle adaptée.</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="14,15" data-code-annotation="5">Signale la transformation dans l’étiquette.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="14,15" data-code-annotation="5">Signalez la transformation dans l’étiquette.</span>
 </dd>
 </dl>
 </div>
@@ -1044,7 +1044,7 @@ Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et l
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="2b63c7ec" class="cell" data-execution_count="4">
+<div id="8002a4c3" class="cell" data-execution_count="4">
 <div id="lst-gres-correlation-pairplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pairplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1072,11 +1072,11 @@ Listing&nbsp;6.4: Explorer plusieurs associations.
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">Sélectionne quatre propriétés interprétables avec leurs unités documentées.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">Sélectionnez quatre propriétés interprétables avec leurs unités documentées.</span>
 </dd>
 <dt data-target-cell="annotated-cell-5" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-5" data-code-lines="8" data-code-annotation="2">Affiche chaque distribution et chaque paire une seule fois, en conservant le champ comme contexte.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="8" data-code-annotation="2">Affichez chaque distribution et chaque paire une seule fois, en conservant le champ comme contexte.</span>
 </dd>
 </dl>
 </div>
@@ -1168,7 +1168,7 @@ Note&nbsp;6.1: Qu’est-ce que la covariance?
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="441c134d" class="cell" data-execution_count="5">
+<div id="ad81fd94" class="cell" data-execution_count="5">
 <div id="lst-gres-correlation-pearson" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1189,11 +1189,11 @@ Listing&nbsp;6.5: Calculer la corrélation linéaire entre porosité et log-perm
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Calcule le coefficient à partir des 34 paires disponibles.</span>
+<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Calculez le coefficient à partir des 34 paires disponibles.</span>
 </dd>
 <dt data-target-cell="annotated-cell-6" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="6,7" data-code-annotation="2">Affiche la force de l’association et le test d’une corrélation nulle.</span>
+<span data-code-cell="annotated-cell-6" data-code-lines="6,7" data-code-annotation="2">Affichez la force de l’association et le test d’une corrélation nulle.</span>
 </dd>
 </dl>
 </div>
@@ -1255,7 +1255,7 @@ Avertissement&nbsp;6.1: Quand Pearson convient-il?
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="5f675755" class="cell" data-execution_count="6">
+<div id="74acf892" class="cell" data-execution_count="6">
 <div id="lst-gres-correlation-spearman" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1276,11 +1276,11 @@ Listing&nbsp;6.6: Calculer la corrélation de Spearman.
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="1" data-code-annotation="1">Calcule l’association entre les rangs de porosité et de perméabilité brute.</span>
+<span data-code-cell="annotated-cell-8" data-code-lines="1" data-code-annotation="1">Calculez l’association entre les rangs de porosité et de perméabilité brute.</span>
 </dd>
 <dt data-target-cell="annotated-cell-8" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="6,7" data-code-annotation="2">Affiche la force de l’association et le test d’une corrélation nulle.</span>
+<span data-code-cell="annotated-cell-8" data-code-lines="6,7" data-code-annotation="2">Affichez la force de l’association et le test d’une corrélation nulle.</span>
 </dd>
 </dl>
 </div>
@@ -1331,7 +1331,7 @@ p = 2.98e-13</code></pre>
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="59755cae" class="cell" data-execution_count="7">
+<div id="92456bb6" class="cell" data-execution_count="7">
 <div id="lst-gres-correlation-heatmap" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1356,15 +1356,15 @@ Listing&nbsp;6.7: Représenter les corrélations entre plusieurs propriétés de
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-10" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="1" data-code-annotation="1">Calcule le coefficient de Pearson pour chaque paire de variables.</span>
+<span data-code-cell="annotated-cell-10" data-code-lines="1" data-code-annotation="1">Calculez le coefficient de Pearson pour chaque paire de variables.</span>
 </dd>
 <dt data-target-cell="annotated-cell-10" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="3" data-code-annotation="2">Crée une figure et un axe.</span>
+<span data-code-cell="annotated-cell-10" data-code-lines="3" data-code-annotation="2">Créez une figure et un axe.</span>
 </dd>
 <dt data-target-cell="annotated-cell-10" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-10" data-code-lines="4" data-code-annotation="3">Représente les coefficients sur une échelle commune allant de <span class="math inline">\(-1\)</span> à <span class="math inline">\(1\)</span>.</span>
+<span data-code-cell="annotated-cell-10" data-code-lines="4" data-code-annotation="3">Représentez les coefficients sur une échelle commune allant de <span class="math inline">\(-1\)</span> à <span class="math inline">\(1\)</span>.</span>
 </dd>
 </dl>
 </div>
@@ -1391,11 +1391,11 @@ Listing&nbsp;6.7: Représenter les corrélations entre plusieurs propriétés de
 </ul>
 <p>Le but est donc de vérifier si la tendance globale décrit un mécanisme commun aux échantillons ou si elle résulte principalement de la juxtaposition de groupes différents. Comme pour beaucoup de ces tâches, <code>seaborn</code> a la réponse: <a href="../appendices/doc_visualisation.html#seaborn-lmplot"><code>sns.lmplot()</code></a> permet de créer un axe par valeur dans une colonne catégorique et qui, en plus:</p>
 <ul>
-<li>Garde des échelles des <em>x</em> et <em>y</em> constant dans tous les axes, permettant une comparaison directe;</li>
-<li>Ajoute une droite de régression - que nous verrons plus en semaine 7.</li>
+<li>elle garde les mêmes échelles pour les axes <em>x</em> et <em>y</em> dans tous les panneaux, ce qui permet une comparaison directe;</li>
+<li>elle ajoute une droite de régression, que nous étudierons en semaine 7.</li>
 </ul>
 <ol type="1">
-<li>Crée un panneau par champ et ajoute une droite descriptive sans intervalle.</li>
+<li>Créez un panneau par champ et ajoute une droite descriptive sans intervalle.</li>
 </ol>
 <div id="exr-gres-correlation-groupes" class="callout callout-style-default callout-question callout-titled theorem exercise">
 <p><span class="theorem-title"><strong>Question 6.8</strong></span> &nbsp;</p>
@@ -1425,7 +1425,7 @@ Listing&nbsp;6.7: Représenter les corrélations entre plusieurs propriétés de
 </div>
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="0e61dd43" class="cell" data-execution_count="8">
+<div id="6bb82050" class="cell" data-execution_count="8">
 <div id="lst-gres-correlation-groupes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-groupes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

@@ -256,9 +256,9 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           display:block!important;
       }</style></aside>
 </section>
-<section id="trois-formes-dassociation" class="slide level2">
-<h2>Trois formes d’association</h2>
-<div id="303d865e" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
+<section id="types-dassociation" class="slide level2">
+<h2>Types d’association</h2>
+<div id="7811cf6b" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -267,9 +267,73 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </div>
 </div>
 </div>
-<p><em>Schémas fictifs</em>: une association peut suivre une droite, une courbe ou ne présenter aucune tendance visible.</p>
+<ul>
+<li><strong>Question</strong>: Comment <span class="math inline">\(Y\)</span> se comporte quand <span class="math inline">\(X\)</span> varie?</li>
+</ul>
 <aside class="notes">
-<p>Demander ce qui arrive à Y lorsque X augmente. Une relation monotone garde le même sens de variation, même si elle n’est pas rectiligne. Ces figures ne représentent pas les grès du cours.</p>
+<p>Demander ce qui arrive à Y lorsque X augmente. Une relation monotone garde le même sens de variation, même si elle n’est pas rectiligne. Dans le troisième panneau, Y diminue puis augmente: une structure nette peut ainsi donner des coefficients de Pearson et de Spearman proches de zéro. Ces figures ne représentent pas les grès du cours.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="complexité-et-ajustement-dun-modèle" class="slide level2">
+<h2>Complexité et ajustement d’un modèle</h2>
+<div id="97463876" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-4-output-1.png" width="1024" height="275"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Compromis <span class="alert">biais-variance</span> → complexité du modèle</li>
+<li><em>Underfitting</em> → compromis → <em>Overfitting</em></li>
+<li>Potentiel de <span class="alert">généralisation</span>?</li>
+</ul>
+<aside class="notes">
+<p>Exemple schématique qui anticipe la régression des semaines 7 et 8. Une droite horizontale manque la courbure des données; une courbe quadratique la résume; une ligne passant par chaque point suit aussi les fluctuations aléatoires. Les qualificatifs de biais et de variance décrivent le comportement attendu sur des échantillons répétés, pas une quantité mesurée directement sur cette seule figure.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ce-que-révèlent-les-résidus" class="slide level2">
+<h2>Ce que révèlent les résidus</h2>
+<div id="e23fb490" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-5-output-1.png" width="1023" height="275"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Résidu</strong> = valeur observée <span class="alert">moins</span> valeur prédite
+<ul>
+<li>Un <span class="alert">motif</span> dans les résidus révèle <span class="alert">une relation manquée</span></li>
+<li>Des <span class="alert">résidus nuls</span> ne garantissent pas de <span class="alert">bonnes prédictions</span></li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>Les trois panneaux reprennent exactement les observations et les modèles de la diapositive précédente. À gauche, les résidus suivent une courbe: le modèle constant manque la structure. Au centre, ils fluctuent autour de zéro sans motif évident. À droite, le modèle passe par tous les points et donne des résidus nuls sur ces données, mais il peut mal prédire de nouvelles observations. Cette dernière propriété ne peut pas être évaluée à partir des seuls résidus d’ajustement.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -294,6 +358,33 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <div class="fragment">
 <p>Un coefficient de corrélation résume certains aspects du nuage. Il ne remplace pas sa lecture.</p>
 </div>
+</section>
+<section id="porosité-et-perméabilité-déchantillons-de-grès" class="slide level2">
+<h2>Porosité et perméabilité d’échantillons de grès</h2>
+<div id="3d6c45e7" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-6-output-1.png" width="830" height="361"></p>
+<figcaption>Données: <a href="https://www.equinor.com/energy/volve-data-sharing">Equinor, champ de Volve</a>. Graphique adapté de <a href="https://towardsdatascience.com/porosity-permeability-relationships-using-linear-regression-in-python-eef406dc6997/">McDonald (2020)</a>.</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Pourquoi des échantillons de <strong>porosité comparable</strong> peuvent-ils avoir des <strong>perméabilités très différentes</strong>?</p>
+<aside class="notes">
+<p>Les 557 points correspondent aux paires de mesures positives et complètes de porosité CPOR et de perméabilité horizontale au gaz CKHG publiées avec le notebook de McDonald: https://github.com/andymcdgeo/Petrophysics-Python-Series/blob/master/Data/15_9-19A-CORE.csv. La ligne reproduit sa régression des moindres carrés de log10(CKHG) sur CPOR, puis revient à l’échelle de perméabilité. L’axe horizontal s’étend ici à 40 % pour conserver les cinq observations au-delà de 30 %, masquées dans la figure originale. Demander d’abord aux étudiants de proposer des mécanismes: géométrie et connectivité des pores, taille et tri des grains, cimentation, argiles, fractures. Le graphique seul ne permet pas d’attribuer les écarts à un mécanisme particulier. Il s’agit d’un autre jeu de données que celui des exercices.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
 <section id="les-grès-norvégiens" class="title-slide slide level1 center" data-background-color="#2F4647">
@@ -348,37 +439,59 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <p>Qin et al.&nbsp;ont mesuré <strong>38 échantillons de grès</strong> provenant de <strong>quatre puits</strong> répartis dans trois champs du plateau continental norvégien <span class="citation" data-cites="Qin2022">(<a href="#/objectifs" role="doc-biblioref" onclick="">Qin et al. 2022</a>)</span>.</p>
 <table class="caption-top">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 32%">
+<col style="width: 36%">
 </colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Champ</th>
 <th style="text-align: right;">Échantillons</th>
-<th style="text-align: left;">Contexte du réservoir</th>
+<th style="text-align: left;">Réservoir principal</th>
+<th style="text-align: right;">Profondeur du réservoir</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Grane</strong></td>
 <td style="text-align: right;">7</td>
-<td style="text-align: left;">grès paléocènes, réservoir relativement peu profond</td>
+<td style="text-align: left;">Grès paléocènes, formation de Heimdal</td>
+<td style="text-align: right;">~1 700 m</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Kristin</strong></td>
 <td style="text-align: right;">17</td>
-<td style="text-align: left;">grès jurassiques, enfouis beaucoup plus profondément</td>
+<td style="text-align: left;">Grès jurassiques, formations de Garn, Ile et Tofte</td>
+<td style="text-align: right;">~4 600 m</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Statfjord</strong></td>
 <td style="text-align: right;">14</td>
-<td style="text-align: left;">grès jurassiques aux propriétés variables</td>
+<td style="text-align: left;">Grès jurassiques, groupes de Brent et Statfjord, formation de Cook</td>
+<td style="text-align: right;">~2 500–3 000 m</td>
 </tr>
 </tbody>
 </table>
 <aside class="notes">
-<p>Ne pas assimiler 38 échantillons à 38 champs ou à 38 puits indépendants. Les informations de contexte viennent de Qin et al.&nbsp;(2022) et des fiches officielles de la Norwegian Offshore Directorate: Grane https://factpages.sodir.no/en/field/PageView/All/1035937, Kristin https://factpages.sodir.no/en/field/PageView/All/1854729 et Statfjord https://factpages.sodir.no/en/field/PageView/All/43658. Les champs fournissent un contexte géologique, sans identifier à eux seuls le mécanisme responsable de chaque point.</p>
+<p>Ne pas assimiler 38 échantillons à 38 champs ou à 38 puits indépendants. Les profondeurs indiquées caractérisent les réservoirs et non chacune des carottes. Les informations de contexte viennent de Qin et al.&nbsp;(2022) et des fiches officielles de la Norwegian Offshore Directorate: Grane https://factpages.sodir.no/en/field/PageView/All/1035937, Kristin https://factpages.sodir.no/en/field/PageView/All/1854729 et Statfjord https://factpages.sodir.no/en/field/PageView/All/43658. Les champs fournissent un contexte géologique, sans identifier à eux seuls le mécanisme responsable de chaque point.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="localisation-des-trois-champs" class="slide level2">
+<h2>Localisation des trois champs</h2>
+
+<img data-src="img/semaine_06/champs_norvegiens.png" style="width:70.0%" alt="Carte des champs de Grane, Statfjord et Kristin sur le plateau continental norvégien." class="r-stretch"><aside class="notes">
+<p>Les contours des champs proviennent du shapefile fldArea du SODIR: https://factpages.sodir.no/downloads/shape/fldArea.zip. Les points orange rendent ces petits polygones visibles à l’échelle régionale. La carte est reproductible avec scripts/map_north_sea_fields.py.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
