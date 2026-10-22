@@ -136,20 +136,6 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 <meta name="quarto:status" content="draft">
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -162,6 +148,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -440,6 +440,23 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
+            <a href="../course/semaine_03-05_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaines 3–5 — Statistiques univariées</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Du catalogue à l’échantillon analysable</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
  <span class="menu-text">Annexes</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
@@ -605,7 +622,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">5.1</span> Introduction</h2>
-<p>Les semaines 3 et 4 ont construit puis décrit un échantillon de volumes de glissements de terrain. Nous savons montrer sa distribution, sa position et sa dispersion. Nous allons maintenant introduire l’<strong>inférence statistique</strong>: utiliser un nombre limité d’observations (<em>échantillon</em>) pour estimer une propriété plus générale (<em>population</em>), tout en quantifiant ce que l’échantillonnage laisse incertain.</p>
+<p>Les semaines <a href="../course/semaine_03.html">3</a> et 4 ont construit puis décrit un échantillon de volumes de glissements de terrain. Nous savons montrer sa distribution, sa position et sa dispersion. Nous allons maintenant introduire l’<strong>inférence statistique</strong>: utiliser un nombre limité d’observations (<em>échantillon</em>) pour estimer une propriété plus générale (<em>population</em>), tout en quantifiant ce que l’échantillonnage laisse incertain.</p>
 <p>Nous allons ici nous concentrer sur les volumes des glissements associés à deux mécanismes déclencheurs:</p>
 <ul>
 <li>Les <strong>précipitations</strong> peuvent réduire la résistance des matériaux en augmentant la pression de l’eau dans les pores.</li>
@@ -639,7 +656,7 @@ window.Quarto = {
 <section id="sec-tsunamis-inference-echantillons" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-tsunamis-inference-echantillons"><span class="header-section-number">5.2.1</span> Charger les données</h3>
 <p>Une ligne du fichier représente un volume simulé. La colonne <code>landslide_cause</code> indique la population dont il a été tiré et <code>landslide_volume_m3</code> contient sa valeur en mètres cubes. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge le fichier, tandis que <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-categories" class="quarto-xref"><span>Section 3.2.4</span></a>) vérifie la taille des deux échantillons.</p>
-<div id="49c347c6" class="cell" data-execution_count="1">
+<div id="a2c6d3f6" class="cell" data-execution_count="1">
 <div id="lst-tsunamis-inference-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -734,7 +751,7 @@ Astuce&nbsp;5.1: Indice
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="5f9a155c" class="cell" data-execution_count="2">
+<div id="87328edf" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-inference-volumes-bruts" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-volumes-bruts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -815,7 +832,7 @@ Listing&nbsp;5.2: Comparer les volumes dans leur unité physique.
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="c3f07dee" class="cell" data-execution_count="3">
+<div id="09651071" class="cell" data-execution_count="3">
 <div id="lst-tsunamis-inference-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -960,7 +977,7 @@ Astuce&nbsp;5.2: Indice
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="a6a9a0c1" class="cell" data-execution_count="4">
+<div id="3d08864f" class="cell" data-execution_count="4">
 <div id="lst-tsunamis-inference-resume" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-resume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1075,7 +1092,7 @@ Note&nbsp;5.3: Un exemple concret
 <li><strong>Conclusion:</strong> La valeur <span class="math inline">\(t\)</span> observée de 3,2 est <em>trop extrême</em> pour être simplement attribuée à la chance. Elle franchit votre ligne rouge. Vous <strong>rejetez l’hypothèse nulle</strong> et déclarez que la différence est <strong>statistiquement significative</strong>.</li>
 </ul>
 <hr>
-<p><strong>$est un choix</strong></p>
+<p><strong><span class="math inline">\(\alpha\)</span> est un choix</strong></p>
 <p>Pour vraiment comprendre <span class="math inline">\(\alpha\)</span>, considérons un cas ou la tolérance aurait des conséquences réelles dans le monde réel.</p>
 <p><em>Scénario A: Enjeux faibles (<span class="math inline">\(\alpha = 0.05\)</span>)</em></p>
 <p>Le contexte est une recherche préliminaire. Une erreur (→ faux positif) signifie simplement que plus de tests sont nécessaires.</p>
@@ -1133,7 +1150,7 @@ La comparaison de $p$ et $\alpha$ guide la décision statistique, mais ne mesure
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="5662797b" class="cell" data-execution_count="5">
+<div id="2e457e00" class="cell" data-execution_count="5">
 <div id="lst-tsunamis-inference-welch" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-welch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1160,7 +1177,7 @@ p = 0.007</code></pre>
 </section>
 <section id="sec-tsunamis-inference-intervalle" class="level3" data-number="5.2.5">
 <h3 data-number="5.2.5" class="anchored" data-anchor-id="sec-tsunamis-inference-intervalle"><span class="header-section-number">5.2.5</span> Estimer l’intevalle de confiance</h3>
-<p>Alors que la p-value donne une réponse de type “Oui/Non” sur l’existence d’une différence, l’<strong>intervalle de confiance</strong> indique l’<strong>ampleur probable de la différence</strong> <span class="math inline">\(\widehat{\Delta}\)</span> (<a href="#eq-tsunamis-inference-difference-moyenne" class="quarto-xref">Équation&nbsp;<span>5.1</span></a>). Si l’intervalle de confiance à 95 % est [1,2; 8,8], la traduction intuitive est:</p>
+<p>Alors que la p-value donne une réponse de type “Oui/Non” sur l’existence d’une différence, l’<strong>intervalle de confiance</strong> indique l’<strong>ampleur probable de la différence</strong> <span class="math inline">\(\widehat{\Delta}\)</span> entre les <span class="alert">populations</span>. Si l’intervalle de confiance à 95 % est [1,2; 8,8], la traduction intuitive est:</p>
 <blockquote class="blockquote">
 <p>D’après nos échantillons, nous sommes sûrs à 95 % que la moyenne de la population A est quelque part entre 1,2 et 8,8 unités supérieure à la moyenne de la population B.</p>
 </blockquote>
@@ -1192,7 +1209,7 @@ Note&nbsp;5.4: Un exemple concret
 </div>
 </div>
 <p>Pour calculer l’intervalle de confiance, on peut utiliser la fonction <a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind"><code>confidence_interval()</code></a> directement depuis la variable retournée par le test de Welch (ici <code>welch</code> selon <a href="#sec-tsunamis-inference-welch" class="quarto-xref"><span>Section 5.2.4</span></a>). Ce processus est illustré dans <a href="#lst-tsunamis-inference-intervalle" class="quarto-xref">Listing&nbsp;<span>5.6</span></a></p>
-<div id="cebac1ed" class="cell" data-execution_count="6">
+<div id="2f2b8973" class="cell" data-execution_count="6">
 <div id="lst-tsunamis-inference-intervalle" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1258,7 +1275,7 @@ Rapport plausible : [1.38, 7.21]</code></pre>
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="6fc918a5" class="cell" data-execution_count="7">
+<div id="fde94a0b" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a><span class="bu">print</span>(<span class="ss">f"Différence : </span><span class="sc">{</span>difference_moyenne<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2"></a><span class="bu">print</span>(<span class="ss">f"IC 95 % : [</span><span class="sc">{</span>ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3"></a><span class="bu">print</span>(<span class="ss">f"Rapport plausible : [</span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>

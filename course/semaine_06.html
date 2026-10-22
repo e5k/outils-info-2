@@ -459,6 +459,23 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
+            <a href="../course/semaine_03-05_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaines 3–5 — Statistiques univariées</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Du catalogue à l’échantillon analysable</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
  <span class="menu-text">Annexes</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
@@ -631,7 +648,7 @@ window.Quarto = {
 
 <section id="introduction" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">6.1</span> Introduction</h2>
-<p>Le premier bloc étudiait une variable à la fois. Nous ouvrons maintenant le bloc de statistiques bivariées: la question n’est plus seulement «comment une propriété est-elle distribuée?», mais «comment deux propriétés varient-elles ensemble?». Pour ce bloc, nous utiliserons 38 échantillons de grès provenant de trois champs du plateau continental norvégien <span class="citation" data-cites="Qin2022">(<a href="../appendices/references.html#ref-Qin2022" role="doc-biblioref">Qin et al. 2022</a>)</span>. La <a href="../appendices/data_sandstones.html">page de préparation des données</a> documente la source, les unités et chaque transformation. Plusieurs propriétés seront au centre du raisonnement scientifique:</p>
+<p>Le <a href="../course/semaine_03-05_intro.html">premier bloc</a> étudiait une variable à la fois. Nous ouvrons maintenant le bloc de statistiques bivariées: la question n’est plus seulement «comment une propriété est-elle distribuée?», mais «comment deux propriétés varient-elles ensemble?». Pour ce bloc, nous utiliserons 38 échantillons de grès provenant de trois champs du plateau continental norvégien <span class="citation" data-cites="Qin2022">(<a href="../appendices/references.html#ref-Qin2022" role="doc-biblioref">Qin et al. 2022</a>)</span>. La <a href="../appendices/data_sandstones.html">page de préparation des données</a> documente la source, les unités et chaque transformation. Plusieurs propriétés seront au centre du raisonnement scientifique:</p>
 <ul>
 <li>la <strong>porosité</strong>, proportion du volume total occupée par les pores;</li>
 <li>la <strong>perméabilité</strong>, capacité de la roche à transmettre un fluide à travers un réseau de pores connectés;</li>
@@ -682,7 +699,7 @@ Figure&nbsp;6.1: Corrélation entre le syndrome de la vache folle et le vote du 
 <li>Sélectionnez les colonnes <code>"porosity_pct","permeability_md"</code> et utilisez <a href="../appendices/doc_pandas.html#pandas-describe"><code>describe()</code></a> pour afficher un aperçu rapide des distributions</li>
 <li>Affichez les histogrammes des deux distributions (<a href="semaine_04.html#sec-tsunamis-description-distribution" class="quarto-xref"><span>Section 4.2.2</span></a>)</li>
 </ul>
-<div id="3a963335" class="cell" data-execution_count="1">
+<div id="fdd64f6e" class="cell" data-execution_count="1">
 <div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -795,7 +812,7 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 <li>L’axe des <code>y</code> représente la perméabilité</li>
 <li>La couleur (<code>hue</code>) représente le champ d’origine comme troisième dimension visuelle.</li>
 </ul>
-<div id="9fca0059" class="cell" data-execution_count="2">
+<div id="26b62ed3" class="cell" data-execution_count="2">
 <div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-scatter-brut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -889,7 +906,7 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 <li>Ajoutez une nouvelle colonne <code>log10_permeability_md</code> à la variable <code>mesures</code> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.2</span></a>)</li>
 <li>Affichez le nouveau nuage de point</li>
 </ul>
-<div id="58468a1f" class="cell" data-execution_count="3">
+<div id="2fe688a0" class="cell" data-execution_count="3">
 <div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1027,7 +1044,7 @@ Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et l
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="b72e0af2" class="cell" data-execution_count="4">
+<div id="2b63c7ec" class="cell" data-execution_count="4">
 <div id="lst-gres-correlation-pairplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pairplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1151,7 +1168,7 @@ Note&nbsp;6.1: Qu’est-ce que la covariance?
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="c6b534af" class="cell" data-execution_count="5">
+<div id="441c134d" class="cell" data-execution_count="5">
 <div id="lst-gres-correlation-pearson" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1238,7 +1255,7 @@ Avertissement&nbsp;6.1: Quand Pearson convient-il?
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="32fd8246" class="cell" data-execution_count="6">
+<div id="5f675755" class="cell" data-execution_count="6">
 <div id="lst-gres-correlation-spearman" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1314,7 +1331,7 @@ p = 2.98e-13</code></pre>
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="42cef7df" class="cell" data-execution_count="7">
+<div id="59755cae" class="cell" data-execution_count="7">
 <div id="lst-gres-correlation-heatmap" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1408,7 +1425,7 @@ Listing&nbsp;6.7: Représenter les corrélations entre plusieurs propriétés de
 </div>
 <div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="d9cccdfa" class="cell" data-execution_count="8">
+<div id="0e61dd43" class="cell" data-execution_count="8">
 <div id="lst-gres-correlation-groupes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-groupes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

@@ -119,20 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -145,6 +131,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -394,6 +394,23 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
+            <a href="./course/semaine_03-05_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaines 3–5 — Statistiques univariées</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./course/semaine_03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Du catalogue à l’échantillon analysable</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
             <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
  <span class="menu-text">Annexes</span></a>
           <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Basculer la section">
@@ -574,7 +591,7 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
 <section id="objectifs-et-philosophie-du-cours" class="level2">
 <h2 class="anchored" data-anchor-id="objectifs-et-philosophie-du-cours">Objectifs et philosophie du cours</h2>
 <p>Le cours vise à renforcer l’autonomie avec Python pour l’analyse de données scientifiques en géosciences. Le but n’est pas de devenir programmeur ou programmeuse, mais d’apprendre, à partir de jeux de données réels, à <strong>formuler une question de recherche</strong>, <strong>extraire de l’information de la masse de données disponible</strong> et <strong>répondre à cette question</strong>. En faisant cela, nous allons aussi développer les bases de la <strong>pensée statistique</strong>: comment <em>décrire</em> et <em>quantifier</em> des données, puis comment <em>inférer</em> si les données peuvent nous apprendre quelque chose sur les mécanismes qui nous intéressent.</p>
-<p>Chaque cours est articulé autour d’un jeu de données existant. Bien qu’en réalité la démarche scientifique suive souvent une logique <em>formulation d’une question</em> → <em>recherche de données</em> → <em>analyse</em>, ici nous partirons de données pour apprendre à formuler des questions de recherche. Nous utiliserons des jeux de données sur des <a href="./course/semaine_02_intro.html">volcans</a>, des glissements ayant déclenché un tsunami et des propriétés de grès afin d’entraîner notre capacité à poser de nouvelles questions scientifiques. Chaque cours suivra la même structure:</p>
+<p>Chaque cours est articulé autour d’un jeu de données existant. Bien qu’en réalité la démarche scientifique suive souvent une logique <em>formulation d’une question</em> → <em>recherche de données</em> → <em>analyse</em>, ici nous partirons de données pour apprendre à formuler des questions de recherche. Nous utiliserons des jeux de données sur des <a href="./course/semaine_02_intro.html">volcans</a>, des <a href="./course/semaine_03-05_intro.html">glissements ayant déclenché un tsunami</a> et des propriétés de grès afin d’entraîner notre capacité à poser de nouvelles questions scientifiques. Chaque cours suivra la même structure:</p>
 <ol type="1">
 <li>Une introduction théorique sur les données et les méthodes que nous allons utiliser dans l’exercice;</li>
 <li>Une exploration initiale des données;</li>
@@ -612,20 +629,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
 </tr>
 <tr class="odd">
 <td style="text-align: left;">23/10/2026</td>
-<td style="text-align: left;">Semaine 3</td>
-<td style="text-align: left;">Statistiques univariées</td>
+<td style="text-align: left;"><a href="./course/semaine_03.html">Semaine 3</a></td>
+<td style="text-align: left;"><a href="./course/semaine_03-05_intro.html">Statistiques univariées</a></td>
 <td style="text-align: left;">Du catalogue à l’échantillon analysable</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">30/10/2026</td>
 <td style="text-align: left;">Semaine 4</td>
-<td style="text-align: left;">Statistiques univariées</td>
+<td style="text-align: left;"><a href="./course/semaine_03-05_intro.html">Statistiques univariées</a></td>
 <td style="text-align: left;">Visualiser et décrire une distribution</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">6/11/2026</td>
 <td style="text-align: left;">Semaine 5</td>
-<td style="text-align: left;">Statistiques univariées</td>
+<td style="text-align: left;"><a href="./course/semaine_03-05_intro.html">Statistiques univariées</a></td>
 <td style="text-align: left;">De l’échantillon à la population</td>
 </tr>
 <tr class="even">
