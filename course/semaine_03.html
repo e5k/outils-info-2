@@ -151,22 +151,14 @@ div.csl-indent {
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-<style>.quarto-other-links { display: none !important; }</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    .querySelectorAll('.quarto-other-links a[href$=".ipynb"]')
+    .forEach((link) => link.setAttribute("download", ""));
+});
+</script>
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -179,6 +171,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -661,7 +667,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <section id="charger-et-inspecter-le-catalogue" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="charger-et-inspecter-le-catalogue"><span class="header-section-number">3.2.1</span> Charger et inspecter le catalogue</h3>
 <p>Après avoir chargé les données, la première étape est d’inspecter le tableau et de comprendre sa structure. Ici, une ligne représente un <strong>glissement de terrain documenté</strong>; plusieurs lignes peuvent donc être associées au même tsunami. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) lit le fichier CSV et construit le tableau <code>df</code>.</p>
-<div id="05075147" class="cell" data-execution_count="2">
+<div id="3d3bc1e5" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-preparation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -709,6 +715,64 @@ Listing&nbsp;3.1: Charger le catalogue des glissements ayant déclenché un tsun
 <p>Utilisez <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a>, <a href="../appendices/doc_pandas.html#pandas-shape"><code>shape</code></a>, <a href="../appendices/doc_pandas.html#pandas-tolist"><code>columns.tolist()</code></a> et <a href="../appendices/doc_pandas.html#pandas-info"><code>info()</code></a> pour réaliser ces contrôles.</p>
 </div>
 </div>
+<div id="sol-tsunamis-preparation-controler" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.1</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-controler" class="quarto-xref">question&nbsp;<span>3.1</span></a></p>
+<div id="4f8e9308" class="cell" data-execution_count="3">
+<div id="lst-tsunamis-preparation-inspecter" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-inspecter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.2: Inspecter la structure du catalogue.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-inspecter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>df.head()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2">2</button><span id="annotated-cell-8-2" class="code-annotation-target"><a href="#annotated-cell-8-2"></a>df.shape</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="3">3</button><span id="annotated-cell-8-3" class="code-annotation-target"><a href="#annotated-cell-8-3"></a>df.columns.tolist()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="4">4</button><span id="annotated-cell-8-4" class="code-annotation-target"><a href="#annotated-cell-8-4"></a>df.info()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="5">5</button><span id="annotated-cell-8-5" class="code-annotation-target"><a href="#annotated-cell-8-5"></a>df[[<span class="st">"landslide_distance_m"</span>]].info()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-8" data-code-lines="1" data-code-annotation="1">Affiche les cinq premières lignes afin de vérifier visuellement le contenu.</span>
+</dd>
+<dt data-target-cell="annotated-cell-8" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-8" data-code-lines="2" data-code-annotation="2">Renvoie le nombre de lignes et de colonnes.</span>
+</dd>
+<dt data-target-cell="annotated-cell-8" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-8" data-code-lines="3" data-code-annotation="3">Transforme les noms de colonnes en une liste lisible.</span>
+</dd>
+<dt data-target-cell="annotated-cell-8" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-8" data-code-lines="4" data-code-annotation="4">Résume les types et le nombre de valeurs disponibles dans chaque colonne.</span>
+</dd>
+<dt data-target-cell="annotated-cell-8" data-target-annotation="5">5</dt>
+<dd>
+<span data-code-cell="annotated-cell-8" data-code-lines="5" data-code-annotation="5">Conserve cette colonne sous forme de <code>DataFrame</code> (<a href="semaine_02.html#tip-series-vs-df" class="quarto-xref">Tip&nbsp;<span>2.1</span></a>) et affiche son nombre de valeurs non manquantes.</span>
+</dd>
+</dl>
+</div>
+</div>
+<p>Le catalogue contient de nombreuses variables, mais elles ne sont pas toutes complètes. Sa taille indique le nombre d’enregistrements, pas encore le nombre de phénomènes indépendants.</p>
+</div>
+</div>
+</div>
 <div id="tip-tsunamis-selection-variables" class="callout callout-style-default callout-tip callout-titled" title="Raisonnement scientifique">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -738,19 +802,61 @@ Astuce&nbsp;3.1: Raisonnement scientifique
 </div>
 <div class="callout-body-container callout-body">
 <p>À partir de la liste <code>colonnes</code>, créez un nouveau <code>DataFrame</code> nommé <code>dfs</code>, puis affichez ses dix premières lignes. La sélection des colonnes a été vue en semaine 2 (<a href="semaine_02.html#sec-volcans-selection-colonnes" class="quarto-xref"><span>Section 2.2.3.1</span></a>). <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a> contrôle le résultat.</p>
-<div id="1079ef36" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>colonnes <span class="op">=</span> [</span>
-<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2"></a>    <span class="st">"event_label"</span>, <span class="st">"landslide_id"</span>, <span class="st">"tsunami_id"</span>, <span class="st">"event_year"</span>,</span>
-<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3"></a>    <span class="st">"country"</span>, <span class="st">"water_body"</span>, <span class="st">"landslide_cause"</span>, <span class="st">"landslide_type"</span>,</span>
-<span id="annotated-cell-8-4"><a href="#annotated-cell-8-4"></a>    <span class="st">"landslide_volume_m3"</span>, <span class="st">"max_water_height_m"</span>, <span class="st">"status_clean"</span>,</span>
-<span id="annotated-cell-8-5"><a href="#annotated-cell-8-5"></a>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="3f8d2582" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>colonnes <span class="op">=</span> [</span>
+<span id="annotated-cell-9-2"><a href="#annotated-cell-9-2"></a>    <span class="st">"event_label"</span>, <span class="st">"landslide_id"</span>, <span class="st">"tsunami_id"</span>, <span class="st">"event_year"</span>,</span>
+<span id="annotated-cell-9-3"><a href="#annotated-cell-9-3"></a>    <span class="st">"country"</span>, <span class="st">"water_body"</span>, <span class="st">"landslide_cause"</span>, <span class="st">"landslide_type"</span>,</span>
+<span id="annotated-cell-9-4"><a href="#annotated-cell-9-4"></a>    <span class="st">"landslide_volume_m3"</span>, <span class="st">"max_water_height_m"</span>, <span class="st">"status_clean"</span>,</span>
+<span id="annotated-cell-9-5"><a href="#annotated-cell-9-5"></a>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-9" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="1" data-code-annotation="1">Définit explicitement les variables jugées utiles pour l’investigation. Les variables sont listées dans une <em>liste</em> (<a href="semaine_02.html#tip-liste-python" class="quarto-xref">Tip&nbsp;<span>2.2</span></a>)</span>
+<span data-code-cell="annotated-cell-9" data-code-lines="1" data-code-annotation="1">Définit explicitement les variables jugées utiles pour l’investigation. Les variables sont listées dans une <em>liste</em> (<a href="semaine_02.html#tip-liste-python" class="quarto-xref">Tip&nbsp;<span>2.2</span></a>)</span>
 </dd>
 </dl>
+</div>
+</div>
+</div>
+</div>
+<div id="sol-tsunamis-preparation-selection" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.2</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-selection" class="quarto-xref">question&nbsp;<span>3.2</span></a></p>
+<div id="e38fe3a2" class="cell" data-execution_count="5">
+<div id="lst-tsunamis-preparation-selection" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.3: Sélectionner les variables utiles à la première exploration.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1">1</button><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1"></a>dfs <span class="op">=</span> df[colonnes]</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="2">2</button><span id="annotated-cell-10-2" class="code-annotation-target"><a href="#annotated-cell-10-2"></a>dfs.head(<span class="dv">10</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-10" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-10" data-code-lines="1" data-code-annotation="1">Crée un sous-tableau contenant uniquement les colonnes choisies.</span>
+</dd>
+<dt data-target-cell="annotated-cell-10" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-10" data-code-lines="2" data-code-annotation="2">Contrôle les dix premières observations du résultat.</span>
+</dd>
+</dl>
+</div>
 </div>
 </div>
 </div>
@@ -773,6 +879,54 @@ Astuce&nbsp;3.1: Raisonnement scientifique
 <p>Comparez le nombre de lignes, de <code>landslide_id</code> distincts et de <code>tsunami_id</code> distincts. Expliquez pourquoi ces trois nombres ne sont pas identiques.</p>
 </div>
 </div>
+<div id="sol-tsunamis-preparation-objets" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.3</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-objets" class="quarto-xref">question&nbsp;<span>3.3</span></a></p>
+<div id="429df891" class="cell" data-execution_count="6">
+<div id="lst-tsunamis-preparation-unites" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-unites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.4: Distinguer les lignes, les glissements et les tsunamis.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-unites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1">1</button><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1"></a><span class="bu">print</span>(<span class="st">"Lignes du catalogue :"</span>, <span class="bu">len</span>(df))</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="2">2</button><span id="annotated-cell-11-2" class="code-annotation-target"><a href="#annotated-cell-11-2"></a><span class="bu">print</span>(<span class="st">"Glissements uniques :"</span>, df[<span class="st">"landslide_id"</span>].nunique())</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="3">3</button><span id="annotated-cell-11-3" class="code-annotation-target"><a href="#annotated-cell-11-3"></a><span class="bu">print</span>(<span class="st">"Tsunamis uniques :"</span>, df[<span class="st">"tsunami_id"</span>].nunique())</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-11" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-11" data-code-lines="1" data-code-annotation="1">Compte les enregistrements du tableau.</span>
+</dd>
+<dt data-target-cell="annotated-cell-11" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-11" data-code-lines="2" data-code-annotation="2">Compte les identifiants distincts de glissements.</span>
+</dd>
+<dt data-target-cell="annotated-cell-11" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-11" data-code-lines="3" data-code-annotation="3">Compte les identifiants distincts de tsunamis.</span>
+</dd>
+</dl>
+</div>
+</div>
+<p>La différence entre les nombres de glissements et de tsunamis révèle les événements associés à plusieurs mouvements de masse. Elle détermine quelles lignes peuvent être considérées comme indépendantes pour une question donnée.</p>
+</div>
+</div>
+</div>
 <div id="exr-tsunamis-preparation-multiples" class="callout callout-style-default callout-question callout-titled theorem exercise">
 <p><span class="theorem-title"><strong>Question 3.4</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
@@ -787,6 +941,50 @@ Astuce&nbsp;3.1: Raisonnement scientifique
 <p>Filtrez les lignes pour lesquelles <code>is_multiple_landslide_tsunami</code> vaut <code>True</code> (<a href="semaine_02.html#sec-volcans-filtrer-lignes" class="quarto-xref"><span>Section 2.2.4</span></a>), puis comptez les <code>tsunami_id</code> distincts. Pourquoi faut-il compter les identifiants plutôt que les lignes?</p>
 </div>
 </div>
+<div id="sol-tsunamis-preparation-multiples" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.4</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-multiples" class="quarto-xref">question&nbsp;<span>3.4</span></a></p>
+<div id="75c99ebf" class="cell" data-execution_count="7">
+<div id="lst-tsunamis-preparation-multiples" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-multiples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.5: Compter les tsunamis associés à plusieurs glissements.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-multiples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1">1</button><span id="annotated-cell-12-1" class="code-annotation-target"><a href="#annotated-cell-12-1"></a>multiples <span class="op">=</span> df[df[<span class="st">"is_multiple_landslide_tsunami"</span>]]</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="2">2</button><span id="annotated-cell-12-2" class="code-annotation-target"><a href="#annotated-cell-12-2"></a>multiples[<span class="st">"tsunami_id"</span>].nunique()</span>
+<span id="annotated-cell-12-3"><a href="#annotated-cell-12-3"></a><span class="bu">print</span>(multiples[<span class="st">"tsunami_id"</span>].nunique())</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-12" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-12" data-code-lines="1" data-code-annotation="1">Conserve les lignes signalant un tsunami associé à plusieurs glissements.</span>
+</dd>
+<dt data-target-cell="annotated-cell-12" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-12" data-code-lines="2" data-code-annotation="2">Compte les tsunamis distincts plutôt que leurs lignes répétées.</span>
+</dd>
+</dl>
+</div>
+</div>
+<p>Chaque tsunami multiple apparaît sur plusieurs lignes. Compter ces lignes compterait certains événements plusieurs fois.</p>
+</div>
+</div>
+</div>
 <div id="exr-tsunamis-preparation-unite-analyse" class="callout callout-style-default callout-question callout-titled theorem exercise">
 <p><span class="theorem-title"><strong>Question 3.5</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
@@ -799,9 +997,9 @@ Astuce&nbsp;3.1: Raisonnement scientifique
 </div>
 <div class="callout-body-container callout-body">
 <p>Vous voulez estimer la proportion de <strong>tsunamis</strong> ayant atteint une hauteur d’eau supérieure à 10 m. Quelle table faut-il utiliser?</p>
-<div id="6ce5ca4d" class="cell" data-execution_count="8">
+<div id="d2ef6c39" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display" data-execution_count="8">
-<div class="webex-radiogroup" id="radio_NJSULIKWKO"><label><input type="radio" autocomplete="off" name="radio_NJSULIKWKO" value="0"> <span>Le catalogue complet, car davantage de lignes améliore toujours l’estimation</span></label><label><input type="radio" autocomplete="off" name="radio_NJSULIKWKO" value="answer"> <span>Une table contenant un seul enregistrement par tsunami</span></label><label><input type="radio" autocomplete="off" name="radio_NJSULIKWKO" value="0"> <span>Uniquement les lignes dont le volume du glissement est renseigné</span></label><label><input type="radio" autocomplete="off" name="radio_NJSULIKWKO" value="0"> <span>Une table contenant un seul enregistrement par pays</span></label></div>
+<div class="webex-radiogroup" id="radio_QUJSYDKYQD"><label><input type="radio" autocomplete="off" name="radio_QUJSYDKYQD" value="0"> <span>Le catalogue complet, car davantage de lignes améliore toujours l’estimation</span></label><label><input type="radio" autocomplete="off" name="radio_QUJSYDKYQD" value="answer"> <span>Une table contenant un seul enregistrement par tsunami</span></label><label><input type="radio" autocomplete="off" name="radio_QUJSYDKYQD" value="0"> <span>Uniquement les lignes dont le volume du glissement est renseigné</span></label><label><input type="radio" autocomplete="off" name="radio_QUJSYDKYQD" value="0"> <span>Une table contenant un seul enregistrement par pays</span></label></div>
 </div>
 </div>
 </div>
@@ -822,12 +1020,12 @@ Astuce&nbsp;3.2: Raisonnement scientifique
 </section>
 <section id="sec-tsunamis-preparation-categories" class="level3" data-number="3.2.4">
 <h3 data-number="3.2.4" class="anchored" data-anchor-id="sec-tsunamis-preparation-categories"><span class="header-section-number">3.2.4</span> Examiner les catégories documentées</h3>
-<p>Combien de catégories sont représentées dans une colonne? <a href="#lst-tsunamis-preparation-statuts" class="quarto-xref">Listing&nbsp;<span>3.2</span></a> compte le nombre de catégories contenues dans la colonne <code>status_clean</code>. Notez qu’il est possible <strong>d’enchaîner plusieurs</strong> fonctions à la suite. <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> compte les occurrences de chaque catégorie. L’argument <code>dropna=False</code> conserve les valeurs manquantes dans le comptage. <a href="../appendices/doc_pandas.html#pandas-reset-index"><code>reset_index()</code></a> replace ensuite les catégories de l’index dans une colonne ordinaire et nomme la colonne d’effectif avec <code>name="n"</code>.</p>
-<div id="075b6a1b" class="cell" data-execution_count="9">
+<p>Combien de catégories sont représentées dans une colonne? <a href="#lst-tsunamis-preparation-statuts" class="quarto-xref">Listing&nbsp;<span>3.6</span></a> compte le nombre de catégories contenues dans la colonne <code>status_clean</code>. Notez qu’il est possible <strong>d’enchaîner plusieurs</strong> fonctions à la suite. <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> compte les occurrences de chaque catégorie. L’argument <code>dropna=False</code> conserve les valeurs manquantes dans le comptage. <a href="../appendices/doc_pandas.html#pandas-reset-index"><code>reset_index()</code></a> replace ensuite les catégories de l’index dans une colonne ordinaire et nomme la colonne d’effectif avec <code>name="n"</code>.</p>
+<div id="b5d4b30c" class="cell" data-execution_count="9">
 <div id="lst-tsunamis-preparation-statuts" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-statuts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;3.2: Compter les statuts présents dans le catalogue.
+Listing&nbsp;3.6: Compter les statuts présents dans le catalogue.
 </figcaption>
 <div aria-describedby="lst-tsunamis-preparation-statuts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>df[[<span class="st">"status_clean"</span>]].value_counts(dropna<span class="op">=</span><span class="va">False</span>)</span>
@@ -868,7 +1066,7 @@ Astuce&nbsp;3.3: Argument <code>dropna</code>
 <li><code>dropna=True</code>: La fonction applique son comportement en ignorant les valeurs non disponibles</li>
 <li><code>dropna=False</code>: La fonction les garde.</li>
 </ul>
-<p>Dans le cas de <a href="#lst-tsunamis-preparation-statuts" class="quarto-xref">Listing&nbsp;<span>3.2</span></a>, <code>dropna=False</code> permet de quantifier combien de valeurs sont manquantes, ce qui, dans ce cas, révèle que près de 50% des lignes ont une valeur de <code>status_clean</code> manquante.</p>
+<p>Dans le cas de <a href="#lst-tsunamis-preparation-statuts" class="quarto-xref">Listing&nbsp;<span>3.6</span></a>, <code>dropna=False</code> permet de quantifier combien de valeurs sont manquantes, ce qui, dans ce cas, révèle que près de 50% des lignes ont une valeur de <code>status_clean</code> manquante.</p>
 </div>
 </div>
 <div id="exr-tsunamis-preparation-types" class="callout callout-style-default callout-question callout-titled theorem exercise">
@@ -885,15 +1083,58 @@ Astuce&nbsp;3.3: Argument <code>dropna</code>
 <p>À partir de la colonne <code>landslide_type</code>, comptez le nombre de types distincts, affichez leur effectif en conservant les valeurs manquantes et identifiez le type le plus documenté.</p>
 </div>
 </div>
+<div id="sol-tsunamis-preparation-types" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.5</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-types" class="quarto-xref">question&nbsp;<span>3.6</span></a></p>
+<div id="c097d5c7" class="cell" data-execution_count="10">
+<div id="lst-tsunamis-preparation-types" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.7: Examiner les types de glissements documentés.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-13"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="1">1</button><span id="annotated-cell-13-1" class="code-annotation-target"><a href="#annotated-cell-13-1"></a><span class="bu">print</span>(<span class="st">"Types distincts :"</span>, df[<span class="st">"landslide_type"</span>].nunique())</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="2">2</button><span id="annotated-cell-13-2" class="code-annotation-target"><a href="#annotated-cell-13-2"></a>df[[<span class="st">"landslide_type"</span>]].value_counts(dropna<span class="op">=</span><span class="va">False</span>).reset_index(name<span class="op">=</span><span class="st">"n"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-13" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-13" data-code-lines="1" data-code-annotation="1">Compte le nombre de catégories renseignées distinctes.</span>
+</dd>
+<dt data-target-cell="annotated-cell-13" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-13" data-code-lines="2" data-code-annotation="2">Calcule l’effectif de chaque catégorie, y compris celui des valeurs manquantes.</span>
+</dd>
+</dl>
+</div>
+</div>
+<p>Ces effectifs décrivent le <strong>catalogue</strong>. Ils ne représentent pas nécessairement les fréquences naturelles: certains événements sont plus faciles à observer, à mesurer ou à publier que d’autres.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-tsunamis-preparation-tables" class="level3" data-number="3.2.5">
 <h3 data-number="3.2.5" class="anchored" data-anchor-id="sec-tsunamis-preparation-tables"><span class="header-section-number">3.2.5</span> Construire deux tables cohérentes</h3>
 <p>Dans <code>df</code>, la colonne booléenne <code>is_valid_entry</code> identifie les entrées jugées valides et pouvant être utilisées sans retenue dans une analyse. Comme vu en semaine 2 (<a href="semaine_02.html#sec-volcans-filtrer-lignes" class="quarto-xref"><span>Section 2.2.4</span></a>), nous pouvons l’utiliser pour extraire un sous-ensemble de <code>df</code> ne contenant que les entrées valide: <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a> isole les lignes valides, et <a href="../appendices/doc_pandas.html#python-len"><code>len()</code></a> avec <a href="../appendices/doc_pandas.html#python-print"><code>print()</code></a> affiche l’effet du filtre.</p>
-<div id="6cad7a83" class="cell" data-execution_count="11">
+<div id="1e71e4ff" class="cell" data-execution_count="11">
 <div id="lst-tsunamis-preparation-valides" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-valides-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;3.3: Conserver les glissements valides à partir du catalogue déjà chargé.
+Listing&nbsp;3.8: Conserver les glissements valides à partir du catalogue déjà chargé.
 </figcaption>
 <div aria-describedby="lst-tsunamis-preparation-valides-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>ls <span class="op">=</span> df[df[<span class="st">"is_valid_entry"</span>]].copy()</span>
@@ -944,6 +1185,62 @@ Astuce&nbsp;3.4: Pourquoi utiliser copy()?
 <p>Triez <code>ls</code> avec <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> (<a href="semaine_02.html#sec-volcans-trier-observations" class="quarto-xref"><span>Section 2.2.2.4</span></a>), puis gardez une seule ligne par <code>tsunami_id</code> avec <a href="../appendices/doc_pandas.html#pandas-drop-duplicates"><code>drop_duplicates()</code></a>. <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a>, <a href="../appendices/doc_pandas.html#python-len"><code>len()</code></a> et <a href="../appendices/doc_pandas.html#python-print"><code>print()</code></a> créent un résultat indépendant et en comparent les effectifs. Nommez-le <code>tsunami</code>.</p>
 </div>
 </div>
+<div id="sol-tsunamis-preparation-tsunamis" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.6</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-tsunamis" class="quarto-xref">question&nbsp;<span>3.7</span></a></p>
+<div id="e09f4afc" class="cell" data-execution_count="12">
+<div id="lst-tsunamis-preparation-tsunamis" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-tsunamis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.9: Créer une table contenant un tsunami valide par ligne.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-tsunamis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1">1</button><span id="annotated-cell-14-1" class="code-annotation-target"><a href="#annotated-cell-14-1"></a>tsunami <span class="op">=</span> (</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="2">2</button><span id="annotated-cell-14-2" class="code-annotation-target"><a href="#annotated-cell-14-2"></a>    ls.sort_values([<span class="st">"tsunami_id"</span>, <span class="st">"landslide_id"</span>])</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="3">3</button><span id="annotated-cell-14-3" class="code-annotation-target"><a href="#annotated-cell-14-3"></a>    .drop_duplicates(subset<span class="op">=</span><span class="st">"tsunami_id"</span>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="4">4</button><span id="annotated-cell-14-4" class="code-annotation-target"><a href="#annotated-cell-14-4"></a>    .copy()</span>
+<span id="annotated-cell-14-5"><a href="#annotated-cell-14-5"></a>)</span>
+<span id="annotated-cell-14-6"><a href="#annotated-cell-14-6"></a></span>
+<span id="annotated-cell-14-7"><a href="#annotated-cell-14-7"></a><span class="bu">print</span>(<span class="st">"Glissements valides :"</span>, <span class="bu">len</span>(ls))</span>
+<span id="annotated-cell-14-8"><a href="#annotated-cell-14-8"></a><span class="bu">print</span>(<span class="st">"Tsunamis valides uniques :"</span>, <span class="bu">len</span>(tsunami))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-14" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-14" data-code-lines="1" data-code-annotation="1">Construit progressivement la table <code>tsunami</code>.</span>
+</dd>
+<dt data-target-cell="annotated-cell-14" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-14" data-code-lines="2" data-code-annotation="2">Rend explicite la ligne qui sera conservée pour chaque tsunami.</span>
+</dd>
+<dt data-target-cell="annotated-cell-14" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-14" data-code-lines="3" data-code-annotation="3">Ne garde qu’une ligne par identifiant de tsunami.</span>
+</dd>
+<dt data-target-cell="annotated-cell-14" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-14" data-code-lines="4" data-code-annotation="4">Crée un tableau indépendant.</span>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
 <div id="wrn-tsunamis-selection-variables" class="callout callout-style-default callout-warning callout-titled" title="Quelles variables conserver?">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -960,11 +1257,11 @@ Avertissement&nbsp;3.1: Quelles variables conserver?
 <section id="sec-tsunamis-preparation-sauvegarder" class="level4" data-number="3.2.5.1">
 <h4 data-number="3.2.5.1" class="anchored" data-anchor-id="sec-tsunamis-preparation-sauvegarder"><span class="header-section-number">3.2.5.1</span> Sauvegarder la table réutilisée</h4>
 <p>La semaine 4 réutilisera l’ensemble des glissements valides pour étudier plusieurs variables. Plutôt que de répéter le filtre <code>is_valid_entry</code>, nous enregistrons donc <code>ls</code> avec <a href="../appendices/doc_pandas.html#pandas-to-csv"><code>to_csv()</code></a>. L’argument <code>index=False</code> évite d’ajouter au fichier une colonne contenant l’index du <code>DataFrame</code>.</p>
-<div id="a13787ba" class="cell" data-execution_count="13">
+<div id="32afe678" class="cell" data-execution_count="13">
 <div id="lst-tsunamis-preparation-sauvegarder-valides" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-sauvegarder-valides-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;3.4: Enregistrer la table des glissements valides pour la semaine suivante.
+Listing&nbsp;3.10: Enregistrer la table des glissements valides pour la semaine suivante.
 </figcaption>
 <div aria-describedby="lst-tsunamis-preparation-sauvegarder-valides-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>ls.to_csv(</span>
@@ -996,7 +1293,7 @@ Listing&nbsp;3.4: Enregistrer la table des glissements valides pour la semaine s
 </section>
 <section id="sec-tsunamis-preparation-groupby" class="level3" data-number="3.2.6">
 <h3 data-number="3.2.6" class="anchored" data-anchor-id="sec-tsunamis-preparation-groupby"><span class="header-section-number">3.2.6</span> Décrire les catégories dans la bonne table</h3>
-<p>Le type de plan d’eau décrit le contexte du tsunami: nous le comptons donc dans <code>tsunami</code> utilisant la colonne <code>water_body</code> (<a href="#lst-tsunamis-preparation-plans-eau" class="quarto-xref">Listing&nbsp;<span>3.5</span></a>). La cause décrit le glissement: nous la comptons dans <code>ls</code>. <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> et <a href="../appendices/doc_pandas.html#pandas-reset-index"><code>reset_index()</code></a> construisent les effectifs; <a href="../appendices/doc_pandas.html#pandas-sum"><code>sum()</code></a> fournit le total et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> (<a href="semaine_02.html#sec-volcans-operation-colonne" class="quarto-xref"><span>Section 2.2.5</span></a>) simplifie les pourcentages affichés.</p>
+<p>Le type de plan d’eau décrit le contexte du tsunami: nous le comptons donc dans <code>tsunami</code> utilisant la colonne <code>water_body</code> (<a href="#lst-tsunamis-preparation-plans-eau" class="quarto-xref">Listing&nbsp;<span>3.11</span></a>). La cause décrit le glissement: nous la comptons dans <code>ls</code>. <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> et <a href="../appendices/doc_pandas.html#pandas-reset-index"><code>reset_index()</code></a> construisent les effectifs; <a href="../appendices/doc_pandas.html#pandas-sum"><code>sum()</code></a> fournit le total et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> (<a href="semaine_02.html#sec-volcans-operation-colonne" class="quarto-xref"><span>Section 2.2.5</span></a>) simplifie les pourcentages affichés.</p>
 <div id="tip-experimenter-groupby" class="callout callout-style-default callout-tip callout-titled" title="Essayez et expérimentez!">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1010,11 +1307,11 @@ Astuce&nbsp;3.5: Essayez et expérimentez!
 <p>Encore une fois, n’imaginez pas écrire la bonne “phrase” du premier coup: essayez les fonctions, expérimentez avec la documentation et analysez le résultat avant de complexifier votre requête.</p>
 </div>
 </div>
-<div id="fd51836e" class="cell" data-execution_count="14">
+<div id="4b436d97" class="cell" data-execution_count="14">
 <div id="lst-tsunamis-preparation-plans-eau" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-plans-eau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;3.5: Compter les plans d’eau et calculer leur proportion.
+Listing&nbsp;3.11: Compter les plans d’eau et calculer leur proportion.
 </figcaption>
 <div aria-describedby="lst-tsunamis-preparation-plans-eau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>eau <span class="op">=</span> tsunami[[<span class="st">"water_body"</span>]].value_counts(dropna<span class="op">=</span><span class="va">False</span>).reset_index(name<span class="op">=</span><span class="st">"n"</span>)</span>
@@ -1051,18 +1348,66 @@ Listing&nbsp;3.5: Compter les plans d’eau et calculer leur proportion.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Reproduisez la logique de <a href="#lst-tsunamis-preparation-plans-eau" class="quarto-xref">Listing&nbsp;<span>3.5</span></a> pour <code>landslide_cause</code> dans la table <code>ls</code>. Créez un tableau <code>causes</code> contenant les effectifs et les pourcentages, puis expliquez pourquoi ces pourcentages ne sont pas nécessairement des fréquences naturelles.</p>
+<p>Reproduisez la logique de <a href="#lst-tsunamis-preparation-plans-eau" class="quarto-xref">Listing&nbsp;<span>3.11</span></a> pour <code>landslide_cause</code> dans la table <code>ls</code>. Créez un tableau <code>causes</code> contenant les effectifs et les pourcentages, puis expliquez pourquoi ces pourcentages ne sont pas nécessairement des fréquences naturelles.</p>
+</div>
+</div>
+<div id="sol-tsunamis-preparation-causes" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.7</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-21" class="callout-21-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-causes" class="quarto-xref">question&nbsp;<span>3.8</span></a></p>
+<div id="32fd66a9" class="cell" data-execution_count="15">
+<div id="lst-tsunamis-preparation-causes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.12: Compter les causes des glissements valides.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-15"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="1">1</button><span id="annotated-cell-15-1" class="code-annotation-target"><a href="#annotated-cell-15-1"></a>causes <span class="op">=</span> ls[[<span class="st">"landslide_cause"</span>]].value_counts(dropna<span class="op">=</span><span class="va">False</span>).reset_index(name<span class="op">=</span><span class="st">"n"</span>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="2">2</button><span id="annotated-cell-15-2" class="code-annotation-target"><a href="#annotated-cell-15-2"></a>causes[<span class="st">"pourcentage"</span>] <span class="op">=</span> (<span class="dv">100</span> <span class="op">*</span> causes[<span class="st">"n"</span>] <span class="op">/</span> causes[<span class="st">"n"</span>].<span class="bu">sum</span>()).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="3">3</button><span id="annotated-cell-15-3" class="code-annotation-target"><a href="#annotated-cell-15-3"></a>causes</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-15" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-15" data-code-lines="1" data-code-annotation="1">Compte les causes dans la table des glissements, qui est la bonne unité d’analyse.</span>
+</dd>
+<dt data-target-cell="annotated-cell-15" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-15" data-code-lines="2" data-code-annotation="2">Calcule leur proportion parmi les glissements retenus.</span>
+</dd>
+<dt data-target-cell="annotated-cell-15" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-15" data-code-lines="3" data-code-annotation="3">Affiche le résultat.</span>
+</dd>
+</dl>
+</div>
+</div>
+<p>Les proportions décrivent les glissements <strong>documentés et retenus</strong>. Elles reflètent aussi les possibilités d’observation, les sources disponibles et les choix de compilation.</p>
+</div>
 </div>
 </div>
 </section>
 <section id="sec-tsunamis-preparation-completude" class="level3" data-number="3.2.7">
 <h3 data-number="3.2.7" class="anchored" data-anchor-id="sec-tsunamis-preparation-completude"><span class="header-section-number">3.2.7</span> Évaluer la disponibilité des données</h3>
 <p>Avant de conduire une analyse quantitative, il faut mesurer quelles variables sont suffisamment renseignées. <a href="../appendices/doc_pandas.html#pandas-notna"><code>notna()</code></a> renvoie <code>True</code> lorsqu’une valeur est présente. Comme <code>True</code> vaut 1 et <code>False</code> vaut 0, <a href="../appendices/doc_pandas.html#pandas-mean"><code>mean()</code></a> donne la fraction de données disponibles. <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> servent ensuite à ordonner et présenter les résultats.</p>
-<div id="9e4237dc" class="cell" data-execution_count="16">
+<div id="e307e60c" class="cell" data-execution_count="16">
 <div id="lst-tsunamis-preparation-completude-simple" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-completude-simple-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;3.6: Calculer la proportion de hauteurs d’eau disponibles.
+Listing&nbsp;3.13: Calculer la proportion de hauteurs d’eau disponibles.
 </figcaption>
 <div aria-describedby="lst-tsunamis-preparation-completude-simple-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>ls[<span class="st">"max_water_height_m"</span>].notna().mean() <span class="op">*</span> <span class="dv">100</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1090,20 +1435,63 @@ Listing&nbsp;3.6: Calculer la proportion de hauteurs d’eau disponibles.
 </div>
 <div class="callout-body-container callout-body">
 <p>Calculez le pourcentage de valeurs disponibles pour les colonnes de <code>variables</code>, puis classez-les de la moins complète à la plus complète.</p>
-<div id="83975765" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>variables <span class="op">=</span> [</span>
-<span id="annotated-cell-9-2"><a href="#annotated-cell-9-2"></a>    <span class="st">"landslide_height_m"</span>, <span class="st">"landslide_distance_m"</span>, <span class="st">"landslide_width_m"</span>,</span>
-<span id="annotated-cell-9-3"><a href="#annotated-cell-9-3"></a>    <span class="st">"landslide_volume_m3"</span>, <span class="st">"trigger_magnitude"</span>, <span class="st">"max_water_height_m"</span>,</span>
-<span id="annotated-cell-9-4"><a href="#annotated-cell-9-4"></a>    <span class="st">"max_inundation_distance_m"</span>, <span class="st">"fatalities"</span>,</span>
-<span id="annotated-cell-9-5"><a href="#annotated-cell-9-5"></a>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="3d6a2d86" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-16"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1">1</button><span id="annotated-cell-16-1" class="code-annotation-target"><a href="#annotated-cell-16-1"></a>variables <span class="op">=</span> [</span>
+<span id="annotated-cell-16-2"><a href="#annotated-cell-16-2"></a>    <span class="st">"landslide_height_m"</span>, <span class="st">"landslide_distance_m"</span>, <span class="st">"landslide_width_m"</span>,</span>
+<span id="annotated-cell-16-3"><a href="#annotated-cell-16-3"></a>    <span class="st">"landslide_volume_m3"</span>, <span class="st">"trigger_magnitude"</span>, <span class="st">"max_water_height_m"</span>,</span>
+<span id="annotated-cell-16-4"><a href="#annotated-cell-16-4"></a>    <span class="st">"max_inundation_distance_m"</span>, <span class="st">"fatalities"</span>,</span>
+<span id="annotated-cell-16-5"><a href="#annotated-cell-16-5"></a>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-9" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-16" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-9" data-code-lines="1" data-code-annotation="1">Regroupe les variables quantitatives dont la complétude doit être comparée.</span>
+<span data-code-cell="annotated-cell-16" data-code-lines="1" data-code-annotation="1">Regroupe les variables quantitatives dont la complétude doit être comparée.</span>
 </dd>
 </dl>
 </div>
+</div>
+</div>
+</div>
+<div id="sol-tsunamis-preparation-completude" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.8</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-completude" class="quarto-xref">question&nbsp;<span>3.9</span></a></p>
+<div id="32454d7d" class="cell" data-execution_count="18">
+<div id="lst-tsunamis-preparation-completude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-completude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.14: Classer les variables selon leur pourcentage de valeurs disponibles.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-completude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-17"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-17" data-target-annotation="1">1</button><span id="annotated-cell-17-1" class="code-annotation-target"><a href="#annotated-cell-17-1"></a>completude <span class="op">=</span> (ls[variables].notna().mean() <span class="op">*</span> <span class="dv">100</span>).sort_values()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-17" data-target-annotation="2">2</button><span id="annotated-cell-17-2" class="code-annotation-target"><a href="#annotated-cell-17-2"></a>completude.<span class="bu">round</span>(<span class="dv">1</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-17" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-17" data-code-lines="1" data-code-annotation="1">Calcule les pourcentages disponibles et les classe par ordre croissant.</span>
+</dd>
+<dt data-target-cell="annotated-cell-17" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-17" data-code-lines="2" data-code-annotation="2">Affiche les résultats avec une décimale.</span>
+</dd>
+</dl>
+</div>
+</div>
+<p>Une variable peu renseignée réduit l’échantillon utilisable. Une bonne complétude ne garantit toutefois ni la qualité des mesures ni leur représentativité.</p>
 </div>
 </div>
 </div>
@@ -1111,11 +1499,11 @@ Listing&nbsp;3.6: Calculer la proportion de hauteurs d’eau disponibles.
 <section id="sec-tsunamis-preparation-donnees-manquantes" class="level3" data-number="3.2.8">
 <h3 data-number="3.2.8" class="anchored" data-anchor-id="sec-tsunamis-preparation-donnees-manquantes"><span class="header-section-number">3.2.8</span> Les données manquantes sont-elles distribuées aléatoirement?</h3>
 <p>Identifier si les valeurs manquantes sont distribuées de façon aléatoire ou structurée est important dans le choix des variables utilisables. Par exemple, certains mécanismes peuvent être plus difficiles à observer ou à mesurer. Nous examinons donc la disponibilité du volume séparément pour chaque cause. <a href="../appendices/doc_pandas.html#pandas-notna"><code>notna()</code></a> identifie la présence de valeurs valides, <a href="../appendices/doc_pandas.html#pandas-groupby"><code>groupby()</code></a> forme les groupes, puis <a href="../appendices/doc_pandas.html#pandas-mean"><code>mean()</code></a>, <a href="../appendices/doc_pandas.html#pandas-mul"><code>mul()</code></a>, <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> produisent des pourcentages lisibles.</p>
-<div id="066ce2b4" class="cell" data-execution_count="19">
+<div id="19e45648" class="cell" data-execution_count="19">
 <div id="lst-tsunamis-preparation-volume-cause" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-volume-cause-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;3.7: Comparer la disponibilité du volume selon la cause du glissement.
+Listing&nbsp;3.15: Comparer la disponibilité du volume selon la cause du glissement.
 </figcaption>
 <div aria-describedby="lst-tsunamis-preparation-volume-cause-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>volume_disponible <span class="op">=</span> ls[<span class="st">"landslide_volume_m3"</span>].notna()</span>
@@ -1210,6 +1598,53 @@ Astuce&nbsp;3.7: Comment créer un nouveau <em>DataFrame</em>?
 <p>Cela crée un nouveau tableau avec deux colonnes nommées <code>n_glissements</code> et <code>volume_disponible_pct</code>.</p>
 </div>
 </div>
+<div id="sol-tsunamis-preparation-effectifs" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.9</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-effectifs" class="quarto-xref">question&nbsp;<span>3.10</span></a></p>
+<div id="58936bc5" class="cell" data-execution_count="20">
+<div id="lst-tsunamis-preparation-effectifs-completude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-effectifs-completude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.16: Relier la complétude du volume à l’effectif des groupes.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-effectifs-completude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-21"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="1">1</button><span id="annotated-cell-21-1" class="code-annotation-target"><a href="#annotated-cell-21-1"></a>effectif_par_cause <span class="op">=</span> ls.groupby(<span class="st">"landslide_cause"</span>).size()</span>
+<span id="annotated-cell-21-2"><a href="#annotated-cell-21-2"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="2">2</button><span id="annotated-cell-21-3" class="code-annotation-target"><a href="#annotated-cell-21-3"></a>pd.DataFrame({</span>
+<span id="annotated-cell-21-4"><a href="#annotated-cell-21-4"></a>    <span class="st">"n_glissements"</span>: effectif_par_cause,</span>
+<span id="annotated-cell-21-5"><a href="#annotated-cell-21-5"></a>    <span class="st">"volume_disponible_pct"</span>: volume_par_cause,</span>
+<span id="annotated-cell-21-6"><a href="#annotated-cell-21-6"></a>}).sort_values(<span class="st">"volume_disponible_pct"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-21" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-21" data-code-lines="1" data-code-annotation="1">Compte tous les glissements de chaque cause.</span>
+</dd>
+<dt data-target-cell="annotated-cell-21" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-21" data-code-lines="3" data-code-annotation="2">Réunit effectif et complétude dans un même tableau comparable.</span>
+</dd>
+</dl>
+</div>
+</div>
+<p>Un pourcentage calculé sur quelques glissements est très sensible à une seule observation. Effectif et complétude doivent être interprétés ensemble.</p>
+</div>
+</div>
+</div>
 <div id="nte-tsunamis-biais-donnees-manquantes" class="callout callout-style-default callout-note callout-titled" title="Conséquence scientifique">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1241,6 +1676,56 @@ Note&nbsp;3.1: Conséquence scientifique
 <p>À partir de <code>ls</code>, sélectionnez <code>landslide_volume_m3</code>, retirez les valeurs absentes avec <a href="../appendices/doc_pandas.html#pandas-dropna"><code>dropna()</code></a>, puis conservez uniquement les volumes strictement positifs. Utilisez <a href="../appendices/doc_pandas.html#python-len"><code>len()</code></a> et <a href="../appendices/doc_pandas.html#python-print"><code>print()</code></a> pour afficher le nombre de valeurs retenues et exclues.</p>
 </div>
 </div>
+<div id="sol-tsunamis-preparation-echantillon" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.10</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-30-contents" aria-controls="callout-30" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-30" class="callout-30-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Retour à la <a href="#exr-tsunamis-preparation-echantillon" class="quarto-xref">question&nbsp;<span>3.11</span></a></p>
+<div id="c1586f35" class="cell" data-execution_count="21">
+<div id="lst-tsunamis-preparation-echantillon-volume" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-echantillon-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.17: Construire la série de volumes analysée pendant la séance suivante.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-echantillon-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-22"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-22" data-target-annotation="1">1</button><span id="annotated-cell-22-1" class="code-annotation-target"><a href="#annotated-cell-22-1"></a>volume <span class="op">=</span> ls[<span class="st">"landslide_volume_m3"</span>].dropna()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-22" data-target-annotation="2">2</button><span id="annotated-cell-22-2" class="code-annotation-target"><a href="#annotated-cell-22-2"></a>volume <span class="op">=</span> volume[volume <span class="op">&gt;</span> <span class="dv">0</span>]</span>
+<span id="annotated-cell-22-3"><a href="#annotated-cell-22-3"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-22" data-target-annotation="3">3</button><span id="annotated-cell-22-4" class="code-annotation-target"><a href="#annotated-cell-22-4"></a><span class="bu">print</span>(<span class="st">"Volumes analysables :"</span>, <span class="bu">len</span>(volume))</span>
+<span id="annotated-cell-22-5"><a href="#annotated-cell-22-5"></a><span class="bu">print</span>(<span class="st">"Lignes exclues :"</span>, <span class="bu">len</span>(ls) <span class="op">-</span> <span class="bu">len</span>(volume))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-22" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-22" data-code-lines="1" data-code-annotation="1">Retire les volumes absents.</span>
+</dd>
+<dt data-target-cell="annotated-cell-22" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-22" data-code-lines="2" data-code-annotation="2">Conserve les valeurs compatibles avec une quantité physique positive et une échelle logarithmique.</span>
+</dd>
+<dt data-target-cell="annotated-cell-22" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-22" data-code-lines="4,5" data-code-annotation="3">Documente le nombre d’observations retenues et exclues.</span>
+</dd>
+</dl>
+</div>
+</div>
+<p>L’échantillon représente uniquement les glissements valides dont le volume est renseigné et strictement positif. Cette définition devra accompagner toutes les figures et statistiques suivantes.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-tsunamis-preparation-mini-investigation" class="level3" data-number="3.2.10">
 <h3 data-number="3.2.10" class="anchored" data-anchor-id="sec-tsunamis-preparation-mini-investigation"><span class="header-section-number">3.2.10</span> Mini-investigation</h3>
@@ -1266,6 +1751,74 @@ Note&nbsp;3.1: Conséquence scientifique
 <li>classez les résultats par proportion décroissante;</li>
 <li>formulez une observation, une interprétation et une limite.</li>
 </ol>
+</div>
+</div>
+<div id="sol-tsunamis-preparation-mini-investigation" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 3.11</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="f0ea16fe" class="cell" data-execution_count="22">
+<div id="lst-tsunamis-preparation-mini-investigation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-mini-investigation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;3.18: Comparer la disponibilité des volumes entre les milieux aquatiques.
+</figcaption>
+<div aria-describedby="lst-tsunamis-preparation-mini-investigation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-23"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-23" data-target-annotation="1">1</button><span id="annotated-cell-23-1" class="code-annotation-target"><a href="#annotated-cell-23-1"></a>effectifs <span class="op">=</span> (</span>
+<span id="annotated-cell-23-2"><a href="#annotated-cell-23-2"></a>    ls.groupby(<span class="st">"water_body"</span>)[<span class="st">"landslide_id"</span>]</span>
+<span id="annotated-cell-23-3"><a href="#annotated-cell-23-3"></a>    .nunique()</span>
+<span id="annotated-cell-23-4"><a href="#annotated-cell-23-4"></a>    .sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="annotated-cell-23-5"><a href="#annotated-cell-23-5"></a>)</span>
+<span id="annotated-cell-23-6"><a href="#annotated-cell-23-6"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-23" data-target-annotation="2">2</button><span id="annotated-cell-23-7" class="code-annotation-target"><a href="#annotated-cell-23-7"></a>volume_disponible <span class="op">=</span> ls[<span class="st">"landslide_volume_m3"</span>].notna()</span>
+<span id="annotated-cell-23-8"><a href="#annotated-cell-23-8"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-23" data-target-annotation="3">3</button><span id="annotated-cell-23-9" class="code-annotation-target"><a href="#annotated-cell-23-9"></a>completude <span class="op">=</span> (</span>
+<span id="annotated-cell-23-10"><a href="#annotated-cell-23-10"></a>    volume_disponible.groupby(ls[<span class="st">"water_body"</span>])</span>
+<span id="annotated-cell-23-11"><a href="#annotated-cell-23-11"></a>    .mean()</span>
+<span id="annotated-cell-23-12"><a href="#annotated-cell-23-12"></a>    .mul(<span class="dv">100</span>)</span>
+<span id="annotated-cell-23-13"><a href="#annotated-cell-23-13"></a>    .sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="annotated-cell-23-14"><a href="#annotated-cell-23-14"></a>)</span>
+<span id="annotated-cell-23-15"><a href="#annotated-cell-23-15"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-23" data-target-annotation="4">4</button><span id="annotated-cell-23-16" class="code-annotation-target"><a href="#annotated-cell-23-16"></a><span class="bu">print</span>(effectifs)</span>
+<span id="annotated-cell-23-17"><a href="#annotated-cell-23-17"></a><span class="bu">print</span>(completude.<span class="bu">round</span>(<span class="dv">1</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-23" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-23" data-code-lines="1" data-code-annotation="1">Compte les glissements distincts dans chaque type de plan d’eau.</span>
+</dd>
+<dt data-target-cell="annotated-cell-23" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-23" data-code-lines="7" data-code-annotation="2">Indique pour chaque glissement si son volume est disponible.</span>
+</dd>
+<dt data-target-cell="annotated-cell-23" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-23" data-code-lines="9" data-code-annotation="3">Calcule et classe le pourcentage de volumes disponibles par milieu.</span>
+</dd>
+<dt data-target-cell="annotated-cell-23" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-23" data-code-lines="16,17" data-code-annotation="4">Affiche les effectifs et les pourcentages avec une décimale.</span>
+</dd>
+</dl>
+</div>
+</div>
+<p>Le catalogue valide contient 139 glissements en milieu marin fermé, 104 en milieu marin ouvert et 74 dans des eaux continentales. Pourtant, le volume est disponible pour environ <strong>60.8 %</strong> des glissements en eaux continentales, <strong>36.0 %</strong> de ceux des milieux marins fermés et seulement <strong>15.4 %</strong> de ceux des milieux marins ouverts.</p>
+<p>L’échantillon des volumes surreprésente donc les glissements survenus dans les eaux continentales par rapport au catalogue complet. L’accessibilité des glissements et les méthodes nécessaires pour estimer les volumes sous-marins pourraient expliquer cette différence. Ces résultats ne démontrent toutefois pas la cause des valeurs manquantes: il faudrait consulter les sources associées à chaque événement.</p>
+<p>Cette sélection devra être prise en compte lors de l’interprétation des distributions de volumes pendant la semaine 4.</p>
+<p>Retour à la <a href="#exr-tsunamis-preparation-mini-investigation" class="quarto-xref">question&nbsp;<span>3.12</span></a></p>
+</div>
 </div>
 </div>
 </section>
