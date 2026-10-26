@@ -48,7 +48,7 @@
     div.csl-indent {
       margin-left: 2em;
     }  </style>
-  <link rel="stylesheet" href="slides_semaine_06_files/libs/revealjs/dist/theme/quarto-d48b06b10c2493297ef9b216b6d9b6df.css">
+  <link rel="stylesheet" href="slides_semaine_06_files/libs/revealjs/dist/theme/quarto-1ef741ed831bdecd6a228ffae92db2c6.css">
   <link href="slides_semaine_06_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_semaine_06_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_semaine_06_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -177,38 +177,6 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </section>
 <section id="question" class="slide level2">
 <h2>Question</h2>
-<ul>
-<li><strong>Semaines 3–4</strong>: décrire la distribution d’une propriété dans un échantillon.</li>
-<li><strong>Semaine 5</strong>: comparer cette propriété entre deux groupes et quantifier l’incertitude.</li>
-</ul>
-<p><span style="font-size: 0.5em;"></span></p>
-<ul>
-<li><strong>Aujourd’hui</strong>: examiner <strong>deux mesures prises sur une même roche</strong>.</li>
-</ul>
-<blockquote>
-<p>Les grès les plus poreux sont-ils aussi les plus perméables?</p>
-</blockquote>
-<aside class="notes">
-<p>Une différence entre deux groupes et une association entre deux variables numériques sont deux questions distinctes. Chaque point de la séance correspondra à un échantillon de grès pour lequel on dispose des deux mesures.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section>
-<section id="statistiques-bivariées" class="title-slide slide level1 center" data-background-color="#2F4647">
-<h1>Statistiques bivariées</h1>
-
-</section>
-<section id="deux-propriétés-par-observation" class="slide level2">
-<h2>Deux propriétés par observation</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -241,7 +209,34 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </tbody>
 </table>
 <p><span style="font-size: 0.5em;"></span></p>
-<p>Les deux valeurs d’un point forment une <strong>paire</strong>: elles proviennent de la <strong>même carotte</strong>. Mélanger la porosité d’une carotte avec la perméabilité d’une autre détruirait la relation à étudier.</p>
+<div class="fragment">
+<table class="caption-top">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 78%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Semaine</th>
+<th>Étape</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><span class="alert">6</span></strong></td>
+<td>Quantifier une <span class="alert">association</span> entre deux propriétés quantitatives continues</td>
+</tr>
+<tr class="even">
+<td><strong>7</strong></td>
+<td>Modéliser une <span class="alert">relation</span> entre ces deux variables</td>
+</tr>
+<tr class="odd">
+<td><strong>8</strong></td>
+<td>Valider le modèle</td>
+</tr>
+</tbody>
+</table>
+</div>
 <aside class="notes">
 <p>Relier la comparaison de la semaine 5 aux statistiques bivariées sans confondre variable catégorielle et seconde mesure quantitative. Voir l’introduction du bloc dans le livre.</p>
 <style type="text/css">
@@ -255,10 +250,27 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+<!-- - **Semaines 3–4**: décrire la distribution d'une propriété dans un échantillon.
+- **Semaine 5**: comparer cette propriété entre deux groupes et quantifier l'incertitude.
+
+<span style="font-size: 0.5em;"></span>
+
+- **Aujourd'hui**: examiner **deux mesures prises sur une même roche**.
+
+> Les grès les plus poreux sont-ils aussi les plus perméables?
+
+::: {.notes}
+Une différence entre deux groupes et une association entre deux variables numériques sont deux questions distinctes. Chaque point de la séance correspondra à un échantillon de grès pour lequel on dispose des deux mesures.
+::: -->
+</section>
+<section>
+<section id="statistiques-bivariées" class="title-slide slide level1 center" data-background-color="#2F4647">
+<h1>Statistiques bivariées</h1>
+
 </section>
 <section id="types-dassociation" class="slide level2">
 <h2>Types d’association</h2>
-<div id="7811cf6b" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
+<div id="8159f968" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -267,9 +279,14 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </div>
 </div>
 </div>
-<ul>
-<li><strong>Question</strong>: Comment <span class="math inline">\(Y\)</span> se comporte quand <span class="math inline">\(X\)</span> varie?</li>
-</ul>
+<ol type="1">
+<li><strong>Direction</strong>: Y augmente-t-il ou diminue-t-il avec X?</li>
+<li><strong>Forme</strong>: les points suivent-ils approximativement une droite?</li>
+<li><strong>Dispersion</strong>: une valeur de X correspond-elle à des Y différents?</li>
+<li><strong>Contexte</strong>: quelques points/groupes changent-ils la tendance?</li>
+</ol>
+<!-- - **Question**: Comment $Y$ se comporte quand $X$ varie?
+- **Prochaine étape**: [Modélisation]{.alert} d'une [relation]{.alert} -->
 <aside class="notes">
 <p>Demander ce qui arrive à Y lorsque X augmente. Une relation monotone garde le même sens de variation, même si elle n’est pas rectiligne. Dans le troisième panneau, Y diminue puis augmente: une structure nette peut ainsi donner des coefficients de Pearson et de Spearman proches de zéro. Ces figures ne représentent pas les grès du cours.</p>
 <style type="text/css">
@@ -284,88 +301,13 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           display:block!important;
       }</style></aside>
 </section>
-<section id="complexité-et-ajustement-dun-modèle" class="slide level2">
-<h2>Complexité et ajustement d’un modèle</h2>
-<div id="97463876" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="3">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-4-output-1.png" width="1024" height="275"></p>
-</figure>
-</div>
-</div>
-</div>
-<ul>
-<li>Compromis <span class="alert">biais-variance</span> → complexité du modèle</li>
-<li><em>Underfitting</em> → compromis → <em>Overfitting</em></li>
-<li>Potentiel de <span class="alert">généralisation</span>?</li>
-</ul>
-<aside class="notes">
-<p>Exemple schématique qui anticipe la régression des semaines 7 et 8. Une droite horizontale manque la courbure des données; une courbe quadratique la résume; une ligne passant par chaque point suit aussi les fluctuations aléatoires. Les qualificatifs de biais et de variance décrivent le comportement attendu sur des échantillons répétés, pas une quantité mesurée directement sur cette seule figure.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="ce-que-révèlent-les-résidus" class="slide level2">
-<h2>Ce que révèlent les résidus</h2>
-<div id="e23fb490" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="4">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-5-output-1.png" width="1023" height="275"></p>
-</figure>
-</div>
-</div>
-</div>
-<ul>
-<li><strong>Résidu</strong> = valeur observée <span class="alert">moins</span> valeur prédite
-<ul>
-<li>Un <span class="alert">motif</span> dans les résidus révèle <span class="alert">une relation manquée</span></li>
-<li>Des <span class="alert">résidus nuls</span> ne garantissent pas de <span class="alert">bonnes prédictions</span></li>
-</ul></li>
-</ul>
-<aside class="notes">
-<p>Les trois panneaux reprennent exactement les observations et les modèles de la diapositive précédente. À gauche, les résidus suivent une courbe: le modèle constant manque la structure. Au centre, ils fluctuent autour de zéro sans motif évident. À droite, le modèle passe par tous les points et donne des résidus nuls sur ces données, mais il peut mal prédire de nouvelles observations. Cette dernière propriété ne peut pas être évaluée à partir des seuls résidus d’ajustement.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="lire-le-nuage-avant-de-calculer" class="slide level2">
-<h2>Lire le nuage avant de calculer</h2>
-<p>Pour chaque paire de variables, observer:</p>
-<ol type="1">
-<li><strong>Direction</strong>: Y augmente-t-il ou diminue-t-il avec X?</li>
-<li><strong>Forme</strong>: les points suivent-ils approximativement une droite?</li>
-<li><strong>Dispersion</strong>: une même valeur de X correspond-elle à des Y très différents?</li>
-<li><strong>Contexte</strong>: les groupes ou quelques points isolés changent-ils la tendance?</li>
-</ol>
-<div class="fragment">
-<p>Un coefficient de corrélation résume certains aspects du nuage. Il ne remplace pas sa lecture.</p>
-</div>
-</section>
 <section id="porosité-et-perméabilité-déchantillons-de-grès" class="slide level2">
 <h2>Porosité et perméabilité d’échantillons de grès</h2>
-<div id="3d6c45e7" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="5">
+<div id="49aed903" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-6-output-1.png" width="830" height="361"></p>
+<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-4-output-1.png" width="830" height="361"></p>
 <figcaption>Données: <a href="https://www.equinor.com/energy/volve-data-sharing">Equinor, champ de Volve</a>. Graphique adapté de <a href="https://towardsdatascience.com/porosity-permeability-relationships-using-linear-regression-in-python-eef406dc6997/">McDonald (2020)</a>.</figcaption>
 </figure>
 </div>
@@ -373,7 +315,43 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </div>
 <p>Pourquoi des échantillons de <strong>porosité comparable</strong> peuvent-ils avoir des <strong>perméabilités très différentes</strong>?</p>
 <aside class="notes">
-<p>Les 557 points correspondent aux paires de mesures positives et complètes de porosité CPOR et de perméabilité horizontale au gaz CKHG publiées avec le notebook de McDonald: https://github.com/andymcdgeo/Petrophysics-Python-Series/blob/master/Data/15_9-19A-CORE.csv. La ligne reproduit sa régression des moindres carrés de log10(CKHG) sur CPOR, puis revient à l’échelle de perméabilité. L’axe horizontal s’étend ici à 40 % pour conserver les cinq observations au-delà de 30 %, masquées dans la figure originale. Demander d’abord aux étudiants de proposer des mécanismes: géométrie et connectivité des pores, taille et tri des grains, cimentation, argiles, fractures. Le graphique seul ne permet pas d’attribuer les écarts à un mécanisme particulier. Il s’agit d’un autre jeu de données que celui des exercices.</p>
+<p>Les 557 points correspondent aux paires de mesures positives et complètes de porosité CPOR et de perméabilité horizontale au gaz CKHG publiées avec le notebook de McDonald: https://github.com/andymcdgeo/Petrophysics-Python-Series/blob/master/Data/15_9-19A-CORE.csv. La droite de régression est réservée à la semaine 7. L’axe horizontal s’étend ici à 40 % pour conserver les cinq observations au-delà de 30 %, masquées dans la figure originale. Demander d’abord aux étudiants de proposer des mécanismes: géométrie et connectivité des pores, taille et tri des grains, cimentation, argiles, fractures. Le graphique seul ne permet pas d’attribuer les écarts à un mécanisme particulier. Il s’agit d’un autre jeu de données que celui des exercices.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="importance-du-contexte" class="slide level2">
+<h2>Importance du contexte</h2>
+<ul>
+<li>La <strong>porosité</strong> est la part du volume de la roche occupée par des pores.</li>
+<li>La <strong>perméabilité</strong> décrit la facilité avec laquelle ce fluide traverse la roche.</li>
+</ul>
+<div class="fragment">
+<ul>
+<li><strong>Caratéristiques initiales</strong>:
+<ul>
+<li>La <strong>granulométrie</strong> influence l’organisation initiale des pores</li>
+</ul></li>
+<li><strong>Diagénèse</strong>:
+<ul>
+<li>La <strong>compaction</strong> et la <strong>cimentation</strong> peuvent réduire l’espace poreux ou resserrer les passages entre pores.</li>
+<li>Les <strong>argiles</strong> peuvent modifier la connectivité même lorsque la porosité totale reste relativement élevée.</li>
+</ul></li>
+</ul>
+</div>
+<aside class="notes">
+<ul>
+<li>Porosité + perméabilité = conditions d’un réservoir</li>
+<li>Elles dépendent à la fois de ses <span class="alert">caractéristiques sédimentaires initiales</span> et des <span class="alert">transformations qu’il subit après son dépôt</span>, appelées <strong>diagenèse</strong></li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -387,93 +365,62 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
       }</style></aside>
 </section></section>
 <section>
-<section id="les-grès-norvégiens" class="title-slide slide level1 center" data-background-color="#2F4647">
-<h1>Les grès norvégiens</h1>
+<section id="les-données" class="title-slide slide level1 center" data-background-color="#2F4647">
+<h1>Les données</h1>
 
-</section>
-<section id="stocker-et-laisser-circuler-un-fluide" class="slide level2">
-<h2>Stocker et laisser circuler un fluide</h2>
-<p>La <strong>porosité</strong> est la part du volume de la roche occupée par des pores. Elle renseigne sur l’espace disponible pour un fluide.</p>
-<p>La <strong>perméabilité</strong> décrit la facilité avec laquelle ce fluide traverse la roche. Elle dépend des chemins qui relient les pores et de leurs passages les plus étroits.</p>
-<blockquote>
-<p>Deux grès peuvent avoir la même porosité et des perméabilités très différentes si leurs réseaux de pores ne sont pas connectés de la même façon.</p>
-</blockquote>
-<aside class="notes">
-<p>L’étude de Qin et al.&nbsp;fournit les mesures de porosité et de perméabilité utilisées ici. Pour une autre comparaison expérimentale entre volume poreux et connectivité, voir Payton et al.&nbsp;(2022), https://doi.org/10.1038/s41598-022-15651-3.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="doù-peuvent-venir-les-différences" class="slide level2">
-<h2>D’où peuvent venir les différences?</h2>
-<p>La <strong>taille et le tri des grains</strong> influencent l’organisation initiale des pores.</p>
-<p>La <strong>compaction</strong> et la <strong>cimentation</strong> peuvent réduire l’espace poreux ou resserrer les passages entre pores.</p>
-<p>Les <strong>argiles</strong> peuvent modifier la connectivité même lorsque la porosité totale reste relativement élevée.</p>
-<div class="fragment">
-<p>Une corrélation porosité–perméabilité serait cohérente avec ces mécanismes, mais elle ne permettrait pas, à elle seule, de décider lequel domine.</p>
-</div>
-<aside class="notes">
-<p>Les mécanismes de cimentation et de revêtement argileux sont discutés pour la formation Garn à Kristin par Storvoll et al.&nbsp;(2002), https://doi.org/10.1016/S0264-8172(02)00035-1, et pour les grès du groupe Brent à Statfjord par Bjørlykke et Brendsdal (1986), https://doi.org/10.2110/pec.86.38.0157. Ce sont des références complémentaires, pas une interprétation individuelle des 38 carottes.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="origine-des-échantillons" class="slide level2">
 <h2>Origine des échantillons</h2>
-<p>Qin et al.&nbsp;ont mesuré <strong>38 échantillons de grès</strong> provenant de <strong>quatre puits</strong> répartis dans trois champs du plateau continental norvégien <span class="citation" data-cites="Qin2022">(<a href="#/objectifs" role="doc-biblioref" onclick="">Qin et al. 2022</a>)</span>.</p>
+<p><strong>38 échantillons de grès</strong> provenant de trois champs du plateau continental norvégien <span class="citation" data-cites="Qin2022">(<a href="#/objectifs" role="doc-biblioref" onclick="">Qin et al. 2022</a>)</span>.</p>
+<!-- BEGIN COL -->
+<div class="columns">
+<div class="column" style="width:48%;">
 <table class="caption-top">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 16%">
-<col style="width: 32%">
-<col style="width: 36%">
-</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Champ</th>
-<th style="text-align: right;">Échantillons</th>
-<th style="text-align: left;">Réservoir principal</th>
-<th style="text-align: right;">Profondeur du réservoir</th>
+<th style="text-align: right;">n</th>
+<th style="text-align: left;">Age</th>
+<th style="text-align: right;">Profondeur</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;"><strong>Grane</strong></td>
 <td style="text-align: right;">7</td>
-<td style="text-align: left;">Grès paléocènes, formation de Heimdal</td>
-<td style="text-align: right;">~1 700 m</td>
+<td style="text-align: left;">Paléocène</td>
+<td style="text-align: right;">~1700 m</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><strong>Kristin</strong></td>
 <td style="text-align: right;">17</td>
-<td style="text-align: left;">Grès jurassiques, formations de Garn, Ile et Tofte</td>
-<td style="text-align: right;">~4 600 m</td>
+<td style="text-align: left;">Jurassique</td>
+<td style="text-align: right;">~4600 m</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><strong>Statfjord</strong></td>
 <td style="text-align: right;">14</td>
-<td style="text-align: left;">Grès jurassiques, groupes de Brent et Statfjord, formation de Cook</td>
-<td style="text-align: right;">~2 500–3 000 m</td>
+<td style="text-align: left;">Jurassique</td>
+<td style="text-align: right;">~3000 m</td>
 </tr>
 </tbody>
 </table>
+<div class="fragment">
+<p><strong>Question scientifique</strong></p>
+<blockquote>
+<p>Une porosité plus élevée s’accompagne-t-elle d’une perméabilité plus élevée? Cette association se retrouve-t-elle dans les trois champs?</p>
+</blockquote>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:48%;">
+<p><img data-src="img/semaine_06/champs_norvegiens.png" style="width:100.0%" alt="Carte des champs de Grane, Statfjord et Kristin sur le plateau continental norvégien."></p>
+</div></div>
+<!-- END COL -->
 <aside class="notes">
+<ul>
+<li>Trois formations différentes → environnements de dépôts pas égaux</li>
+</ul>
 <p>Ne pas assimiler 38 échantillons à 38 champs ou à 38 puits indépendants. Les profondeurs indiquées caractérisent les réservoirs et non chacune des carottes. Les informations de contexte viennent de Qin et al.&nbsp;(2022) et des fiches officielles de la Norwegian Offshore Directorate: Grane https://factpages.sodir.no/en/field/PageView/All/1035937, Kristin https://factpages.sodir.no/en/field/PageView/All/1854729 et Statfjord https://factpages.sodir.no/en/field/PageView/All/43658. Les champs fournissent un contexte géologique, sans identifier à eux seuls le mécanisme responsable de chaque point.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -487,26 +434,10 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           display:block!important;
       }</style></aside>
 </section>
-<section id="localisation-des-trois-champs" class="slide level2">
-<h2>Localisation des trois champs</h2>
-
-<img data-src="img/semaine_06/champs_norvegiens.png" style="width:70.0%" alt="Carte des champs de Grane, Statfjord et Kristin sur le plateau continental norvégien." class="r-stretch"><aside class="notes">
-<p>Les contours des champs proviennent du shapefile fldArea du SODIR: https://factpages.sodir.no/downloads/shape/fldArea.zip. Les points orange rendent ces petits polygones visibles à l’échelle régionale. La carte est reproductible avec scripts/map_north_sea_fields.py.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="structure-du-fichier-utilisé" class="slide level2">
-<h2>Structure du fichier utilisé</h2>
-<p>Une ligne représente <strong>un échantillon</strong>. Le <a href="../course/data/sandstones_norway.csv">fichier pédagogique</a> conserve les 38 lignes et les 11 colonnes utiles. Sa <a href="../appendices/data_sandstones.html">préparation</a> est documentée depuis les fichiers originaux.</p>
+<section id="structure-des-données" class="slide level2">
+<h2>Structure des données</h2>
+<!-- 
+Une ligne représente **un échantillon**. Le [fichier pédagogique](../course/data/sandstones_norway.csv) conserve les 38 lignes et les 11 colonnes utiles. Sa [préparation](../appendices/data_sandstones.html) est documentée depuis les fichiers originaux. -->
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -553,6 +484,13 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </tr>
 </tbody>
 </table>
+<ul>
+<li><strong>38 mesures</strong> provenant de <span class="alert">trois champs</span>
+<ul>
+<li>Plusieurs histoires de dépôt, d’enfouissement et de diagenèse</li>
+<li>Ne constituent pas un tirage aléatoire <span class="alert">de tous les grès</span></li>
+</ul></li>
+</ul>
 <aside class="notes">
 <p>Le module d’incompressibilité des grains mesure la résistance de la fraction solide à une compression uniforme; il ne s’agit pas du module apparent de la roche poreuse. Les autres colonnes sont décrites dans l’introduction du bloc et la page de préparation.</p>
 <style type="text/css">
@@ -566,62 +504,19 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section>
-<section id="ce-que-représente-léchantillon" class="slide level2">
-<h2>Ce que représente l’échantillon</h2>
-<p>Les 38 mesures couvrent plusieurs histoires de dépôt, d’enfouissement et de diagenèse. Elles permettent de chercher des associations <strong>dans cette compilation</strong>.</p>
-<p><span style="font-size: 0.5em;"></span></p>
-<p>Elles ne constituent pas un tirage aléatoire de tous les grès. De plus, plusieurs carottes proviennent d’un même puits ou d’un même champ.</p>
-<div class="fragment">
-<p>La couleur des points représentera le <strong>champ</strong> pour vérifier si la tendance globale se retrouve dans chaque contexte.</p>
-</div>
-<aside class="notes">
-<p>Ce regroupement importe pour l’interprétation scientifique et pour les hypothèses d’indépendance des tests. La séance ne vise pas à estimer une loi universelle de tous les grès réservoirs.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section></section>
 <section>
-<section id="de-la-figure-au-coefficient" class="title-slide slide level1 center" data-background-color="#2F4647">
-<h1>De la figure au coefficient</h1>
+<section id="aujourdhui" class="title-slide slide level1 center" data-background-color="#2F4647">
+<h1>Aujourd’hui</h1>
 
 </section>
-<section id="choisir-léchelle-de-la-perméabilité" class="slide level2">
-<h2>Choisir l’échelle de la perméabilité</h2>
-<p>Dans le fichier, la perméabilité s’étend sur <strong>plusieurs ordres de grandeur</strong>. Une échelle brute peut comprimer presque tous les points près de zéro.</p>
-<p>Comme pour les volumes en <a href="../course/semaine_05.html">semaine 5</a>, le logarithme transforme un facteur 10 en une différence de 1. Cela aide à lire une relation qui serait masquée sur l’échelle brute.</p>
-<div class="fragment">
-<p>Quatre valeurs sont égales à zéro dans la source. Puisque <span class="math inline">\(\log_{10}(0)\)</span> n’est pas défini, l’analyse des log-perméabilités portera sur <strong>34 paires</strong>, sans effacer les quatre autres carottes du fichier.</p>
-</div>
-<aside class="notes">
-<p>Faire distinguer transformation des valeurs et simple changement d’échelle d’un axe, comme en semaine 5. La source encode quatre perméabilités par zéro; ne pas les présenter comme des mesures prouvant une imperméabilité absolue.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="pearson-et-spearman" class="slide level2">
-<h2>Pearson et Spearman</h2>
+<section id="estimer-la-corrélation" class="slide level2">
+<h2>Estimer la corrélation</h2>
 <table class="caption-top">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -643,7 +538,12 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </tr>
 </tbody>
 </table>
-<p>Les deux coefficients vont de <span class="math inline">\(-1\)</span> à <span class="math inline">\(1\)</span>. Leur signe indique le sens de l’association; une valeur proche de zéro ne répond pas à toutes les questions sur la forme du nuage.</p>
+<p><span style="font-size: 0.5em;"></span></p>
+<ul>
+<li>Varient de <span class="math inline">\(-1\)</span> à <span class="math inline">\(1\)</span> → le signe indique le sens de l’association</li>
+<li>Associés à une valeur <span class="math inline">\(p\)</span></li>
+<li>Une <span class="alert">corrélation</span> <strong>n’est pas une</strong> <span class="alert">explication</span>!</li>
+</ul>
 <aside class="notes">
 <p>Pearson normalise la covariance par les écarts-types. Spearman calcule Pearson sur les rangs. Une transformation logarithmique des valeurs positives conserve leur ordre: elle ne change donc pas la corrélation de Spearman pour ces mêmes paires. Leurs formules et hypothèses sont développées dans l’exercice.</p>
 <style type="text/css">
@@ -657,32 +557,6 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section>
-<section id="une-corrélation-nest-pas-une-explication" class="slide level2">
-<h2>Une corrélation n’est pas une explication</h2>
-<p>Une association positive entre porosité et perméabilité pourrait refléter le rôle du réseau poreux. Elle pourrait aussi être renforcée par une différence <strong>entre champs</strong>.</p>
-<p>Nous examinerons donc les points ensemble, puis par champ. Nous regarderons également si la densité et le module des grains présentent d’autres associations.</p>
-<div class="fragment">
-<p>La valeur <span class="math inline">\(p\)</span> réutilise le raisonnement de la <strong>semaine 5</strong>: elle évalue un résultat sous une hypothèse nulle et sous les hypothèses du test. Elle ne donne pas la probabilité qu’un mécanisme géologique soit vrai.</p>
-</div>
-<aside class="notes">
-<p>Rappeler que les trois champs ne constituent pas trois groupes interchangeables. La provenance, la cimentation et la texture peuvent contribuer simultanément aux motifs. Le regroupement des échantillons par puits limite aussi une interprétation naïve des valeurs p.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section></section>
-<section>
-<section id="aujourdhui" class="title-slide slide level1 center" data-background-color="#2F4647">
-<h1>Aujourd’hui</h1>
-
 </section>
 <section id="à-vous" class="slide level2">
 <h2>À vous</h2>

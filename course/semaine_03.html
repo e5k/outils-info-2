@@ -159,20 +159,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -185,6 +171,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -447,6 +447,35 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Du catalogue à l’échantillon analysable</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualiser et décrire une distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">De l’échantillon à la population</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../course/semaine_06-08_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaines 6–8 — Statistiques bivariées</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -667,7 +696,7 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
 <section id="charger-et-inspecter-le-catalogue" class="level3" data-number="3.2.1">
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="charger-et-inspecter-le-catalogue"><span class="header-section-number">3.2.1</span> Charger et inspecter le catalogue</h3>
 <p>Après avoir chargé les données, la première étape est d’inspecter le tableau et de comprendre sa structure. Ici, une ligne représente un <strong>glissement de terrain documenté</strong>; plusieurs lignes peuvent donc être associées au même tsunami. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) lit le fichier CSV et construit le tableau <code>df</code>.</p>
-<div id="3d3bc1e5" class="cell" data-execution_count="2">
+<div id="deba19d1" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-preparation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -729,7 +758,7 @@ Listing&nbsp;3.1: Charger le catalogue des glissements ayant déclenché un tsun
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-controler" class="quarto-xref">question&nbsp;<span>3.1</span></a></p>
-<div id="4f8e9308" class="cell" data-execution_count="3">
+<div id="7e2e6d8c" class="cell" data-execution_count="3">
 <div id="lst-tsunamis-preparation-inspecter" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-inspecter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -802,7 +831,7 @@ Astuce&nbsp;3.1: Raisonnement scientifique
 </div>
 <div class="callout-body-container callout-body">
 <p>À partir de la liste <code>colonnes</code>, créez un nouveau <code>DataFrame</code> nommé <code>dfs</code>, puis affichez ses dix premières lignes. La sélection des colonnes a été vue en semaine 2 (<a href="semaine_02.html#sec-volcans-selection-colonnes" class="quarto-xref"><span>Section 2.2.3.1</span></a>). <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a> contrôle le résultat.</p>
-<div id="3f8d2582" class="cell" data-execution_count="4">
+<div id="3c322811" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>colonnes <span class="op">=</span> [</span>
 <span id="annotated-cell-9-2"><a href="#annotated-cell-9-2"></a>    <span class="st">"event_label"</span>, <span class="st">"landslide_id"</span>, <span class="st">"tsunami_id"</span>, <span class="st">"event_year"</span>,</span>
 <span id="annotated-cell-9-3"><a href="#annotated-cell-9-3"></a>    <span class="st">"country"</span>, <span class="st">"water_body"</span>, <span class="st">"landslide_cause"</span>, <span class="st">"landslide_type"</span>,</span>
@@ -833,7 +862,7 @@ Astuce&nbsp;3.1: Raisonnement scientifique
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-selection" class="quarto-xref">question&nbsp;<span>3.2</span></a></p>
-<div id="e38fe3a2" class="cell" data-execution_count="5">
+<div id="df58c29f" class="cell" data-execution_count="5">
 <div id="lst-tsunamis-preparation-selection" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-selection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -893,7 +922,7 @@ Listing&nbsp;3.3: Sélectionner les variables utiles à la première exploration
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-objets" class="quarto-xref">question&nbsp;<span>3.3</span></a></p>
-<div id="429df891" class="cell" data-execution_count="6">
+<div id="5d7353b0" class="cell" data-execution_count="6">
 <div id="lst-tsunamis-preparation-unites" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-unites-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -955,7 +984,7 @@ Listing&nbsp;3.4: Distinguer les lignes, les glissements et les tsunamis.
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-multiples" class="quarto-xref">question&nbsp;<span>3.4</span></a></p>
-<div id="75c99ebf" class="cell" data-execution_count="7">
+<div id="7f8a3f24" class="cell" data-execution_count="7">
 <div id="lst-tsunamis-preparation-multiples" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-multiples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -963,8 +992,7 @@ Listing&nbsp;3.5: Compter les tsunamis associés à plusieurs glissements.
 </figcaption>
 <div aria-describedby="lst-tsunamis-preparation-multiples-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1">1</button><span id="annotated-cell-12-1" class="code-annotation-target"><a href="#annotated-cell-12-1"></a>multiples <span class="op">=</span> df[df[<span class="st">"is_multiple_landslide_tsunami"</span>]]</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="2">2</button><span id="annotated-cell-12-2" class="code-annotation-target"><a href="#annotated-cell-12-2"></a>multiples[<span class="st">"tsunami_id"</span>].nunique()</span>
-<span id="annotated-cell-12-3"><a href="#annotated-cell-12-3"></a><span class="bu">print</span>(multiples[<span class="st">"tsunami_id"</span>].nunique())</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="2">2</button><span id="annotated-cell-12-2" class="code-annotation-target"><a href="#annotated-cell-12-2"></a>multiples[<span class="st">"tsunami_id"</span>].nunique()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -997,9 +1025,9 @@ Listing&nbsp;3.5: Compter les tsunamis associés à plusieurs glissements.
 </div>
 <div class="callout-body-container callout-body">
 <p>Vous voulez estimer la proportion de <strong>tsunamis</strong> ayant atteint une hauteur d’eau supérieure à 10 m. Quelle table faut-il utiliser?</p>
-<div id="d2ef6c39" class="cell" data-execution_count="8">
+<div id="47c7f033" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display" data-execution_count="8">
-<div class="webex-radiogroup" id="radio_QUJSYDKYQD"><label><input type="radio" autocomplete="off" name="radio_QUJSYDKYQD" value="0"> <span>Le catalogue complet, car davantage de lignes améliore toujours l’estimation</span></label><label><input type="radio" autocomplete="off" name="radio_QUJSYDKYQD" value="answer"> <span>Une table contenant un seul enregistrement par tsunami</span></label><label><input type="radio" autocomplete="off" name="radio_QUJSYDKYQD" value="0"> <span>Uniquement les lignes dont le volume du glissement est renseigné</span></label><label><input type="radio" autocomplete="off" name="radio_QUJSYDKYQD" value="0"> <span>Une table contenant un seul enregistrement par pays</span></label></div>
+<div class="webex-radiogroup" id="radio_THTCBZFGFR"><label><input type="radio" autocomplete="off" name="radio_THTCBZFGFR" value="0"> <span>Le catalogue complet, car davantage de lignes améliore toujours l’estimation</span></label><label><input type="radio" autocomplete="off" name="radio_THTCBZFGFR" value="answer"> <span>Une table contenant un seul enregistrement par tsunami</span></label><label><input type="radio" autocomplete="off" name="radio_THTCBZFGFR" value="0"> <span>Uniquement les lignes dont le volume du glissement est renseigné</span></label><label><input type="radio" autocomplete="off" name="radio_THTCBZFGFR" value="0"> <span>Une table contenant un seul enregistrement par pays</span></label></div>
 </div>
 </div>
 </div>
@@ -1021,7 +1049,7 @@ Astuce&nbsp;3.2: Raisonnement scientifique
 <section id="sec-tsunamis-preparation-categories" class="level3" data-number="3.2.4">
 <h3 data-number="3.2.4" class="anchored" data-anchor-id="sec-tsunamis-preparation-categories"><span class="header-section-number">3.2.4</span> Examiner les catégories documentées</h3>
 <p>Combien de catégories sont représentées dans une colonne? <a href="#lst-tsunamis-preparation-statuts" class="quarto-xref">Listing&nbsp;<span>3.6</span></a> compte le nombre de catégories contenues dans la colonne <code>status_clean</code>. Notez qu’il est possible <strong>d’enchaîner plusieurs</strong> fonctions à la suite. <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> compte les occurrences de chaque catégorie. L’argument <code>dropna=False</code> conserve les valeurs manquantes dans le comptage. <a href="../appendices/doc_pandas.html#pandas-reset-index"><code>reset_index()</code></a> replace ensuite les catégories de l’index dans une colonne ordinaire et nomme la colonne d’effectif avec <code>name="n"</code>.</p>
-<div id="b5d4b30c" class="cell" data-execution_count="9">
+<div id="2e38aef9" class="cell" data-execution_count="9">
 <div id="lst-tsunamis-preparation-statuts" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-statuts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1097,7 +1125,7 @@ Astuce&nbsp;3.3: Argument <code>dropna</code>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-types" class="quarto-xref">question&nbsp;<span>3.6</span></a></p>
-<div id="c097d5c7" class="cell" data-execution_count="10">
+<div id="493434cf" class="cell" data-execution_count="10">
 <div id="lst-tsunamis-preparation-types" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1130,7 +1158,7 @@ Listing&nbsp;3.7: Examiner les types de glissements documentés.
 <section id="sec-tsunamis-preparation-tables" class="level3" data-number="3.2.5">
 <h3 data-number="3.2.5" class="anchored" data-anchor-id="sec-tsunamis-preparation-tables"><span class="header-section-number">3.2.5</span> Construire deux tables cohérentes</h3>
 <p>Dans <code>df</code>, la colonne booléenne <code>is_valid_entry</code> identifie les entrées jugées valides et pouvant être utilisées sans retenue dans une analyse. Comme vu en semaine 2 (<a href="semaine_02.html#sec-volcans-filtrer-lignes" class="quarto-xref"><span>Section 2.2.4</span></a>), nous pouvons l’utiliser pour extraire un sous-ensemble de <code>df</code> ne contenant que les entrées valide: <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a> isole les lignes valides, et <a href="../appendices/doc_pandas.html#python-len"><code>len()</code></a> avec <a href="../appendices/doc_pandas.html#python-print"><code>print()</code></a> affiche l’effet du filtre.</p>
-<div id="1e71e4ff" class="cell" data-execution_count="11">
+<div id="37118dc9" class="cell" data-execution_count="11">
 <div id="lst-tsunamis-preparation-valides" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-valides-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1199,7 +1227,7 @@ Astuce&nbsp;3.4: Pourquoi utiliser copy()?
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-tsunamis" class="quarto-xref">question&nbsp;<span>3.7</span></a></p>
-<div id="e09f4afc" class="cell" data-execution_count="12">
+<div id="3d8008b2" class="cell" data-execution_count="12">
 <div id="lst-tsunamis-preparation-tsunamis" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-tsunamis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1257,7 +1285,7 @@ Avertissement&nbsp;3.1: Quelles variables conserver?
 <section id="sec-tsunamis-preparation-sauvegarder" class="level4" data-number="3.2.5.1">
 <h4 data-number="3.2.5.1" class="anchored" data-anchor-id="sec-tsunamis-preparation-sauvegarder"><span class="header-section-number">3.2.5.1</span> Sauvegarder la table réutilisée</h4>
 <p>La semaine 4 réutilisera l’ensemble des glissements valides pour étudier plusieurs variables. Plutôt que de répéter le filtre <code>is_valid_entry</code>, nous enregistrons donc <code>ls</code> avec <a href="../appendices/doc_pandas.html#pandas-to-csv"><code>to_csv()</code></a>. L’argument <code>index=False</code> évite d’ajouter au fichier une colonne contenant l’index du <code>DataFrame</code>.</p>
-<div id="32afe678" class="cell" data-execution_count="13">
+<div id="ce5440e5" class="cell" data-execution_count="13">
 <div id="lst-tsunamis-preparation-sauvegarder-valides" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-sauvegarder-valides-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1307,7 +1335,7 @@ Astuce&nbsp;3.5: Essayez et expérimentez!
 <p>Encore une fois, n’imaginez pas écrire la bonne “phrase” du premier coup: essayez les fonctions, expérimentez avec la documentation et analysez le résultat avant de complexifier votre requête.</p>
 </div>
 </div>
-<div id="4b436d97" class="cell" data-execution_count="14">
+<div id="f5979546" class="cell" data-execution_count="14">
 <div id="lst-tsunamis-preparation-plans-eau" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-plans-eau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1365,7 +1393,7 @@ Listing&nbsp;3.11: Compter les plans d’eau et calculer leur proportion.
 <div id="callout-21" class="callout-21-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-causes" class="quarto-xref">question&nbsp;<span>3.8</span></a></p>
-<div id="32fd66a9" class="cell" data-execution_count="15">
+<div id="f7392c4e" class="cell" data-execution_count="15">
 <div id="lst-tsunamis-preparation-causes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1403,7 +1431,7 @@ Listing&nbsp;3.12: Compter les causes des glissements valides.
 <section id="sec-tsunamis-preparation-completude" class="level3" data-number="3.2.7">
 <h3 data-number="3.2.7" class="anchored" data-anchor-id="sec-tsunamis-preparation-completude"><span class="header-section-number">3.2.7</span> Évaluer la disponibilité des données</h3>
 <p>Avant de conduire une analyse quantitative, il faut mesurer quelles variables sont suffisamment renseignées. <a href="../appendices/doc_pandas.html#pandas-notna"><code>notna()</code></a> renvoie <code>True</code> lorsqu’une valeur est présente. Comme <code>True</code> vaut 1 et <code>False</code> vaut 0, <a href="../appendices/doc_pandas.html#pandas-mean"><code>mean()</code></a> donne la fraction de données disponibles. <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> servent ensuite à ordonner et présenter les résultats.</p>
-<div id="e307e60c" class="cell" data-execution_count="16">
+<div id="ef8cc8cb" class="cell" data-execution_count="16">
 <div id="lst-tsunamis-preparation-completude-simple" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-completude-simple-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1435,7 +1463,7 @@ Listing&nbsp;3.13: Calculer la proportion de hauteurs d’eau disponibles.
 </div>
 <div class="callout-body-container callout-body">
 <p>Calculez le pourcentage de valeurs disponibles pour les colonnes de <code>variables</code>, puis classez-les de la moins complète à la plus complète.</p>
-<div id="3d6a2d86" class="cell" data-execution_count="17">
+<div id="2ae0e0d6" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-16"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1">1</button><span id="annotated-cell-16-1" class="code-annotation-target"><a href="#annotated-cell-16-1"></a>variables <span class="op">=</span> [</span>
 <span id="annotated-cell-16-2"><a href="#annotated-cell-16-2"></a>    <span class="st">"landslide_height_m"</span>, <span class="st">"landslide_distance_m"</span>, <span class="st">"landslide_width_m"</span>,</span>
 <span id="annotated-cell-16-3"><a href="#annotated-cell-16-3"></a>    <span class="st">"landslide_volume_m3"</span>, <span class="st">"trigger_magnitude"</span>, <span class="st">"max_water_height_m"</span>,</span>
@@ -1466,7 +1494,7 @@ Listing&nbsp;3.13: Calculer la proportion de hauteurs d’eau disponibles.
 <div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-completude" class="quarto-xref">question&nbsp;<span>3.9</span></a></p>
-<div id="32454d7d" class="cell" data-execution_count="18">
+<div id="5e06c856" class="cell" data-execution_count="18">
 <div id="lst-tsunamis-preparation-completude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-completude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1499,7 +1527,7 @@ Listing&nbsp;3.14: Classer les variables selon leur pourcentage de valeurs dispo
 <section id="sec-tsunamis-preparation-donnees-manquantes" class="level3" data-number="3.2.8">
 <h3 data-number="3.2.8" class="anchored" data-anchor-id="sec-tsunamis-preparation-donnees-manquantes"><span class="header-section-number">3.2.8</span> Les données manquantes sont-elles distribuées aléatoirement?</h3>
 <p>Identifier si les valeurs manquantes sont distribuées de façon aléatoire ou structurée est important dans le choix des variables utilisables. Par exemple, certains mécanismes peuvent être plus difficiles à observer ou à mesurer. Nous examinons donc la disponibilité du volume séparément pour chaque cause. <a href="../appendices/doc_pandas.html#pandas-notna"><code>notna()</code></a> identifie la présence de valeurs valides, <a href="../appendices/doc_pandas.html#pandas-groupby"><code>groupby()</code></a> forme les groupes, puis <a href="../appendices/doc_pandas.html#pandas-mean"><code>mean()</code></a>, <a href="../appendices/doc_pandas.html#pandas-mul"><code>mul()</code></a>, <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> produisent des pourcentages lisibles.</p>
-<div id="19e45648" class="cell" data-execution_count="19">
+<div id="e90a46cb" class="cell" data-execution_count="19">
 <div id="lst-tsunamis-preparation-volume-cause" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-volume-cause-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1612,7 +1640,7 @@ Astuce&nbsp;3.7: Comment créer un nouveau <em>DataFrame</em>?
 <div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-effectifs" class="quarto-xref">question&nbsp;<span>3.10</span></a></p>
-<div id="58936bc5" class="cell" data-execution_count="20">
+<div id="b09c731f" class="cell" data-execution_count="20">
 <div id="lst-tsunamis-preparation-effectifs-completude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-effectifs-completude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1690,7 +1718,7 @@ Note&nbsp;3.1: Conséquence scientifique
 <div id="callout-30" class="callout-30-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-preparation-echantillon" class="quarto-xref">question&nbsp;<span>3.11</span></a></p>
-<div id="c1586f35" class="cell" data-execution_count="21">
+<div id="cc075931" class="cell" data-execution_count="21">
 <div id="lst-tsunamis-preparation-echantillon-volume" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-echantillon-volume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1766,7 +1794,7 @@ Listing&nbsp;3.17: Construire la série de volumes analysée pendant la séance 
 </div>
 <div id="callout-32" class="callout-32-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="f0ea16fe" class="cell" data-execution_count="22">
+<div id="b8176a9d" class="cell" data-execution_count="22">
 <div id="lst-tsunamis-preparation-mini-investigation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-preparation-mini-investigation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

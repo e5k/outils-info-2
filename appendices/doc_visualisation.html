@@ -452,6 +452,35 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Du catalogue à l’échantillon analysable</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualiser et décrire une distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">De l’échantillon à la population</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../course/semaine_06-08_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaines 6–8 — Statistiques bivariées</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -644,7 +673,7 @@ window.Quarto = {
 <li><code>sharey</code> (<code>bool</code>): utiliser la même échelle verticale dans tous les panneaux.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="26909898" class="cell" data-execution_count="1">
+<div id="22f216b2" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -670,7 +699,7 @@ window.Quarto = {
 <li><code>label</code> (<code>str</code>): texte affiché dans la légende.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="c0fd421f" class="cell" data-execution_count="2">
+<div id="a18e0654" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>ax.plot(aire, prediction, color<span class="op">=</span><span class="st">"tab:red"</span>, label<span class="op">=</span><span class="st">"Modèle"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -694,7 +723,7 @@ window.Quarto = {
 <li><code>linestyle</code> (<code>str</code>): style de la ligne, par exemple <code>":"</code> ou <code>"--"</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="46aa5dce" class="cell" data-execution_count="3">
+<div id="80daa2d9" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"black"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -719,7 +748,7 @@ window.Quarto = {
 <li><code>label</code> (<code>str</code>): texte affiché dans la légende.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="918dde62" class="cell" data-execution_count="4">
+<div id="e7715e1b" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>ax.axvline(mediane, color<span class="op">=</span><span class="st">"tab:orange"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"Médiane"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -746,7 +775,7 @@ window.Quarto = {
 <li><code>label</code> (<code>str</code>): texte affiché dans la légende.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="80113de0" class="cell" data-execution_count="5">
+<div id="318fd8a4" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>ax.fill_between(</span>
 <span id="annotated-cell-6-2"><a href="#annotated-cell-6-2"></a>    grille[<span class="st">"porosity_pct"</span>],</span>
 <span id="annotated-cell-6-3"><a href="#annotated-cell-6-3"></a>    prediction[<span class="st">"mean_ci_lower"</span>],</span>
@@ -774,7 +803,7 @@ window.Quarto = {
 <li><code>title</code> (<code>str</code>): titre de l’axe ou de la légende.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="0f925a1b" class="cell" data-execution_count="6">
+<div id="a27cc34f" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>ax.set_xlabel(<span class="st">"Aire (mi²)"</span>)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="2">2</button><span id="annotated-cell-7-2" class="code-annotation-target"><a href="#annotated-cell-7-2"></a>ax.set_ylabel(<span class="st">"Magnitude"</span>)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="3">3</button><span id="annotated-cell-7-3" class="code-annotation-target"><a href="#annotated-cell-7-3"></a>ax.set_title(<span class="st">"Aire et réseau hydrographique"</span>)</span>
@@ -811,7 +840,7 @@ window.Quarto = {
 <li>Aucun argument n’est nécessaire dans les cas utilisés dans le cours.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="97d15ff0" class="cell" data-execution_count="7">
+<div id="db351baf" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>fig.tight_layout()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -833,7 +862,7 @@ window.Quarto = {
 <li><code>value</code> (<code>str</code>): type d’échelle; <code>"log"</code> sélectionne une échelle logarithmique.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="326b9eee" class="cell" data-execution_count="8">
+<div id="128d8115" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>ax.set_xscale(<span class="st">"log"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -863,7 +892,7 @@ window.Quarto = {
 <li><code>ax</code> (<code>Axes</code>): axe Matplotlib dans lequel tracer le graphique.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="4de09839" class="cell" data-execution_count="9">
+<div id="af8ded0f" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1">1</button><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1"></a>sns.histplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"SiO2"</span>, bins<span class="op">=</span><span class="dv">20</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -890,7 +919,7 @@ window.Quarto = {
 <li><code>ax</code> (<code>Axes</code>): axe Matplotlib dans lequel tracer le graphique.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="1a78c67c" class="cell" data-execution_count="10">
+<div id="0b985bdc" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1">1</button><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1"></a>sns.ecdfplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"hauteur_eau"</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -918,7 +947,7 @@ window.Quarto = {
 <li><code>ax</code> (<code>Axes</code>): axe Matplotlib dans lequel tracer le graphique.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="26b65d89" class="cell" data-execution_count="11">
+<div id="14272c43" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-12" data-target-annotation="1">1</button><span id="annotated-cell-12-1" class="code-annotation-target"><a href="#annotated-cell-12-1"></a>sns.boxplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"eruption"</span>, y<span class="op">=</span><span class="st">"SiO2"</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -948,7 +977,7 @@ window.Quarto = {
 <li><code>ax</code> (<code>Axes</code>): axe Matplotlib dans lequel tracer le graphique.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="518c574c" class="cell" data-execution_count="12">
+<div id="73cc56c7" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-13"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="1">1</button><span id="annotated-cell-13-1" class="code-annotation-target"><a href="#annotated-cell-13-1"></a>sns.violinplot(</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="2">2</button><span id="annotated-cell-13-2" class="code-annotation-target"><a href="#annotated-cell-13-2"></a>    x<span class="op">=</span>volume,</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="3">3</button><span id="annotated-cell-13-3" class="code-annotation-target"><a href="#annotated-cell-13-3"></a>    inner<span class="op">=</span><span class="st">"quart"</span>,</span>
@@ -1004,7 +1033,7 @@ window.Quarto = {
 <li><code>ax</code> (<code>Axes</code>): axe Matplotlib dans lequel tracer le graphique.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="74f9ad61" class="cell" data-execution_count="13">
+<div id="37be741a" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1">1</button><span id="annotated-cell-14-1" class="code-annotation-target"><a href="#annotated-cell-14-1"></a>sns.boxenplot(</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="2">2</button><span id="annotated-cell-14-2" class="code-annotation-target"><a href="#annotated-cell-14-2"></a>    x<span class="op">=</span>volume,</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="3">3</button><span id="annotated-cell-14-3" class="code-annotation-target"><a href="#annotated-cell-14-3"></a>    log_scale<span class="op">=</span><span class="va">True</span>,</span>
@@ -1049,7 +1078,7 @@ window.Quarto = {
 <li><code>ax</code> (<code>Axes</code>): axe Matplotlib dans lequel tracer le graphique.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="882c0f8e" class="cell" data-execution_count="14">
+<div id="6875020b" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-15"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="1">1</button><span id="annotated-cell-15-1" class="code-annotation-target"><a href="#annotated-cell-15-1"></a>sns.stripplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"eruption"</span>, y<span class="op">=</span><span class="st">"SiO2"</span>, alpha<span class="op">=</span><span class="fl">0.3</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1078,7 +1107,7 @@ window.Quarto = {
 <li><code>ax</code> (<code>Axes</code>): axe Matplotlib dans lequel tracer le graphique.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="eeab1129" class="cell" data-execution_count="15">
+<div id="2c98a2cd" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-16"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1">1</button><span id="annotated-cell-16-1" class="code-annotation-target"><a href="#annotated-cell-16-1"></a>sns.scatterplot(</span>
 <span id="annotated-cell-16-2"><a href="#annotated-cell-16-2"></a>    data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"SiO2"</span>, y<span class="op">=</span><span class="st">"K2O"</span>,</span>
 <span id="annotated-cell-16-3"><a href="#annotated-cell-16-3"></a>    hue<span class="op">=</span><span class="st">"eruption"</span>, style<span class="op">=</span><span class="st">"epoch"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, ax<span class="op">=</span>ax,</span>
@@ -1110,7 +1139,7 @@ window.Quarto = {
 <li><code>ax</code> (<code>Axes</code>): axe Matplotlib dans lequel tracer le graphique.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="c44b41ac" class="cell" data-execution_count="16">
+<div id="7fb4a171" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-17"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-17" data-target-annotation="1">1</button><span id="annotated-cell-17-1" class="code-annotation-target"><a href="#annotated-cell-17-1"></a>sns.lineplot(data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"porosity_pct"</span>, y<span class="op">=</span><span class="st">"prediction"</span>, ax<span class="op">=</span>ax)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1140,7 +1169,7 @@ window.Quarto = {
 <li><code>aspect</code> (<code>float</code>): rapport largeur/hauteur de chaque panneau.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="407be47c" class="cell" data-execution_count="17">
+<div id="a4e95906" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-18"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-18" data-target-annotation="1">1</button><span id="annotated-cell-18-1" class="code-annotation-target"><a href="#annotated-cell-18-1"></a>sns.lmplot(</span>
 <span id="annotated-cell-18-2"><a href="#annotated-cell-18-2"></a>    data<span class="op">=</span>df, x<span class="op">=</span><span class="st">"porosity_pct"</span>, y<span class="op">=</span><span class="st">"log10_permeability_md"</span>,</span>
 <span id="annotated-cell-18-3"><a href="#annotated-cell-18-3"></a>    col<span class="op">=</span><span class="st">"field"</span>, hue<span class="op">=</span><span class="st">"field"</span>, ci<span class="op">=</span><span class="va">None</span>,</span>
@@ -1171,7 +1200,7 @@ window.Quarto = {
 <li><code>vmax</code> (<code>float</code>): borne supérieure de l’échelle de couleurs.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="05834b65" class="cell" data-execution_count="18">
+<div id="8bc411c0" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-19"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-19" data-target-annotation="1">1</button><span id="annotated-cell-19-1" class="code-annotation-target"><a href="#annotated-cell-19-1"></a>sns.heatmap(correlations, annot<span class="op">=</span><span class="va">True</span>, vmin<span class="op">=-</span><span class="dv">1</span>, vmax<span class="op">=</span><span class="dv">1</span>, center<span class="op">=</span><span class="dv">0</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -1197,7 +1226,7 @@ window.Quarto = {
 <li><code>diag_kind</code> (<code>str</code>): graphique placé sur la diagonale, par exemple <code>"hist"</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="e610e0d6" class="cell" data-execution_count="19">
+<div id="98cac499" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-20"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-20" data-target-annotation="1">1</button><span id="annotated-cell-20-1" class="code-annotation-target"><a href="#annotated-cell-20-1"></a>sns.pairplot(df, <span class="bu">vars</span><span class="op">=</span>[<span class="st">"SiO2"</span>, <span class="st">"K2O"</span>, <span class="st">"MgO"</span>], hue<span class="op">=</span><span class="st">"eruption"</span>, corner<span class="op">=</span><span class="va">True</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">

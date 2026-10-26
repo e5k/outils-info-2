@@ -471,6 +471,35 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Du catalogue à l’échantillon analysable</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Visualiser et décrire une distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">De l’échantillon à la population</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../course/semaine_06-08_intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Semaines 6–8 — Statistiques bivariées</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Basculer la section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -638,7 +667,7 @@ window.Quarto = {
 <section id="sec-data-gres-lecture" class="level2" data-number="H.2">
 <h2 data-number="H.2" class="anchored" data-anchor-id="sec-data-gres-lecture"><span class="header-section-number">H.2</span> Lire et renommer les variables</h2>
 <p><a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> charge les 38 lignes sans filtre. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html"><code>rename()</code></a> remplace ensuite les en-têtes longs par des noms qui conservent explicitement les unités.</p>
-<div id="cdcacf17" class="cell" data-execution_count="1">
+<div id="ea1b5f8d" class="cell" data-execution_count="1">
 <div id="lst-python-charger-volcans-gres-lecture" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-gres-lecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -690,7 +719,7 @@ k_{\mathrm{mD}}
 \frac{k_{\mathrm{source}}\times10^{-15}}{9.869233\times10^{-16}}.
 \tag{H.1}\]</span></span></p>
 <p>Dans <a href="#eq-data-gres-module-sec" class="quarto-xref">Équation&nbsp;<span>H.1</span></a>, <span class="math inline">\(k_{\mathrm{source}}\)</span> est la valeur numérique fournie dans l’unité <span class="math inline">\(10^{-15}\)</span> m², <span class="math inline">\(9.869233\times10^{-16}\)</span> m² est la valeur d’un millidarcy et <span class="math inline">\(k_{\mathrm{mD}}\)</span> est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne <code>permeability_detected</code> signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.insert.html"><code>insert()</code></a> place les nouvelles variables à proximité de la colonne dont elles dérivent, <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html"><code>rename()</code></a> remplace le nom temporaire après la conversion et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.</p>
-<div id="6cf319e3" class="cell" data-execution_count="2">
+<div id="5193faba" class="cell" data-execution_count="2">
 <div id="lst-python-charger-volcans-gres-variables-derivees" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-gres-variables-derivees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -750,7 +779,7 @@ Listing&nbsp;H.2: Dériver le champ, la porosité en pourcentage et la perméabi
 </section>
 <section id="sec-data-gres-export" class="level2" data-number="H.4">
 <h2 data-number="H.4" class="anchored" data-anchor-id="sec-data-gres-export"><span class="header-section-number">H.4</span> Écrire et contrôler le fichier pédagogique</h2>
-<div id="2e41fd72" class="cell" data-execution_count="3">
+<div id="c0967c21" class="cell" data-execution_count="3">
 <div id="lst-python-charger-volcans-gres-export" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-gres-export-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
