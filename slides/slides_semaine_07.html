@@ -154,24 +154,43 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
     </div>
 </div>
 
+  <p class="date">20 novembre 2026</p>
 </section>
-<section id="types-dassociation" class="slide level2">
-<h2>Types d’association</h2>
-<div id="3877fc61" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-3-output-1.png" width="1024" height="275"></p>
-</figure>
-</div>
-</div>
-</div>
-<ul>
-<li><strong>Question</strong>: Comment <span class="math inline">\(Y\)</span> se comporte quand <span class="math inline">\(X\)</span> varie?</li>
-<li><strong>Prochaine étape</strong>: <span class="alert">Modélisation</span> d’une <span class="alert">relation</span></li>
-</ul>
+<section id="question" class="slide level2">
+<h2>Question</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Semaine</th>
+<th style="text-align: left;">Ce que nous étudions</th>
+<th style="text-align: left;">Question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>6</strong></td>
+<td style="text-align: left;">La corrélation entre porosité et log-perméabilité</td>
+<td style="text-align: left;">Ces deux propriétés varient-elles ensemble?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span class="alert">7</span></strong></td>
+<td style="text-align: left;">La régression de la log-perméabilité sur la porosité</td>
+<td style="text-align: left;">Comment la perméabilité attendue change-t-elle avec la porosité?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>8</strong></td>
+<td style="text-align: left;">Les limites du modèle ajusté</td>
+<td style="text-align: left;">Que révèlent les écarts à la droite?</td>
+</tr>
+</tbody>
+</table>
 <aside class="notes">
-<p>Demander ce qui arrive à Y lorsque X augmente. Une relation monotone garde le même sens de variation, même si elle n’est pas rectiligne. Dans le troisième panneau, Y diminue puis augmente: une structure nette peut ainsi donner des coefficients de Pearson et de Spearman proches de zéro. Ces figures ne représentent pas les grès du cours.</p>
+<p>La corrélation de la semaine 6 était symétrique: échanger les deux variables ne changeait pas le coefficient. La régression choisit au contraire une réponse, la log-perméabilité, et un prédicteur, la porosité. Cette direction suit notre question scientifique, sans démontrer que la porosité est l’unique cause de la perméabilité.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -184,19 +203,59 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           display:block!important;
       }</style></aside>
 </section>
-<section id="porosité-et-perméabilité-déchantillons-de-grès" class="slide level2">
-<h2>Porosité et perméabilité d’échantillons de grès</h2>
-<div id="e0d7bf7d" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="3">
+<section>
+<section id="modéliser-une-relation" class="title-slide slide level1 center" data-background-color="#2F4647">
+<h1>Modéliser une relation</h1>
+
+</section>
+<section id="rappel-la-forme-de-lassociation" class="slide level2">
+<h2>Rappel: la forme de l’association</h2>
+<div id="3484849b" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
 <div class="cell-output cell-output-display">
-<div class="quarto-figure quarto-figure-center">
+<div>
 <figure>
-<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-4-output-1.png" width="830" height="361"></p>
-<figcaption>Données: <a href="https://www.equinor.com/energy/volve-data-sharing">Equinor, champ de Volve</a>. Graphique adapté de <a href="https://towardsdatascience.com/porosity-permeability-relationships-using-linear-regression-in-python-eef406dc6997/">McDonald (2020)</a>.</figcaption>
+<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-3-output-1.png" width="1024" height="275"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Pourquoi des échantillons de <strong>porosité comparable</strong> peuvent-ils avoir des <strong>perméabilités très différentes</strong>?</p>
+<ul>
+<li><span class="alert">Question</span>: Les deux variables varient-elles ensemble?
+<ul>
+<li>Coefficients de Spearman et Pearson</li>
+</ul></li>
+</ul>
+</section>
+<section id="porosité-et-perméabilité-déchantillons-de-grès" class="slide level2">
+<h2>Porosité et perméabilité d’échantillons de grès</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="1">
+<div id="2a26b7a1" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-5-output-1.png" width="830" height="361"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment fade-in" data-fragment-index="1">
+<div id="870af1d5" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-6-output-1.png" width="830" height="361"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Pearson</strong>: <span class="math inline">\(r=0.84\)</span></li>
+<li><strong>Spearman</strong>: <span class="math inline">\(r_s=0.80\)</span></li>
+</ul>
 <aside class="notes">
 <p>Les 557 points correspondent aux paires de mesures positives et complètes de porosité CPOR et de perméabilité horizontale au gaz CKHG publiées avec le notebook de McDonald: https://github.com/andymcdgeo/Petrophysics-Python-Series/blob/master/Data/15_9-19A-CORE.csv. La ligne reproduit sa régression des moindres carrés de log10(CKHG) sur CPOR, puis revient à l’échelle de perméabilité. Comparer avec le nuage de points sans droite présenté en semaine 6: quels écarts à la relation ajustée subsistent? L’axe horizontal s’étend à 40 % pour conserver les cinq observations au-delà de 30 %, masquées dans la figure originale. Il s’agit d’un autre jeu de données que celui des exercices.</p>
 <style type="text/css">
@@ -211,24 +270,43 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           display:block!important;
       }</style></aside>
 </section>
-<section id="modélisation-dune-relation" class="slide level2">
-<h2>Modélisation d’une relation</h2>
-<div id="b3082aa7" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="4">
-<div class="cell-output cell-output-display">
-<div>
-<figure>
-<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-5-output-1.png" width="1024" height="275"></p>
-</figure>
-</div>
-</div>
-</div>
-<ul>
-<li>Compromis <span class="alert">biais-variance</span> → complexité du modèle</li>
-<li><em>Underfitting</em> → compromis → <em>Overfitting</em></li>
-<li>Potentiel de <span class="alert">généralisation</span>?</li>
-</ul>
+<section id="la-droite-décrit-une-tendance-moyenne" class="slide level2">
+<h2>La droite décrit une tendance moyenne</h2>
+<p><span class="math display">\[
+Y_i=\beta_0+\beta_1X_i+\varepsilon_i
+\]</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 69%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Terme</th>
+<th style="text-align: left;">Dans les grès étudiés</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(X_i\)</span></td>
+<td style="text-align: left;">Porosité de l’échantillon <span class="math inline">\(i\)</span>, en %</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(Y_i\)</span></td>
+<td style="text-align: left;">Log-perméabilité mesurée de cet échantillon</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\beta_0+\beta_1X_i\)</span></td>
+<td style="text-align: left;">Log-perméabilité moyenne attendue à cette porosité</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\varepsilon_i\)</span></td>
+<td style="text-align: left;">Écart que la porosité seule ne décrit pas</td>
+</tr>
+</tbody>
+</table>
 <aside class="notes">
-<p>Une droite horizontale manque la courbure des données; une courbe quadratique la résume; une ligne passant par chaque point suit aussi les fluctuations aléatoires. Les qualificatifs de biais et de variance décrivent le comportement attendu sur des échantillons répétés, pas une quantité mesurée directement sur cette seule figure.</p>
+<p>Reprendre la transformation logarithmique justifiée en semaine 6. Les coefficients de population sont inconnus: les étudiants estimeront la droite à partir des 34 mesures positives du jeu de données de Qin et al.&nbsp;(2022). Ne pas afficher les coefficients ajustés ni calculer le résultat de l’exercice. La droite représente une moyenne conditionnelle, et non la valeur exacte de chaque roche.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -241,26 +319,24 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           display:block!important;
       }</style></aside>
 </section>
-<section id="ce-que-révèlent-les-résidus" class="slide level2">
-<h2>Ce que révèlent les résidus</h2>
-<div id="c0bed466" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="5">
+<section id="complexité-du-modèle" class="slide level2">
+<h2>Complexité du modèle</h2>
+<div id="0686f019" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-6-output-1.png" width="1023" height="275"></p>
+<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-7-output-1.png" width="1024" height="275"></p>
 </figure>
 </div>
 </div>
 </div>
 <ul>
-<li><strong>Résidu</strong> = valeur observée <span class="alert">moins</span> valeur prédite
-<ul>
-<li>Un <span class="alert">motif</span> dans les résidus révèle <span class="alert">une relation manquée</span></li>
-<li>Des <span class="alert">résidus nuls</span> ne garantissent pas de <span class="alert">bonnes prédictions</span></li>
-</ul></li>
+<li>Un modèle trop simple peut <span class="alert">manquer une structure des données</span>.</li>
+<li>Un modèle trop flexible peut <span class="alert">suivre les fluctuations propres à l’échantillon</span>.</li>
+<li>Le modèle linéaire de la séance devra être évalué, pas seulement ajusté.</li>
 </ul>
 <aside class="notes">
-<p>Les trois panneaux reprennent exactement les observations et les modèles de la diapositive précédente. À gauche, les résidus suivent une courbe: le modèle constant manque la structure. Au centre, ils fluctuent autour de zéro sans motif évident. À droite, le modèle passe par tous les points et donne des résidus nuls sur ces données, mais il peut mal prédire de nouvelles observations. Cette dernière propriété ne peut pas être évaluée à partir des seuls résidus d’ajustement.</p>
+<p>Les points sont exactement ceux du panneau «Linéaire» du rappel. Une droite horizontale manque leur tendance croissante; une droite ajustée la résume; une ligne passant par chaque point suit aussi les fluctuations aléatoires. Les qualificatifs de biais et de variance décrivent le comportement attendu sur des échantillons répétés, pas une quantité mesurée directement sur cette seule figure. Il s’agit d’un exemple fictif de complexité des modèles, pas des données des grès. La semaine 8 approfondira l’évaluation du modèle linéaire choisi ici.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -272,8 +348,239 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section id="la-variation-décrite-par-la-droite" class="slide level2">
+<h2>La variation décrite par la droite</h2>
+<p>Le coefficient <span class="math inline">\(R^2\)</span> compare la dispersion des log-perméabilités autour de la <strong>droite</strong> à celle autour de leur <strong>moyenne</strong>.</p>
+<p><span class="math display">\[
+R^2=1-\frac{\sum_i e_i^2}{\sum_i(Y_i-\bar Y)^2}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(R^2\)</span> résume la part de variation de la <strong>log-perméabilité observée</strong> que décrit la droite.</li>
+<li>Dans cette régression simple avec ordonnée à l’origine, <span class="math inline">\(R^2=r^2\)</span>, où <span class="math inline">\(r\)</span> est le coefficient de Pearson de la semaine 6.</li>
+<li><span class="math inline">\(R^2\)</span> ne mesure pas la part de perméabilité <strong>causée</strong> par la porosité.</li>
+</ul>
+<aside class="notes">
+<p>Ne pas révéler la valeur calculée sur les grès: elle fait partie de l’exercice. Le lien avec Pearson est utile pour distinguer les deux questions. Le carré efface le signe de l’association; le résultat concerne la variation de log-perméabilité dans les échantillons ajustés, et non une partition des mécanismes géologiques.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="incertitude-et-prédiction" class="title-slide slide level1 center" data-background-color="#2F4647">
+<h1>Incertitude et prédiction</h1>
 
 </section>
+<section id="trois-intervalles" class="slide level2">
+<h2>Trois intervalles</h2>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Intervalle</th>
+<th style="text-align: left;">Ce qu’il encadre</th>
+<th style="text-align: left;">Question géologique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Confiance sur la pente</strong></td>
+<td style="text-align: left;">Les valeurs plausibles de <span class="math inline">\(\beta_1\)</span></td>
+<td style="text-align: left;">De combien change la tendance moyenne par point de porosité?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Confiance sur la moyenne</strong></td>
+<td style="text-align: left;">La log-perméabilité moyenne à une porosité donnée</td>
+<td style="text-align: left;">Où se situe la tendance moyenne des grès comparables?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Prédiction</strong></td>
+<td style="text-align: left;">La log-perméabilité d’une nouvelle roche</td>
+<td style="text-align: left;">Quelle valeur pourrait présenter cette carotte?</td>
+</tr>
+</tbody>
+</table>
+<aside class="notes">
+<p>L’intervalle de confiance sur la moyenne porte sur la position incertaine de la droite estimée à partir de l’échantillon. L’intervalle de prédiction ajoute la dispersion individuelle autour de cette droite. Deux grès de même porosité peuvent différer par leur réseau de pores, leur cimentation ou d’autres propriétés absentes du modèle. Les étudiants choisiront l’intervalle approprié pour une nouvelle carotte sans que nous calculions les bornes ici.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="visualisation-des-intervalles" class="slide level2">
+<h2>Visualisation des intervalles</h2>
+<p><span style="font-size: 0.5em;">&nbsp;</span></p>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="1">
+<div id="e146f7af" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-9-output-1.png" width="830" height="361"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment fade-in-then-out" data-fragment-index="1">
+<div id="176dc564" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-10-output-1.png" width="830" height="361"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment fade-in" data-fragment-index="2">
+<div id="995629ca" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="10">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_07_files/figure-revealjs/cell-11-output-1.png" width="830" height="361"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Les deux intervalles sont calculés sur la log-perméabilité, puis retransposés en mD. La bande orange représente l’incertitude sur la moyenne estimée à chaque porosité; la bande bleue ajoute la dispersion des roches individuelles autour de cette moyenne. Il s’agit d’intervalles ponctuels à 95%, et non d’une garantie que 95% des points déjà observés se trouvent dans la bande. Comme plus haut, les données de Volve servent à illustrer la méthode; les exercices utilisent les grès de Qin et al.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="aujourdhui" class="title-slide slide level1 center" data-background-color="#2F4647">
+<h1>Aujourd’hui</h1>
+
+</section>
+<section id="de-lassociation-à-une-prédiction" class="slide level2">
+<h2>De l’association à une prédiction</h2>
+<p><span style="font-size: 0.5em;"></span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 75%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Étape de l’exercice</th>
+<th style="text-align: left;">Question à résoudre</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ajuster une droite</td>
+<td style="text-align: left;">Quelle réponse prédit-on à partir de la porosité?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Interpréter la pente</td>
+<td style="text-align: left;">Que signifie un point de porosité supplémentaire en mD?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Examiner <span class="math inline">\(R^2\)</span></td>
+<td style="text-align: left;">Que décrit la droite, et que laisse-t-elle inexpliqué?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Estimer les intervalles</td>
+<td style="text-align: left;">Parle-t-on d’une moyenne ou d’une nouvelle carotte?</td>
+</tr>
+</tbody>
+</table>
+<p><span style="font-size: 0.5em;"></span></p>
+<ul>
+<li>Nouvelle bibliothèque: <span class="alert">statsmodels</span></li>
+</ul>
+<aside class="notes">
+<p>Le travail pratique suit les sections de la semaine 7. L’objectif n’est pas de reproduire tous les graphiques fictifs de la présentation, mais de défendre une interprétation quantitative de la relation observée dans les grès norvégiens.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="à-vous" class="slide level2">
+<h2>À vous</h2>
+<p><span style="font-size: 0.5em;"></span></p>
+<ol type="1">
+<li>Créez un notebook <code>semaine_07.ipynb</code> et réutilisez les <a href="../course/data/sandstones_norway.csv">données des grès</a> de la semaine 6.</li>
+<li>Suivez la <a href="../course/semaine_07.html">Semaine 7</a>: ajustez le modèle et répondez aux questions avant de lire les réponses.</li>
+<li>Utilisez l’<a href="../course/semaine_07.html#aide-memoire">aide-mémoire de la semaine</a> et la <a href="../appendices/doc_statsmodels.html">documentation simplifiée de statsmodels</a> pour les nouvelles fonctions.</li>
+<li>Terminez par une conclusion qui distingue <strong>tendance moyenne</strong>, <strong>variabilité individuelle</strong> et <strong>domaine observé</strong>.</li>
+</ol>
+<aside class="notes">
+<p>Le fichier et les colonnes sont les mêmes qu’en semaine 6. Insister sur la reproduction du filtre des perméabilités détectées et de la transformation logarithmique avant d’ajuster le modèle. Les valeurs numériques et les figures issues de ce jeu de données restent à découvrir dans l’exercice.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="question-fil-rouge" class="slide level2">
+<h2>Question fil rouge</h2>
+<p>La question <em>scientifique</em> est:</p>
+<blockquote>
+<p>Quelle variation de perméabilité est associée à un point de pourcentage de porosité, et avec quelle incertitude peut-on estimer la moyenne ou prédire un nouvel échantillon?</p>
+</blockquote>
+<p>La question <em>méthodologique</em> est:</p>
+<blockquote>
+<p>Une droite résume-t-elle suffisamment les mesures pour que ses prédictions aient un sens dans le domaine observé?</p>
+</blockquote>
+</section>
+<section id="objectifs" class="slide level2">
+<h2>Objectifs</h2>
+<p>À la fin de l’exercice, vous devriez pouvoir:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="">ajuster un modèle linéaire simple entre porosité et log-perméabilité;</label></li>
+<li><label><input type="checkbox" checked="">interpréter sa pente sur l’échelle logarithmique puis en facteur multiplicatif;</label></li>
+<li><label><input type="checkbox" checked="">relier les résidus et <span class="math inline">\(R^2\)</span> à ce que le modèle décrit et laisse inexpliqué;</label></li>
+<li><label><input type="checkbox" checked="">distinguer l’incertitude sur la pente, sur une moyenne et sur une nouvelle roche;</label></li>
+<li><label><input type="checkbox" checked="">reconnaître les limites d’une prédiction hors du domaine observé.</label></li>
+</ul>
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

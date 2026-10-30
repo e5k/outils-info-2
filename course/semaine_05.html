@@ -131,20 +131,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </script>
 <style>.quarto-other-links { display: none !important; }</style>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -157,6 +143,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -684,7 +684,7 @@ window.Quarto = {
 <section id="sec-tsunamis-inference-echantillons" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-tsunamis-inference-echantillons"><span class="header-section-number">5.2.1</span> Charger les données</h3>
 <p>Une ligne du fichier représente un volume simulé. La colonne <code>landslide_cause</code> indique la population dont il a été tiré et <code>landslide_volume_m3</code> contient sa valeur en mètres cubes. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge le fichier, tandis que <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-categories" class="quarto-xref"><span>Section 3.2.4</span></a>) vérifie la taille des deux échantillons.</p>
-<div id="47be4ca2" class="cell" data-execution_count="1">
+<div id="18ac61a8" class="cell" data-execution_count="1">
 <div id="lst-tsunamis-inference-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -733,7 +733,7 @@ Name: count, dtype: int64</code></pre>
 <h4 data-number="5.2.1.1" class="anchored" data-anchor-id="sec-tsunamis-inference-distributions"><span class="header-section-number">5.2.1.1</span> Transformer les volumes pour les calculs</h4>
 <p>En <a href="@sec-tsunamis-description-echelle-log">semaine 4</a>, nous avons vu que les volumes de glissements sont asymétriques et couvrent plusieurs ordres de grandeur. L’échelle logarithmique rendait leur distribution plus lisible, mais ne changeait que le graphique.</p>
 <p>Ici, nous voulons <strong>calculer</strong> et comparer les moyennes des deux groupes, pas seulement visualiser leurs volumes. Nous transformons donc chaque volume strictement positif avec <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> et enregistrons le résultat dans une nouvelle colonne, comme en <a href="@sec-volcans-operation-colonne">semaine 2</a>.</p>
-<div id="550ebf6b" class="cell" data-execution_count="2">
+<div id="49aaf8ab" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-inference-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -869,7 +869,7 @@ t
 <p>On utilise ici un test de <a href="https://en.wikipedia.org/wiki/Welch%27s_t-test">Welch</a> qui, contrairement à d’autres tests (par exemple <a href="https://en.wikipedia.org/wiki/Student%27s_t-test">Student</a>), <strong>ne requiert pas que les deux échantillons aient des variances égales</strong>. Ici, le groupe volcanique est plus dispersé et contient moins d’observations que le groupe associé aux précipitations. Welch est donc le choix le plus défendable.</p>
 <p>Plus <span class="math inline">\(|t|\)</span> est grand, plus cette différence est difficile à attribuer à la variabilité d’échantillonnage prévue sous <span class="math inline">\(H_0\)</span>. Introduisons maintenant la valeur de <span class="math inline">\(p\)</span> - qui est trop compliquée à calculer à la main mais que les fonctions Python que nous allons utiliser retournent. La valeur de <span class="math inline">\(p\)</span> répond à la question suivante:</p>
 <blockquote class="blockquote">
-<p>Si il n’y avait aucune différence entre les deux populations (hypothèse que <span class="math inline">\(H_0\)</span> est vraie), quelle serait la probabilité d’observer la valeur de <span class="math inline">\(t\)</span> calculée?</p>
+<p>Si il n’y avait aucune différence entre les deux populations (hypothèse que <span class="math inline">\(H_0\)</span> est vraie), quelle serait la “probabilité” d’observer la valeur de <span class="math inline">\(t\)</span> calculée?</p>
 </blockquote>
 <p>Dès lors, un valeur <span class="math inline">\(p\)</span> faible suggère que les deux échantillons proviennent de populations différentes, mais ne rejète pas encore <span class="math inline">\(H_0\)</span>. Pour cela, nous devons définir <span class="math inline">\(\alpha\)</span>, qui peut être vue comme une tolérance à l’erreur. Une valeur d’<span class="math inline">\(\alpha=0.05\)</span> traduit un risque de 5% de déclarer <em>a tort</em> que <span class="math inline">\(H_0\)</span> est fausse. Nous pouvons désormais exprimer une <strong>décision</strong>. Pour <span class="math inline">\(\alpha=0.05\)</span>:</p>
 <ul>
@@ -988,7 +988,7 @@ Note&nbsp;5.3: Un exemple concret
 </div>
 </div>
 <p>Pour calculer l’intervalle de confiance, on peut utiliser la fonction <a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind"><code>confidence_interval()</code></a> directement depuis la variable retournée par le test de Welch (ici <code>welch</code> selon <a href="#sec-tsunamis-inference-welch" class="quarto-xref"><span>Section 5.2.4</span></a>). Ce processus est illustré dans <a href="#lst-tsunamis-inference-intervalle" class="quarto-xref">Listing&nbsp;<span>5.3</span></a></p>
-<div id="cdc27210" class="cell" data-execution_count="5">
+<div id="bb49e306" class="cell" data-execution_count="5">
 <div id="lst-tsunamis-inference-intervalle" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
