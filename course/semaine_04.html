@@ -140,20 +140,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -166,6 +152,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -486,6 +486,18 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Décrire une relation par une régression linéaire</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Diagnostiquer et évaluer un modèle</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -708,7 +720,7 @@ Figure&nbsp;4.1: Une Figure contient un ou plusieurs Axes.
 </div>
 <p><a href="https://seaborn.pydata.org/tutorial/introduction.html">Seaborn</a> utilise cette structure, mais accepte directement un <code>DataFrame</code> et les noms de ses colonnes. Les deux bibliothèques sont complémentaires: Seaborn représente les données, puis Matplotlib contrôle les axes, unités et annotations.</p>
 <p>La cellule suivante part directement du fichier préparé en semaine 3 (<a href="semaine_03.html#sec-tsunamis-preparation-sauvegarder" class="quarto-xref"><span>Section 3.2.5.1</span></a>): <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge les glissements déjà validés et <a href="../appendices/doc_pandas.html#pandas-dropna"><code>dropna()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-echantillon" class="quarto-xref"><span>Section 3.2.9</span></a>) retire les volumes absents. Le filtre de validité n’est donc pas répété.</p>
-<div id="15ce47ec" class="cell" data-execution_count="2">
+<div id="a5731fea" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-description-preparation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -722,8 +734,8 @@ Listing&nbsp;4.1: Importer les bibliothèques et charger les glissements validé
 <span id="annotated-cell-1-5"><a href="#annotated-cell-1-5"></a></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-6" class="code-annotation-target"><a href="#annotated-cell-1-6"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/Dohmen_et-al_landslides_valid.csv"</span>)</span>
 <span id="annotated-cell-1-7"><a href="#annotated-cell-1-7"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3">3</button><span id="annotated-cell-1-8" class="code-annotation-target"><a href="#annotated-cell-1-8"></a>volume <span class="op">=</span> df[<span class="st">"landslide_volume_m3"</span>].dropna()</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4">4</button><span id="annotated-cell-1-9" class="code-annotation-target"><a href="#annotated-cell-1-9"></a>volume <span class="op">=</span> volume[volume <span class="op">&gt;</span> <span class="dv">0</span>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3">3</button><span id="annotated-cell-1-8" class="code-annotation-target"><a href="#annotated-cell-1-8"></a>volume <span class="op">=</span> df[[<span class="st">"landslide_volume_m3"</span>]].dropna()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4">4</button><span id="annotated-cell-1-9" class="code-annotation-target"><a href="#annotated-cell-1-9"></a>volume <span class="op">=</span> volume[volume[<span class="st">"landslide_volume_m3"</span>] <span class="op">&gt;</span> <span class="dv">0</span>]</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -739,7 +751,7 @@ Listing&nbsp;4.1: Importer les bibliothèques et charger les glissements validé
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="8" data-code-annotation="3">S’assure qu’aucune valeur manquante ne reste dans le tableau…</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="8" data-code-annotation="3">Conserve la colonne des volumes dans un <code>DataFrame</code> et retire les valeurs manquantes…</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="4">4</dt>
 <dd>
@@ -841,7 +853,7 @@ Table&nbsp;4.1: Exemple de représentation associée à certains types de variab
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-types" class="quarto-xref">question&nbsp;<span>4.1</span></a></p>
-<div id="919d8f4b" class="cell" data-execution_count="3">
+<div id="9355d71c" class="cell" data-execution_count="3">
 <div id="lst-tsunamis-description-viz-types" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-viz-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -898,7 +910,7 @@ Plusieurs figures acceptent une variable numérique mais ne répondent pas à la
 <section id="sec-tsunamis-description-distribution" class="level3" data-number="4.2.2">
 <h3 data-number="4.2.2" class="anchored" data-anchor-id="sec-tsunamis-description-distribution"><span class="header-section-number">4.2.2</span> Représenter une distribution</h3>
 <p>Un histogramme compte combien d’observations tombent dans chaque intervalle, ou <em>bin</em>. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend de la taille d’intervalle choisie. <a href="#0"><code>plt.subplots()</code></a> crée la figure (<a href="#tip-subplots" class="quarto-xref">Tip&nbsp;<span>4.1</span></a>), <a href="#0"><code>sns.histplot()</code></a> construit les classes et les <a href="#0">méthodes d’axes</a> explicitent variable, unité et quantité comptée.</p>
-<div id="13e69838" class="cell" data-execution_count="4">
+<div id="d34432f6" class="cell" data-execution_count="4">
 <div id="lst-tsunamis-description-viz-histogramme" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-viz-histogramme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -906,7 +918,7 @@ Listing&nbsp;4.3: Construire un histogramme des volumes avec Seaborn.
 </figcaption>
 <div aria-describedby="lst-tsunamis-description-viz-histogramme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2">2</button><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">20</span>, ax<span class="op">=</span>ax)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2">2</button><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2"></a>sns.histplot(data<span class="op">=</span>volume, x<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, bins<span class="op">=</span><span class="dv">20</span>, ax<span class="op">=</span>ax)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="3">3</button><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3"></a>ax.set_xlabel(<span class="st">"Volume du glissement (m³)"</span>)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="4">4</button><span id="annotated-cell-2-4" class="code-annotation-target"><a href="#annotated-cell-2-4"></a>ax.set_ylabel(<span class="st">"Nombre de glissements"</span>)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="5">5</button><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5"></a>ax.set_title(<span class="st">"Distribution des volumes documentés"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1016,7 +1028,7 @@ Astuce&nbsp;4.1: plt.subplots()
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-histogramme-log" class="quarto-xref">question&nbsp;<span>4.3</span></a></p>
-<div id="ab96acdc" class="cell" data-execution_count="5">
+<div id="f26ac949" class="cell" data-execution_count="5">
 <div id="lst-tsunamis-description-viz-histogramme-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-viz-histogramme-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1024,7 +1036,7 @@ Listing&nbsp;4.4: Représenter les volumes avec des classes logarithmiques.
 </figcaption>
 <div aria-describedby="lst-tsunamis-description-viz-histogramme-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1">1</button><span id="annotated-cell-10-1" class="code-annotation-target"><a href="#annotated-cell-10-1"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="2">2</button><span id="annotated-cell-10-2" class="code-annotation-target"><a href="#annotated-cell-10-2"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">20</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="2">2</button><span id="annotated-cell-10-2" class="code-annotation-target"><a href="#annotated-cell-10-2"></a>sns.histplot(data<span class="op">=</span>volume, x<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, bins<span class="op">=</span><span class="dv">20</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="3">3</button><span id="annotated-cell-10-3" class="code-annotation-target"><a href="#annotated-cell-10-3"></a>ax.set_xlabel(<span class="st">"Volume du glissement (m³, échelle logarithmique)"</span>)</span>
 <span id="annotated-cell-10-4"><a href="#annotated-cell-10-4"></a>ax.set_ylabel(<span class="st">"Nombre de glissements"</span>)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="4">4</button><span id="annotated-cell-10-5" class="code-annotation-target"><a href="#annotated-cell-10-5"></a>ax.set_title(<span class="st">"Volumes documentés sur plusieurs ordres de grandeur"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1103,21 +1115,21 @@ Important&nbsp;4.1: Distinguer échantillon et population
 \tag{4.1}\]</span></span></p>
 <p>Dans <a href="#eq-tsunamis-description-stat-moyenne" class="quarto-xref">Équation&nbsp;<span>4.1</span></a>, <span class="math inline">\(x_i\)</span> est le volume de l’observation <span class="math inline">\(i\)</span>, <span class="math inline">\(n\)</span> est le nombre de volumes analysés et <span class="math inline">\(\bar{x}\)</span> est la moyenne de l’échantillon. Le symbole de la moyenne de la <em>population</em> est <span class="math inline">\(\mu\)</span>.</p>
 <p>La <strong>médiane</strong> partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes; la médiane dépend principalement de leur ordre. <a href="../appendices/doc_pandas.html#pandas-mean"><code>mean()</code></a> et <a href="../appendices/doc_pandas.html#pandas-median"><code>median()</code></a> calculent ces deux centres.</p>
-<div id="9feeb74f" class="cell" data-execution_count="6">
+<div id="5d00893e" class="cell" data-execution_count="6">
 <div id="lst-tsunamis-description-stat-position" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-position-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;4.5: Comparer deux mesures de position des volumes documentés.
 </figcaption>
 <div aria-describedby="lst-tsunamis-description-stat-position-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>moyenne <span class="op">=</span> volume.mean()</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2">2</button><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2"></a>mediane <span class="op">=</span> volume.median()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>moyenne <span class="op">=</span> volume[<span class="st">"landslide_volume_m3"</span>].mean()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2">2</button><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2"></a>mediane <span class="op">=</span> volume[<span class="st">"landslide_volume_m3"</span>].median()</span>
 <span id="annotated-cell-3-3"><a href="#annotated-cell-3-3"></a></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3">3</button><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4"></a><span class="bu">print</span>(<span class="ss">f"Moyenne : </span><span class="sc">{</span>moyenne<span class="sc">:.2e}</span><span class="ss"> m³"</span>)</span>
 <span id="annotated-cell-3-5"><a href="#annotated-cell-3-5"></a><span class="bu">print</span>(<span class="ss">f"Médiane : </span><span class="sc">{</span>mediane<span class="sc">:.2e}</span><span class="ss"> m³"</span>)</span>
 <span id="annotated-cell-3-6"><a href="#annotated-cell-3-6"></a></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="4">4</button><span id="annotated-cell-3-7" class="code-annotation-target"><a href="#annotated-cell-3-7"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">30</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
+<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8"></a>sns.histplot(data<span class="op">=</span>volume, x<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, bins<span class="op">=</span><span class="dv">30</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="5">5</button><span id="annotated-cell-3-9" class="code-annotation-target"><a href="#annotated-cell-3-9"></a>ax.axvline(moyenne, color<span class="op">=</span><span class="st">"tab:red"</span>, linestyle<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="st">"Moyenne"</span>)</span>
 <span id="annotated-cell-3-10"><a href="#annotated-cell-3-10"></a>ax.axvline(mediane, color<span class="op">=</span><span class="st">"tab:blue"</span>, label<span class="op">=</span><span class="st">"Médiane"</span>)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="6">6</button><span id="annotated-cell-3-11" class="code-annotation-target"><a href="#annotated-cell-3-11"></a>ax.set_xlabel(<span class="st">"Volume (m³, échelle logarithmique)"</span>)</span>
@@ -1240,17 +1252,17 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-resumes" class="quarto-xref">question&nbsp;<span>4.5</span></a></p>
-<div id="c00b5eed" class="cell" data-execution_count="8">
+<div id="07bf0e32" class="cell" data-execution_count="8">
 <div id="lst-tsunamis-description-stat-dispersion" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;4.6: Calculer l’étendue et l’écart-type des volumes.
 </figcaption>
 <div aria-describedby="lst-tsunamis-description-stat-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1">1</button><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1"></a>minimum <span class="op">=</span> volume.<span class="bu">min</span>()</span>
-<span id="annotated-cell-11-2"><a href="#annotated-cell-11-2"></a>maximum <span class="op">=</span> volume.<span class="bu">max</span>()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1">1</button><span id="annotated-cell-11-1" class="code-annotation-target"><a href="#annotated-cell-11-1"></a>minimum <span class="op">=</span> volume[<span class="st">"landslide_volume_m3"</span>].<span class="bu">min</span>()</span>
+<span id="annotated-cell-11-2"><a href="#annotated-cell-11-2"></a>maximum <span class="op">=</span> volume[<span class="st">"landslide_volume_m3"</span>].<span class="bu">max</span>()</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="2">2</button><span id="annotated-cell-11-3" class="code-annotation-target"><a href="#annotated-cell-11-3"></a>etendue <span class="op">=</span> maximum <span class="op">-</span> minimum</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="3">3</button><span id="annotated-cell-11-4" class="code-annotation-target"><a href="#annotated-cell-11-4"></a>ecart_type <span class="op">=</span> volume.std()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="3">3</button><span id="annotated-cell-11-4" class="code-annotation-target"><a href="#annotated-cell-11-4"></a>ecart_type <span class="op">=</span> volume[<span class="st">"landslide_volume_m3"</span>].std()</span>
 <span id="annotated-cell-11-5"><a href="#annotated-cell-11-5"></a></span>
 <span id="annotated-cell-11-6"><a href="#annotated-cell-11-6"></a><span class="bu">print</span>(<span class="st">"Minimum :"</span>, minimum)</span>
 <span id="annotated-cell-11-7"><a href="#annotated-cell-11-7"></a><span class="bu">print</span>(<span class="st">"Maximum :"</span>, maximum)</span>
@@ -1305,14 +1317,14 @@ IQR=Q_3-Q_1.
 \tag{4.4}\]</span></span></p>
 <p>Dans <a href="#eq-tsunamis-description-stat-iqr" class="quarto-xref">Équation&nbsp;<span>4.4</span></a>, <span class="math inline">\(Q_1\)</span> est le premier quartile, <span class="math inline">\(Q_3\)</span> le troisième quartile et <span class="math inline">\(IQR\)</span> leur différence.</p>
 <p><a href="../appendices/doc_pandas.html#pandas-quantile"><code>quantile()</code></a> calcule les trois quartiles en une opération, <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>) extrait chacun d’eux et <a href="../appendices/doc_pandas.html#python-print"><code>print()</code></a> affiche le résultat.</p>
-<div id="5250a338" class="cell" data-execution_count="9">
+<div id="c460545b" class="cell" data-execution_count="9">
 <div id="lst-tsunamis-description-stat-quartiles" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-quartiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;4.7: Calculer les quartiles et l’IQR des volumes.
 </figcaption>
 <div aria-describedby="lst-tsunamis-description-stat-quartiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>quartiles <span class="op">=</span> volume.quantile([<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>])</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>quartiles <span class="op">=</span> volume[<span class="st">"landslide_volume_m3"</span>].quantile([<span class="fl">0.25</span>, <span class="fl">0.50</span>, <span class="fl">0.75</span>])</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2">2</button><span id="annotated-cell-4-2" class="code-annotation-target"><a href="#annotated-cell-4-2"></a>q1 <span class="op">=</span> quartiles.loc[<span class="fl">0.25</span>]</span>
 <span id="annotated-cell-4-3"><a href="#annotated-cell-4-3"></a>q2 <span class="op">=</span> quartiles.loc[<span class="fl">0.50</span>]</span>
 <span id="annotated-cell-4-4"><a href="#annotated-cell-4-4"></a>q3 <span class="op">=</span> quartiles.loc[<span class="fl">0.75</span>]</span>
@@ -1373,7 +1385,7 @@ Listing&nbsp;4.7: Calculer les quartiles et l’IQR des volumes.
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-hauteurs" class="quarto-xref">question&nbsp;<span>4.6</span></a></p>
-<div id="5846eb87" class="cell" data-execution_count="10">
+<div id="581b3093" class="cell" data-execution_count="10">
 <div id="lst-tsunamis-description-stat-hauteurs" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-hauteurs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1435,7 +1447,7 @@ Listing&nbsp;4.8: Décrire la position et la dispersion des hauteurs positives.
 <details class="code-fold">
 <summary>Afficher le code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
-<span id="cb2-2"><a href="#cb2-2"></a>sns.ecdfplot(x<span class="op">=</span>volume, ax<span class="op">=</span>ax, c<span class="op">=</span><span class="st">'k'</span>)</span>
+<span id="cb2-2"><a href="#cb2-2"></a>sns.ecdfplot(data<span class="op">=</span>volume, x<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, ax<span class="op">=</span>ax, c<span class="op">=</span><span class="st">'k'</span>)</span>
 <span id="cb2-3"><a href="#cb2-3"></a>ax.set_xscale(<span class="st">"log"</span>)</span>
 <span id="cb2-4"><a href="#cb2-4"></a>x_left <span class="op">=</span> ax.get_xlim()[<span class="dv">0</span>]</span>
 <span id="cb2-5"><a href="#cb2-5"></a>ax.set_xlim(left<span class="op">=</span>x_left)</span>
@@ -1503,7 +1515,7 @@ Figure&nbsp;4.3: Composantes d’un boxplot pour des distributions asymétrique 
 </figure>
 </div>
 <p><a href="../appendices/doc_visualisation.html#matplotlib-subplots"><code>plt.subplots()</code></a> crée l’axe, <a href="../appendices/doc_visualisation.html#seaborn-boxplot"><code>sns.boxplot()</code></a> traduit les quartiles graphiquement, <a href="../appendices/doc_visualisation.html#matplotlib-logscale"><code>set_xscale()</code></a> conserve une lecture par ordres de grandeur et les <a href="../appendices/doc_visualisation.html#matplotlib-labels">méthodes d’axes</a> indiquent la variable et son unité.</p>
-<div id="df2bdd7b" class="cell" data-execution_count="13">
+<div id="a66f1399" class="cell" data-execution_count="13">
 <div id="lst-tsunamis-description-stat-boxplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1511,7 +1523,7 @@ Listing&nbsp;4.9: Relier le boxplot aux quartiles des volumes.
 </figcaption>
 <div aria-describedby="lst-tsunamis-description-stat-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2">2</button><span id="annotated-cell-6-2" class="code-annotation-target"><a href="#annotated-cell-6-2"></a>sns.boxplot(x<span class="op">=</span>volume, ax<span class="op">=</span>ax)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2">2</button><span id="annotated-cell-6-2" class="code-annotation-target"><a href="#annotated-cell-6-2"></a>sns.boxplot(data<span class="op">=</span>volume, x<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, ax<span class="op">=</span>ax)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="3">3</button><span id="annotated-cell-6-3" class="code-annotation-target"><a href="#annotated-cell-6-3"></a>ax.set_xscale(<span class="st">"log"</span>)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="4">4</button><span id="annotated-cell-6-4" class="code-annotation-target"><a href="#annotated-cell-6-4"></a>ax.set_xlabel(<span class="st">"Volume du glissement (m³, échelle logarithmique)"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1555,7 +1567,7 @@ Avertissement&nbsp;4.1: Une observation inhabituelle n’est pas nécessairement
 <section id="le-violinplot" class="level4" data-number="4.2.5.2">
 <h4 data-number="4.2.5.2" class="anchored" data-anchor-id="le-violinplot"><span class="header-section-number">4.2.5.2</span> Le violinplot</h4>
 <p>Un <a href="../appendices/doc_visualisation.html#seaborn-violinplot"><code>sns.violinplot()</code></a> représente une estimation lissée de la densité: sa largeur indique les régions où les observations sont concentrées. Cette forme peut révéler une asymétrie ou plusieurs modes, mais elle dépend du lissage et ne correspond pas directement à un effectif. Pour ces volumes, <code>log_scale=True</code> estime la densité dans l’espace logarithmique, <code>cut=0</code> empêche le violon de dépasser les valeurs observées et <code>inner="quart"</code> ajoute les trois quartiles.</p>
-<div id="f8af8e9c" class="cell" data-execution_count="14">
+<div id="ad36f21c" class="cell" data-execution_count="14">
 <div id="lst-tsunamis-description-stat-violinplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-violinplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1564,7 +1576,7 @@ Listing&nbsp;4.10: Représenter la densité estimée des volumes avec un violinp
 <div aria-describedby="lst-tsunamis-description-stat-violinplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="2">2</button><span id="annotated-cell-7-2" class="code-annotation-target"><a href="#annotated-cell-7-2"></a>sns.violinplot(</span>
-<span id="annotated-cell-7-3"><a href="#annotated-cell-7-3"></a>    x<span class="op">=</span>volume, inner<span class="op">=</span><span class="st">"quart"</span>, cut<span class="op">=</span><span class="dv">0</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
+<span id="annotated-cell-7-3"><a href="#annotated-cell-7-3"></a>    data<span class="op">=</span>volume, x<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, inner<span class="op">=</span><span class="st">"quart"</span>, cut<span class="op">=</span><span class="dv">0</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="3">3</button><span id="annotated-cell-7-4" class="code-annotation-target"><a href="#annotated-cell-7-4"></a>ax.set_xlabel(<span class="st">"Volume du glissement (m³, échelle logarithmique)"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
@@ -1591,7 +1603,7 @@ Listing&nbsp;4.10: Représenter la densité estimée des volumes avec un violinp
 <section id="le-boxenplot" class="level4" data-number="4.2.5.3">
 <h4 data-number="4.2.5.3" class="anchored" data-anchor-id="le-boxenplot"><span class="header-section-number">4.2.5.3</span> Le boxenplot</h4>
 <p>Un <code>sns.boxenplot()</code> emboîte des intervalles définis par des quantiles de plus en plus éloignés du centre. Il renseigne davantage sur les queues qu’un boxplot, sans estimer une densité continue. Il demande toutefois un échantillon assez grand pour que les quantiles éloignés soient informatifs.</p>
-<div id="aaac0481" class="cell" data-execution_count="15">
+<div id="9354a16c" class="cell" data-execution_count="15">
 <div id="lst-tsunamis-description-stat-boxenplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-boxenplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1599,7 +1611,7 @@ Listing&nbsp;4.11: Détailler les quantiles centraux et les queues avec un boxen
 </figcaption>
 <div aria-describedby="lst-tsunamis-description-stat-boxenplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">4</span>))</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2">2</button><span id="annotated-cell-8-2" class="code-annotation-target"><a href="#annotated-cell-8-2"></a>sns.boxenplot(x<span class="op">=</span>volume, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="2">2</button><span id="annotated-cell-8-2" class="code-annotation-target"><a href="#annotated-cell-8-2"></a>sns.boxenplot(data<span class="op">=</span>volume, x<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>ax)</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="3">3</button><span id="annotated-cell-8-3" class="code-annotation-target"><a href="#annotated-cell-8-3"></a>ax.set_xlabel(<span class="st">"Volume du glissement (m³, échelle logarithmique)"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
@@ -1731,7 +1743,7 @@ Table&nbsp;4.2: Comparaison de trois représentations univariées.
 <div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-boxplot-causes" class="quarto-xref">question&nbsp;<span>4.9</span></a></p>
-<div id="b32d46b9" class="cell" data-execution_count="16">
+<div id="d51fdca6" class="cell" data-execution_count="16">
 <div id="lst-tsunamis-description-boxplots-causes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-boxplots-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1820,7 +1832,7 @@ Avertissement&nbsp;4.2: Comparer les groupes exige de connaître leurs effectifs
 <div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-subplots" class="quarto-xref">question&nbsp;<span>4.10</span></a></p>
-<div id="27701d39" class="cell" data-execution_count="17">
+<div id="64aba5aa" class="cell" data-execution_count="17">
 <div id="lst-tsunamis-description-viz-subplots" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-viz-subplots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1829,12 +1841,12 @@ Listing&nbsp;4.13: Comparer les échelles linéaire et logarithmique dans une m�
 <div aria-describedby="lst-tsunamis-description-viz-subplots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-15"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="1">1</button><span id="annotated-cell-15-1" class="code-annotation-target"><a href="#annotated-cell-15-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
 <span id="annotated-cell-15-2"><a href="#annotated-cell-15-2"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="2">2</button><span id="annotated-cell-15-3" class="code-annotation-target"><a href="#annotated-cell-15-3"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">30</span>, ax<span class="op">=</span>axes[<span class="dv">0</span>])</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="2">2</button><span id="annotated-cell-15-3" class="code-annotation-target"><a href="#annotated-cell-15-3"></a>sns.histplot(data<span class="op">=</span>volume, x<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, bins<span class="op">=</span><span class="dv">30</span>, ax<span class="op">=</span>axes[<span class="dv">0</span>])</span>
 <span id="annotated-cell-15-4"><a href="#annotated-cell-15-4"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"Échelle linéaire"</span>)</span>
 <span id="annotated-cell-15-5"><a href="#annotated-cell-15-5"></a>axes[<span class="dv">0</span>].set_xlabel(<span class="st">"Volume (m³)"</span>)</span>
 <span id="annotated-cell-15-6"><a href="#annotated-cell-15-6"></a>axes[<span class="dv">0</span>].set_ylabel(<span class="st">"Nombre de glissements"</span>)</span>
 <span id="annotated-cell-15-7"><a href="#annotated-cell-15-7"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="3">3</button><span id="annotated-cell-15-8" class="code-annotation-target"><a href="#annotated-cell-15-8"></a>sns.histplot(x<span class="op">=</span>volume, bins<span class="op">=</span><span class="dv">30</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>axes[<span class="dv">1</span>])</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="3">3</button><span id="annotated-cell-15-8" class="code-annotation-target"><a href="#annotated-cell-15-8"></a>sns.histplot(data<span class="op">=</span>volume, x<span class="op">=</span><span class="st">"landslide_volume_m3"</span>, bins<span class="op">=</span><span class="dv">30</span>, log_scale<span class="op">=</span><span class="va">True</span>, ax<span class="op">=</span>axes[<span class="dv">1</span>])</span>
 <span id="annotated-cell-15-9"><a href="#annotated-cell-15-9"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Échelle logarithmique"</span>)</span>
 <span id="annotated-cell-15-10"><a href="#annotated-cell-15-10"></a>axes[<span class="dv">1</span>].set_xlabel(<span class="st">"Volume (m³, échelle log)"</span>)</span>
 <span id="annotated-cell-15-11"><a href="#annotated-cell-15-11"></a>axes[<span class="dv">1</span>].set_ylabel(<span class="st">"Nombre de glissements"</span>)</span>
