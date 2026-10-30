@@ -1,0 +1,385 @@
+---
+title: "Semaine 7 — Modéliser une relation"
+subtitle: "Outils informatiques pour les géosciences II"
+date: "20 novembre 2026"
+lang: fr
+---
+
+```{python}
+#| include: false
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_context("talk")
+plt.style.use("../assets/plots.mplstyle")
+```
+
+## Question
+
+| Semaine | Ce que nous étudions | Question |
+|:---|:-------|:-------|
+| **6** | La corrélation entre porosité et log-perméabilité | Ces deux propriétés varient-elles ensemble? |
+| **[7]{.alert}** | La régression de la log-perméabilité sur la porosité | Comment la perméabilité attendue change-t-elle avec la porosité? |
+| **8** | Les limites du modèle ajusté | Que révèlent les écarts à la droite? |
+
+::: {.notes}
+La corrélation de la semaine 6 était symétrique: échanger les deux variables ne changeait pas le coefficient. La régression choisit au contraire une réponse, la log-perméabilité, et un prédicteur, la porosité. Cette direction suit notre question scientifique, sans démontrer que la porosité est l'unique cause de la perméabilité.
+:::
+
+# Modéliser une relation {background-color="#2F4647"}
+
+## Rappel: la forme de l'association
+
+```{python}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.2
+#| out-width: 95%
+#| fig-class: nostretch
+
+rng = np.random.default_rng(6)
+x = np.linspace(0.05, 1, 30)
+exemples = [
+    ("Linéaire", x + rng.normal(0, 0.10, len(x))),
+    ("Monotone, courbe", x**3 + rng.normal(0, 0.06, len(x))),
+    ("Non monotone (en U)", 4 * (x - x.mean())**2 + rng.normal(0, 0.08, len(x))),
+]
+
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.2), sharex=True, sharey=True)
+for ax, (titre, y) in zip(axes, exemples):
+    ax.scatter(x, y, color="darkorange", s=45)
+    ax.set_title(titre)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.spines[["top", "right"]].set_visible(False)
+axes[1].set_xlabel("Propriété X")
+axes[0].set_ylabel("Propriété Y")
+fig.tight_layout()
+```
+
+- [Question]{.alert}: Les deux variables varient-elles ensemble?
+  - Coefficients de Spearman et Pearson
+
+
+
+## Porosité et perméabilité d'échantillons de grès
+
+```{python}
+#| include: false
+
+carottes = pd.read_csv("data/15_9-19A-CORE.csv")
+mesures = carottes[["CPOR", "CKHG"]].dropna()
+mesures = mesures[(mesures["CPOR"] > 0) & (mesures["CKHG"] > 0)]
+
+import statsmodels.api as sm
+from scipy import stats
+
+pearson = stats.pearsonr(mesures["CPOR"], np.log10(mesures["CKHG"]))
+spearman = stats.spearmanr(mesures["CPOR"], mesures["CKHG"])
+
+modele = sm.OLS(
+    np.log10(mesures["CKHG"]),
+    sm.add_constant(mesures["CPOR"]),
+).fit()
+
+porosite = np.linspace(mesures["CPOR"].min(), mesures["CPOR"].max(), 200)
+permeabilite_predite = 10 ** (
+    modele.params["const"] + modele.params["CPOR"] * porosite
+)
+
+def tracer_volve(avec_droite=False):
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    ax.scatter(mesures["CPOR"], mesures["CKHG"], s=18, color="darkorange", alpha=0.7)
+    if avec_droite:
+        ax.plot(porosite, permeabilite_predite, color=plt.rcParams["axes.edgecolor"], linewidth=2.5)
+    ax.set_yscale("log")
+    ax.set_xlim(0, 40)
+    ax.set_ylim(0.01, 100000)
+    ax.set_xlabel("Porosité de l'échantillon (%)")
+    ax.set_ylabel("Perméabilité (mD)")
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    return fig
+```
+
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.2
+#| out-width: 85%
+#| fig-class: nostretch
+
+tracer_volve(False);
+```
+:::
+::: {.fragment .fade-in data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.2
+#| out-width: 85%
+#| fig-class: nostretch
+
+tracer_volve(True);
+```
+:::
+:::
+
+
+- **Pearson**: $r=0.84$
+- **Spearman**: $r_s=0.80$
+
+
+
+::: {.notes}
+Les 557 points correspondent aux paires de mesures positives et complètes de porosité CPOR et de perméabilité horizontale au gaz CKHG publiées avec le notebook de McDonald: https://github.com/andymcdgeo/Petrophysics-Python-Series/blob/master/Data/15_9-19A-CORE.csv. La ligne reproduit sa régression des moindres carrés de log10(CKHG) sur CPOR, puis revient à l'échelle de perméabilité. Comparer avec le nuage de points sans droite présenté en semaine 6: quels écarts à la relation ajustée subsistent? L'axe horizontal s'étend à 40 % pour conserver les cinq observations au-delà de 30 %, masquées dans la figure originale. Il s'agit d'un autre jeu de données que celui des exercices.
+:::
+
+
+## La droite décrit une tendance moyenne
+
+$$
+Y_i=\beta_0+\beta_1X_i+\varepsilon_i
+$$
+
+| Terme | Dans les grès étudiés |
+|:---|:--------|
+| $X_i$ | Porosité de l'échantillon $i$, en % |
+| $Y_i$ | Log-perméabilité mesurée de cet échantillon |
+| $\beta_0+\beta_1X_i$ | Log-perméabilité moyenne attendue à cette porosité |
+| $\varepsilon_i$ | Écart que la porosité seule ne décrit pas |
+
+::: {.notes}
+Reprendre la transformation logarithmique justifiée en semaine 6. Les coefficients de population sont inconnus: les étudiants estimeront la droite à partir des 34 mesures positives du jeu de données de Qin et al. (2022). Ne pas afficher les coefficients ajustés ni calculer le résultat de l'exercice. La droite représente une moyenne conditionnelle, et non la valeur exacte de chaque roche.
+:::
+
+## Complexité du modèle
+
+```{python}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.2
+#| out-width: 95%
+#| fig-class: nostretch
+
+rng = np.random.default_rng(6)
+x = np.linspace(0.05, 1, 30)
+y = x + rng.normal(0, 0.10, len(x))
+x_lisse = np.linspace(x.min(), x.max(), 200)
+
+modeles = [
+    ("Sous-ajustement", np.full_like(x_lisse, y.mean())),
+    ("Bon compromis", np.polyval(np.polyfit(x, y, 1), x_lisse)),
+    ("Surajustement", np.interp(x_lisse, x, y)),
+]
+
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.2), sharex=True, sharey=True)
+for ax, (titre, ajustement) in zip(axes, modeles):
+    ax.scatter(x, y, color="darkorange", s=38, zorder=3)
+    ax.plot(x_lisse, ajustement, color=plt.rcParams["axes.edgecolor"], linewidth=2.5)
+    ax.set_title(titre)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.spines[["top", "right"]].set_visible(False)
+axes[1].set_xlabel("Propriété X")
+axes[0].set_ylabel("Propriété Y")
+fig.tight_layout()
+```
+
+- Un modèle trop simple peut [manquer une structure des données]{.alert}.
+- Un modèle trop flexible peut [suivre les fluctuations propres à l'échantillon]{.alert}.
+- Le modèle linéaire de la séance devra être évalué, pas seulement ajusté.
+
+::: {.notes}
+Les points sont exactement ceux du panneau «Linéaire» du rappel. Une droite horizontale manque leur tendance croissante; une droite ajustée la résume; une ligne passant par chaque point suit aussi les fluctuations aléatoires. Les qualificatifs de biais et de variance décrivent le comportement attendu sur des échantillons répétés, pas une quantité mesurée directement sur cette seule figure.
+Il s'agit d'un exemple fictif de complexité des modèles, pas des données des grès. La semaine 8 approfondira l'évaluation du modèle linéaire choisi ici.
+:::
+
+
+## La variation décrite par la droite
+
+Le coefficient $R^2$ compare la dispersion des log-perméabilités autour de la **droite** à celle autour de leur **moyenne**.
+
+$$
+R^2=1-\frac{\sum_i e_i^2}{\sum_i(Y_i-\bar Y)^2}
+$$
+
+- $R^2$ résume la part de variation de la **log-perméabilité observée** que décrit la droite.
+- Dans cette régression simple avec ordonnée à l'origine, $R^2=r^2$, où $r$ est le coefficient de Pearson de la semaine 6.
+- $R^2$ ne mesure pas la part de perméabilité **causée** par la porosité.
+
+::: {.notes}
+Ne pas révéler la valeur calculée sur les grès: elle fait partie de l'exercice. Le lien avec Pearson est utile pour distinguer les deux questions. Le carré efface le signe de l'association; le résultat concerne la variation de log-perméabilité dans les échantillons ajustés, et non une partition des mécanismes géologiques.
+:::
+
+# Incertitude et prédiction {background-color="#2F4647"}
+
+## Trois intervalles
+
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+| Intervalle | Ce qu'il encadre | Question géologique |
+|:---|:---|:---|
+| **Confiance sur la pente** | Les valeurs plausibles de $\beta_1$ | De combien change la tendance moyenne par point de porosité? |
+| **Confiance sur la moyenne** | La log-perméabilité moyenne à une porosité donnée | Où se situe la tendance moyenne des grès comparables? |
+| **Prédiction** | La log-perméabilité d'une nouvelle roche | Quelle valeur pourrait présenter cette carotte? |
+
+
+
+::: {.notes}
+L'intervalle de confiance sur la moyenne porte sur la position incertaine de la droite estimée à partir de l'échantillon. L'intervalle de prédiction ajoute la dispersion individuelle autour de cette droite. Deux grès de même porosité peuvent différer par leur réseau de pores, leur cimentation ou d'autres propriétés absentes du modèle. Les étudiants choisiront l'intervalle approprié pour une nouvelle carotte sans que nous calculions les bornes ici.
+:::
+
+## Visualisation des intervalles
+
+<span style="font-size: 0.5em;">&nbsp;</span>
+
+```{python}
+#| include: false
+
+grille_volve = sm.add_constant(pd.DataFrame({"CPOR": porosite}))
+intervalles_volve = modele.get_prediction(grille_volve).summary_frame(alpha=0.05)
+
+def tracer_intervalles_volve(etape):
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    if etape >= 3:
+        ax.fill_between(
+            porosite,
+            10 ** intervalles_volve["obs_ci_lower"],
+            10 ** intervalles_volve["obs_ci_upper"],
+            color="#5b8aab",
+            alpha=0.25,
+            edgecolor="none",
+            linewidth=0,
+            label="Intervalle de prédiction (nouveau grès)",
+        )
+    if etape >= 2:
+        ax.fill_between(
+            porosite,
+            10 ** intervalles_volve["mean_ci_lower"],
+            10 ** intervalles_volve["mean_ci_upper"],
+            color="darkorange",
+            alpha=0.55,
+            edgecolor="none",
+            linewidth=0,
+            label="Intervalle de confiance (moyenne)",
+        )
+    ax.scatter(
+        mesures["CPOR"], mesures["CKHG"], s=18,
+        color="#23373b", alpha=0.6, edgecolors="none", linewidths=0,
+    )
+    ax.plot(porosite, permeabilite_predite, color="#23373b", linewidth=2.5)
+    ax.set_yscale("log")
+    ax.set_xlim(0, 40)
+    ax.set_ylim(0.01, 100000)
+    ax.set_xlabel("Porosité de l'échantillon (%)")
+    ax.set_ylabel("Perméabilité (mD)")
+    ax.spines[["top", "right"]].set_visible(False)
+    if etape >= 2:
+        ax.legend(loc="upper left", frameon=False, fontsize=10)
+    fig.tight_layout()
+    return fig
+```
+
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.2
+#| out-width: 85%
+#| fig-class: nostretch
+
+tracer_intervalles_volve(1);
+```
+:::
+::: {.fragment .fade-in-then-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.2
+#| out-width: 85%
+#| fig-class: nostretch
+
+tracer_intervalles_volve(2);
+```
+:::
+::: {.fragment .fade-in data-fragment-index="2"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.2
+#| out-width: 85%
+#| fig-class: nostretch
+
+tracer_intervalles_volve(3);
+```
+:::
+:::
+
+::: {.notes}
+Les deux intervalles sont calculés sur la log-perméabilité, puis retransposés en mD. La bande orange représente l'incertitude sur la moyenne estimée à chaque porosité; la bande bleue ajoute la dispersion des roches individuelles autour de cette moyenne. Il s'agit d'intervalles ponctuels à 95%, et non d'une garantie que 95% des points déjà observés se trouvent dans la bande. Comme plus haut, les données de Volve servent à illustrer la méthode; les exercices utilisent les grès de Qin et al.
+:::
+
+# Aujourd'hui {background-color="#2F4647"}
+
+## De l'association à une prédiction
+
+<span style="font-size: 0.5em;"></span>
+
+| Étape de l'exercice | Question à résoudre |
+|:---|:-----------|
+| Ajuster une droite | Quelle réponse prédit-on à partir de la porosité? |
+| Interpréter la pente | Que signifie un point de porosité supplémentaire en mD? |
+| Examiner $R^2$ | Que décrit la droite, et que laisse-t-elle inexpliqué? |
+| Estimer les intervalles | Parle-t-on d'une moyenne ou d'une nouvelle carotte? |
+
+<span style="font-size: 0.5em;"></span>
+
+- Nouvelle bibliothèque: [statsmodels]{.alert}
+
+
+
+::: {.notes}
+Le travail pratique suit les sections de la semaine 7. L'objectif n'est pas de reproduire tous les graphiques fictifs de la présentation, mais de défendre une interprétation quantitative de la relation observée dans les grès norvégiens.
+:::
+
+## À vous
+
+<span style="font-size: 0.5em;"></span>
+
+1. Créez un notebook `semaine_07.ipynb` et réutilisez les [données des grès](../course/data/sandstones_norway.csv) de la semaine 6.
+2. Suivez la [Semaine 7](../course/semaine_07.html): ajustez le modèle et répondez aux questions avant de lire les réponses.
+3. Utilisez l'[aide-mémoire de la semaine](../course/semaine_07.html#aide-memoire) et la [documentation simplifiée de statsmodels](../appendices/doc_statsmodels.html) pour les nouvelles fonctions.
+4. Terminez par une conclusion qui distingue **tendance moyenne**, **variabilité individuelle** et **domaine observé**.
+
+
+
+::: {.notes}
+Le fichier et les colonnes sont les mêmes qu'en semaine 6. Insister sur la reproduction du filtre des perméabilités détectées et de la transformation logarithmique avant d'ajuster le modèle. Les valeurs numériques et les figures issues de ce jeu de données restent à découvrir dans l'exercice.
+:::
+
+## Question fil rouge
+
+La question *scientifique* est:
+
+> Quelle variation de perméabilité est associée à un point de pourcentage de porosité, et avec quelle incertitude peut-on estimer la moyenne ou prédire un nouvel échantillon?
+
+La question *méthodologique* est:
+
+> Une droite résume-t-elle suffisamment les mesures pour que ses prédictions aient un sens dans le domaine observé?
+
+## Objectifs
+
+À la fin de l'exercice, vous devriez pouvoir:
+
+- [x] ajuster un modèle linéaire simple entre porosité et log-perméabilité;
+- [x] interpréter sa pente sur l'échelle logarithmique puis en facteur multiplicatif;
+- [x] relier les résidus et $R^2$ à ce que le modèle décrit et laisse inexpliqué;
+- [x] distinguer l'incertitude sur la pente, sur une moyenne et sur une nouvelle roche;
+- [x] reconnaître les limites d'une prédiction hors du domaine observé.

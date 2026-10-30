@@ -1,6 +1,6 @@
 ---
 title: "Semaines 3–5 — Statistiques univariées"
-draft: true
+draft: false
 ---
 
 ## Pourquoi décrire une variable? {#sec-univarie-importance}

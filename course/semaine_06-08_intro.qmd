@@ -1,11 +1,11 @@
 ---
 title: "Semaines 6–8 — Statistiques bivariées"
-draft: true
+draft: false
 ---
 
 ## Pourquoi étudier deux variables ensemble? {#sec-bivarie-importance}
 
-Les géosciences cherchent souvent à comprendre comment deux propriétés varient ensemble: la porosité et la perméabilité d’une roche, la profondeur et l’âge d’un sédiment, ou la composition de deux éléments partageant un processus géologique. Les statistiques univariées du [bloc précédent @sec-univarie-importance] décrivent séparément chaque distribution, mais elles ne montrent pas si les grandes valeurs d’une variable sont systématiquement associées aux grandes ou petites valeurs d’une autre.
+Les géosciences cherchent souvent à comprendre comment deux propriétés varient ensemble: la porosité et la perméabilité d’une roche, la profondeur et l’âge d’un sédiment, ou la composition de deux éléments partageant un processus géologique. Les statistiques [univariées](@sec-univarie-importance) décrivent séparément chaque distribution, mais elles ne montrent pas si les grandes valeurs d’une variable sont systématiquement associées aux grandes ou petites valeurs d’une autre.
 
 Petrelli introduit l’analyse bivariée par le nuage de points, puis distingue covariance, corrélation et régression [@Petrelli2021a]. Trauth insiste sur une étape supplémentaire: une droite ajustée ne devient crédible qu’après examen des résidus, de l’incertitude et de la capacité de prédiction [@Trauth2022]. Nous suivrons cette progression sans confondre ses trois objectifs: **observer une association**, **décrire une relation** et **évaluer un modèle**.
 
@@ -40,6 +40,29 @@ D'un point de vue physique, nous allons investiguer la structure de la relation 
 
 Le **module d’incompressibilité des grains** mesure la résistance de la fraction solide de la roche à une compression uniforme. Il relie l’augmentation de pression à la diminution relative du volume des grains: une valeur élevée indique que les constituants solides se compriment peu. Contrairement à la porosité et à la perméabilité, il dépend principalement de la composition minéralogique des grains et du ciment. Une association avec la porosité peut donc révéler des différences de composition entre les échantillons, mais elle ne signifie pas nécessairement que les pores modifient directement les propriétés élastiques des minéraux.
 
-Ce mécanisme permet de formuler une attente sans garantir le résultat: les échantillons les plus poreux devraient généralement être plus perméables, avec une dispersion reflétant la géométrie du réseau poreux et d’autres propriétés de la roche. Les 38 observations suffisent pour une corrélation et une régression simples, mais pas pour construire des modèles complexes séparés dans chacun des trois champs.
+## Réalité géologique
 
-Quatre perméabilités sont rapportées comme nulles dans la source. Elles sont conservées et signalées: elles ne peuvent pas être placées sur une échelle logarithmique et ne doivent pas être transformées silencieusement en petites valeurs positives. Les analyses logarithmiques portent donc sur 34 mesures, tandis que le fichier source et les descriptions générales conservent les 38 échantillons.
+La porosité et la perméabilité déterminent la qualité d’un grès en tant que réservoir. Elles dépendent à la fois de ses caractéristiques sédimentaires initiales et des transformations qu’il subit après son dépôt, appelées diagenèse (Figures @fig-worden, @fig-dia2).
+
+La taille des grains, leur degré de tri, la composition des minéraux détritiques et la quantité de matrice sont définis lors du dépôt. Peu après, la bioturbation, l’infiltration de particules, l’altération des minéraux réactifs et la déformation du sédiment encore meuble peuvent modifier ces propriétés. Ensemble, ces caractéristiques conditionnent la manière dont le sédiment évoluera pendant son enfouissement.
+
+La diagenèse comprend notamment la compaction, d’abord mécanique puis chimique, la croissance de nouveaux minéraux et, parfois, la dissolution de grains qui crée des pores secondaires. En général, la porosité et la perméabilité diminuent à mesure que la diagenèse progresse.
+
+
+::: {#nte-dia1 .callout-note title="Worden & Richard (2022)"}
+
+![Effet de la diagenèse d'après @Worden2022.](img/worden.jpeg){#fig-worden fig-alt="alt"}
+
+> Porosité mesurée sur carotte en fonction de la perméabilité mesurée sur carotte pour des grès. Au moment du dépôt (grand point noir), ces deux propriétés dépendent du degré de tri des grains, illustré par un schéma. La perméabilité du sable et du grès dépend également de la taille des grains: un grès grossier est généralement plus perméable qu’un grès fin.
+
+L’enfouissement de sables propres, contenant peu de grains ductiles ou de matrice (zone jaune pâle), réduit leur porosité à environ 26 % sous l’effet du réarrangement des grains, qui adoptent un empilement compact rhomboédrique. La perméabilité diminue elle aussi; dans ce diagramme, cette diminution est modélisée par une équation de Kozeny–Carman modifiée pour tenir compte de la tortuosité (**Tiab et Donaldson, 2015**).
+
+Les sables riches en grains peu résistants et ductiles ou en matrice (zone verte), ainsi que ceux qui présentent une cimentation argileuse précoce, perdent leur porosité plus rapidement avec la profondeur que les sables composés uniquement de grains résistants. La présence d’argile dans les étranglements entre les pores peut entraîner une très faible perméabilité, même lorsque la porosité avoisine 20 %. Les sables cimentés par la calcite acquièrent généralement ce ciment peu après le dépôt et présentent une porosité et une perméabilité très faibles (zone bleue).
+
+Lorsque la température dépasse environ 80 °C, les sables propres subissent une compaction chimique et une cimentation par le quartz (zone jaune vif), accompagnées d’une diminution plus progressive de la porosité et de la perméabilité (**Bourbié et Zinszner, 1985**). Des revêtements de chlorite, de microquartz ou de sidérite autour des grains peuvent freiner la croissance du ciment de quartz (ovale noir en pointillés). La porosité peut alors rester proche du minimum imposé par la seule compaction mécanique, tandis que la perméabilité demeure relativement élevée, même à grande profondeur dans les bassins sédimentaires.
+
+Enfin, la croissance de ciments argileux ou carbonatés à un stade intermédiaire ou tardif (zone brun pâle), pendant ou après la compaction mécanique, est typique des grès subarkosiques et sublithiques (**Primmer et al., 1997**). Elle abaisse la porosité sous 26 % et réduit fortement la perméabilité.
+
+:::
+
+![Grain-scale diagenetic changes to a sandstone caused largely by compaction and cementation. Source: [Page Quinton](https://commons.wikimedia.org/wiki/User:Page_Quinton)](img/Sediment_Compaction_and_Diagenesis.jpg){#fig-dia2 fig-alt="alt"}

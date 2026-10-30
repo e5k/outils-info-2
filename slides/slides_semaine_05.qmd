@@ -87,14 +87,13 @@ def tracer_comparaisons(cas):
 :::: {.columns} 
 ::: {.column width="60%"}
 
-Deux mécanismes physiques envisagés:
+Deux mécanismes physiques considérés:
 
 - **Activité volcanique:** déformation, séismes, altération ou effondrement peuvent déstabiliser un édifice.
 - **Précipitations:** l'eau peut augmenter la pression dans les pores et réduire la résistance des matériaux.
 
-::: {.fragment }
 > Les glissements associés à l'activité volcanique et aux précipitations ont-ils des volumes typiques différents?
-:::
+
 
 
 :::
@@ -345,73 +344,145 @@ plt.show()
 ::::
 
 ::: {.notes}
-La statistique $t$ est sans unité. Son signe donne le sens de l'écart entre B et A. Elle ne donne pas une probabilité: pour juger si une telle valeur serait inhabituelle, il faudra d'abord formuler une hypothèse sur les populations et préciser la distribution attendue de $t$ sous cette hypothèse. Les trois valeurs affichées proviennent uniquement des jeux fictifs.
+- Une valeur de $t$ **proche de 0** indique que le *signal* — la différence entre les moyennes au numérateur — est faible par rapport à son incertitude d’échantillonnage au dénominateur;
+- Plus $|t|$ augmente, plus la différence observée est grande relativement à son erreur-type. Une valeur de $t=2.5$ signifie que la différence observée se situe à 2.5 erreurs-types de zéro.
+- La statistique $t$ est sans unité. Son signe donne le sens de l'écart entre B et A.
 :::
 
 # Tester une hypothèse {background-color="#2F4647"}
 
-## Les deux hypothèses
 
-Nous passons de l'écart **observé** dans les échantillons à une question sur les moyennes des **populations**:
+## Poser les hypothèses
 
-$$
-\begin{aligned}
-H_0 &: \mu_B-\mu_A=0 \\
-H_1 &: \mu_B-\mu_A\ne0
-\end{aligned}
-$$
+:::: {.columns}
+::: {.column width="66%"}
 
-$H_0$ suppose une différence moyenne nulle. $H_1$ suppose une différence moyenne non nulle. Le test demande si nos données sont compatibles avec $H_0$, compte tenu de la variabilité d'échantillonnage.
+> A [quel degré]{.alert} sommes-nous sûrs que *l'activité volcanique* produit des volumes de glissements de terrain **différents** de *la précipitation*?
+
+::: {.fragment }
+- **Hypothèse nulle**: $H_0:\mu_V=\mu_P$ 
+  - Il n'y a [aucune vraie différence]{.alert} entre les *moyennes* des deux groupes 
+- **Hypothèse alternative**: $H_1:\mu_V\ne\mu_P$
+  - Les *moyennes* des deux groupes [sont réellement différentes]{.alert}
+
+:::
+
+::: {.fragment }
+Test [de Welsh]{.alert} pour estimer la [valeur $p$]{.alert}.
+:::
+
+:::
+
+
+::: {.column width="4%"}
+:::
+::: {.column width="30%"}
+
+:::: {.img-up-50}
+```{python}
+#| echo: false
+#| fig-class: nostretch
+
+fig = tracer_comparaisons(cas)
+plt.show()
+```
+::::
+
+:::
+::::
 
 ::: {.notes}
-$\mu_A$ et $\mu_B$ désignent les moyennes des populations fictives, distinctes des moyennes observées $\bar{x}_A$ et $\bar{x}_B$. Dans le cours, A et B seront remplacés par les groupes de glissements associés aux précipitations et à l'activité volcanique. Le test est bilatéral.
+1. Jusqu'à maintenant on a observé une différence entre les moyennes. Est-elle due au fait que les volumes proviennent de populations différentes (→ les mécanismes produisent des volumes différents), ou est-elle due au fait que la variabilité des volumes est grande et que l'échantillon observé est trop petit pour la capturer en entier (→ les mécanismes produisent des volumes équivalents, mais la variation observée provient d'un biais d'échantillonnage?).
+   - **QUANTIFICATION**
+2. On pose des hypothèses sur les moyennes des **populations** ($\mu$) et non plus des **échantillons** ($x$)
+3. Test de Welsh: pas besoin d'équivalence des variances
 :::
 
-## Pourquoi le test de Welch?
+## La valeur *p*
 
-Le test de Student classique suppose une **variance commune** aux deux populations comparées.
 
-Le test de **Welch** compare les moyennes sans imposer l'égalité des variances. Il convient donc aussi au cas 3, où le groupe B est plus dispersé. Il suppose toujours des observations indépendantes et une comparaison adaptée à la question scientifique.
 
-::: {.fragment}
 
-Le choix du test découle de la structure des données. Il précède la lecture de la valeur $p$.
+:::: {.columns}
+::: {.column width="66%"}
+
+La valeur $p$ quantifie la [probabilité d'observer la valeur de $t$ calculée]{.alert} s'il n'y avait **aucune différence** entre les deux populations ($H_0$ est vraie)
+
+<style>
+.table-valeur-p table { width: 100%; table-layout: fixed; }
+</style>
+
+<span style="font-size: 0.5em;"></span>
+
+::: {.fragment }
+::: {.table-valeur-p style="width:100%; font-size:0.85em;"}
+
+| Scénario | $\widehat{\Delta}$ | $SE_{\widehat{\Delta}}$ | $t$ | $p$ |
+|:--------|-------------------:|------------------------:|----:|----:|
+| 1 | 0.20 | 0.28 | 0.71 | 0.483 |
+| 2 | 1.20 | 0.28 | 4.24 | 0.001 |
+| 3 | 1.20 | 0.63 | 1.90 | 0.068 |
+
+:::
+:::
+
+<span style="font-size: 0.5em;"></span>
+
+::: {.fragment }
+- $p$ **n'est pas** la probabilité que $H_0$ soit vraie. 
+- $p$ **ne mesure pas** l'amplitude de la différence.
+:::
+
+
 
 :::
 
-::: {.notes}
-Welch n'élimine pas les autres hypothèses: indépendance des observations, qualité de la mesure et adéquation de la comparaison restent nécessaires.
+
+::: {.column width="4%"}
 :::
+::: {.column width="30%"}
 
-## Que signifie la valeur $p$?
+:::: {.img-up-50}
+```{python}
+#| echo: false
+#| fig-class: nostretch
 
-Supposons que $H_0$ soit vraie et que les hypothèses du test tiennent. La valeur $p$ est la probabilité d'obtenir, par échantillonnage, une statistique **au moins aussi éloignée de zéro** que celle observée. Dans un test bilatéral, on considère les deux côtés de la distribution.
-
-::: {.fragment}
-
-Cette valeur **n'est pas** la probabilité que $H_0$ soit vraie. Elle **ne mesure pas** non plus l'amplitude de la différence.
+fig = tracer_comparaisons(cas)
+plt.show()
+```
+::::
 
 :::
+::::
 
-::: {.notes}
-La valeur observée à comparer est la statistique $t$, pas le volume d'un glissement individuel. Le test bilatéral compte les écarts aussi extrêmes dans les deux directions.
-:::
 
-## Les trois valeurs $p$
-
-Chaque courbe représente les valeurs possibles de $t$ **si $H_0$ était vraie**, selon le test de Welch appliqué au cas fictif. Les deux zones colorées représentent les résultats au moins aussi éloignés de zéro que le $t$ observé.
+## Représentation graphique
 
 ```{python}
 #| echo: false
 #| fig-width: 11
-#| fig-height: 3.8
+#| fig-height: 6
 #| out-width: 95%
 #| fig-class: nostretch
 
 x = np.linspace(-5, 5, 600)
-fig, axes = plt.subplots(1, 3, figsize=(11, 3.8), sharey=True)
+fig, axes = plt.subplots(2, 3, figsize=(11, 6), sharex=True)
 
-for ax, resultat in zip(axes, resultats):
+for colonne, ((nom, a, b), resultat) in enumerate(zip(cas, resultats)):
+    ax = axes[0, colonne]
+    for position, valeurs, couleur in [(0, a, "#5b8aab"), (0.55, b, "darkorange")]:
+        ax.scatter(valeurs, position + np.linspace(-0.10, 0.10, len(valeurs)),
+                   color=couleur, s=28, alpha=0.8)
+        ax.plot([valeurs.mean(), valeurs.mean()], [position - 0.14, position + 0.14],
+                color="#23373b", linewidth=3)
+    ax.set_title(nom, fontsize=13)
+    ax.set_xlim(-6, 6)
+    ax.set_ylim(-0.25, 0.80)
+    ax.set_yticks([0, 0.55], ["A", "B"])
+    ax.set_xlabel("Valeur fictive")
+    ax.spines[["top", "right"]].set_visible(False)
+
+    ax = axes[1, colonne]
     t_observe = abs(resultat["t"])
     densite = stats.t.pdf(x, df=resultat["ddl"])
     ax.plot(x, densite, color="#23373b")
@@ -419,46 +490,61 @@ for ax, resultat in zip(axes, resultats):
     ax.axvline(t_observe, color="#23373b", linestyle="--")
     ax.axvline(-t_observe, color="#23373b", linestyle="--")
     p_texte = "p < 0.001" if resultat["p"] < 0.001 else f'p = {resultat["p"]:.3f}'
-    ax.set_title(f'{resultat["nom"][0]} · {p_texte}', fontsize=12)
+    ax.set_title(f't = {resultat["t"]:.2f} · {p_texte}', fontsize=12)
     ax.set_xlabel("$t$ sous $H_0$")
     ax.set_xlim(-5, 5)
     ax.set_ylim(bottom=0)
     ax.spines[["top", "right"]].set_visible(False)
-axes[0].set_ylabel("Densité sous $H_0$")
+
+axes[1, 0].set_ylabel("Probabilité sous $H_0$")
 fig.tight_layout()
+plt.show()
 ```
 
-Dans les cas 1 et 3, un résultat aussi extrême reste relativement plausible sous $H_0$. Dans le cas 2, il serait rare. **La différence observée est pourtant identique dans les cas 2 et 3.**
-
 ::: {.notes}
-Les distributions et les valeurs $p$ sont calculées pour les trois jeux fictifs. Les courbes représentent la distribution théorique de $t$ sous $H_0$ avec les degrés de liberté propres à chaque test de Welch. La surface colorée est une probabilité conditionnelle, pas la probabilité que $H_0$ soit vraie.
+
+- Vertical line: t value
+- Aire des zones oranges: p values
+- Welsh = ici = test bilatéral: On ne décide donc pas à l’avance si les glissements liés à l’activité volcanique ont un volume moyen plus grand ou plus petit que ceux liés aux précipitations.
+
 :::
 
-## Décision statistique et conclusion scientifique
+## Valeur $\alpha$
 
-Fixons $\alpha=0.05$ pour les trois exemples. Dans le **cas 2**, $p<\alpha$: l'écart observé est difficile à expliquer par la seule variabilité d'échantillonnage prévue sous $H_0$. Dans les **cas 1 et 3**, nous ne rejetons pas $H_0$.
 
-Ne pas rejeter $H_0$ ne prouve **pas** que les moyennes des populations sont égales. Dans le cas 3, le signal est aussi grand que dans le cas 2, mais les données plus dispersées laissent davantage d'incertitude.
+- $p$ = probabilité d'observer $t$ sous $H_0$
+- $\alpha$ définit si on [rejette]{.alert} $H_0$ → par exemple $\alpha = 0.05$
+
+<style>
+.table-valeur-p table { width: 100%; table-layout: fixed; }
+</style>
+
+
+::: {.table-valeur-p style="width:100%; font-size:0.85em;"}
+
+| Scénario | $\widehat{\Delta}$ | $SE_{\widehat{\Delta}}$ | $t$ | $p$ |
+|:--------|-------------------:|------------------------:|----:|----:|
+| 1 | 0.20 | 0.28 | 0.71 | 0.483 |
+| 2 | 1.20 | 0.28 | 4.24 | 0.001 |
+| 3 | 1.20 | 0.63 | 1.90 | 0.068 |
+
+:::
+
+- $p<\alpha$: On rejette $H_0$ → on considère que les deux échantillons [proviennent de deux populations différentes]{.alert} en admettant **un risque maximal de 5% de commettre une erreur**.
+- $p>\alpha$: On ne peut pas rejeter $H_0$ → [il n'est pas possible de déclarer]{.alert} que les échantillons proviennent de populations différentes.
+
+
+
+
 
 ::: {.notes}
 Le seuil $\alpha$ contrôle le taux de faux positifs à long terme lorsque $H_0$ et les hypothèses du test sont vraies. Il ne donne pas la probabilité que la conclusion tirée de cet échantillon soit fausse. Ces décisions concernent uniquement les jeux fictifs.
 :::
 
-# Estimer et discuter {background-color="#2F4647"}
+## Intervalle de confiance
 
-## Le test ne donne pas toute la réponse
-
-Le test compare la différence moyenne à **une seule valeur hypothétique: zéro**.
-
-L'**intervalle de confiance** fournit une plage de différences compatibles avec les données et le modèle du test. Il complète l'estimation ponctuelle en indiquant sa précision.
-
-::: {.notes}
-Éviter de présenter l'intervalle comme la probabilité que le paramètre fixe se trouve entre deux bornes déjà calculées. Avec cette méthode, 95 % des intervalles construits sur des échantillons répétés couvriraient la différence de population.
-:::
-
-## Lire un intervalle de confiance
-
-Le point représente la différence estimée entre B et A. Le segment montre l'**intervalle de confiance à 95 %** de cette différence, calculé avec la méthode de Welch. La ligne verticale marque zéro.
+- Intervalle de confiance pour la [différence entre les populations]{.alert} 
+- Calculé à [95%]{.alert} avec le test de Welsh
 
 ```{python}
 #| echo: false
@@ -476,48 +562,51 @@ for position, resultat in zip([3, 2, 1], resultats):
                 fmt="o", color="darkorange", capsize=5, linewidth=2)
 ax.axvline(0, color="#23373b", linestyle="--")
 ax.set_yticks([3, 2, 1], ["1 · Petit écart", "2 · Grand écart", "3 · Plus dispersé"])
-ax.set_xlabel("Différence entre les moyennes (unité fictive)")
+ax.set_xlabel("Différence entre les moyennes")
 ax.set_xlim(-0.8, 3.0)
 ax.set_ylim(0.5, 3.5)
 ax.spines[["top", "right"]].set_visible(False)
 fig.tight_layout()
 ```
 
-Dans le **cas 2**, l'intervalle exclut zéro. Dans les **cas 1 et 3**, zéro reste compatible avec les données. L'intervalle du cas 3 est beaucoup plus large que celui du cas 2, malgré leur même différence estimée.
-
-Dans le cours, vous calculerez l'intervalle sur les **log-volumes** du jeu de données de la séance, puis retranscrirez ses bornes en facteurs multiplicatifs.
-
 ::: {.notes}
-Un intervalle de confiance ne signifie pas qu'il y a 95 % de chances que le paramètre fixe se trouve entre les deux bornes calculées. Avec cette méthode, 95 % des intervalles construits sur des échantillons répétés couvriraient la différence de population. Les trois intervalles concernent uniquement les exemples fictifs.
+- $\widehat{\Delta}$ → différence observée dans l’échantillon (= point)
+- Ici, différence entre populations
 :::
 
-## Retour au catalogue naturel
-
-Les trois exemples fictifs isolent l'effet de l'**écart entre groupes** et de leur **dispersion**. Le fichier synthétique de l'exercice est distinct: ses résultats restent à établir par les étudiants.
-
-Le catalogue réel contient moins de volumes par cause. Il rassemble des événements publiés, dont la disponibilité des mesures peut dépendre du contexte et de la taille de l'événement.
-
-::: {.fragment}
-
-Une petite valeur $p$ dans un exemple simulé ne prouve **aucune relation universelle** entre mécanisme déclencheur et volume des glissements naturels.
-
-:::
-
-::: {.notes}
-Les trois exemples et le fichier d'exercice constituent des démonstrations de méthode, pas des découvertes géologiques. Un retour au catalogue réel demanderait de revoir effectifs, comparabilité des mesures, indépendance et biais de documentation.
-:::
 
 # Aujourd'hui {background-color="#2F4647"}
 
-## Votre investigation
+## À vous
 
-1. Visualisez les deux groupes en volumes bruts, puis en log-volumes. Expliquez pourquoi la seconde comparaison est plus lisible.
-2. Estimez la différence moyenne et traduisez-la en facteur multiplicatif.
-3. Formulez $H_0$ et $H_1$, réalisez le test de Welch et interprétez $t$ et $p$.
-4. Calculez l'intervalle à 95 % et discutez **l'amplitude**, **la précision** et **la portée** de votre conclusion.
+1. Créez un notebook `semaine_05.ipynb` dans le dossier `outils_info`.
+2. Téléchargez le [jeu de données synthétique](../course/data/landslides_volumes_synthetic.csv) et placez-le dans `outils_info/data`.
+3. Suivez la [Semaine 5](../course/semaine_05.qmd): exécutez le code et répondez aux questions avant de consulter les propositions de réponse.
+4. Pour chaque résultat, écrivez ce qu’il signifie pour la comparaison des deux groupes.
+5. Terminez par une conclusion qui distingue les résultats du jeu synthétique de ce que permet d’affirmer le catalogue réel.
 
-**Livrable:** une réponse qui sépare clairement résultat observé, décision statistique et limites de généralisation.
+## Question fil rouge
 
-::: {.notes}
-Renvoyer à la semaine 5 du livre pour les questions, les indices et la documentation des fonctions. Les méthodes de corrélation de la semaine 6 introduiront une autre question: comment deux propriétés numériques varient-elles ensemble?
-:::
+La question [scientifique]{.alert} est:
+
+> Les volumes des glissements associés aux précipitations et à l’activité volcanique diffèrent-ils, et quelle serait l’amplitude de cette différence?
+
+<span style="font-size: 0.5em;"></span>
+
+La question [statistique]{.alert} est:
+
+> L’écart observé entre nos deux échantillons est-il suffisamment précis pour soutenir une différence entre les moyennes des populations représentées?
+
+<span style="font-size: 0.5em;"></span>
+
+À la fin du notebook, nous devrons pouvoir expliquer **l’écart estimé**, **l’incertitude autour de cet écart** et **les limites de la conclusion**.
+
+## Objectifs
+
+À la fin de l’exercice, vous devriez pouvoir:
+
+- [x] choisir une échelle adaptée à la distribution des volumes;
+- [x] estimer et interpréter la différence entre deux moyennes de log-volumes;
+- [x] expliquer le rôle de l’erreur-type dans le test de Welch;
+- [x] interpréter $t$, $p$ et un intervalle de confiance à 95 %;
+- [x] séparer différence observée, inférence statistique et portée scientifique du résultat.

@@ -29,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="slides_semaine_04_files/libs/revealjs/dist/theme/quarto-d48b06b10c2493297ef9b216b6d9b6df.css">
+  <link rel="stylesheet" href="slides_semaine_04_files/libs/revealjs/dist/theme/quarto-1ef741ed831bdecd6a228ffae92db2c6.css">
   <link href="slides_semaine_04_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_semaine_04_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_semaine_04_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -278,7 +278,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </tbody>
 </table>
 <p><span style="font-size: 0.5em;"></span></p>
-<div id="9aac6e20" class="cell" data-fig-class="nostretch" data-fig-height="3" data-fig-width="12" data-execution_count="2">
+<div id="c3b36204" class="cell" data-fig-class="nostretch" data-fig-height="3" data-fig-width="12" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -326,7 +326,7 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 </ul>
 <div class="columns img-up-50">
 <div class="column" style="width:50%;">
-<div id="00a7a0e4" class="cell" data-fig-class="nostretch" data-fig-height="3.7" data-fig-width="5.5" data-execution_count="3">
+<div id="2b79b408" class="cell" data-fig-class="nostretch" data-fig-height="3.7" data-fig-width="5.5" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -337,7 +337,7 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 </div>
 </div><div class="column" style="width:50%;">
 <div class="fragment" data-fragment-index="1">
-<div id="f7e35b87" class="cell" data-fig-class="nostretch" data-fig-height="3.7" data-fig-width="5.5" data-execution_count="4">
+<div id="ae1f3073" class="cell" data-fig-class="nostretch" data-fig-height="3.7" data-fig-width="5.5" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -373,51 +373,21 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 <section>
 <section id="quantifier-la-distribution" class="title-slide slide level1 center" data-background-color="#2F4647">
 <h1>Quantifier la distribution</h1>
+<!-- 
+## Échantillon et population
 
-</section>
-<section id="échantillon-et-population" class="slide level2">
-<h2>Échantillon et population</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">Ensemble considéré</th>
-<th style="text-align: left;">Résumés</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Échantillon</strong></td>
-<td style="text-align: left;">observations disponibles</td>
-<td style="text-align: left;">moyenne <span class="math inline">\(\bar{x}\)</span>, écart-type <span class="math inline">\(s\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><strong>Population</strong></td>
-<td style="text-align: left;">ensemble auquel on voudrait généraliser</td>
-<td style="text-align: left;">moyenne <span class="math inline">\(\mu\)</span>, écart-type <span class="math inline">\(\sigma\)</span></td>
-</tr>
-</tbody>
-</table>
-<p>En <strong>data science</strong>, les données utilisées pour entraîner un modèle sont un échantillon; les nouveaux cas auxquels on souhaite l’appliquer forment la population visée.</p>
-<p>Ici, les statistiques décrivent d’abord les <strong>111 volumes documentés</strong>. Le catalogue ne représente pas nécessairement tous les glissements de terrain.</p>
-<aside class="notes">
-<p>Ce rappel précède volontairement la moyenne et l’écart-type. Les valeurs calculées à partir du catalogue sont des statistiques d’échantillon. L’exemple de data science montre que la population dépend de la question: elle n’est pas simplement « toutes les lignes du fichier ».</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+| | Ensemble considéré | Résumés |
+|:---|:---|:---|
+| **Échantillon** | observations disponibles | moyenne $\bar{x}$, écart-type $s$ |
+| **Population** | ensemble auquel on voudrait généraliser | moyenne $\mu$, écart-type $\sigma$ |
+
+En **data science**, les données utilisées pour entraîner un modèle sont un échantillon; les nouveaux cas auxquels on souhaite l'appliquer forment la population visée.
+
+Ici, les statistiques décrivent d'abord les **111 volumes documentés**. Le catalogue ne représente pas nécessairement tous les glissements de terrain.
+
+::: {.notes}
+Ce rappel précède volontairement la moyenne et l'écart-type. Les valeurs calculées à partir du catalogue sont des statistiques d'échantillon. L'exemple de data science montre que la population dépend de la question: elle n'est pas simplement « toutes les lignes du fichier ».
+::: -->
 </section>
 <section id="position" class="slide level2">
 <h2>Position</h2>
@@ -426,7 +396,7 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 <li><strong>Médiane</strong>: quel volume partage les observations ordonnées <span class="alert">en deux moitiés</span>?</li>
 </ul>
 <div class="fragment">
-<div id="ce24be29" class="cell" data-fig-class="nostretch" data-execution_count="5">
+<div id="cf660114" class="cell" data-fig-class="nostretch" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -453,24 +423,67 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 <section id="dispersion" class="slide level2">
 <h2>Dispersion</h2>
 <ul>
-<li><strong>Étendue</strong>: Distance entre minimum et maximum
-<ul>
-<li><em>Sensibilité aux extrêmes</em> → très forte</li>
-</ul></li>
-<li><strong>Écart-type</strong>: Écarts de toutes les valeurs à la moyenne
-<ul>
-<li><em>Sensibilité aux extrêmes</em> → forte</li>
-</ul></li>
-<li><strong>Interquartile range</strong> (IQR): Espace entre 25ème (<span class="math inline">\(Q_1\)</span>) et 75ème (<span class="math inline">\(Q_3\)</span>) <em>percentiles</em>
-<ul>
-<li><em>Sensibilité aux extrêmes</em> → faible</li>
-</ul></li>
+<li><strong>Étendue</strong>: Distance entre minimum et maximum</li>
+<li><strong>Écart-type</strong>: Écarts de toutes les valeurs à la moyenne</li>
+<li><strong>Interquartile range</strong> (IQR): Espace entre 25ème (<span class="math inline">\(Q_1\)</span>) et 75ème (<span class="math inline">\(Q_3\)</span>) <em>percentiles</em></li>
 </ul>
-<div class="fragment">
-<p>Une grande moyenne et un grand écart-type peuvent résulter de quelques glissements immenses. La <strong>médiane et l’IQR</strong> décrivent mieux le centre de cette distribution asymétrique.</p>
+<div id="2885614f" class="cell" data-fig-class="nostretch" data-fig-height="3.5" data-fig-width="9" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-7-output-1.png" width="831" height="300"></p>
+</figure>
+</div>
+</div>
 </div>
 <aside class="notes">
-<p>IQR = Q3 - Q1. La notion d’écart-type est abordée dans le cours avec l’équation calculée sur l’échantillon. Le choix d’un résumé dépend de la question et de la forme observée.</p>
+<p>Ces volumes sont fictifs. Les trois segments utilisent la même échelle que l’histogramme: minimum–maximum, moyenne ± écart-type de l’échantillon et Q1–Q3. La moitié de la longueur du segment central représente un écart-type, et non un intervalle de confiance. IQR = Q3 - Q1. La notion d’écart-type est abordée dans le cours avec l’équation calculée sur l’échantillon. Le choix d’un résumé dépend de la question et de la forme observée.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dispersion-et-valeurs-extrêmes" class="slide level2">
+<h2>Dispersion et valeurs extrêmes</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="1">
+<div id="c77ba883" class="cell" data-fig-class="nostretch" data-fig-height="3.4" data-fig-width="10" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-9-output-1.png" width="927" height="291"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment fade-in" data-fragment-index="1">
+<div id="dfe7e850" class="cell" data-fig-class="nostretch" data-fig-height="3.4" data-fig-width="10" data-execution_count="9">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-10-output-1.png" width="927" height="291"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li>Une <span class="alert">grande moyenne</span> et un <span class="alert">grand écart-type</span> peuvent résulter de <strong>quelques glissements immenses</strong>.</li>
+<li>La <span class="alert">médiane et l’IQR</span> conviennent mieux aux <strong>distributions asymétriques</strong>.</li>
+</ul>
+</div>
+<aside class="notes">
+<p>Les neuf volumes fictifs sont d’abord 1 à 9 millions de m³. Remplacer uniquement 9 par 20 fait passer l’étendue de 8 à 19 et l’écart-type de l’échantillon de 2.74 à 5.65, alors que Q1 = 3, la médiane = 5, Q3 = 7 et l’IQR = 4 restent inchangés. Le segment «moyenne ± s» montre une dispersion descriptive: il ne s’agit pas d’un intervalle de confiance.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -489,55 +502,55 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 <div class="img-up-50">
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="1">
-<div id="2d4b91cd" class="cell" data-fig-class="nostretch" data-fig-height="4.5" data-fig-width="9" data-execution_count="7">
+<div id="3c804120" class="cell" data-fig-class="nostretch" data-fig-height="4.5" data-fig-width="9" data-execution_count="11">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-8-output-1.png" width="874" height="440"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-12-output-1.png" width="874" height="440"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div class="fragment fade-in-then-out" data-fragment-index="1">
-<div id="46f4f714" class="cell" data-fig-class="nostretch" data-fig-height="4.5" data-fig-width="9" data-execution_count="8">
+<div id="6e605a1c" class="cell" data-fig-class="nostretch" data-fig-height="4.5" data-fig-width="9" data-execution_count="12">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-9-output-1.png" width="874" height="440"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-13-output-1.png" width="874" height="440"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div class="fragment fade-in-then-out" data-fragment-index="2">
-<div id="028e2d63" class="cell" data-fig-class="nostretch" data-fig-height="4.5" data-fig-width="9" data-execution_count="9">
+<div id="cb484334" class="cell" data-fig-class="nostretch" data-fig-height="4.5" data-fig-width="9" data-execution_count="13">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-10-output-1.png" width="874" height="440"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-14-output-1.png" width="874" height="440"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div class="fragment fade-in-then-out" data-fragment-index="3">
-<div id="4bcbd66d" class="cell" data-fig-class="nostretch" data-fig-height="4.5" data-fig-width="9" data-execution_count="10">
+<div id="bbf684ea" class="cell" data-fig-class="nostretch" data-fig-height="4.5" data-fig-width="9" data-execution_count="14">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-11-output-1.png" width="874" height="440"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-15-output-1.png" width="874" height="440"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div class="fragment" data-fragment-index="4">
-<div id="d9dcb7b0" class="cell" data-fig-class="nostretch" data-fig-height="5.4" data-fig-width="12" data-execution_count="11">
+<div id="8605a9f4" class="cell" data-fig-class="nostretch" data-fig-height="5.4" data-fig-width="12" data-execution_count="15">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-12-output-1.png" width="1157" height="523"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-16-output-1.png" width="1157" height="523"></p>
 </figure>
 </div>
 </div>
@@ -571,22 +584,22 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 <div class="column" style="width:65%;">
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="1">
-<div id="a71804aa" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="12">
+<div id="e5f970f6" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="16">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-13-output-1.png" width="735" height="445"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-17-output-1.png" width="735" height="445"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div class="fragment" data-fragment-index="1">
-<div id="49eebebb" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="13">
+<div id="59cccc8d" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-14-output-1.png" width="735" height="445"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-18-output-1.png" width="735" height="445"></p>
 </figure>
 </div>
 </div>
@@ -620,22 +633,22 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 <div class="column" style="width:65%;">
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="1">
-<div id="021b3851" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="14">
+<div id="142985e1" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-15-output-1.png" width="735" height="445"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-19-output-1.png" width="735" height="445"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div class="fragment" data-fragment-index="1">
-<div id="c27cfc41" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="15">
+<div id="7aa6199b" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="19">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-16-output-1.png" width="735" height="445"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-20-output-1.png" width="735" height="445"></p>
 </figure>
 </div>
 </div>
@@ -656,22 +669,22 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 <div class="column" style="width:65%;">
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="1">
-<div id="0898fdd4" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="16">
+<div id="9e0136b3" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="20">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-17-output-1.png" width="735" height="445"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-21-output-1.png" width="735" height="445"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div class="fragment" data-fragment-index="1">
-<div id="f20cd7ee" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="17">
+<div id="4210495a" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="21">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-18-output-1.png" width="735" height="445"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-22-output-1.png" width="735" height="445"></p>
 </figure>
 </div>
 </div>
@@ -705,22 +718,22 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 <div class="column" style="width:65%;">
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="1">
-<div id="7c76f861" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="18">
+<div id="21a43816" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="22">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-19-output-1.png" width="735" height="445"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-23-output-1.png" width="735" height="445"></p>
 </figure>
 </div>
 </div>
 </div>
 </div>
 <div class="fragment" data-fragment-index="1">
-<div id="256f1105" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="19">
+<div id="19720704" class="cell" data-fig-class="nostretch" data-fig-height="5" data-fig-width="8" data-execution_count="23">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-20-output-1.png" width="735" height="445"></p>
+<p><img data-src="slides_semaine_04_files/figure-revealjs/cell-24-output-1.png" width="735" height="445"></p>
 </figure>
 </div>
 </div>
@@ -759,7 +772,7 @@ Faire proposer une réponse avant de dévoiler la suite. L'identifiant sert à r
 
 ## Le code minimal de la séance
 
-::: {#80c17886 .cell execution_count=20}
+::: {#2027341c .cell execution_count=24}
 ``` {.python .cell-code}
 fig, ax = plt.subplots()                         # <1>
 sns.histplot(x=volume, log_scale=True, ax=ax)   # <2>

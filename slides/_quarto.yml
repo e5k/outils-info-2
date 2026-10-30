@@ -43,5 +43,5 @@ author:
     orcid: 0000-0002-1919-9473
     email: sebastien.biasse@unige.ch
     affiliation: 1st floor, office 103
-bibliography: ../OI2.bib
-csl: ../bulletin-of-volcanology.csl
+bibliography: ../assets/OI2.bib
+csl: ../assets/bulletin-of-volcanology.csl

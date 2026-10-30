@@ -1,6 +1,6 @@
 ---
 title: "Du catalogue à l’échantillon analysable"
-draft: true
+draft: false
 answers: true
 execute:
   output: false
@@ -16,6 +16,11 @@ other-links:
 
 from pywebexercises.exercises import longmcq, torf
 ```
+
+[{{< fa download >}} Télécharger les données](data/Dohmen_et-al_landslides_clean.csv){.btn .btn-download download="Dohmen_et-al_landslides_clean.csv"}
+[{{< fa display >}} Présentation HTML](../slides/slides_semaine_03.html){.btn .btn-download target="_blank"}
+[{{< fa file-pdf >}} Présentation PDF](../slides/slides_semaine_03.pdf){.btn .btn-download target="_blank"}
+
 
 ## Introduction
 
@@ -237,7 +242,7 @@ df[["status_clean"]].value_counts(dropna=False).reset_index(name="n")   # <2>
 -   *drop*: supprimer, abandonner
 -   *na*: *non-available* - ou *pas disponible*
 
-`dropna` contrôle le comportement de la fonction.
+Dans @tsunamis-preparation-statuts, `dropna` contrôle le comportement de la fonction.
 
 -   `dropna=True`: La fonction applique son comportement en ignorant les valeurs non disponibles
 -   `dropna=False`: La fonction les garde.

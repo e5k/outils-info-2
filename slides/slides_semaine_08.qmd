@@ -1,0 +1,137 @@
+---
+title: "Semaine 8 — Évaluer une relation ajustée"
+subtitle: "Outils informatiques pour les géosciences II"
+lang: fr
+---
+
+```{python}
+#| include: false
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sns.set_context("talk")
+plt.style.use("../assets/plots.mplstyle")
+```
+
+## Types d'association
+
+```{python}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.2
+#| out-width: 95%
+#| fig-class: nostretch
+
+rng = np.random.default_rng(6)
+x = np.linspace(0.05, 1, 30)
+exemples = [
+    ("Linéaire", x + rng.normal(0, 0.10, len(x))),
+    ("Monotone, courbe", x**3 + rng.normal(0, 0.06, len(x))),
+    ("Non monotone (en U)", 4 * (x - x.mean())**2 + rng.normal(0, 0.08, len(x))),
+]
+
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.2), sharex=True, sharey=True)
+for ax, (titre, y) in zip(axes, exemples):
+    ax.scatter(x, y, color="darkorange", s=45)
+    ax.set_title(titre)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.spines[["top", "right"]].set_visible(False)
+axes[1].set_xlabel("Propriété X")
+axes[0].set_ylabel("Propriété Y")
+fig.tight_layout()
+```
+
+- **Question**: Comment $Y$ se comporte quand $X$ varie?
+- **Prochaine étape**: [Modélisation]{.alert} d'une [relation]{.alert}
+
+::: {.notes}
+Demander ce qui arrive à Y lorsque X augmente. Une relation monotone garde le même sens de variation, même si elle n'est pas rectiligne. Dans le troisième panneau, Y diminue puis augmente: une structure nette peut ainsi donner des coefficients de Pearson et de Spearman proches de zéro. Ces figures ne représentent pas les grès du cours.
+:::
+
+## Porosité et perméabilité d'échantillons de grès
+
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4.2
+#| out-width: 85%
+#| fig-class: nostretch
+#| fig-cap: "Données: [Equinor, champ de Volve](https://www.equinor.com/energy/volve-data-sharing). Graphique adapté de [McDonald (2020)](https://towardsdatascience.com/porosity-permeability-relationships-using-linear-regression-in-python-eef406dc6997/)."
+
+carottes = pd.read_csv("data/15_9-19A-CORE.csv")
+mesures = carottes[["CPOR", "CKHG"]].dropna()
+mesures = mesures[(mesures["CPOR"] > 0) & (mesures["CKHG"] > 0)]
+
+import statsmodels.api as sm
+
+modele = sm.OLS(
+    np.log10(mesures["CKHG"]),
+    sm.add_constant(mesures["CPOR"]),
+).fit()
+
+porosite = np.linspace(mesures["CPOR"].min(), mesures["CPOR"].max(), 200)
+permeabilite_predite = 10 ** (
+    modele.params["const"] + modele.params["CPOR"] * porosite
+)
+
+fig, ax = plt.subplots(figsize=(9, 4.2))
+ax.scatter(mesures["CPOR"], mesures["CKHG"], s=18, color="darkorange", alpha=0.7)
+ax.plot(porosite, permeabilite_predite, color=plt.rcParams["axes.edgecolor"], linewidth=2.5)
+ax.set_yscale("log")
+ax.set_xlim(0, 40)
+ax.set_ylim(0.01, 100000)
+ax.set_xlabel("Porosité de l'échantillon (%)")
+ax.set_ylabel("Perméabilité de l'échantillon (mD)")
+ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+
+Pourquoi des échantillons de **porosité comparable** peuvent-ils avoir des **perméabilités très différentes**?
+
+::: {.notes}
+Les 557 points correspondent aux paires de mesures positives et complètes de porosité CPOR et de perméabilité horizontale au gaz CKHG publiées avec le notebook de McDonald: https://github.com/andymcdgeo/Petrophysics-Python-Series/blob/master/Data/15_9-19A-CORE.csv. La ligne reproduit sa régression des moindres carrés de log10(CKHG) sur CPOR, puis revient à l'échelle de perméabilité. Elle rappelle le modèle étudié en semaine 7 avant de passer à l'examen des résidus. L'axe horizontal s'étend à 40 % pour conserver les cinq observations au-delà de 30 %, masquées dans la figure originale. Il s'agit d'un autre jeu de données que celui des exercices.
+:::
+
+## Ce que révèlent les résidus
+
+```{python}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.2
+#| out-width: 95%
+#| fig-class: nostretch
+
+rng = np.random.default_rng(6)
+x = np.linspace(0.05, 1, 30)
+y = x + rng.normal(0, 0.10, len(x))
+
+residus = [
+    ("Sous-ajustement", y - y.mean()),
+    ("Bon compromis", y - np.polyval(np.polyfit(x, y, 1), x)),
+    ("Surajustement", np.zeros_like(y)),
+]
+
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.2), sharex=True, sharey=True)
+for ax, (titre, ecarts) in zip(axes, residus):
+    ax.axhline(0, color=plt.rcParams["axes.edgecolor"], linewidth=2)
+    ax.scatter(x, ecarts, color="darkorange", s=38, zorder=3)
+    ax.set_title(titre)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.spines[["top", "right"]].set_visible(False)
+axes[1].set_xlabel("Propriété X")
+axes[0].set_ylabel("Résidu")
+fig.tight_layout()
+```
+
+- **Résidu** = valeur observée [moins]{.alert} valeur prédite
+  - Un [motif]{.alert} dans les résidus révèle [une relation manquée]{.alert}
+  - Des [résidus nuls]{.alert} ne garantissent pas de [bonnes prédictions]{.alert}
+
+::: {.notes}
+Les panneaux reprennent les observations et les trois modèles présentés en semaine 7. À gauche, les résidus augmentent avec X: le modèle constant manque la tendance linéaire. Au centre, ils fluctuent autour de zéro sans motif évident. À droite, le modèle passe par tous les points et donne des résidus nuls sur ces données, mais il peut mal prédire de nouvelles observations. Cette dernière propriété ne peut pas être évaluée à partir des seuls résidus d'ajustement.
+:::

@@ -12,6 +12,7 @@ project:
     - "slides/*_files/**"
     - "slides/img/**"
     - "slides/mathjax-config.js"
+    - "course/img/champs_norvegiens.png"
 
 book:
   title: "Outils informatiques appliqués aux géosciences II"
@@ -53,13 +54,14 @@ book:
         - appendices/data_sandstones.qmd
     - part: "Autres"
       chapters:
-        - intro_0013.qmd
-    - references.qmd
+        - appendices/intro_0013.qmd
+        - appendices/intro_jupyter.qmd
+    - appendices/references.qmd
   page-footer:
     center: "© 2026 - [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr) - Sébastien Biass"
 
-bibliography: OI2.bib
-csl: bulletin-of-volcanology.csl
+bibliography: assets/OI2.bib
+csl: assets/bulletin-of-volcanology.csl
 jupyter: python3
 keep-ipynb: false
 lang: fr

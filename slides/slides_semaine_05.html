@@ -32,7 +32,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="slides_semaine_05_files/libs/revealjs/dist/theme/quarto-d48b06b10c2493297ef9b216b6d9b6df.css">
+  <link rel="stylesheet" href="slides_semaine_05_files/libs/revealjs/dist/theme/quarto-1ef741ed831bdecd6a228ffae92db2c6.css">
   <link href="slides_semaine_05_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides_semaine_05_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides_semaine_05_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -189,16 +189,14 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <!-- BEGIN COL -->
 <div class="columns">
 <div class="column" style="width:60%;">
-<p>Deux mécanismes physiques envisagés:</p>
+<p>Deux mécanismes physiques considérés:</p>
 <ul>
 <li><strong>Activité volcanique:</strong> déformation, séismes, altération ou effondrement peuvent déstabiliser un édifice.</li>
 <li><strong>Précipitations:</strong> l’eau peut augmenter la pression dans les pores et réduire la résistance des matériaux.</li>
 </ul>
-<div class="fragment">
 <blockquote>
 <p>Les glissements associés à l’activité volcanique et aux précipitations ont-ils des volumes typiques différents?</p>
 </blockquote>
-</div>
 </div><div class="column" style="width:4%;">
 
 </div><div class="column" style="width:36%;">
@@ -263,7 +261,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="87afdf40" class="cell" data-fig-class="nostretch" data-execution_count="2">
+<div id="401ce431" class="cell" data-fig-class="nostretch" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -329,7 +327,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="6654a662" class="cell" data-fig-class="nostretch" data-execution_count="3">
+<div id="08022cc5" class="cell" data-fig-class="nostretch" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -416,7 +414,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="aa45e7f7" class="cell" data-fig-class="nostretch" data-execution_count="4">
+<div id="35d39f4d" class="cell" data-fig-class="nostretch" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -491,7 +489,7 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="203b9408" class="cell" data-fig-class="nostretch" data-execution_count="5">
+<div id="64dccaf7" class="cell" data-fig-class="nostretch" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -503,7 +501,11 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 </div>
 </div></div>
 <aside class="notes">
-<p>La statistique <span class="math inline">\(t\)</span> est sans unité. Son signe donne le sens de l’écart entre B et A. Elle ne donne pas une probabilité: pour juger si une telle valeur serait inhabituelle, il faudra d’abord formuler une hypothèse sur les populations et préciser la distribution attendue de <span class="math inline">\(t\)</span> sous cette hypothèse. Les trois valeurs affichées proviennent uniquement des jeux fictifs.</p>
+<ul>
+<li>Une valeur de <span class="math inline">\(t\)</span> <strong>proche de 0</strong> indique que le <em>signal</em> — la différence entre les moyennes au numérateur — est faible par rapport à son incertitude d’échantillonnage au dénominateur;</li>
+<li>Plus <span class="math inline">\(|t|\)</span> augmente, plus la différence observée est grande relativement à son erreur-type. Une valeur de <span class="math inline">\(t=2.5\)</span> signifie que la différence observée se situe à 2.5 erreurs-types de zéro.</li>
+<li>La statistique <span class="math inline">\(t\)</span> est sans unité. Son signe donne le sens de l’écart entre B et A.</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -521,86 +523,52 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 <h1>Tester une hypothèse</h1>
 
 </section>
-<section id="les-deux-hypothèses" class="slide level2">
-<h2>Les deux hypothèses</h2>
-<p>Nous passons de l’écart <strong>observé</strong> dans les échantillons à une question sur les moyennes des <strong>populations</strong>:</p>
-<p><span class="math display">\[
-\begin{aligned}
-H_0 &amp;: \mu_B-\mu_A=0 \\
-H_1 &amp;: \mu_B-\mu_A\ne0
-\end{aligned}
-\]</span></p>
-<p><span class="math inline">\(H_0\)</span> suppose une différence moyenne nulle. <span class="math inline">\(H_1\)</span> suppose une différence moyenne non nulle. Le test demande si nos données sont compatibles avec <span class="math inline">\(H_0\)</span>, compte tenu de la variabilité d’échantillonnage.</p>
-<aside class="notes">
-<p><span class="math inline">\(\mu_A\)</span> et <span class="math inline">\(\mu_B\)</span> désignent les moyennes des populations fictives, distinctes des moyennes observées <span class="math inline">\(\bar{x}_A\)</span> et <span class="math inline">\(\bar{x}_B\)</span>. Dans le cours, A et B seront remplacés par les groupes de glissements associés aux précipitations et à l’activité volcanique. Le test est bilatéral.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="pourquoi-le-test-de-welch" class="slide level2">
-<h2>Pourquoi le test de Welch?</h2>
-<p>Le test de Student classique suppose une <strong>variance commune</strong> aux deux populations comparées.</p>
-<p>Le test de <strong>Welch</strong> compare les moyennes sans imposer l’égalité des variances. Il convient donc aussi au cas 3, où le groupe B est plus dispersé. Il suppose toujours des observations indépendantes et une comparaison adaptée à la question scientifique.</p>
+<section id="poser-les-hypothèses" class="slide level2">
+<h2>Poser les hypothèses</h2>
+<div class="columns">
+<div class="column" style="width:66%;">
+<blockquote>
+<p>A <span class="alert">quel degré</span> sommes-nous sûrs que <em>l’activité volcanique</em> produit des volumes de glissements de terrain <strong>différents</strong> de <em>la précipitation</em>?</p>
+</blockquote>
 <div class="fragment">
-<p>Le choix du test découle de la structure des données. Il précède la lecture de la valeur <span class="math inline">\(p\)</span>.</p>
+<ul>
+<li><strong>Hypothèse nulle</strong>: <span class="math inline">\(H_0:\mu_V=\mu_P\)</span>
+<ul>
+<li>Il n’y a <span class="alert">aucune vraie différence</span> entre les <em>moyennes</em> des deux groupes</li>
+</ul></li>
+<li><strong>Hypothèse alternative</strong>: <span class="math inline">\(H_1:\mu_V\ne\mu_P\)</span>
+<ul>
+<li>Les <em>moyennes</em> des deux groupes <span class="alert">sont réellement différentes</span></li>
+</ul></li>
+</ul>
 </div>
-<aside class="notes">
-<p>Welch n’élimine pas les autres hypothèses: indépendance des observations, qualité de la mesure et adéquation de la comparaison restent nécessaires.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="que-signifie-la-valeur-p" class="slide level2">
-<h2>Que signifie la valeur <span class="math inline">\(p\)</span>?</h2>
-<p>Supposons que <span class="math inline">\(H_0\)</span> soit vraie et que les hypothèses du test tiennent. La valeur <span class="math inline">\(p\)</span> est la probabilité d’obtenir, par échantillonnage, une statistique <strong>au moins aussi éloignée de zéro</strong> que celle observée. Dans un test bilatéral, on considère les deux côtés de la distribution.</p>
 <div class="fragment">
-<p>Cette valeur <strong>n’est pas</strong> la probabilité que <span class="math inline">\(H_0\)</span> soit vraie. Elle <strong>ne mesure pas</strong> non plus l’amplitude de la différence.</p>
+<p>Test <span class="alert">de Welsh</span> pour estimer la <span class="alert">valeur <span class="math inline">\(p\)</span></span>.</p>
 </div>
-<aside class="notes">
-<p>La valeur observée à comparer est la statistique <span class="math inline">\(t\)</span>, pas le volume d’un glissement individuel. Le test bilatéral compte les écarts aussi extrêmes dans les deux directions.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="les-trois-valeurs-p" class="slide level2">
-<h2>Les trois valeurs <span class="math inline">\(p\)</span></h2>
-<p>Chaque courbe représente les valeurs possibles de <span class="math inline">\(t\)</span> <strong>si <span class="math inline">\(H_0\)</span> était vraie</strong>, selon le test de Welch appliqué au cas fictif. Les deux zones colorées représentent les résultats au moins aussi éloignés de zéro que le <span class="math inline">\(t\)</span> observé.</p>
-<div id="2219f165" class="cell" data-fig-class="nostretch" data-fig-height="3.8" data-fig-width="11" data-execution_count="6">
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:30%;">
+<div class="img-up-50">
+<div id="fb716773" class="cell" data-fig-class="nostretch" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-7-output-1.png" width="1030" height="329"></p>
+<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-7-output-1.png" width="303" height="566"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Dans les cas 1 et 3, un résultat aussi extrême reste relativement plausible sous <span class="math inline">\(H_0\)</span>. Dans le cas 2, il serait rare. <strong>La différence observée est pourtant identique dans les cas 2 et 3.</strong></p>
+</div>
+</div></div>
 <aside class="notes">
-<p>Les distributions et les valeurs <span class="math inline">\(p\)</span> sont calculées pour les trois jeux fictifs. Les courbes représentent la distribution théorique de <span class="math inline">\(t\)</span> sous <span class="math inline">\(H_0\)</span> avec les degrés de liberté propres à chaque test de Welch. La surface colorée est une probabilité conditionnelle, pas la probabilité que <span class="math inline">\(H_0\)</span> soit vraie.</p>
+<ol type="1">
+<li>Jusqu’à maintenant on a observé une différence entre les moyennes. Est-elle due au fait que les volumes proviennent de populations différentes (→ les mécanismes produisent des volumes différents), ou est-elle due au fait que la variabilité des volumes est grande et que l’échantillon observé est trop petit pour la capturer en entier (→ les mécanismes produisent des volumes équivalents, mais la variation observée provient d’un biais d’échantillonnage?).
+<ul>
+<li><strong>QUANTIFICATION</strong></li>
+</ul></li>
+<li>On pose des hypothèses sur les moyennes des <strong>populations</strong> (<span class="math inline">\(\mu\)</span>) et non plus des <strong>échantillons</strong> (<span class="math inline">\(x\)</span>)</li>
+<li>Test de Welsh: pas besoin d’équivalence des variances</li>
+</ol>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -613,10 +581,154 @@ H_1 &amp;: \mu_B-\mu_A\ne0
           display:block!important;
       }</style></aside>
 </section>
-<section id="décision-statistique-et-conclusion-scientifique" class="slide level2">
-<h2>Décision statistique et conclusion scientifique</h2>
-<p>Fixons <span class="math inline">\(\alpha=0.05\)</span> pour les trois exemples. Dans le <strong>cas 2</strong>, <span class="math inline">\(p&lt;\alpha\)</span>: l’écart observé est difficile à expliquer par la seule variabilité d’échantillonnage prévue sous <span class="math inline">\(H_0\)</span>. Dans les <strong>cas 1 et 3</strong>, nous ne rejetons pas <span class="math inline">\(H_0\)</span>.</p>
-<p>Ne pas rejeter <span class="math inline">\(H_0\)</span> ne prouve <strong>pas</strong> que les moyennes des populations sont égales. Dans le cas 3, le signal est aussi grand que dans le cas 2, mais les données plus dispersées laissent davantage d’incertitude.</p>
+<section id="la-valeur-p" class="slide level2">
+<h2>La valeur <em>p</em></h2>
+<div class="columns">
+<div class="column" style="width:66%;">
+<p>La valeur <span class="math inline">\(p\)</span> quantifie la <span class="alert">probabilité d’observer la valeur de <span class="math inline">\(t\)</span> calculée</span> s’il n’y avait <strong>aucune différence</strong> entre les deux populations (<span class="math inline">\(H_0\)</span> est vraie)</p>
+<style>
+.table-valeur-p table { width: 100%; table-layout: fixed; }
+</style>
+<p><span style="font-size: 0.5em;"></span></p>
+<div class="fragment">
+<div class="table-valeur-p" style="width:100%; font-size:0.85em;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Scénario</th>
+<th style="text-align: right;"><span class="math inline">\(\widehat{\Delta}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(SE_{\widehat{\Delta}}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.483</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">4.24</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">1.90</td>
+<td style="text-align: right;">0.068</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><span style="font-size: 0.5em;"></span></p>
+<div class="fragment">
+<ul>
+<li><span class="math inline">\(p\)</span> <strong>n’est pas</strong> la probabilité que <span class="math inline">\(H_0\)</span> soit vraie.</li>
+<li><span class="math inline">\(p\)</span> <strong>ne mesure pas</strong> l’amplitude de la différence.</li>
+</ul>
+</div>
+</div><div class="column" style="width:4%;">
+
+</div><div class="column" style="width:30%;">
+<div class="img-up-50">
+<div id="1a5ae042" class="cell" data-fig-class="nostretch" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-8-output-1.png" width="303" height="566"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="représentation-graphique" class="slide level2">
+<h2>Représentation graphique</h2>
+<div id="cb89c8f9" class="cell" data-fig-class="nostretch" data-fig-height="6" data-fig-width="11" data-execution_count="8">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-9-output-1.png" width="1021" height="541"></p>
+</figure>
+</div>
+</div>
+</div>
+<aside class="notes">
+<ul>
+<li>Vertical line: t value</li>
+<li>Aire des zones oranges: p values</li>
+<li>Welsh = ici = test bilatéral: On ne décide donc pas à l’avance si les glissements liés à l’activité volcanique ont un volume moyen plus grand ou plus petit que ceux liés aux précipitations.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="valeur-alpha" class="slide level2">
+<h2>Valeur <span class="math inline">\(\alpha\)</span></h2>
+<ul>
+<li><span class="math inline">\(p\)</span> = probabilité d’observer <span class="math inline">\(t\)</span> sous <span class="math inline">\(H_0\)</span></li>
+<li><span class="math inline">\(\alpha\)</span> définit si on <span class="alert">rejette</span> <span class="math inline">\(H_0\)</span> → par exemple <span class="math inline">\(\alpha = 0.05\)</span></li>
+</ul>
+<style>
+.table-valeur-p table { width: 100%; table-layout: fixed; }
+</style>
+<div class="table-valeur-p" style="width:100%; font-size:0.85em;">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Scénario</th>
+<th style="text-align: right;"><span class="math inline">\(\widehat{\Delta}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(SE_{\widehat{\Delta}}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: right;">0.20</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.483</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">4.24</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">1.90</td>
+<td style="text-align: right;">0.068</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><span class="math inline">\(p&lt;\alpha\)</span>: On rejette <span class="math inline">\(H_0\)</span> → on considère que les deux échantillons <span class="alert">proviennent de deux populations différentes</span> en admettant <strong>un risque maximal de 5% de commettre une erreur</strong>.</li>
+<li><span class="math inline">\(p&gt;\alpha\)</span>: On ne peut pas rejeter <span class="math inline">\(H_0\)</span> → <span class="alert">il n’est pas possible de déclarer</span> que les échantillons proviennent de populations différentes.</li>
+</ul>
 <aside class="notes">
 <p>Le seuil <span class="math inline">\(\alpha\)</span> contrôle le taux de faux positifs à long terme lorsque <span class="math inline">\(H_0\)</span> et les hypothèses du test sont vraies. Il ne donne pas la probabilité que la conclusion tirée de cet échantillon soit fausse. Ces décisions concernent uniquement les jeux fictifs.</p>
 <style type="text/css">
@@ -630,67 +742,27 @@ H_1 &amp;: \mu_B-\mu_A\ne0
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section></section>
-<section>
-<section id="estimer-et-discuter" class="title-slide slide level1 center" data-background-color="#2F4647">
-<h1>Estimer et discuter</h1>
-
 </section>
-<section id="le-test-ne-donne-pas-toute-la-réponse" class="slide level2">
-<h2>Le test ne donne pas toute la réponse</h2>
-<p>Le test compare la différence moyenne à <strong>une seule valeur hypothétique: zéro</strong>.</p>
-<p>L’<strong>intervalle de confiance</strong> fournit une plage de différences compatibles avec les données et le modèle du test. Il complète l’estimation ponctuelle en indiquant sa précision.</p>
-<aside class="notes">
-<p>Éviter de présenter l’intervalle comme la probabilité que le paramètre fixe se trouve entre deux bornes déjà calculées. Avec cette méthode, 95 % des intervalles construits sur des échantillons répétés couvriraient la différence de population.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="lire-un-intervalle-de-confiance" class="slide level2">
-<h2>Lire un intervalle de confiance</h2>
-<p>Le point représente la différence estimée entre B et A. Le segment montre l’<strong>intervalle de confiance à 95 %</strong> de cette différence, calculé avec la méthode de Welch. La ligne verticale marque zéro.</p>
-<div id="eb1cfffb" class="cell" data-fig-class="nostretch" data-fig-height="4" data-fig-width="10" data-execution_count="7">
+<section id="intervalle-de-confiance" class="slide level2">
+<h2>Intervalle de confiance</h2>
+<ul>
+<li>Intervalle de confiance pour la <span class="alert">différence entre les populations</span></li>
+<li>Calculé à <span class="alert">95%</span> avec le test de Welsh</li>
+</ul>
+<div id="c5888535" class="cell" data-fig-class="nostretch" data-fig-height="4" data-fig-width="10" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-8-output-1.png" width="927" height="351"></p>
+<p><img data-src="slides_semaine_05_files/figure-revealjs/cell-10-output-1.png" width="927" height="352"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>Dans le <strong>cas 2</strong>, l’intervalle exclut zéro. Dans les <strong>cas 1 et 3</strong>, zéro reste compatible avec les données. L’intervalle du cas 3 est beaucoup plus large que celui du cas 2, malgré leur même différence estimée.</p>
-<p>Dans le cours, vous calculerez l’intervalle sur les <strong>log-volumes</strong> du jeu de données de la séance, puis retranscrirez ses bornes en facteurs multiplicatifs.</p>
 <aside class="notes">
-<p>Un intervalle de confiance ne signifie pas qu’il y a 95 % de chances que le paramètre fixe se trouve entre les deux bornes calculées. Avec cette méthode, 95 % des intervalles construits sur des échantillons répétés couvriraient la différence de population. Les trois intervalles concernent uniquement les exemples fictifs.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="retour-au-catalogue-naturel" class="slide level2">
-<h2>Retour au catalogue naturel</h2>
-<p>Les trois exemples fictifs isolent l’effet de l’<strong>écart entre groupes</strong> et de leur <strong>dispersion</strong>. Le fichier synthétique de l’exercice est distinct: ses résultats restent à établir par les étudiants.</p>
-<p>Le catalogue réel contient moins de volumes par cause. Il rassemble des événements publiés, dont la disponibilité des mesures peut dépendre du contexte et de la taille de l’événement.</p>
-<div class="fragment">
-<p>Une petite valeur <span class="math inline">\(p\)</span> dans un exemple simulé ne prouve <strong>aucune relation universelle</strong> entre mécanisme déclencheur et volume des glissements naturels.</p>
-</div>
-<aside class="notes">
-<p>Les trois exemples et le fichier d’exercice constituent des démonstrations de méthode, pas des découvertes géologiques. Un retour au catalogue réel demanderait de revoir effectifs, comparabilité des mesures, indépendance et biais de documentation.</p>
+<ul>
+<li><span class="math inline">\(\widehat{\Delta}\)</span> → différence observée dans l’échantillon (= point)</li>
+<li>Ici, différence entre populations</li>
+</ul>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -708,28 +780,40 @@ H_1 &amp;: \mu_B-\mu_A\ne0
 <h1>Aujourd’hui</h1>
 
 </section>
-<section id="votre-investigation" class="slide level2">
-<h2>Votre investigation</h2>
+<section id="à-vous" class="slide level2">
+<h2>À vous</h2>
 <ol type="1">
-<li>Visualisez les deux groupes en volumes bruts, puis en log-volumes. Expliquez pourquoi la seconde comparaison est plus lisible.</li>
-<li>Estimez la différence moyenne et traduisez-la en facteur multiplicatif.</li>
-<li>Formulez <span class="math inline">\(H_0\)</span> et <span class="math inline">\(H_1\)</span>, réalisez le test de Welch et interprétez <span class="math inline">\(t\)</span> et <span class="math inline">\(p\)</span>.</li>
-<li>Calculez l’intervalle à 95 % et discutez <strong>l’amplitude</strong>, <strong>la précision</strong> et <strong>la portée</strong> de votre conclusion.</li>
+<li>Créez un notebook <code>semaine_05.ipynb</code> dans le dossier <code>outils_info</code>.</li>
+<li>Téléchargez le <a href="../course/data/landslides_volumes_synthetic.csv">jeu de données synthétique</a> et placez-le dans <code>outils_info/data</code>.</li>
+<li>Suivez la <a href="../course/semaine_05.qmd">Semaine 5</a>: exécutez le code et répondez aux questions avant de consulter les propositions de réponse.</li>
+<li>Pour chaque résultat, écrivez ce qu’il signifie pour la comparaison des deux groupes.</li>
+<li>Terminez par une conclusion qui distingue les résultats du jeu synthétique de ce que permet d’affirmer le catalogue réel.</li>
 </ol>
-<p><strong>Livrable:</strong> une réponse qui sépare clairement résultat observé, décision statistique et limites de généralisation.</p>
-<aside class="notes">
-<p>Renvoyer à la semaine 5 du livre pour les questions, les indices et la documentation des fonctions. Les méthodes de corrélation de la semaine 6 introduiront une autre question: comment deux propriétés numériques varient-elles ensemble?</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+</section>
+<section id="question-fil-rouge" class="slide level2">
+<h2>Question fil rouge</h2>
+<p>La question <span class="alert">scientifique</span> est:</p>
+<blockquote>
+<p>Les volumes des glissements associés aux précipitations et à l’activité volcanique diffèrent-ils, et quelle serait l’amplitude de cette différence?</p>
+</blockquote>
+<p><span style="font-size: 0.5em;"></span></p>
+<p>La question <span class="alert">statistique</span> est:</p>
+<blockquote>
+<p>L’écart observé entre nos deux échantillons est-il suffisamment précis pour soutenir une différence entre les moyennes des populations représentées?</p>
+</blockquote>
+<p><span style="font-size: 0.5em;"></span></p>
+<p>À la fin du notebook, nous devrons pouvoir expliquer <strong>l’écart estimé</strong>, <strong>l’incertitude autour de cet écart</strong> et <strong>les limites de la conclusion</strong>.</p>
+</section>
+<section id="objectifs" class="slide level2">
+<h2>Objectifs</h2>
+<p>À la fin de l’exercice, vous devriez pouvoir:</p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked="">choisir une échelle adaptée à la distribution des volumes;</label></li>
+<li><label><input type="checkbox" checked="">estimer et interpréter la différence entre deux moyennes de log-volumes;</label></li>
+<li><label><input type="checkbox" checked="">expliquer le rôle de l’erreur-type dans le test de Welch;</label></li>
+<li><label><input type="checkbox" checked="">interpréter <span class="math inline">\(t\)</span>, <span class="math inline">\(p\)</span> et un intervalle de confiance à 95 %;</label></li>
+<li><label><input type="checkbox" checked="">séparer différence observée, inférence statistique et portée scientifique du résultat.</label></li>
+</ul>
 
 </section></section>
     </div>

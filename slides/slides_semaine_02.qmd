@@ -245,11 +245,11 @@ Le filtre temporel exclut les volcans dont la dernière éruption connue est ant
 
 ## Quelques lignes du fichier
 
-| Volcano Name | Country | Primary Volcano Type | Last Known Eruption | Elevation (m) |
-|---|---|---|---:|---:|
-| Campi Flegrei | Italy | Caldera | 1538 | 458 |
-| Vesuvius | Italy | Stratovolcano | 1944 | 1281 |
-| Etna | Italy | Stratovolcano(es) | 2026 | 3357 |
+| Name | Country | Morphology | Latitude | Longitude | Last Eruption | Elevation (m) |
+|-----|---|---|---:|---:|---:|---:|
+| Campi Flegrei | Italy | Caldera | 40.827 | 14.139 | 1538 | 458 |
+| Kilauea | USA | Shield | 19.421 | -155.287 | 2026 | 1222 |
+| Villarrica | Chile | Strato | -39.420 | -71.930 | 2025 | 2847 |
 
 
 ::: {.fragment }

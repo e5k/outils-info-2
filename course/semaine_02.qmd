@@ -1,13 +1,13 @@
 ---
 title: "Premier pas avec Pandas"
 draft: false
-answers: false
+answers: true
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code
     href: semaine_02.ipynb
 ---
-
+****
 ## Introduction
 
 [{{< fa download >}} Télécharger les données](data/GVP_Volcanoes.csv){.btn .btn-download download="GVP_Volcanoes.csv"}
@@ -122,7 +122,7 @@ Nous utilisons le fichier `GVP_Volcanoes.csv` [décrit précédemment](semaine_0
 
 - On commence par importer les bibliothèques. Ici `pandas` est abrégé en `pd` par convention.
 - [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) lit le fichier et enregistre son contenu dans la variable `df`.
--  `index_col=0` indique que la première colonne (@cau-indexation-zero) du fichier csv doit être utilisée comme index (@fig-dataframe-anatomie).
+-  `index_col=0` indique que la première colonne (@cau-indexation-zero) du fichier csv doit être utilisée comme index (@fig-dataframe-index-colonnes).
 
 
 ```{python}
@@ -165,6 +165,16 @@ On peut choisir le nombre de lignes à afficher:
 df.head(10)
 ```
 
+De façon similaire, on peut afficher les dernières lignes avec [`tail()`](../appendices/doc_pandas.qmd#pandas-tail).
+
+
+::: {#nte-save-display .callout-note title="Afficher ou sauver?"}
+
+Les fonctions utilisées pour *explorer* les données sont généralement utilisées pour de la visualisation, et on ne sauve généralement pas leur résultats dans une nouvelle variable. Cela changera à partir de @lst-volcans-selection-loc.
+
+:::
+
+
 ::: {#tip-series-vs-df .callout-tip title="Series ou DataFrame?"}
 
 La sélection d'une seule colonne peut produire deux objets différents. Les cellules suivantes affichent les deux premières lignes du même catalogue, d'abord sous forme de `Series` (une dimension):
@@ -189,12 +199,6 @@ Dans `df[["Country"]]`, les crochets intérieurs forment une **liste contenant u
 
 :::
 
-De façon similaire, on peut afficher les dernières lignes avec [`tail()`](../appendices/doc_pandas.qmd#pandas-tail).
-
-::: {#nte-volcans-interpretation-premieres-lignes .callout-note title="Que peut-on conclure?"}
-
-Chaque ligne représente ici un volcan. Les colonnes décrivent notamment son nom, son pays, sa région, sa morphologie, les indices d’activité, sa dernière éruption connue et sa position. Les premières lignes ne sont toutefois pas nécessairement représentatives des 678 volcans retenus.
-:::
 
 #### Examiner la taille et les labels
 

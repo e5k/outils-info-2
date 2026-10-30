@@ -50,12 +50,12 @@ mesures["valeur_ajustee"] = modele.fittedvalues  # <6>
 mesures["residu"] = modele.resid                  # <6>
 ```
 
-1. Importe les mêmes bibliothèques de travail.
-2. Recharge les mêmes données documentées.
-3. Conserve les mêmes 34 perméabilités positives.
-4. Applique la même transformation logarithmique.
-5. Réajuste exactement la même formule.
-6. Stocke les prédictions moyennes et leurs écarts observés.
+1. Importez les mêmes bibliothèques de travail.
+2. Rechargez les mêmes données documentées.
+3. Conservez les mêmes 34 perméabilités positives.
+4. Appliquez la même transformation logarithmique.
+5. Réajustez exactement la même formule.
+6. Stockez les prédictions moyennes et leurs écarts observés.
 
 ::: {#exr-gres-diagnostic-reproduire .question title="Vérifier la reproductibilité du modèle"}
 Comparez la pente et $R^2$ aux résultats des [Listings 2 et 5 de la semaine 7 @sec-gres-regression-pente]. Pourquoi cette vérification précède-t-elle tout diagnostic?
@@ -97,10 +97,10 @@ ax.set_ylabel("Résidu observé − ajusté")              # <4>
 ax.legend(title="Champ", frameon=False)               # <4>
 ```
 
-1. Crée la figure de diagnostic.
-2. Représente chaque erreur et conserve le champ comme information contextuelle.
-3. Marque la valeur attendue en l’absence de biais local.
-4. Nomme les quantités et la catégorie.
+1. Créez la figure de diagnostic.
+2. Représentez chaque erreur et conservez le champ comme information contextuelle.
+3. Marquez la valeur attendue en l’absence de biais local.
+4. Nommez les quantités et la catégorie.
 
 ::: {#exr-gres-diagnostic-structure .question title="Diagnostiquer la forme moyenne et la variance"}
 Voyez-vous une courbure ou un entonnoir suffisamment net pour invalider immédiatement la droite? Certaines zones du modèle sont-elles moins bien échantillonnées?
@@ -148,10 +148,10 @@ sm.qqplot(                                      # <4>
 ax[1].set_title("Diagramme quantile–quantile")
 ```
 
-1. Importe les graphiques statistiques de Statsmodels.
-2. Crée deux axes dans une même figure, comme introduit en [semaine 4 @sec-tsunamis-description-subplots].
-3. Représente la distribution empirique des erreurs.
-4. Compare leurs quantiles à une référence normale.
+1. Importez les graphiques statistiques de Statsmodels.
+2. Créez deux axes dans une même figure, comme introduit en [semaine 4 @sec-tsunamis-description-subplots].
+3. Représentez la distribution empirique des erreurs.
+4. Comparez leurs quantiles à une référence normale.
 
 ::: {#exr-gres-diagnostic-normalite .question title="Interpréter un diagnostic avec peu d’observations"}
 Les points s’écartent-ils surtout au centre ou dans les extrémités du graphique quantile–quantile? Pourquoi ne faut-il pas transformer ce diagnostic en verdict binaire « normal / non normal »?
@@ -195,11 +195,11 @@ ax.set_xlabel("Champ")                                # <5>
 ax.set_ylabel("Résidu de log-perméabilité")           # <5>
 ```
 
-1. Crée la figure.
-2. Résume la position et la dispersion des erreurs par champ.
-3. Montre les observations derrière le résumé.
-4. Marque la valeur prédite sans écart.
-5. Explicite les axes.
+1. Créez la figure.
+2. Résumez la position et la dispersion des erreurs par champ.
+3. Montrez les observations derrière le résumé.
+4. Marquez la valeur prédite sans écart.
+5. Explicitez les axes.
 
 ::: {#exr-gres-diagnostic-champs .question title="Passer du motif à une hypothèse"}
 Quel champ semble présenter les résidus les plus négatifs? Formulez une hypothèse physique testable et expliquez pourquoi ce graphique ne suffit pas à l’établir.
@@ -244,9 +244,9 @@ influentes = (                                      # <3>
 influentes
 ```
 
-1. Calcule les mesures d’influence pour toutes les observations du modèle.
-2. Ajoute la distance de Cook au tableau dans le même ordre.
-3. Affiche les cinq échantillons les plus influents avec leur contexte.
+1. Calculez les mesures d’influence pour toutes les observations du modèle.
+2. Ajoutez la distance de Cook au tableau dans le même ordre.
+3. Affichez les cinq échantillons les plus influents avec leur contexte.
 
 ::: {#exr-gres-diagnostic-influence .question title="Décider quoi vérifier, pas quoi supprimer"}
 Pour l’observation la plus influente, quelles informations vérifieriez-vous dans les données originales ou les métadonnées avant d’envisager une analyse de sensibilité?
@@ -289,10 +289,10 @@ sensibilite = pd.DataFrame({                       # <4>
 sensibilite
 ```
 
-1. Repère l’index du diagnostic maximal.
-2. Crée une copie analytique sans cette ligne, sans modifier les données sources.
-3. Réajuste la même équation.
-4. Compare les deux résultats essentiels.
+1. Repérez l’index du diagnostic maximal.
+2. Créez une copie analytique sans cette ligne, sans modifier les données sources.
+3. Réajustez la même équation.
+4. Comparez les deux résultats essentiels.
 
 ::: {#exr-gres-diagnostic-sensibilite .question title="Évaluer la robustesse de la conclusion"}
 La pente change-t-elle de signe ou d’ordre de grandeur? Comment rapporter cette analyse sans présenter le second modèle comme automatiquement meilleur?

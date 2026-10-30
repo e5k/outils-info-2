@@ -906,6 +906,7 @@ df[["water_body"]].value_counts(dropna=False)  # <1>
 1. Compter les occurrences de valeurs ou de combinaisons de valeurs.
 
 **À retenir**: dans le cours, on privilégie `df[["water_body"]].value_counts()` pour garder l’habitude de partir d’un `DataFrame`, même lorsqu’une seule colonne est comptée.
+
 ### `.between()` {#pandas-between}
 
 [Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.Series.between.html)

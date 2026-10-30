@@ -209,7 +209,7 @@ Il s'agit exactement des mêmes observations. Sur l'échelle linéaire, quelques
 :::
 
 # Quantifier la distribution {background-color="#2F4647"}
-
+<!-- 
 ## Échantillon et population
 
 | | Ensemble considéré | Résumés |
@@ -223,7 +223,7 @@ Ici, les statistiques décrivent d'abord les **111 volumes documentés**. Le cat
 
 ::: {.notes}
 Ce rappel précède volontairement la moyenne et l'écart-type. Les valeurs calculées à partir du catalogue sont des statistiques d'échantillon. L'exemple de data science montre que la population dépend de la question: elle n'est pas simplement « toutes les lignes du fichier ».
-:::
+::: -->
 
 ## Position
 
@@ -259,21 +259,123 @@ Revenir à la forme de l'histogramme. La moyenne tient compte de la grandeur des
 ## Dispersion
 
 - **Étendue**: Distance entre minimum et maximum
-  - *Sensibilité aux extrêmes* → très forte
 - **Écart-type**: Écarts de toutes les valeurs à la moyenne
-  - *Sensibilité aux extrêmes* → forte
 - **Interquartile range** (IQR): Espace entre 25ème ($Q_1$) et 75ème ($Q_3$) *percentiles*
-  - *Sensibilité aux extrêmes* → faible
 
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 3.5
+#| out-width: 85%
+#| fig-class: nostretch
 
-::: {.fragment}
+valeurs_schema = np.random.default_rng(4).lognormal(
+    mean=np.log(5), sigma=0.45, size=180
+)
+moyenne_schema = valeurs_schema.mean()
+ecart_type_schema = valeurs_schema.std(ddof=1)
+q1_schema, q3_schema = np.quantile(valeurs_schema, [0.25, 0.75])
 
-Une grande moyenne et un grand écart-type peuvent résulter de quelques glissements immenses. La **médiane et l'IQR** décrivent mieux le centre de cette distribution asymétrique.
+fig, (ax_hist, ax_mesures) = plt.subplots(
+    2, 1, figsize=(9, 3.5), sharex=True,
+    gridspec_kw={"height_ratios": [2, 1.3]},
+)
+ax_hist.hist(valeurs_schema, bins=16, color="#5b8aab", edgecolor="none")
+ax_hist.set_ylabel("Effectif")
+ax_hist.spines[["top", "right"]].set_visible(False)
 
+segments = [
+    (2, valeurs_schema.min(), valeurs_schema.max(), "#23373b"),
+    (1, moyenne_schema - ecart_type_schema,
+     moyenne_schema + ecart_type_schema, "#5b8aab"),
+    (0, q1_schema, q3_schema, "darkorange"),
+]
+for y, debut, fin, couleur in segments:
+    ax_mesures.plot([debut, fin], [y, y], color=couleur, linewidth=5)
+    ax_mesures.scatter([debut, fin], [y, y], color=couleur, s=35, zorder=3)
+
+ax_mesures.set_yticks([2, 1, 0], ["Étendue", "Moyenne ± s", "IQR"])
+ax_mesures.set_ylim(-0.4, 2.4)
+ax_mesures.set_xlim(0, valeurs_schema.max() * 1.05)
+ax_mesures.set_xlabel("Volume fictif ($10^6$ m³)")
+ax_mesures.spines[["top", "right", "left"]].set_visible(False)
+ax_mesures.tick_params(axis="y", length=0)
+fig.tight_layout(h_pad=0.2)
+```
+
+::: {.notes}
+Ces volumes sont fictifs. Les trois segments utilisent la même échelle que l'histogramme: minimum–maximum, moyenne ± écart-type de l'échantillon et Q1–Q3. La moitié de la longueur du segment central représente un écart-type, et non un intervalle de confiance. IQR = Q3 - Q1. La notion d'écart-type est abordée dans le cours avec l'équation calculée sur l'échantillon. Le choix d'un résumé dépend de la question et de la forme observée.
+:::
+
+## Dispersion et valeurs extrêmes
+
+```{python}
+#| include: false
+
+def tracer_dispersion(valeur_extreme):
+    valeurs = np.array([1, 2, 3, 4, 5, 6, 7, 8, valeur_extreme])
+    moyenne = valeurs.mean()
+    ecart_type = valeurs.std(ddof=1)
+    q1, mediane, q3 = np.quantile(valeurs, [0.25, 0.50, 0.75])
+
+    fig, ax = plt.subplots(figsize=(10, 3.4))
+    ax.scatter(valeurs[:-1], np.full(8, 3), s=75, color="#23373b", zorder=3)
+    ax.scatter(valeurs[-1], 3, s=100, color="darkorange", zorder=4)
+
+    mesures = [
+        (2, valeurs.min(), valeurs.max(), f"Étendue = {np.ptp(valeurs):.0f}"),
+        (1, moyenne - ecart_type, moyenne + ecart_type, f"s = {ecart_type:.2f}"),
+        (0, q1, q3, f"IQR = {q3 - q1:.0f}"),
+    ]
+    for y, debut, fin, etiquette in mesures:
+        ax.plot([debut, fin], [y, y], color="#5b8aab", linewidth=5, solid_capstyle="round")
+        ax.scatter([debut, fin], [y, y], color="#23373b", s=45, zorder=3)
+        ax.text((debut + fin) / 2, y + 0.17, etiquette, ha="center", color="#23373b")
+
+    ax.scatter(moyenne, 1, color="darkorange", s=55, zorder=4)
+    ax.scatter(mediane, 0, color="darkorange", s=55, zorder=4)
+    ax.set_yticks([3, 2, 1, 0], ["Volumes", "Étendue", "Moyenne ± s", "IQR (Q1–Q3)"])
+    ax.set_xlim(0, 22)
+    ax.set_ylim(-0.4, 3.5)
+    ax.set_xlabel("Volume fictif ($10^6$ m³)")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    fig.tight_layout()
+    return fig
+```
+
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.4
+#| out-width: 95%
+#| fig-class: nostretch
+
+tracer_dispersion(9);
+```
+:::
+::: {.fragment .fade-in data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 10
+#| fig-height: 3.4
+#| out-width: 95%
+#| fig-class: nostretch
+
+tracer_dispersion(20);
+```
+:::
+:::
+
+::: {.fragment data-fragment-index="1"}
+- Une [grande moyenne]{.alert} et un [grand écart-type]{.alert} peuvent résulter de **quelques glissements immenses**.
+- La [médiane et l'IQR]{.alert} conviennent mieux aux **distributions asymétriques**.
 :::
 
 ::: {.notes}
-IQR = Q3 - Q1. La notion d'écart-type est abordée dans le cours avec l'équation calculée sur l'échantillon. Le choix d'un résumé dépend de la question et de la forme observée.
+Les neuf volumes fictifs sont d'abord 1 à 9 millions de m³. Remplacer uniquement 9 par 20 fait passer l'étendue de 8 à 19 et l'écart-type de l'échantillon de 2.74 à 5.65, alors que Q1 = 3, la médiane = 5, Q3 = 7 et l'IQR = 4 restent inchangés. Le segment «moyenne ± s» montre une dispersion descriptive: il ne s'agit pas d'un intervalle de confiance.
 :::
 
 ## Empirical cumulative density function (ECDF)
