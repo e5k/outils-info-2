@@ -721,8 +721,8 @@ Figure&nbsp;6.1: Corrélation entre le syndrome de la vache folle et le vote du 
 <li>Sélectionnez les colonnes <code>"porosity_pct","permeability_md"</code> et utilisez <a href="../appendices/doc_pandas.html#pandas-describe"><code>describe()</code></a> pour afficher un aperçu rapide des distributions</li>
 <li>Affichez les histogrammes des deux distributions (<a href="semaine_04.html#sec-tsunamis-description-distribution" class="quarto-xref"><span>Section 4.2.2</span></a>)</li>
 </ul>
-<div id="86cc7316" class="cell" data-execution_count="1">
-<div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
+<div id="41293d95" class="cell" data-execution_count="1">
+<div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables principales.
@@ -776,13 +776,6 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="semaine_06_files/figure-html/cell-2-output-1.png" width="565" height="276" class="figure-img"></p>
-</figure>
-</div>
-</div>
 </div>
 <div id="exr-gres-correlation-unites" class="callout callout-style-default callout-question callout-titled theorem exercise">
 <p><span class="theorem-title"><strong>Question 6.1</strong></span> &nbsp;</p>
@@ -812,8 +805,8 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 <li>L’axe des <code>y</code> représente la perméabilité</li>
 <li>La couleur (<code>hue</code>) représente le champ d’origine comme troisième dimension visuelle.</li>
 </ul>
-<div id="dec87a03" class="cell" data-execution_count="2">
-<div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
+<div id="9e8d301d" class="cell" data-execution_count="2">
+<div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-scatter-brut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
@@ -857,13 +850,6 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="semaine_06_files/figure-html/cell-3-output-1.png" width="602" height="429" class="figure-img"></p>
-</figure>
-</div>
-</div>
 </div>
 <div id="exr-gres-correlation-scatter" class="callout callout-style-default callout-question callout-titled theorem exercise">
 <p><span class="theorem-title"><strong>Question 6.2</strong></span> &nbsp;</p>
@@ -888,8 +874,8 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 <li>Ajoutez une nouvelle colonne <code>log10_permeability_md</code> à la variable <code>mesures</code> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.1.1</span></a>)</li>
 <li>Affichez le nouveau nuage de point</li>
 </ul>
-<div id="20a18cec" class="cell" data-execution_count="3">
-<div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
+<div id="e8df3259" class="cell" data-execution_count="3">
+<div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et les transformer.
@@ -939,16 +925,6 @@ Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et l
 <span data-code-cell="annotated-cell-3" data-code-lines="14,15" data-code-annotation="5">Signalez la transformation dans l’étiquette.</span>
 </dd>
 </dl>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="3">
-<pre><code>Text(0, 0.5, 'log₁₀[perméabilité (mD)]')</code></pre>
-</div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="semaine_06_files/figure-html/cell-4-output-2.png" width="588" height="429" class="figure-img"></p>
-</figure>
-</div>
 </div>
 </div>
 <div id="exr-gres-correlation-log" class="callout callout-style-default callout-question callout-titled theorem exercise">
