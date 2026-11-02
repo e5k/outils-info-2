@@ -1,8 +1,9 @@
 ---
 title: "Visualiser et quantifier une association"
 draft: false
-# question: true
 answers: false
+execute:
+  output: false
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code

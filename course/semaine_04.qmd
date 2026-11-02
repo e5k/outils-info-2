@@ -1,7 +1,9 @@
 ---
 title: "Visualiser et décrire une distribution"
 draft: false
-answers: false
+answers: true
+execute:
+  output: false
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code
@@ -63,13 +65,13 @@ import seaborn as sns             # <1>
 
 df = pd.read_csv("data/Dohmen_et-al_landslides_valid.csv")  # <2>
 
-volume = df["landslide_volume_m3"].dropna()  # <3>
-volume = volume[volume > 0]                  # <4>
+volume = df[["landslide_volume_m3"]].dropna()       # <3>
+volume = volume[volume["landslide_volume_m3"] > 0]  # <4>
 ```
 
 1.  Importe les bibliothèques de tableaux et de visualisation.
 2.  Charge la table dont les entrées ont déjà été validées en semaine 3.
-3.  S'assure qu'aucune valeur manquante ne reste dans le tableau...
+3.  Conserve la colonne des volumes dans un `DataFrame` et retire les valeurs manquantes...
 4.  Et que tous les volumes sont positifs et non-nuls.
 
 La construction minimale d’une figure est [`fig, ax = plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots). Par convention, `fig` contrôle la figure entière et `ax` le panneau dans lequel les données sont tracées.
@@ -157,7 +159,7 @@ Un histogramme compte combien d’observations tombent dans chaque intervalle, o
 #| lst-cap: "Construire un histogramme des volumes avec Seaborn."
 
 fig, ax = plt.subplots()                              # <1>
-sns.histplot(x=volume, bins=20, ax=ax)               # <2>
+sns.histplot(data=volume, x="landslide_volume_m3", bins=20, ax=ax)  # <2>
 ax.set_xlabel("Volume du glissement (m³)")           # <3>
 ax.set_ylabel("Nombre de glissements")               # <4>
 ax.set_title("Distribution des volumes documentés") # <5>
@@ -204,7 +206,7 @@ Retour à la @exr-tsunamis-description-histogramme-log
 #| lst-cap: "Représenter les volumes avec des classes logarithmiques."
 
 fig, ax = plt.subplots()                                      # <1>
-sns.histplot(x=volume, bins=20, log_scale=True, ax=ax)       # <2>
+sns.histplot(data=volume, x="landslide_volume_m3", bins=20, log_scale=True, ax=ax)  # <2>
 ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <3>
 ax.set_ylabel("Nombre de glissements")                      # <3>
 ax.set_title("Volumes documentés sur plusieurs ordres de grandeur")  # <4>
@@ -259,14 +261,14 @@ La **médiane** partage les observations ordonnées en deux groupes de même eff
 #| lst-label: lst-tsunamis-description-stat-position
 #| lst-cap: "Comparer deux mesures de position des volumes documentés."
 
-moyenne = volume.mean()                              # <1>
-mediane = volume.median()                            # <2>
+moyenne = volume["landslide_volume_m3"].mean()       # <1>
+mediane = volume["landslide_volume_m3"].median()     # <2>
 
 print(f"Moyenne : {moyenne:.2e} m³")                        # <3>
 print(f"Médiane : {mediane:.2e} m³")                        # <3>
 
 fig, ax = plt.subplots()                                       # <4>
-sns.histplot(x=volume, bins=30, log_scale=True, ax=ax)        # <4>
+sns.histplot(data=volume, x="landslide_volume_m3", bins=30, log_scale=True, ax=ax)  # <4>
 ax.axvline(moyenne, color="tab:red", linestyle="--", label="Moyenne")  # <5>
 ax.axvline(mediane, color="tab:blue", label="Médiane")      # <5>
 ax.set_xlabel("Volume (m³, échelle logarithmique)")         # <6>
@@ -334,10 +336,10 @@ Retour à la @exr-tsunamis-description-resumes
 #| lst-label: lst-tsunamis-description-stat-dispersion
 #| lst-cap: "Calculer l’étendue et l’écart-type des volumes."
 
-minimum = volume.min()                 # <1>
-maximum = volume.max()                 # <1>
-etendue = maximum - minimum            # <2>
-ecart_type = volume.std()              # <3>
+minimum = volume["landslide_volume_m3"].min()       # <1>
+maximum = volume["landslide_volume_m3"].max()       # <1>
+etendue = maximum - minimum                          # <2>
+ecart_type = volume["landslide_volume_m3"].std()    # <3>
 
 print("Minimum :", minimum)
 print("Maximum :", maximum)
@@ -383,7 +385,7 @@ Dans @eq-tsunamis-description-stat-iqr, $Q_1$ est le premier quartile, $Q_3$ le 
 #| lst-label: lst-tsunamis-description-stat-quartiles
 #| lst-cap: "Calculer les quartiles et l’IQR des volumes."
 
-quartiles = volume.quantile([0.25, 0.50, 0.75])  # <1>
+quartiles = volume["landslide_volume_m3"].quantile([0.25, 0.50, 0.75])  # <1>
 q1 = quartiles.loc[0.25]                         # <2>
 q2 = quartiles.loc[0.50]                         # <2>
 q3 = quartiles.loc[0.75]                         # <2>
@@ -450,7 +452,7 @@ Une fonction de répartition empirique, ou **ECDF** (pour *empirical cumulative 
 #| code-summary: "Afficher le code"
 
 fig, ax = plt.subplots(figsize=(6, 4))
-sns.ecdfplot(x=volume, ax=ax, c='k')
+sns.ecdfplot(data=volume, x="landslide_volume_m3", ax=ax, c='k')
 ax.set_xscale("log")
 x_left = ax.get_xlim()[0]
 ax.set_xlim(left=x_left)
@@ -511,7 +513,7 @@ Un boxplot traduit les quartiles en une figure compacte: la ligne centrale repr�
 #| lst-cap: "Relier le boxplot aux quartiles des volumes."
 
 fig, ax = plt.subplots(figsize=(6, 4))                                     # <1>
-sns.boxplot(x=volume, ax=ax)                                 # <2>
+sns.boxplot(data=volume, x="landslide_volume_m3", ax=ax)    # <2>
 ax.set_xscale("log")                                        # <3>
 ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <4>
 ```
@@ -535,7 +537,7 @@ Un [`sns.violinplot()`](../appendices/doc_visualisation.qmd#seaborn-violinplot) 
 
 fig, ax = plt.subplots(figsize=(6, 4))                            # <1>
 sns.violinplot(                                      # <2>
-    x=volume, inner="quart", cut=0, log_scale=True, ax=ax)
+    data=volume, x="landslide_volume_m3", inner="quart", cut=0, log_scale=True, ax=ax)
 ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <3>
 ```
 
@@ -554,7 +556,7 @@ Un `sns.boxenplot()` emboîte des intervalles définis par des quantiles de plus
 #| lst-cap: "Détailler les quantiles centraux et les queues avec un boxenplot."
 
 fig, ax = plt.subplots(figsize=(6, 4))                           # <1>
-sns.boxenplot(x=volume, log_scale=True, ax=ax)     # <2>
+sns.boxenplot(data=volume, x="landslide_volume_m3", log_scale=True, ax=ax)  # <2>
 ax.set_xlabel("Volume du glissement (m³, échelle logarithmique)")  # <3>
 ```
 
@@ -644,12 +646,12 @@ Retour à la @exr-tsunamis-description-subplots
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 4))  # <1>
 
-sns.histplot(x=volume, bins=30, ax=axes[0])      # <2>
+sns.histplot(data=volume, x="landslide_volume_m3", bins=30, ax=axes[0])  # <2>
 axes[0].set_title("Échelle linéaire")
 axes[0].set_xlabel("Volume (m³)")
 axes[0].set_ylabel("Nombre de glissements")
 
-sns.histplot(x=volume, bins=30, log_scale=True, ax=axes[1])  # <3>
+sns.histplot(data=volume, x="landslide_volume_m3", bins=30, log_scale=True, ax=axes[1])  # <3>
 axes[1].set_title("Échelle logarithmique")
 axes[1].set_xlabel("Volume (m³, échelle log)")
 axes[1].set_ylabel("Nombre de glissements")

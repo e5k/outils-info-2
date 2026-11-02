@@ -2,6 +2,8 @@
 title: "De l’échantillon à la population"
 draft: false
 answers: false
+execute:
+  output: false
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code
