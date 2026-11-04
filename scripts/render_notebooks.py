@@ -11,31 +11,27 @@ from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 COURSE_DIR = PROJECT_DIR / "course"
-WEEK_PATTERN = re.compile(r"semaine_\d{2}\.qmd$")
+WEEK_PATTERN = re.compile(r"(?:class|semaine)_\d{2}\.qmd$")
 
 
 def weekly_chapters() -> list[Path]:
     """Return numbered weekly chapters, excluding block introductions."""
     return sorted(
         path
-        for path in COURSE_DIR.glob("semaine_*.qmd")
-        if WEEK_PATTERN.fullmatch(path.name) and path.stem != "semaine_01"
+        for path in COURSE_DIR.glob("*.qmd")
+        if WEEK_PATTERN.fullmatch(path.name) and normalize_selector(path.stem) != "01"
     )
 
 
-def normalize_selector(selector: str) -> str:
-    """Convert a week number or filename into a chapter stem."""
+def normalize_selector(selector):
+    """Accept a class number or either the current or historical filename."""
     stem = Path(selector).stem
-    match = re.fullmatch(r"(?:slides_)?semaine_(\d{1,2})", stem)
-
+    match = re.fullmatch(r"(?:slides_)?(?:class|semaine)_(\d{1,2})", stem)
     if stem.isdigit():
-        week = int(stem)
-    elif match:
-        week = int(match.group(1))
-    else:
-        return stem
-
-    return f"semaine_{week:02d}"
+        return f"{int(stem):02d}"
+    if match:
+        return f"{int(match.group(1)):02d}"
+    return stem
 
 
 def select_chapters(selectors: list[str]) -> list[Path]:
@@ -45,8 +41,8 @@ def select_chapters(selectors: list[str]) -> list[Path]:
         return chapters
 
     requested = {normalize_selector(selector) for selector in selectors}
-    selected = [chapter for chapter in chapters if chapter.stem in requested]
-    found = {chapter.stem for chapter in selected}
+    selected = [chapter for chapter in chapters if normalize_selector(chapter.stem) in requested]
+    found = {normalize_selector(chapter.stem) for chapter in selected}
     missing = sorted(requested - found)
 
     if missing:

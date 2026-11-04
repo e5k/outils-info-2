@@ -1,6 +1,7 @@
 import os
 import re
 import subprocess
+import shutil
 import sys
 from pathlib import Path
 
@@ -60,6 +61,14 @@ def run_decktape(slide_stem, compress=True):
         return False
 
 
+def prepare_slide_bibliographies():
+    """Refresh local bibliography copies so slides can be extracted alone."""
+    target = SLIDES_DIR / "assets"
+    target.mkdir(parents=True, exist_ok=True)
+    for source in (PROJECT_DIR / "assets").glob("*.bib"):
+        shutil.copy2(source, target / source.name)
+
+
 def process_slide(slide_file):
     relative_file = slide_file.relative_to(PROJECT_DIR)
     print(f"Rendering {relative_file}...")
@@ -82,8 +91,8 @@ def find_slides(selectors):
         return slide_files
 
     requested = {normalize_selector(selector) for selector in selectors}
-    selected = [slide for slide in slide_files if slide.stem in requested]
-    found = {slide.stem for slide in selected}
+    selected = [slide for slide in slide_files if normalize_selector(slide.stem) in requested]
+    found = {normalize_selector(slide.stem) for slide in selected}
     missing = sorted(requested - found)
 
     if missing:
@@ -95,18 +104,14 @@ def find_slides(selectors):
 
 
 def normalize_selector(selector):
-    """Convert a week number or filename into a presentation stem."""
+    """Accept a class number or either the current or historical filename."""
     stem = Path(selector).stem
-    match = re.fullmatch(r"(?:slides_)?semaine_(\d{1,2})", stem)
-
+    match = re.fullmatch(r"(?:slides_)?(?:class|semaine)_(\d{1,2})", stem)
     if stem.isdigit():
-        week = int(stem)
-    elif match:
-        week = int(match.group(1))
-    else:
-        return stem
-
-    return f"slides_semaine_{week:02d}"
+        return f"{int(stem):02d}"
+    if match:
+        return f"{int(match.group(1)):02d}"
+    return stem
 
 
 def parse_args(args):
@@ -132,6 +137,7 @@ def main(args=None):
         args = sys.argv[1:]
 
     generate_pdf, compress, selectors = parse_args(args)
+    prepare_slide_bibliographies()
 
     slide_files = find_slides(selectors)
     rendered_slides = [slide for slide in slide_files if process_slide(slide)]
