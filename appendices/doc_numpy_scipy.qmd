@@ -137,7 +137,7 @@ resultat = stats.spearmanr(df["aire"], df["magnitude"])  # <1>
 - `a` (`Series` ou tableau numérique): observations du premier groupe;
 - `b` (`Series` ou tableau numérique): observations indépendantes du second groupe;
 - `equal_var` (`bool`): `True` applique le test de Student avec une variance commune; `False` applique le test de Welch sans imposer cette égalité;
-- `confidence_level` (`float`): niveau transmis ensuite à `confidence_interval()`, sous forme de proportion, par exemple `0.95` pour un intervalle à 95 %.
+- `confidence_level` (`float`): argument de `test.confidence_interval()`, **après le test**; `0.95` demande un intervalle à 95 %.
 
 **Exemple**:
 

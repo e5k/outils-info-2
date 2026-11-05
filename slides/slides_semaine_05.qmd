@@ -14,7 +14,7 @@ import seaborn as sns
 from scipy import stats
 
 sns.set_context("talk")
-plt.style.use("../assets/plots.mplstyle")
+plt.style.use("assets/plots.mplstyle")
 
 # Trois comparaisons fictives, distinctes du fichier utilisé en exercice.
 generateur = np.random.default_rng(8)

@@ -13,7 +13,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-df = pd.read_csv("../course/data/Dohmen_et-al_landslides_valid.csv")
+df = pd.read_csv("data/Dohmen_et-al_landslides_valid.csv")
 volume = df["landslide_volume_m3"].dropna()
 volume = volume[volume > 0]
 q1, mediane, q3 = volume.quantile([0.25, 0.50, 0.75])
@@ -38,7 +38,7 @@ etiquettes_causes = [
 ]
 
 sns.set_context("talk")
-plt.style.use("../assets/plots.mplstyle")
+plt.style.use("assets/plots.mplstyle")
 ```
 
 ## Question

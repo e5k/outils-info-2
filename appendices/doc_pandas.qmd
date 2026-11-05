@@ -56,7 +56,8 @@ resultats["ecart"] = (
 **Arguments principaux**:
 
 - `func` (`str`, fonction ou `list`): opération à appliquer, par exemple `"mean"`, `"median"`, `"count"` ou une liste de ces fonctions;
-- `nom_resultat=("colonne", "fonction")` (`tuple[str, str]`): syntaxe nommée indiquant la colonne source et le résumé à calculer après `groupby()`.
+- `nom_resultat="fonction"` (`str`): après `groupby()["colonne"]`, nomme le résultat et choisit le calcul. Par exemple, `n="count"` compte les observations, `moyenne="mean"` calcule leur moyenne et `ecart_type="std"` calcule leur écart-type d’échantillon (comme [`.std()`](#pandas-std), avec $n-1$ au dénominateur);
+- `nom_resultat=("colonne", "fonction")` (`tuple[str, str]`): après `groupby()` sur un `DataFrame`, indique aussi la colonne source de chaque résultat.
 
 **Exemple**:
 
@@ -70,9 +71,14 @@ resume = (
         mediane_m=("max_water_height_m", "median"),
     )
 )
+
+resume_volumes = df.groupby("landslide_cause")["log10_volume"].agg(  # <2>
+    n="count", moyenne="mean", ecart_type="std",
+)
 ```
 
-1. Appliquer une ou plusieurs fonctions de résumé à un tableau ou à des groupes.
+1. Nommer les résumés de plusieurs colonnes d’un `DataFrame` groupé.
+2. Nommer trois résumés de la même colonne après `groupby()["log10_volume"]`: `"std"` calcule l’écart-type séparément dans chaque groupe.
 
 **À retenir**: après `groupby()`, `.agg()` permet de construire un tableau de synthèse propre.
 
@@ -680,6 +686,7 @@ df[["max_water_height_m"]].quantile(0.75)  # <1>
 **Arguments principaux**:
 
 - `filepath_or_buffer` (`str`): chemin du fichier CSV à lire;
+- `index_col` (`int` ou `str`): numéro ou nom de la colonne à utiliser comme index; `0` désigne la première colonne du fichier;
 - `sep` (`str`): caractère séparant les colonnes, `","` par défaut;
 - `na_values` (`str` ou `list`): valeurs supplémentaires à interpréter comme manquantes;
 - `dtype` (`dict`): type imposé à certaines colonnes, sous la forme `{"colonne": "type"}`.
@@ -703,7 +710,8 @@ df = pd.read_csv("data/Dohmen_et-al_landslides_clean.csv")  # <1>
 **Arguments principaux**:
 
 - `drop` (`bool`): `True` supprime l’ancien index au lieu de le transformer en colonne;
-- `names` (`str`): nom donné à la colonne créée à partir de l’index.
+- `name` (`str`): nom de la colonne des valeurs lorsque la méthode est appelée sur une `Series`, notamment après `value_counts()`;
+- `names` (`str` ou `list[str]`): nom(s) donné(s) aux colonnes créées à partir de l’index d’un `DataFrame`.
 
 **Exemple**:
 

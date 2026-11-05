@@ -57,6 +57,8 @@ fig, axes = plt.subplots(1, 2, figsize=(10, 4))  # <1>
 - `y` (`Series` ou tableau numérique): coordonnées verticales associées à `x`;
 - `color` (`str`): couleur de la ligne, par exemple `"tab:red"`;
 - `linestyle` (`str`): style de la ligne, par exemple `"--"`;
+- `marker` (`str`): symbole placé sur la ligne, par exemple `">"` pour une flèche vers la droite ou `"v"` pour une flèche vers le bas;
+- `markevery` (`list[int]`): positions des points portant ce symbole; `[1]` ne marque que le deuxième point d’un segment à deux points;
 - `label` (`str`): texte affiché dans la légende.
 
 **Exemple**:
@@ -153,7 +155,8 @@ ax.fill_between(  # <1>
 **Arguments principaux**:
 
 - `xlabel`, `ylabel` ou `label` (`str`): texte décrivant la variable et son unité;
-- `title` (`str`): titre de l’axe ou de la légende.
+- `title` (`str`): titre de l’axe ou de la légende;
+- `frameon` (`bool`): avec `ax.legend()`, `False` masque le cadre de la légende.
 
 **Exemple**:
 
@@ -170,6 +173,30 @@ ax.legend(title="Groupe")                   # <4>
 4. Afficher et titrer la légende.
 
 **À retenir**: une figure scientifique doit identifier variables, unités, groupes et contexte.
+
+### Limites des axes {#matplotlib-limits}
+
+[Documentation officielle](https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.set_xlim.html)
+
+**Objectif**: lire ou définir le domaine visible sur l’axe horizontal.
+
+**Arguments principaux**:
+
+- `left` (`float`): borne gauche de `ax.set_xlim()`;
+- `right` (`float`): borne droite de `ax.set_xlim()`;
+- `ax.get_xlim()` ne reçoit aucun argument et renvoie les deux bornes actuelles.
+
+**Exemple**:
+
+```{python}
+x_left = ax.get_xlim()[0]  # <1>
+ax.set_xlim(left=x_left)   # <2>
+```
+
+1. Lit la borne gauche déjà calculée par Matplotlib.
+2. Fixe cette borne pour le graphique suivant.
+
+**À retenir**: les limites changent ce qui est visible, sans modifier les observations.
 
 ### `fig.tight_layout()` {#matplotlib-tight-layout}
 
@@ -225,6 +252,7 @@ ax.set_xscale("log")  # <1>
 - `x` (`str`): nom de la colonne numérique représentée;
 - `bins` (`int`): nombre de classes de l’histogramme;
 - `binwidth` (`float`): largeur de chaque classe, dans l’unité de `x`;
+- `log_scale` (`bool`): `True` construit et affiche les classes sur une échelle logarithmique; les valeurs représentées doivent être positives;
 - `hue` (`str`): nom d’une colonne catégorielle utilisée pour séparer les groupes par couleur;
 - `ax` (`Axes`): axe Matplotlib dans lequel tracer le graphique.
 
@@ -251,6 +279,7 @@ sns.histplot(data=df, x="SiO2", bins=20, ax=ax)  # <1>
 - `hue` (`str`): nom d’une colonne catégorielle séparant les courbes;
 - `stat` (`str`): grandeur cumulée; `"proportion"` produit une échelle de `0` à `1`;
 - `complementary` (`bool`): afficher la proportion supérieure plutôt qu’inférieure à chaque valeur;
+- `c` (`str`): couleur de la courbe, alias Matplotlib de `color`; `"k"` correspond au noir;
 - `ax` (`Axes`): axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple**:
@@ -277,6 +306,7 @@ sns.ecdfplot(data=df, x="hauteur_eau", ax=ax)  # <1>
 - `order` (`list[str]`): ordre d’affichage des catégories;
 - `hue` (`str`): nom d’une colonne catégorielle séparant les boîtes;
 - `log_scale` (`bool`): afficher l’axe numérique sur une échelle logarithmique;
+- `showfliers` (`bool`): `False` masque les points situés au-delà des moustaches, sans les retirer des données ni du calcul des quartiles;
 - `ax` (`Axes`): axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple**:
@@ -311,7 +341,7 @@ sns.boxplot(data=df, x="eruption", y="SiO2", ax=ax)  # <1>
 
 ```{python}
 sns.violinplot(              # <1>
-    x=volume,                # <2>
+    data=volume, x="landslide_volume_m3",  # <2>
     inner="quart",           # <3>
     cut=0,                   # <4>
     log_scale=True,          # <5>
@@ -320,7 +350,7 @@ sns.violinplot(              # <1>
 ```
 
 1. Tracer une densité symétrique autour d’un axe central.
-2. Utiliser les volumes comme variable numérique.
+2. Lire la colonne numérique des volumes dans un `DataFrame`.
 3. Ajouter la médiane et les quartiles à l’intérieur du violon.
 4. Limiter l’estimation à l’étendue des observations.
 5. Estimer et afficher la densité dans l’espace logarithmique.
@@ -350,14 +380,14 @@ sns.violinplot(              # <1>
 
 ```{python}
 sns.boxenplot(   # <1>
-    x=volume,   # <2>
+    data=volume, x="landslide_volume_m3",  # <2>
     log_scale=True,  # <3>
     ax=ax,      # <4>
 )
 ```
 
 1. Construire un *letter-value plot* à partir de quantiles successifs.
-2. Utiliser les volumes comme variable numérique.
+2. Lire la colonne numérique des volumes dans un `DataFrame`.
 3. Afficher les quantiles dans l’espace logarithmique.
 4. Placer le graphique dans l’axe existant.
 
@@ -375,6 +405,7 @@ sns.boxenplot(   # <1>
 - `x` (`str`): nom de la variable placée sur l’axe horizontal;
 - `y` (`str`): nom de la variable placée sur l’axe vertical;
 - `hue` (`str`): nom d’une colonne catégorielle utilisée pour la couleur;
+- `color` (`str`): couleur unique de tous les points, par exemple `"black"`;
 - `jitter` (`bool`): décaler légèrement les points pour limiter leur superposition;
 - `alpha` (`float`): opacité comprise entre `0` et `1`;
 - `size` (`float`): taille des marqueurs;
@@ -402,8 +433,10 @@ sns.stripplot(data=df, x="eruption", y="SiO2", alpha=0.3, ax=ax)  # <1>
 - `x` (`str`): nom de la colonne numérique placée en abscisse;
 - `y` (`str`): nom de la colonne numérique placée en ordonnée;
 - `hue` (`str`): nom d’une colonne utilisée pour la couleur;
+- `color` (`str`): couleur unique des points lorsqu’aucune colonne `hue` n’est utilisée;
 - `style` (`str`): nom d’une colonne catégorielle utilisée pour la forme des marqueurs;
 - `size` (`str` ou `float`): colonne ou valeur déterminant la taille des marqueurs;
+- `s` (`float`): surface fixe des marqueurs en points carrés, transmise à Matplotlib;
 - `alpha` (`float`): opacité comprise entre `0` et `1`;
 - `ax` (`Axes`): axe Matplotlib dans lequel tracer le graphique.
 
@@ -435,6 +468,7 @@ sns.scatterplot(  # <1>
 - `color` (`str`): couleur unique de la ligne;
 - `estimator` (`str` ou fonction): résumé appliqué lorsque plusieurs valeurs partagent le même `x`;
 - `errorbar` (`str` ou `None`): incertitude affichée autour de la ligne;
+- `legend` (`bool`): `False` masque la légende produite par Seaborn;
 - `ax` (`Axes`): axe Matplotlib dans lequel tracer le graphique.
 
 **Exemple**:
@@ -492,7 +526,8 @@ sns.lmplot(  # <1>
 - `cmap` (`str`): palette de couleurs;
 - `center` (`float`): valeur placée au centre de la palette divergente;
 - `vmin` (`float`): borne inférieure de l’échelle de couleurs;
-- `vmax` (`float`): borne supérieure de l’échelle de couleurs.
+- `vmax` (`float`): borne supérieure de l’échelle de couleurs;
+- `ax` (`Axes`): axe Matplotlib dans lequel tracer la matrice.
 
 **Exemple**:
 

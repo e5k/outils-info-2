@@ -111,7 +111,7 @@ Il ne s’agit donc pas de la moyenne arithmétique des volumes bruts. Cette dis
 :::
 
 ::: {#exr-tsunamis-inference-effet .question title="quelle est l’amplitude de l’écart observé?"}
-À partir de `log10_volume`, calculez l’effectif, la moyenne et l’écart-type de chaque groupe. Extrayez ensuite les deux séries, puis calculez `difference_moyenne` selon @eq-tsunamis-inference-difference-moyenne et `facteur` selon @eq-tsunamis-inference-facteur.
+À partir de `log10_volume`, calculez l’effectif, la moyenne et l’écart-type de chaque groupe (@tip-groupby; @tip-agg). Extrayez ensuite les deux séries, puis calculez `difference_moyenne` selon @eq-tsunamis-inference-difference-moyenne et `facteur` selon @eq-tsunamis-inference-facteur.
 
 Interprétez `difference_moyenne`, puis exprimez le même écart à l’aide de `facteur`.
 
@@ -120,9 +120,22 @@ Complétez la phrase: « Dans les échantillons, le volume typique associé à l
 Que signifierait un facteur égal à 1?
 :::
 
-::: {#tip-tsunamis-inference-effet .callout-tip title="Indice" collapse="true"}
-[`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) (@sec-tsunamis-preparation-groupby) forme les groupes et [`agg()`](../appendices/doc_pandas.qmd#pandas-agg) (@sec-tsunamis-preparation-groupby) calcule plusieurs résumés. [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-volcans-loc-iloc) extrait ensuite les deux séries utilisées par le test.
+
+::: {#tip-agg .callout-tip title="Calculer plusieurs résumés avec agg()"}
+Après [`groupby()`](../appendices/doc_pandas.qmd#pandas-groupby) (@tip-groupby), la méthode [`.agg()`](../appendices/doc_pandas.qmd#pandas-agg) applique plusieurs calculs à chaque groupe. Les noms à gauche de `=` deviennent les colonnes du résultat; les noms entre guillemets indiquent les calculs.
+
+Par exemple, pour résumer des températures par région:
+
+```python
+df.groupby("region")["temperature_c"].agg(
+    moyenne="mean",
+    maximum="max",
+)
+```
+
+La fonction `"std"` peut également être utilisée pour calculer l’[écart-type](../appendices/doc_pandas.qmd#pandas-std) dans chaque groupe.
 :::
+
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-tsunamis-inference-effet .answer title="Réponse"}

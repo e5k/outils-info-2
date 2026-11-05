@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 sns.set_context("talk")
-plt.style.use("../assets/plots.mplstyle")
+plt.style.use("assets/plots.mplstyle")
 ```
 
 ## Question

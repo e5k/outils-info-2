@@ -23,7 +23,6 @@ from pywebexercises.exercises import longmcq, mcq, torf
 
 
 
-
 ## Introduction
 
 La [semaine 3](semaine_03.qmd) a transformé le catalogue complet en un échantillon de volumes de glissement positifs. Cette séance poursuit le bloc de [statistiques univariées](semaine_03-05_intro.qmd): nous allons rendre la structure de l’échantillon visible, puis la traduire en quelques nombres interprétables, pour enfin visualiser les distributions dans une figure.

@@ -1,134 +1,58 @@
-profile:
-  group:
-    - [answer, question]
-
+metadata-files:
+- _template.yml
 project:
   type: book
   output-dir: _book
   resources:
-    - "course/*.ipynb"
-    - "slides/*.html"
-    - "slides/*.pdf"
-    - "slides/*_files/**"
-    - "slides/img/**"
-    - "slides/mathjax-config.js"
-    - "course/img/champs_norvegiens.png"
-
+  - course/*.ipynb
+  - slides/*.html
+  - slides/*.pdf
+  - slides/*_files/**
+  - slides/img/**
+  - slides/mathjax-config.js
+  - course/img/champs_norvegiens.png
 book:
-  title: "Outils informatiques appliqués aux géosciences II"
+  title: Outils informatiques appliqués aux géosciences II
   repo-url: https://github.com/e5k/outils-info-2
-  page-navigation: true
-  search: true
-  sidebar:
-    collapse-level: 1
   chapters:
-    - part: index.qmd
-    - part: course/semaine_01_intro.qmd
-      chapters:
-        - course/semaine_01.qmd
-    - part: course/semaine_02_intro.qmd
-      chapters:
-        - course/semaine_02.qmd
-    - part: course/semaine_03-05_intro.qmd
-      chapters:
-        - course/semaine_03.qmd
-        - course/semaine_04.qmd
-        - course/semaine_05.qmd
-    - part: course/semaine_06-08_intro.qmd
-      chapters:
-        - course/semaine_06.qmd
-        - course/semaine_07.qmd
-        - course/semaine_08.qmd
+  - part: index.qmd
+  - part: course/semaine_01_intro.qmd
+    chapters:
+    - course/semaine_01.qmd
+  - part: course/semaine_02_intro.qmd
+    chapters:
+    - course/semaine_02.qmd
+  - part: course/semaine_03-05_intro.qmd
+    chapters:
+    - course/semaine_03.qmd
+    - course/semaine_04.qmd
+    - course/semaine_05.qmd
+  - part: course/semaine_06-08_intro.qmd
+    chapters:
+    - course/semaine_06.qmd
+    - course/semaine_07.qmd
+    - course/semaine_08.qmd
   appendices:
-    - part: "Documentation"
-      chapters:
-        - appendices/intro_markdown.qmd
-        - appendices/doc_pandas.qmd
-        - appendices/doc_visualisation.qmd
-        - appendices/doc_numpy_scipy.qmd
-        - appendices/doc_statsmodels.qmd
-    - part: "Préparation des données"
-      chapters:
-        - appendices/data_volcano.qmd
-        - appendices/data_landslides.qmd
-        - appendices/data_sandstones.qmd
-    - part: "Autres"
-      chapters:
-        - appendices/intro_0013.qmd
-        - appendices/intro_jupyter.qmd
-    - appendices/references.qmd
+  - part: Documentation
+    chapters:
+    - appendices/intro_markdown.qmd
+    - appendices/doc_pandas.qmd
+    - appendices/doc_visualisation.qmd
+    - appendices/doc_numpy_scipy.qmd
+    - appendices/doc_statsmodels.qmd
+  - part: Préparation des données
+    chapters:
+    - appendices/data_volcano.qmd
+    - appendices/data_landslides.qmd
+    - appendices/data_sandstones.qmd
+  - part: Autres
+    chapters:
+    - appendices/intro_0013.qmd
+    - appendices/intro_jupyter.qmd
+  - appendices/references.qmd
   page-footer:
-    center: "© 2026 - [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr) - Sébastien Biass"
-
+    center: © 2026 - [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr)
+      - Sébastien Biass
 bibliography: assets/OI2.bib
-csl: assets/bulletin-of-volcanology.csl
 jupyter: python3
 keep-ipynb: false
-lang: fr
-answers: true
-
-language:
-  other-links-title: "Autres formats"
-  crossref-exr-title: "Question"
-  crossref-exr-prefix: "question"
-  crossref-sol-title: "Réponse"
-  crossref-sol-prefix: "réponse"
-
-execute:
-  echo: true
-  warning: false
-  message: false
-
-format:
-  html:
-    number-sections: true
-    theme:
-      light: cosmo
-      dark:
-        - darkly
-        - assets/dark.scss
-    highlight-style:
-      light: atom-one
-      dark: dracula
-    code-fold: false
-    code-tools: false
-    code-line-numbers: true
-    code-annotations: hover
-    link-external-newwindow: true
-    css:
-      - assets/custom.css
-      - assets/webex.css
-    include-after-body:
-      - assets/webex.js
-      - assets/theme-toggle.html
-      - assets/book-index-link.html
-    toc: true
-    toc-depth: 4
-    toc-location: right
-    toc-expand: 2
-    toc-title: "Table des matières"
-
-filters:
-  - scripts/notebook-links.lua
-  - custom-callout
-
-custom-callout:
-  question:
-    title: "Question"
-    icon-symbol: "fa-circle-question"
-    color: "#6f42c1"
-
-  answer:
-    title: "Réponse"
-    icon-symbol: "fa-circle-check"
-    color: "#2e8b57"
-    collapse: true
-
-comments:
-  hypothesis:
-    theme: clean
-    branding:
-      appBackgroundColor: "#fafafa"
-      accentColor: "#ff8f15"
-      ctaBackgroundColor: "#0d6efd"
-      ctaTextColor: "#ffffff"
