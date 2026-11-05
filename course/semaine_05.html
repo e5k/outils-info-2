@@ -684,7 +684,7 @@ window.Quarto = {
 <section id="sec-tsunamis-inference-echantillons" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-tsunamis-inference-echantillons"><span class="header-section-number">5.2.1</span> Charger les données</h3>
 <p>Une ligne du fichier représente un volume simulé. La colonne <code>landslide_cause</code> indique la population dont il a été tiré et <code>landslide_volume_m3</code> contient sa valeur en mètres cubes. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge le fichier, tandis que <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-categories" class="quarto-xref"><span>Section 3.2.4</span></a>) vérifie la taille des deux échantillons.</p>
-<div id="e060fa06" class="cell" data-execution_count="1">
+<div id="b66dbce3" class="cell" data-execution_count="1">
 <div id="lst-tsunamis-inference-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -727,7 +727,7 @@ Listing&nbsp;5.1: Charger le jeu synthétique et contrôler les deux échantillo
 <h4 data-number="5.2.1.1" class="anchored" data-anchor-id="sec-tsunamis-inference-distributions"><span class="header-section-number">5.2.1.1</span> Transformer les volumes pour les calculs</h4>
 <p>En <a href="@sec-tsunamis-description-echelle-log">semaine 4</a>, nous avons vu que les volumes de glissements sont asymétriques et couvrent plusieurs ordres de grandeur. L’échelle logarithmique rendait leur distribution plus lisible, mais ne changeait que le graphique.</p>
 <p>Ici, nous voulons <strong>calculer</strong> et comparer les moyennes des deux groupes, pas seulement visualiser leurs volumes. Nous transformons donc chaque volume strictement positif avec <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> et enregistrons le résultat dans une nouvelle colonne, comme en <a href="@sec-volcans-operation-colonne">semaine 2</a>.</p>
-<div id="9f4fceb9" class="cell" data-execution_count="2">
+<div id="a0e1a2db" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-inference-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -786,26 +786,29 @@ Note&nbsp;5.1: Pourquoi parle-t-on parfois de moyenne géométrique?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>À partir de <code>log10_volume</code>, calculez l’effectif, la moyenne et l’écart-type de chaque groupe. Extrayez ensuite les deux séries, puis calculez <code>difference_moyenne</code> selon <a href="#eq-tsunamis-inference-difference-moyenne" class="quarto-xref">Équation&nbsp;<span>5.1</span></a> et <code>facteur</code> selon <a href="#eq-tsunamis-inference-facteur" class="quarto-xref">Équation&nbsp;<span>5.2</span></a>.</p>
+<p>À partir de <code>log10_volume</code>, calculez l’effectif, la moyenne et l’écart-type de chaque groupe (<a href="semaine_03.html#tip-groupby" class="quarto-xref">Tip&nbsp;<span>3.6</span></a>; <a href="#tip-agg" class="quarto-xref">Tip&nbsp;<span>5.1</span></a>). Extrayez ensuite les deux séries, puis calculez <code>difference_moyenne</code> selon <a href="#eq-tsunamis-inference-difference-moyenne" class="quarto-xref">Équation&nbsp;<span>5.1</span></a> et <code>facteur</code> selon <a href="#eq-tsunamis-inference-facteur" class="quarto-xref">Équation&nbsp;<span>5.2</span></a>.</p>
 <p>Interprétez <code>difference_moyenne</code>, puis exprimez le même écart à l’aide de <code>facteur</code>.</p>
 <p>Complétez la phrase: « Dans les échantillons, le volume typique associé à l’activité volcanique est environ … fois celui associé aux précipitations. »</p>
 <p>Que signifierait un facteur égal à 1?</p>
 </div>
 </div>
-<div id="tip-tsunamis-inference-effet" class="callout callout-style-default callout-tip callout-titled" title="Indice">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div id="tip-agg" class="callout callout-style-default callout-tip callout-titled" title="Calculer plusieurs résumés avec agg()">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Astuce&nbsp;5.1: Indice
+Astuce&nbsp;5.1: Calculer plusieurs résumés avec agg()
 </div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><a href="../appendices/doc_pandas.html#pandas-groupby"><code>groupby()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>) forme les groupes et <a href="../appendices/doc_pandas.html#pandas-agg"><code>agg()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>) calcule plusieurs résumés. <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>) extrait ensuite les deux séries utilisées par le test.</p>
-</div>
+<p>Après <a href="../appendices/doc_pandas.html#pandas-groupby"><code>groupby()</code></a> (<a href="semaine_03.html#tip-groupby" class="quarto-xref">Tip&nbsp;<span>3.6</span></a>), la méthode <a href="../appendices/doc_pandas.html#pandas-agg"><code>.agg()</code></a> applique plusieurs calculs à chaque groupe. Les noms à gauche de <code>=</code> deviennent les colonnes du résultat; les noms entre guillemets indiquent les calculs.</p>
+<p>Par exemple, pour résumer des températures par région:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1"></a>df.groupby(<span class="st">"region"</span>)[<span class="st">"temperature_c"</span>].agg(</span>
+<span id="cb2-2"><a href="#cb2-2"></a>    moyenne<span class="op">=</span><span class="st">"mean"</span>,</span>
+<span id="cb2-3"><a href="#cb2-3"></a>    maximum<span class="op">=</span><span class="st">"max"</span>,</span>
+<span id="cb2-4"><a href="#cb2-4"></a>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La fonction <code>"std"</code> peut également être utilisée pour calculer l’<a href="../appendices/doc_pandas.html#pandas-std">écart-type</a> dans chaque groupe.</p>
 </div>
 </div>
 </section>
@@ -982,7 +985,7 @@ Note&nbsp;5.3: Un exemple concret
 </div>
 </div>
 <p>Pour calculer l’intervalle de confiance, on peut utiliser la fonction <a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind"><code>confidence_interval()</code></a> directement depuis la variable retournée par le test de Welch (ici <code>welch</code> selon <a href="#sec-tsunamis-inference-welch" class="quarto-xref"><span>Section 5.2.4</span></a>). Ce processus est illustré dans <a href="#lst-tsunamis-inference-intervalle" class="quarto-xref">Listing&nbsp;<span>5.3</span></a></p>
-<div id="52c5a049" class="cell" data-execution_count="5">
+<div id="2d66eda5" class="cell" data-execution_count="5">
 <div id="lst-tsunamis-inference-intervalle" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
