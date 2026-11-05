@@ -131,20 +131,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </script>
 <style>.quarto-other-links { display: none !important; }</style>
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -157,6 +143,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -684,7 +684,7 @@ window.Quarto = {
 <section id="sec-tsunamis-inference-echantillons" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-tsunamis-inference-echantillons"><span class="header-section-number">5.2.1</span> Charger les données</h3>
 <p>Une ligne du fichier représente un volume simulé. La colonne <code>landslide_cause</code> indique la population dont il a été tiré et <code>landslide_volume_m3</code> contient sa valeur en mètres cubes. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge le fichier, tandis que <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-categories" class="quarto-xref"><span>Section 3.2.4</span></a>) vérifie la taille des deux échantillons.</p>
-<div id="b66dbce3" class="cell" data-execution_count="1">
+<div id="1462cf0c" class="cell" data-execution_count="1">
 <div id="lst-tsunamis-inference-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -727,7 +727,7 @@ Listing&nbsp;5.1: Charger le jeu synthétique et contrôler les deux échantillo
 <h4 data-number="5.2.1.1" class="anchored" data-anchor-id="sec-tsunamis-inference-distributions"><span class="header-section-number">5.2.1.1</span> Transformer les volumes pour les calculs</h4>
 <p>En <a href="@sec-tsunamis-description-echelle-log">semaine 4</a>, nous avons vu que les volumes de glissements sont asymétriques et couvrent plusieurs ordres de grandeur. L’échelle logarithmique rendait leur distribution plus lisible, mais ne changeait que le graphique.</p>
 <p>Ici, nous voulons <strong>calculer</strong> et comparer les moyennes des deux groupes, pas seulement visualiser leurs volumes. Nous transformons donc chaque volume strictement positif avec <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> et enregistrons le résultat dans une nouvelle colonne, comme en <a href="@sec-volcans-operation-colonne">semaine 2</a>.</p>
-<div id="a0e1a2db" class="cell" data-execution_count="2">
+<div id="0b46c30d" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-inference-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -744,7 +744,21 @@ Listing&nbsp;5.2: Créer les log-volumes utilisés dans les calculs.
 </section>
 <section id="sec-tsunamis-inference-estimation" class="level3" data-number="5.2.2">
 <h3 data-number="5.2.2" class="anchored" data-anchor-id="sec-tsunamis-inference-estimation"><span class="header-section-number">5.2.2</span> Mesurer le signal: l’écart entre les volumes typiques</h3>
-<p>La figure suggère que les glissements associés à l’activité volcanique ont généralement des volumes plus élevés. Pour quantifier cet écart, nous calculons la moyenne de <code>log10_volume</code> dans chaque groupe, puis leur différence:</p>
+<div id="cell-fig-rvsv" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display">
+<div id="fig-rvsv" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rvsv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="semaine_05_files/figure-html/fig-rvsv-output-1.png" width="509" height="246" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rvsv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Comparaison des volumes des glissements de terrain pour les deux causes.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><a href="#fig-rvsv" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> suggère que les glissements associés à l’activité volcanique ont généralement des volumes plus élevés. Pour quantifier cet écart, nous calculons la moyenne de <code>log10_volume</code> dans chaque groupe, puis leur différence:</p>
 <p><span id="eq-tsunamis-inference-difference-moyenne"><span class="math display">\[
 \widehat{\Delta}
 =
@@ -753,7 +767,7 @@ Listing&nbsp;5.2: Créer les log-volumes utilisés dans les calculs.
 \overline{\log_{10}(V)}_{\mathrm{précipitations}}.
 \tag{5.1}\]</span></span></p>
 <p>Dans <a href="#eq-tsunamis-inference-difference-moyenne" class="quarto-xref">Équation&nbsp;<span>5.1</span></a>, <span class="math inline">\(V\)</span> représente le volume d’un glissement en m³ et <span class="math inline">\(\widehat{\Delta}\)</span> la différence observée entre les deux moyennes de log-volumes. Une différence égale à zéro indiquerait que les deux groupes ont le même centre sur l’échelle logarithmique. Une différence positive indique que les volumes volcaniques sont généralement plus élevés.</p>
-<p>Une différence exprimée en unités logarithmiques reste toutefois difficile à interpréter directement. Nous calculons donc:</p>
+<p>Une différence exprimée en unités logarithmiques reste difficile à interpréter directement. Nous calculons donc:</p>
 <p><span id="eq-tsunamis-inference-facteur"><span class="math display">\[
 F = 10^{\widehat{\Delta}}.
 \tag{5.2}\]</span></span></p>
@@ -985,7 +999,7 @@ Note&nbsp;5.3: Un exemple concret
 </div>
 </div>
 <p>Pour calculer l’intervalle de confiance, on peut utiliser la fonction <a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind"><code>confidence_interval()</code></a> directement depuis la variable retournée par le test de Welch (ici <code>welch</code> selon <a href="#sec-tsunamis-inference-welch" class="quarto-xref"><span>Section 5.2.4</span></a>). Ce processus est illustré dans <a href="#lst-tsunamis-inference-intervalle" class="quarto-xref">Listing&nbsp;<span>5.3</span></a></p>
-<div id="2d66eda5" class="cell" data-execution_count="5">
+<div id="25e02607" class="cell" data-execution_count="6">
 <div id="lst-tsunamis-inference-intervalle" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

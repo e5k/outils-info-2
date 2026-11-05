@@ -133,6 +133,7 @@
     font-size: 0.9em;
   }
   </style>
+  <script>window.courseSlideOptions = {"repeatedSlideTitles":true};</script>
 </head>
 <body class="quarto-light">
 <script src="mathjax-config.js"></script>
@@ -261,7 +262,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="401ce431" class="cell" data-fig-class="nostretch" data-execution_count="2">
+<div id="b1bcb052" class="cell" data-fig-class="nostretch" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -327,7 +328,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="08022cc5" class="cell" data-fig-class="nostretch" data-execution_count="3">
+<div id="b0ab2ace" class="cell" data-fig-class="nostretch" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -388,24 +389,24 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
 <tr class="header">
 <th style="text-align: left;">Scénario</th>
 <th style="text-align: right;"><span class="math inline">\(\widehat{\Delta}\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(SE_{\widehat{\Delta}}\)</span></th>
+<th style="text-align: right;"><span class="fragment" data-fragment-index="0"><span class="math inline">\(SE_{\widehat{\Delta}}\)</span></span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">1</td>
 <td style="text-align: right;">0.20</td>
-<td style="text-align: right;">0.28</td>
+<td style="text-align: right;"><span class="fragment" data-fragment-index="0">0.28</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
 <td style="text-align: right;">1.20</td>
-<td style="text-align: right;">0.28</td>
+<td style="text-align: right;"><span class="fragment" data-fragment-index="0">0.28</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
 <td style="text-align: right;">1.20</td>
-<td style="text-align: right;">0.63</td>
+<td style="text-align: right;"><span class="fragment" data-fragment-index="0">0.63</span></td>
 </tr>
 </tbody>
 </table>
@@ -414,7 +415,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="35d39f4d" class="cell" data-fig-class="nostretch" data-execution_count="4">
+<div id="6f34c452" class="cell" data-fig-class="nostretch" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -452,15 +453,22 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 \]</span></p>
 <style>
 .table-statistique-t table { width: 100%; table-layout: fixed; }
+.table-statistique-t col { width: 25% !important; }
 </style>
 <div class="table-statistique-t" style="width:100%;">
 <table class="caption-top">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 33%">
+<col style="width: 42%">
+<col style="width: 8%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Scénario</th>
 <th style="text-align: right;"><span class="math inline">\(\widehat{\Delta}\)</span></th>
 <th style="text-align: right;"><span class="math inline">\(SE_{\widehat{\Delta}}\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(t\)</span></th>
+<th style="text-align: right;"><span class="fragment" data-fragment-index="0"><span class="math inline">\(t\)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -468,19 +476,19 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 <td style="text-align: left;">1</td>
 <td style="text-align: right;">0.20</td>
 <td style="text-align: right;">0.28</td>
-<td style="text-align: right;">0.71</td>
+<td style="text-align: right;"><span class="fragment" data-fragment-index="0">0.71</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
 <td style="text-align: right;">1.20</td>
 <td style="text-align: right;">0.28</td>
-<td style="text-align: right;">4.24</td>
+<td style="text-align: right;"><span class="fragment" data-fragment-index="0">4.24</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
 <td style="text-align: right;">1.20</td>
 <td style="text-align: right;">0.63</td>
-<td style="text-align: right;">1.90</td>
+<td style="text-align: right;"><span class="fragment" data-fragment-index="0">1.90</span></td>
 </tr>
 </tbody>
 </table>
@@ -489,7 +497,7 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="64dccaf7" class="cell" data-fig-class="nostretch" data-execution_count="5">
+<div id="37e44263" class="cell" data-fig-class="nostretch" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -549,7 +557,7 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="fb716773" class="cell" data-fig-class="nostretch" data-execution_count="6">
+<div id="7c52f5e9" class="cell" data-fig-class="nostretch" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -588,18 +596,26 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 <p>La valeur <span class="math inline">\(p\)</span> quantifie la <span class="alert">probabilité d’observer la valeur de <span class="math inline">\(t\)</span> calculée</span> s’il n’y avait <strong>aucune différence</strong> entre les deux populations (<span class="math inline">\(H_0\)</span> est vraie)</p>
 <style>
 .table-valeur-p table { width: 100%; table-layout: fixed; }
+.table-valeur-p col { width: 20% !important; }
 </style>
 <p><span style="font-size: 0.5em;"></span></p>
-<div class="fragment">
+<div class="fragment" data-fragment-index="0">
 <div class="table-valeur-p" style="width:100%; font-size:0.85em;">
 <table class="caption-top">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 31%">
+<col style="width: 39%">
+<col style="width: 7%">
+<col style="width: 7%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Scénario</th>
 <th style="text-align: right;"><span class="math inline">\(\widehat{\Delta}\)</span></th>
 <th style="text-align: right;"><span class="math inline">\(SE_{\widehat{\Delta}}\)</span></th>
 <th style="text-align: right;"><span class="math inline">\(t\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(p\)</span></th>
+<th style="text-align: right;"><span class="fragment" data-fragment-index="1"><span class="math inline">\(p\)</span></span></th>
 </tr>
 </thead>
 <tbody>
@@ -608,28 +624,28 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 <td style="text-align: right;">0.20</td>
 <td style="text-align: right;">0.28</td>
 <td style="text-align: right;">0.71</td>
-<td style="text-align: right;">0.483</td>
+<td style="text-align: right;"><span class="fragment" data-fragment-index="1">0.483</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">2</td>
 <td style="text-align: right;">1.20</td>
 <td style="text-align: right;">0.28</td>
 <td style="text-align: right;">4.24</td>
-<td style="text-align: right;">0.001</td>
+<td style="text-align: right;"><span class="fragment" data-fragment-index="1">0.001</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3</td>
 <td style="text-align: right;">1.20</td>
 <td style="text-align: right;">0.63</td>
 <td style="text-align: right;">1.90</td>
-<td style="text-align: right;">0.068</td>
+<td style="text-align: right;"><span class="fragment" data-fragment-index="1">0.068</span></td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 <p><span style="font-size: 0.5em;"></span></p>
-<div class="fragment">
+<div class="fragment" data-fragment-index="1">
 <ul>
 <li><span class="math inline">\(p\)</span> <strong>n’est pas</strong> la probabilité que <span class="math inline">\(H_0\)</span> soit vraie.</li>
 <li><span class="math inline">\(p\)</span> <strong>ne mesure pas</strong> l’amplitude de la différence.</li>
@@ -639,7 +655,7 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 
 </div><div class="column" style="width:30%;">
 <div class="img-up-50">
-<div id="1a5ae042" class="cell" data-fig-class="nostretch" data-execution_count="7">
+<div id="679c1c22" class="cell" data-fig-class="nostretch" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -653,7 +669,7 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 </section>
 <section id="représentation-graphique" class="slide level2">
 <h2>Représentation graphique</h2>
-<div id="cb89c8f9" class="cell" data-fig-class="nostretch" data-fig-height="6" data-fig-width="11" data-execution_count="8">
+<div id="55c0c295" class="cell" data-fig-class="nostretch" data-fig-height="6" data-fig-width="11" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -749,7 +765,7 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
 <li>Intervalle de confiance pour la <span class="alert">différence entre les populations</span></li>
 <li>Calculé à <span class="alert">95%</span> avec le test de Welsh</li>
 </ul>
-<div id="c5888535" class="cell" data-fig-class="nostretch" data-fig-height="4" data-fig-width="10" data-execution_count="9">
+<div id="97cea0df" class="cell" data-fig-class="nostretch" data-fig-height="4" data-fig-width="10" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1041,10 +1057,13 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
     </script>
     <script>
     (function () {
+      const originalTitles = new WeakMap();
+
       function boot() {
         if (!window.Reveal) return setTimeout(boot, 50);
 
         function update() {
+          if (window.courseSlideOptions?.repeatedSlideTitles === false) return;
           const slides = Array.from(document.querySelectorAll(".reveal .slides section"))
             .filter(s => !s.classList.contains("stack"))
             // ignore hidden slides
@@ -1055,7 +1074,8 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
           for (const slide of slides) {
             const h = slide.querySelector("h1, h2, h3");
             if (!h) continue;
-            const t = h.textContent.trim();
+            if (!originalTitles.has(h)) originalTitles.set(h, h.textContent.trim());
+            const t = originalTitles.get(h);
             if (!groups.has(t)) groups.set(t, []);
             groups.get(t).push(h);
           }
@@ -1413,6 +1433,67 @@ t= \frac{Signal}{Bruit} = \frac{\widehat{\Delta}}{SE_{\widehat{\Delta}}}
         }
       });
       </script>
+    <style>
+    .reveal .quarto-title-author-name a.author-profile-link,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid {
+      color: #2F4647; opacity: .55;
+      transition: opacity .15s ease;
+    }
+    .reveal .quarto-title-author-name a.author-profile-link:hover,
+    .reveal .quarto-title-author-name a.author-profile-link:focus-visible,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid:hover,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid:focus-visible {
+      color: #2F4647; opacity: 1;
+    }
+    .quarto-title-author-name .quarto-title-author-orcid {
+      font-size: 16px; vertical-align: middle; line-height: 1;
+    }
+    .quarto-title-author-name .author-profile-link {
+      display: inline-block; margin-left: .3em; font-size: 16px;
+      vertical-align: middle; line-height: 1; text-decoration: none;
+    }
+    </style>
+    <script>
+    (function () {
+      function addAuthorLinks() {
+        const author = document.querySelector('.quarto-title-author-name');
+        if (!author || author.querySelector('.author-profile-link')) return;
+        const links = [{"icon":"fa-brands fa-researchgate","label":"ResearchGate","url":"https://www.researchgate.net/profile/Sebastien-Biass?ev=hdr_xprf"},{"icon":"fa-brands fa-github","label":"GitHub","url":"https://github.com/e5k"},{"icon":"fa-solid fa-graduation-cap","label":"Google Scholar","url":"https://scholar.google.com/citations?user=Vs5kVHEAAAAJ&hl=en"},{"icon":"fa-solid fa-globe","label":"Website","url":"https://e5k.github.io"}];
+        const showOrcid = true;
+        let anchor = author.querySelector('.quarto-title-author-orcid');
+        if (anchor && !showOrcid) {
+          anchor.remove();
+          anchor = null;
+        }
+        if (anchor) {
+          anchor.title = 'ORCID';
+          anchor.setAttribute('aria-label', 'ORCID');
+          const icon = document.createElement('i');
+          icon.className = 'fa-brands fa-orcid';
+          icon.setAttribute('aria-hidden', 'true');
+          anchor.replaceChildren(icon);
+        }
+        links.forEach(function (item) {
+          const link = document.createElement('a');
+          link.href = item.url;
+          link.className = 'author-profile-link';
+          link.title = item.label;
+          link.setAttribute('aria-label', item.label);
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          const icon = document.createElement('i');
+          icon.className = item.icon;
+          icon.setAttribute('aria-hidden', 'true');
+          link.appendChild(icon);
+          if (anchor) anchor.after(link); else author.appendChild(link);
+          anchor = link;
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', addAuthorLinks);
+      } else addAuthorLinks();
+    })();
+    </script>
     <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
     (function() {
       let previousOnload = window.onload;
