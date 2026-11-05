@@ -708,7 +708,7 @@ Figure&nbsp;4.1: Une Figure contient un ou plusieurs Axes.
 </div>
 <p><a href="https://seaborn.pydata.org/tutorial/introduction.html">Seaborn</a> utilise cette structure, mais accepte directement un <code>DataFrame</code> et les noms de ses colonnes. Les deux bibliothèques sont complémentaires: Seaborn représente les données, puis Matplotlib contrôle les axes, unités et annotations.</p>
 <p>La cellule suivante part directement du fichier préparé en semaine 3 (<a href="semaine_03.html#sec-tsunamis-preparation-sauvegarder" class="quarto-xref"><span>Section 3.2.5.1</span></a>): <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge les glissements déjà validés et <a href="../appendices/doc_pandas.html#pandas-dropna"><code>dropna()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-echantillon" class="quarto-xref"><span>Section 3.2.9</span></a>) retire les volumes absents. Le filtre de validité n’est donc pas répété.</p>
-<div id="b1030d89" class="cell" data-execution_count="2">
+<div id="14fe7fd8" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-description-preparation" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-preparation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -841,7 +841,7 @@ Table&nbsp;4.1: Exemple de représentation associée à certains types de variab
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-types" class="quarto-xref">question&nbsp;<span>4.1</span></a></p>
-<div id="3a989a01" class="cell" data-execution_count="3">
+<div id="398a0c47" class="cell" data-execution_count="3">
 <div id="lst-tsunamis-description-viz-types" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-viz-types-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -898,7 +898,7 @@ Plusieurs figures acceptent une variable numérique mais ne répondent pas à la
 <section id="sec-tsunamis-description-distribution" class="level3" data-number="4.2.2">
 <h3 data-number="4.2.2" class="anchored" data-anchor-id="sec-tsunamis-description-distribution"><span class="header-section-number">4.2.2</span> Représenter une distribution</h3>
 <p>Un histogramme compte combien d’observations tombent dans chaque intervalle, ou <em>bin</em>. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend de la taille d’intervalle choisie. <a href="#0"><code>plt.subplots()</code></a> crée la figure (<a href="#tip-subplots" class="quarto-xref">Tip&nbsp;<span>4.1</span></a>), <a href="#0"><code>sns.histplot()</code></a> construit les classes et les <a href="#0">méthodes d’axes</a> explicitent variable, unité et quantité comptée.</p>
-<div id="d4a47059" class="cell" data-execution_count="4">
+<div id="ef0714a3" class="cell" data-execution_count="4">
 <div id="lst-tsunamis-description-viz-histogramme" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-viz-histogramme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1016,7 +1016,7 @@ Astuce&nbsp;4.1: plt.subplots()
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-histogramme-log" class="quarto-xref">question&nbsp;<span>4.3</span></a></p>
-<div id="af13f2d8" class="cell" data-execution_count="5">
+<div id="bd544eb6" class="cell" data-execution_count="5">
 <div id="lst-tsunamis-description-viz-histogramme-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-viz-histogramme-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1103,7 +1103,7 @@ Important&nbsp;4.1: Distinguer échantillon et population
 \tag{4.1}\]</span></span></p>
 <p>Dans <a href="#eq-tsunamis-description-stat-moyenne" class="quarto-xref">Équation&nbsp;<span>4.1</span></a>, <span class="math inline">\(x_i\)</span> est le volume de l’observation <span class="math inline">\(i\)</span>, <span class="math inline">\(n\)</span> est le nombre de volumes analysés et <span class="math inline">\(\bar{x}\)</span> est la moyenne de l’échantillon. Le symbole de la moyenne de la <em>population</em> est <span class="math inline">\(\mu\)</span>.</p>
 <p>La <strong>médiane</strong> partage les observations ordonnées en deux groupes de même effectif. La moitié des valeurs est inférieure ou égale à la médiane et l’autre moitié lui est supérieure ou égale. La moyenne utilise la distance de chaque valeur au centre et réagit fortement aux extrêmes; la médiane dépend principalement de leur ordre. <a href="../appendices/doc_pandas.html#pandas-mean"><code>mean()</code></a> et <a href="../appendices/doc_pandas.html#pandas-median"><code>median()</code></a> calculent ces deux centres.</p>
-<div id="d58a40bb" class="cell" data-execution_count="6">
+<div id="475c07ae" class="cell" data-execution_count="6">
 <div id="lst-tsunamis-description-stat-position" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-position-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1240,7 +1240,7 @@ s=\sqrt{\frac{\sum_{i=1}^{n}(x_i-\bar{x})^2}{n-1}}.
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-resumes" class="quarto-xref">question&nbsp;<span>4.5</span></a></p>
-<div id="08e35911" class="cell" data-execution_count="8">
+<div id="cb34d0ce" class="cell" data-execution_count="8">
 <div id="lst-tsunamis-description-stat-dispersion" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-dispersion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1305,7 +1305,7 @@ IQR=Q_3-Q_1.
 \tag{4.4}\]</span></span></p>
 <p>Dans <a href="#eq-tsunamis-description-stat-iqr" class="quarto-xref">Équation&nbsp;<span>4.4</span></a>, <span class="math inline">\(Q_1\)</span> est le premier quartile, <span class="math inline">\(Q_3\)</span> le troisième quartile et <span class="math inline">\(IQR\)</span> leur différence.</p>
 <p><a href="../appendices/doc_pandas.html#pandas-quantile"><code>quantile()</code></a> calcule les trois quartiles en une opération, <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>) extrait chacun d’eux et <a href="../appendices/doc_pandas.html#python-print"><code>print()</code></a> affiche le résultat.</p>
-<div id="bcabec3b" class="cell" data-execution_count="9">
+<div id="97cb386d" class="cell" data-execution_count="9">
 <div id="lst-tsunamis-description-stat-quartiles" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-quartiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1373,7 +1373,7 @@ Listing&nbsp;4.7: Calculer les quartiles et l’IQR des volumes.
 <div id="callout-17" class="callout-17-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-hauteurs" class="quarto-xref">question&nbsp;<span>4.6</span></a></p>
-<div id="322164e1" class="cell" data-execution_count="10">
+<div id="88a9157a" class="cell" data-execution_count="10">
 <div id="lst-tsunamis-description-stat-hauteurs" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-hauteurs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1503,7 +1503,7 @@ Figure&nbsp;4.3: Composantes d’un boxplot pour des distributions asymétrique 
 </figure>
 </div>
 <p><a href="../appendices/doc_visualisation.html#matplotlib-subplots"><code>plt.subplots()</code></a> crée l’axe, <a href="../appendices/doc_visualisation.html#seaborn-boxplot"><code>sns.boxplot()</code></a> traduit les quartiles graphiquement, <a href="../appendices/doc_visualisation.html#matplotlib-logscale"><code>set_xscale()</code></a> conserve une lecture par ordres de grandeur et les <a href="../appendices/doc_visualisation.html#matplotlib-labels">méthodes d’axes</a> indiquent la variable et son unité.</p>
-<div id="1d0365d9" class="cell" data-execution_count="13">
+<div id="a8eb5aa3" class="cell" data-execution_count="13">
 <div id="lst-tsunamis-description-stat-boxplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-boxplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1555,7 +1555,7 @@ Avertissement&nbsp;4.1: Une observation inhabituelle n’est pas nécessairement
 <section id="le-violinplot" class="level4" data-number="4.2.5.2">
 <h4 data-number="4.2.5.2" class="anchored" data-anchor-id="le-violinplot"><span class="header-section-number">4.2.5.2</span> Le violinplot</h4>
 <p>Un <a href="../appendices/doc_visualisation.html#seaborn-violinplot"><code>sns.violinplot()</code></a> représente une estimation lissée de la densité: sa largeur indique les régions où les observations sont concentrées. Cette forme peut révéler une asymétrie ou plusieurs modes, mais elle dépend du lissage et ne correspond pas directement à un effectif. Pour ces volumes, <code>log_scale=True</code> estime la densité dans l’espace logarithmique, <code>cut=0</code> empêche le violon de dépasser les valeurs observées et <code>inner="quart"</code> ajoute les trois quartiles.</p>
-<div id="dcd6da41" class="cell" data-execution_count="14">
+<div id="42fa86cf" class="cell" data-execution_count="14">
 <div id="lst-tsunamis-description-stat-violinplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-violinplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1591,7 +1591,7 @@ Listing&nbsp;4.10: Représenter la densité estimée des volumes avec un violinp
 <section id="le-boxenplot" class="level4" data-number="4.2.5.3">
 <h4 data-number="4.2.5.3" class="anchored" data-anchor-id="le-boxenplot"><span class="header-section-number">4.2.5.3</span> Le boxenplot</h4>
 <p>Un <code>sns.boxenplot()</code> emboîte des intervalles définis par des quantiles de plus en plus éloignés du centre. Il renseigne davantage sur les queues qu’un boxplot, sans estimer une densité continue. Il demande toutefois un échantillon assez grand pour que les quantiles éloignés soient informatifs.</p>
-<div id="ebfd4365" class="cell" data-execution_count="15">
+<div id="9ef802f4" class="cell" data-execution_count="15">
 <div id="lst-tsunamis-description-stat-boxenplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-stat-boxenplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1731,7 +1731,7 @@ Table&nbsp;4.2: Comparaison de trois représentations univariées.
 <div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-boxplot-causes" class="quarto-xref">question&nbsp;<span>4.9</span></a></p>
-<div id="97546b89" class="cell" data-execution_count="16">
+<div id="653b9208" class="cell" data-execution_count="16">
 <div id="lst-tsunamis-description-boxplots-causes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-boxplots-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1820,7 +1820,7 @@ Avertissement&nbsp;4.2: Comparer les groupes exige de connaître leurs effectifs
 <div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Retour à la <a href="#exr-tsunamis-description-subplots" class="quarto-xref">question&nbsp;<span>4.10</span></a></p>
-<div id="0d038482" class="cell" data-execution_count="17">
+<div id="c825ca68" class="cell" data-execution_count="17">
 <div id="lst-tsunamis-description-viz-subplots" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-description-viz-subplots-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

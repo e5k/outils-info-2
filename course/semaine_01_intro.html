@@ -863,7 +863,7 @@ Note&nbsp;2: Trois approches de la recherche scientifique
 <p>Un langage de programmation comme Python peut être comparé à une langue conçue pour formuler des instructions précises. Comme une langue naturelle, il possède un vocabulaire, une grammaire et une syntaxe. Il tolère cependant beaucoup moins l’ambiguïté: l’ordinateur exécute l’instruction écrite, pas celle que nous pensions écrire.</p>
 <p><a href="#lst-python-charger-volcans" class="quarto-xref">Listing&nbsp;<span>1</span></a> charge la table de données des volcans contenue dans le catalogue du <a href="https://volcano.si.edu">Global Volcanism Program</a> du <em>Smithsonian Institution</em> <span class="citation" data-cites="Simkin2010">(<a href="../appendices/references.html#ref-Simkin2010" role="doc-biblioref">Simkin et al. 2010</a>)</span>. <a href="#tbl-grammaire-python" class="quarto-xref">Table&nbsp;<span>3</span></a> compare des types de commandes Python au français. Les objets représentent les éléments dont nous parlons, les fonctions et les méthodes représentent les actions, et les arguments précisent comment ces actions doivent être réalisées.</p>
 <p>Dans <a href="#lst-python-charger-volcans" class="quarto-xref">Listing&nbsp;<span>1</span></a>, <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> charge le catalogue, <a href="../appendices/doc_pandas.html#pandas-sample"><code>sample()</code></a> sélectionne cinq lignes pour l’affichage et <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> les trie. Le catalogue complet reste conservé dans <code>df</code> afin que les analyses suivantes portent sur toutes les observations.</p>
-<div id="da2dc6a3" class="cell" data-execution_count="1">
+<div id="d8baf061" class="cell" data-execution_count="1">
 <div id="lst-python-charger-volcans" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1103,7 +1103,7 @@ Table&nbsp;3: Comparaison entre la grammaire française et la syntaxe Python.
 <section id="sec-python-construire-phrase" class="level3">
 <h3 class="anchored" data-anchor-id="sec-python-construire-phrase">Construire une phrase en Python</h3>
 <p>Nous pouvons maintenant utiliser le catalogue complet pour sélectionner les volcans dont la dernière éruption connue date de 2000 ou après. <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a> permet ensuite de contrôler les premières lignes du résultat.</p>
-<div id="580cae3d" class="cell" data-execution_count="2">
+<div id="8db748a5" class="cell" data-execution_count="2">
 <div id="lst-python-volcans-recents" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-volcans-recents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1249,7 +1249,7 @@ Listing&nbsp;2: Sélectionner les volcans dont la dernière éruption connue dat
 <section id="le-verbe-et-ses-compléments" class="level3">
 <h3 class="anchored" data-anchor-id="le-verbe-et-ses-compléments">Le verbe et ses compléments</h3>
 <p>Un appel de fonction ressemble à un verbe appliqué à un objet:</p>
-<div id="949e302d" class="cell" data-execution_count="3">
+<div id="19f5eae4" class="cell" data-execution_count="3">
 <div id="lst-python-trier-volcans-altitude" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-trier-volcans-altitude-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
