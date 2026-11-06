@@ -148,20 +148,6 @@ div.csl-indent {
 </script>
 <style>.quarto-other-links { display: none !important; }</style>
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -174,6 +160,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -721,7 +721,7 @@ Figure&nbsp;6.1: Corrélation entre le syndrome de la vache folle et le vote du 
 <li>Sélectionnez les colonnes <code>"porosity_pct","permeability_md"</code> et utilisez <a href="../appendices/doc_pandas.html#pandas-describe"><code>describe()</code></a> pour afficher un aperçu rapide des distributions</li>
 <li>Affichez les histogrammes des deux distributions (<a href="semaine_04.html#sec-tsunamis-description-distribution" class="quarto-xref"><span>Section 4.2.2</span></a>)</li>
 </ul>
-<div id="3c76373a" class="cell" data-execution_count="1">
+<div id="9f308b36" class="cell" data-execution_count="1">
 <div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -805,7 +805,7 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 <li>L’axe des <code>y</code> représente la perméabilité</li>
 <li>La couleur (<code>hue</code>) représente le champ d’origine comme troisième dimension visuelle.</li>
 </ul>
-<div id="fb9b3b55" class="cell" data-execution_count="2">
+<div id="9068dcbc" class="cell" data-execution_count="2">
 <div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-scatter-brut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -874,7 +874,7 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 <li>Ajoutez une nouvelle colonne <code>log10_permeability_md</code> à la variable <code>mesures</code> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.1.1</span></a>)</li>
 <li>Affichez le nouveau nuage de point</li>
 </ul>
-<div id="5217802d" class="cell" data-execution_count="3">
+<div id="91457a00" class="cell" data-execution_count="3">
 <div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">

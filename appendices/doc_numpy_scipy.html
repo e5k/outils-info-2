@@ -655,7 +655,7 @@ window.Quarto = {
 <li><code>x</code> (<code>Series</code> ou tableau numérique): valeurs dont le signe doit être supprimé.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="cf486368" class="cell" data-execution_count="1">
+<div id="c0d38844" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>distance_equateur <span class="op">=</span> np.<span class="bu">abs</span>(df[<span class="st">"Latitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -677,7 +677,7 @@ window.Quarto = {
 <li><code>x</code> (<code>Series</code> ou tableau numérique): valeurs strictement positives à transformer en logarithmes décimaux.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="2cf74d2f" class="cell" data-execution_count="2">
+<div id="8042d608" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>df[<span class="st">"log_aire"</span>] <span class="op">=</span> np.log10(df[<span class="st">"aire"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -701,7 +701,7 @@ window.Quarto = {
 <li><code>num</code> (<code>int</code>): nombre total de valeurs régulièrement espacées à créer.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="52ee6db3" class="cell" data-execution_count="3">
+<div id="ae2b2ecc" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>grille <span class="op">=</span> np.linspace(aire.<span class="bu">min</span>(), aire.<span class="bu">max</span>(), <span class="dv">200</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -727,7 +727,7 @@ window.Quarto = {
 <li><code>y</code> (<code>Series</code> ou tableau numérique): valeurs de la seconde variable, dans le même ordre et de même longueur que <code>x</code>.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="2c59edb8" class="cell" data-execution_count="4">
+<div id="bd827ffa" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>resultat <span class="op">=</span> stats.pearsonr(df[<span class="st">"aire"</span>], df[<span class="st">"magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -751,7 +751,7 @@ window.Quarto = {
 <li><code>nan_policy</code> (<code>str</code>): traitement des valeurs manquantes; <code>"omit"</code> les exclut du calcul.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="d7787ca0" class="cell" data-execution_count="5">
+<div id="2055d6ba" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>resultat <span class="op">=</span> stats.spearmanr(df[<span class="st">"aire"</span>], df[<span class="st">"magnitude"</span>])</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
@@ -776,7 +776,7 @@ window.Quarto = {
 <li><code>confidence_level</code> (<code>float</code>): argument de <code>test.confidence_interval()</code>, <strong>après le test</strong>; <code>0.95</code> demande un intervalle à 95 %.</li>
 </ul>
 <p><strong>Exemple</strong>:</p>
-<div id="3195d80e" class="cell" data-execution_count="6">
+<div id="a533ed49" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>test <span class="op">=</span> stats.ttest_ind(groupe_a, groupe_b, equal_var<span class="op">=</span><span class="va">False</span>)</span>
 <span id="annotated-cell-7-2"><a href="#annotated-cell-7-2"></a></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="2">2</button><span id="annotated-cell-7-3" class="code-annotation-target"><a href="#annotated-cell-7-3"></a>t <span class="op">=</span> test.statistic</span>
