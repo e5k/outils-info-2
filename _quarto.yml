@@ -14,6 +14,7 @@ project:
 book:
   title: Outils informatiques appliqués aux géosciences II
   repo-url: https://github.com/e5k/outils-info-2
+  repo-actions: [edit, issue, source]
   chapters:
   - part: index.qmd
   - part: course/semaine_01_intro.qmd

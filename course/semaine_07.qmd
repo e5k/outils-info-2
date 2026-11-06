@@ -1,6 +1,6 @@
 ---
 title: "Décrire une relation par une régression linéaire"
-draft: true
+draft: false
 answers: true
 other-links:
   - text: "Notebook Jupyter"
@@ -20,8 +20,6 @@ Nous allons utiliser une nouvelle bibliothèque - [statsmodels](https://www.stat
 
 > Quelle variation de perméabilité est associée à un point de pourcentage de porosité, et avec quelle incertitude peut-on estimer la moyenne ou prédire un nouvel échantillon?
 
-## Exercise
-
 ### Formuler un modèle reliant les variables {#sec-gres-regression-modele}
 
 Une régression linéaire simple sépare la tendance moyenne de la variabilité qui reste inexpliquée:
@@ -38,11 +36,21 @@ où:
 -   $\beta_1$ la variation moyenne de $Y$ pour un point de pourcentage de porosité;
 -   $\varepsilon_i$ l’écart propre à l’échantillon, non décrit par la droite.
 
-Les coefficients inconnus sont estimés par les [moindres carrés](https://fr.wikipedia.org/wiki/Méthode_des_moindres_carrés): la droite choisie minimise la somme des résidus au carré. [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-volcans-charger-donnees) recharge les données; [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-volcans-loc-iloc), [`copy()`](../appendices/doc_pandas.qmd#pandas-copy) (@sec-tsunamis-preparation-tables) et [`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) (@sec-tsunamis-inference-distributions) reproduisent exactement l’échantillon défini en [semaine 6](@sec-gres-correlation-log). [`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) construit ensuite le modèle à partir d’une formule, puis [`.fit()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) estime ses coefficients.
+Les coefficients inconnus sont estimés par les [moindres carrés](https://fr.wikipedia.org/wiki/Méthode_des_moindres_carrés): la droite choisie minimise la somme des résidus au carré. 
+
+## Exercise
+
+Commencez par:
+
+-   Importer les différentes bibliothèques: `pandas`, `numpy`, `matplotlib.pyplot`, `seaborn` et `statsmodels` avec `statsmodels.formula.api as smf`
+-   Charger le fichier `"data/sandstones_norway.csv"` dans une variable nommée `df`
+-   Extraire les lignes de `df` où la colonne `permeability_detected` est `True`, et la sauver dans une variable nommée `mesures`. Noubliez-pas de dupliquer les valeurs (@tip-copy)
+-   Calculer le log10 de `permeability_md` dans une nouvelle colonne nommée `log10_permeability_md`
 
 ```{python}
-#| lst-label: lst-gres-regression-preparer
-#| lst-cap: "Préparer les mesures positives et ajuster le modèle linéaire."
+#| lst-label: lst-gres-charger
+#| lst-cap: "Préparer les données"
+#| code-fold: True
 
 import pandas as pd                         # <1>
 import numpy as np                          # <1>
@@ -57,23 +65,34 @@ mesures["log10_permeability_md"] = np.log10(          # <4>
     mesures["permeability_md"]
 )
 
-modele = smf.ols(                             # <5>
-    "log10_permeability_md ~ porosity_pct",
-    data=mesures,
-).fit()
-
-modele.params                                 # <6>
 ```
 
 1.  Importez les bibliothèques de données, visualisation et modélisation.
 2.  Rechargez le jeu documenté.
 3.  Reproduisez la sélection justifiée en semaine 6.
 4.  Reproduisez la transformation logarithmique.
-5.  Estimez la log-perméabilité comme fonction de la porosité. Cette syntaxe s'inspire fortement du language de programmation R.
-6.  Affichez les coefficients estimés.
+
+
+[`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) construit ensuite le modèle à partir d’une formule, puis [`.fit()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) estime ses coefficients.
+
+```{python}
+#| lst-label: lst-gres-regression-preparer
+#| lst-cap: "Préparer les mesures positives et ajuster le modèle linéaire."
+
+modele = smf.ols(                             # <1>
+    "log10_permeability_md ~ porosity_pct",
+    data=mesures,
+).fit()
+
+modele.params                                 # <2>
+```
+
+
+1.  Estimez la log-perméabilité comme fonction de la porosité. Cette syntaxe s'inspire fortement du language de programmation R.
+2.  Affichez les coefficients estimés.
 
 ::: {#exr-gres-regression-equation .question title="Écrire l’équation estimée"}
-Remplacez $\beta_0$ et $\beta_1$ dans l’@eq-gres-regression-modele par leurs estimations. Quelle variable est prédite et quelle variable sert de prédicteur?
+Remplacez $\beta_0$ et $\beta_1$ dans l’@eq-gres-regression-modele par leurs estimations obtenues dans `modele.params`. Quelle variable est prédite et quelle variable sert de prédicteur?
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -155,7 +174,9 @@ $$
 e_i=Y_i-\widehat{Y}_i,
 $$ {#eq-gres-regression-residu}
 
-où $Y_i$ est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse. Les attributs `.fittedvalues` et [`.resid`](../appendices/doc_statsmodels.qmd#statsmodels-residuals) donnent ces deux quantités. [`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) (@sec-gres-correlation-scatterplot) affiche les mesures et [`sns.lineplot()`](../appendices/doc_visualisation.qmd#seaborn-lineplot) trace les valeurs ajustées après leur tri.
+où $Y_i$ est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse. 
+
+Les attributs `.fittedvalues` et [`.resid`](../appendices/doc_statsmodels.qmd#statsmodels-residuals) donnent ces deux quantités. [`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) (@sec-gres-correlation-scatterplot) affiche les mesures et [`sns.lineplot()`](../appendices/doc_visualisation.qmd#seaborn-lineplot) trace les valeurs ajustées après leur tri.
 
 ```{python}
 #| lst-label: lst-gres-regression-droite-residus
@@ -347,10 +368,6 @@ nouvelle = pd.DataFrame({"porosity_pct": [20]})
 resultat = modele.get_prediction(nouvelle).summary_frame()
 resultat
 
-# resultat[[
-#     "mean", "mean_ci_lower", "mean_ci_upper",
-#     "obs_ci_lower", "obs_ci_upper",
-# ]]
 ```
 
 ::: {#exr-gres-regression-intervalles .question title="Choisir l’intervalle correspondant à la décision"}

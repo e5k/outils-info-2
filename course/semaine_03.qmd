@@ -2,8 +2,6 @@
 title: "Du catalogue à l’échantillon analysable"
 draft: false
 answers: true
-execute:
-  output: false
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code

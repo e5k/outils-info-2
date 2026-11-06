@@ -2,8 +2,6 @@
 title: "Visualiser et quantifier une association"
 draft: false
 answers: false
-execute:
-  output: false
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code
@@ -46,11 +44,11 @@ Cette semaine vous confrontera à un nouveau jeu de données que vous devez **ex
 
 Commencez par:
 
--   Importez les différentes bibliothèques: `pandas`, `numpy`, `matplotlib.pyplot`, `seaborn` et le module `stats` de `scipy` (@sec-tsunamis-inference-echantillons)
--   Chargez le fichier `"data/sandstones_norway.csv"` dans une variable nommée `df`
--   Affichez les premières lignes pour les colonnes suivantes: `"sample_id","field","porosity_pct","permeability_md"` (@sec-volcans-premieres-lignes; @sec-volcans-selection-colonnes)
--   Sélectionnez les colonnes `"porosity_pct","permeability_md"` et utilisez [`describe()`](../appendices/doc_pandas.qmd#pandas-describe) pour afficher un aperçu rapide des distributions
--   Affichez les histogrammes des deux distributions (@sec-tsunamis-description-distribution)
+-   Importer les différentes bibliothèques: `pandas`, `numpy`, `matplotlib.pyplot`, `seaborn` et le module `stats` de `scipy` (@sec-tsunamis-inference-echantillons)
+-   Charger le fichier `"data/sandstones_norway.csv"` dans une variable nommée `df`
+-   Afficher les premières lignes pour les colonnes suivantes: `"sample_id","field","porosity_pct","permeability_md"` (@sec-volcans-premieres-lignes; @sec-volcans-selection-colonnes)
+-   Sélectionner les colonnes `"porosity_pct","permeability_md"` et utiliser [`describe()`](../appendices/doc_pandas.qmd#pandas-describe) pour afficher un aperçu rapide des distributions
+-   Afficher les histogrammes des deux distributions (@sec-tsunamis-description-distribution)
 
 ```{python}
 #| lst-label: lst-gres-correlation-charger

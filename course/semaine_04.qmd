@@ -2,8 +2,6 @@
 title: "Visualiser et décrire une distribution"
 draft: false
 answers: true
-execute:
-  output: false
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code
