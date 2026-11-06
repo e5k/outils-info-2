@@ -262,11 +262,11 @@ $$
 
 ::: {.table-erreur-type style="width:100%; display:flex; justify-content:center; text-align: center"}
 
-| Scénario | $\widehat{\Delta}$ | $SE_{\widehat{\Delta}}$ |
+| Scénario | $\widehat{\Delta}$ | [$SE_{\widehat{\Delta}}$]{.fragment data-fragment-index="0"} |
 |:------------------------------|----------------------:|----------------------:|
-| 1  | 0.20 | 0.28 |
-| 2  | 1.20 | 0.28 |
-| 3  | 1.20 | 0.63 |
+| 1  | 0.20 | [0.28]{.fragment data-fragment-index="0"} |
+| 2  | 1.20 | [0.28]{.fragment data-fragment-index="0"} |
+| 3  | 1.20 | [0.63]{.fragment data-fragment-index="0"} |
 
 :::
 
@@ -312,15 +312,16 @@ $$
 
 <style>
 .table-statistique-t table { width: 100%; table-layout: fixed; }
+.table-statistique-t col { width: 25% !important; }
 </style>
 
 ::: {.table-statistique-t style="width:100%;"}
 
-| Scénario | $\widehat{\Delta}$ | $SE_{\widehat{\Delta}}$ | $t$ |
+| Scénario | $\widehat{\Delta}$ | $SE_{\widehat{\Delta}}$ | [$t$]{.fragment data-fragment-index="0"} |
 |:--------|-------------------:|------------------------:|----:|
-| 1 | 0.20 | 0.28 | 0.71 |
-| 2 | 1.20 | 0.28 | 4.24 |
-| 3 | 1.20 | 0.63 | 1.90 |
+| 1 | 0.20 | 0.28 | [0.71]{.fragment data-fragment-index="0"} |
+| 2 | 1.20 | 0.28 | [4.24]{.fragment data-fragment-index="0"} |
+| 3 | 1.20 | 0.63 | [1.90]{.fragment data-fragment-index="0"} |
 
 :::
 
@@ -410,25 +411,26 @@ La valeur $p$ quantifie la [probabilité d'observer la valeur de $t$ calculée]{
 
 <style>
 .table-valeur-p table { width: 100%; table-layout: fixed; }
+.table-valeur-p col { width: 20% !important; }
 </style>
 
 <span style="font-size: 0.5em;"></span>
 
-::: {.fragment }
+::: {.fragment data-fragment-index="0"}
 ::: {.table-valeur-p style="width:100%; font-size:0.85em;"}
 
-| Scénario | $\widehat{\Delta}$ | $SE_{\widehat{\Delta}}$ | $t$ | $p$ |
+| Scénario | $\widehat{\Delta}$ | $SE_{\widehat{\Delta}}$ | $t$ | [$p$]{.fragment data-fragment-index="1"} |
 |:--------|-------------------:|------------------------:|----:|----:|
-| 1 | 0.20 | 0.28 | 0.71 | 0.483 |
-| 2 | 1.20 | 0.28 | 4.24 | 0.001 |
-| 3 | 1.20 | 0.63 | 1.90 | 0.068 |
+| 1 | 0.20 | 0.28 | 0.71 | [0.483]{.fragment data-fragment-index="1"} |
+| 2 | 1.20 | 0.28 | 4.24 | [0.001]{.fragment data-fragment-index="1"} |
+| 3 | 1.20 | 0.63 | 1.90 | [0.068]{.fragment data-fragment-index="1"} |
 
 :::
 :::
 
 <span style="font-size: 0.5em;"></span>
 
-::: {.fragment }
+::: {.fragment data-fragment-index="1"}
 - $p$ **n'est pas** la probabilité que $H_0$ soit vraie. 
 - $p$ **ne mesure pas** l'amplitude de la différence.
 :::
@@ -543,17 +545,20 @@ Le seuil $\alpha$ contrôle le taux de faux positifs à long terme lorsque $H_0$
 
 ## Intervalle de confiance
 
+:::: {.columns}
+::: {.column width="66%"}
+
 - Intervalle de confiance pour la [différence entre les populations]{.alert} 
 - Calculé à [95%]{.alert} avec le test de Welsh
 
 ```{python}
 #| echo: false
-#| fig-width: 10
+#| fig-width: 7
 #| fig-height: 4
-#| out-width: 90%
+#| out-width: 100%
 #| fig-class: nostretch
 
-fig, ax = plt.subplots(figsize=(10, 4))
+fig, ax = plt.subplots(figsize=(7, 4))
 for position, resultat in zip([3, 2, 1], resultats):
     centre = resultat["difference"]
     borne_basse, borne_haute = resultat["ic"].low, resultat["ic"].high
@@ -568,6 +573,24 @@ ax.set_ylim(0.5, 3.5)
 ax.spines[["top", "right"]].set_visible(False)
 fig.tight_layout()
 ```
+
+:::
+::: {.column width="4%"}
+:::
+::: {.column width="30%"}
+
+:::: {.img-up-50}
+```{python}
+#| echo: false
+#| fig-class: nostretch
+
+fig = tracer_comparaisons(cas)
+plt.show()
+```
+::::
+
+:::
+::::
 
 ::: {.notes}
 - $\widehat{\Delta}$ → différence observée dans l’échantillon (= point)

@@ -84,7 +84,25 @@ Dans la suite, les moyennes, variances et tests portent sur `log10_volume`. Une 
 
 ### Mesurer le signal: l’écart entre les volumes typiques {#sec-tsunamis-inference-estimation}
 
-La figure suggère que les glissements associés à l’activité volcanique ont généralement des volumes plus élevés. Pour quantifier cet écart, nous calculons la moyenne de `log10_volume` dans chaque groupe, puis leur différence:
+```{python}
+#| echo: false
+#| eval: true
+#| output: true
+#| label: fig-rvsv
+#| fig-cap: Comparaison des volumes des glissements de terrain pour les deux causes.
+
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+fig, ax = plt.subplots(figsize=(5,2.5))                                      # <1>
+sns.boxplot(data=df, x="landslide_volume_m3", y="landslide_cause", log_scale=True, ax=ax)  # <2>
+sns.stripplot(data=df, x="landslide_volume_m3", y="landslide_cause",c='k', alpha=.5, log_scale=True, ax=ax)  # <2>
+ax.set_xlabel("Volume du glissement (m³)")  # <3>
+ax.set_ylabel('')
+plt.show()
+```
+
+@fig-rvsv suggère que les glissements associés à l’activité volcanique ont généralement des volumes plus élevés. Pour quantifier cet écart, nous calculons la moyenne de `log10_volume` dans chaque groupe, puis leur différence:
 
 $$
 \widehat{\Delta}
@@ -96,7 +114,7 @@ $$ {#eq-tsunamis-inference-difference-moyenne}
 
 Dans @eq-tsunamis-inference-difference-moyenne, $V$ représente le volume d’un glissement en m³ et $\widehat{\Delta}$ la différence observée entre les deux moyennes de log-volumes. Une différence égale à zéro indiquerait que les deux groupes ont le même centre sur l’échelle logarithmique. Une différence positive indique que les volumes volcaniques sont généralement plus élevés.
 
-Une différence exprimée en unités logarithmiques reste toutefois difficile à interpréter directement. Nous calculons donc:
+Une différence exprimée en unités logarithmiques reste difficile à interpréter directement. Nous calculons donc:
 
 $$
 F = 10^{\widehat{\Delta}}.
