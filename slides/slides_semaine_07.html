@@ -130,6 +130,7 @@
     font-size: 0.9em;
   }
   </style>
+  <script>window.courseSlideOptions = {"repeatedSlideTitles":true};</script>
 </head>
 <body class="quarto-light">
 <script src="mathjax-config.js"></script>
@@ -210,7 +211,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </section>
 <section id="rappel-la-forme-de-lassociation" class="slide level2">
 <h2>Rappel: la forme de l’association</h2>
-<div id="3484849b" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
+<div id="6bf99f26" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -230,7 +231,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 <h2>Porosité et perméabilité d’échantillons de grès</h2>
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="1">
-<div id="2a26b7a1" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="4">
+<div id="a7791fa4" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -241,7 +242,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </div>
 </div>
 <div class="fragment fade-in" data-fragment-index="1">
-<div id="870af1d5" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="5">
+<div id="0f451334" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -321,7 +322,7 @@ Y_i=\beta_0+\beta_1X_i+\varepsilon_i
 </section>
 <section id="complexité-du-modèle" class="slide level2">
 <h2>Complexité du modèle</h2>
-<div id="0686f019" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="6">
+<div id="8004de8e" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -432,7 +433,7 @@ R^2=1-\frac{\sum_i e_i^2}{\sum_i(Y_i-\bar Y)^2}
 <p><span style="font-size: 0.5em;">&nbsp;</span></p>
 <div class="r-stack">
 <div class="fragment fade-out" data-fragment-index="1">
-<div id="e146f7af" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="8">
+<div id="cf3fe10f" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="8">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -443,7 +444,7 @@ R^2=1-\frac{\sum_i e_i^2}{\sum_i(Y_i-\bar Y)^2}
 </div>
 </div>
 <div class="fragment fade-in-then-out" data-fragment-index="1">
-<div id="176dc564" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="9">
+<div id="da816747" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -454,7 +455,7 @@ R^2=1-\frac{\sum_i e_i^2}{\sum_i(Y_i-\bar Y)^2}
 </div>
 </div>
 <div class="fragment fade-in" data-fragment-index="2">
-<div id="995629ca" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="10">
+<div id="7b30162d" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="10">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -806,10 +807,13 @@ R^2=1-\frac{\sum_i e_i^2}{\sum_i(Y_i-\bar Y)^2}
     </script>
     <script>
     (function () {
+      const originalTitles = new WeakMap();
+
       function boot() {
         if (!window.Reveal) return setTimeout(boot, 50);
 
         function update() {
+          if (window.courseSlideOptions?.repeatedSlideTitles === false) return;
           const slides = Array.from(document.querySelectorAll(".reveal .slides section"))
             .filter(s => !s.classList.contains("stack"))
             // ignore hidden slides
@@ -820,7 +824,8 @@ R^2=1-\frac{\sum_i e_i^2}{\sum_i(Y_i-\bar Y)^2}
           for (const slide of slides) {
             const h = slide.querySelector("h1, h2, h3");
             if (!h) continue;
-            const t = h.textContent.trim();
+            if (!originalTitles.has(h)) originalTitles.set(h, h.textContent.trim());
+            const t = originalTitles.get(h);
             if (!groups.has(t)) groups.set(t, []);
             groups.get(t).push(h);
           }
@@ -1178,6 +1183,67 @@ R^2=1-\frac{\sum_i e_i^2}{\sum_i(Y_i-\bar Y)^2}
         }
       });
       </script>
+    <style>
+    .reveal .quarto-title-author-name a.author-profile-link,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid {
+      color: #2F4647; opacity: .55;
+      transition: opacity .15s ease;
+    }
+    .reveal .quarto-title-author-name a.author-profile-link:hover,
+    .reveal .quarto-title-author-name a.author-profile-link:focus-visible,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid:hover,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid:focus-visible {
+      color: #2F4647; opacity: 1;
+    }
+    .quarto-title-author-name .quarto-title-author-orcid {
+      font-size: 16px; vertical-align: middle; line-height: 1;
+    }
+    .quarto-title-author-name .author-profile-link {
+      display: inline-block; margin-left: .3em; font-size: 16px;
+      vertical-align: middle; line-height: 1; text-decoration: none;
+    }
+    </style>
+    <script>
+    (function () {
+      function addAuthorLinks() {
+        const author = document.querySelector('.quarto-title-author-name');
+        if (!author || author.querySelector('.author-profile-link')) return;
+        const links = [{"icon":"fa-brands fa-researchgate","label":"ResearchGate","url":"https://www.researchgate.net/profile/Sebastien-Biass?ev=hdr_xprf"},{"icon":"fa-brands fa-github","label":"GitHub","url":"https://github.com/e5k"},{"icon":"fa-solid fa-graduation-cap","label":"Google Scholar","url":"https://scholar.google.com/citations?user=Vs5kVHEAAAAJ&hl=en"},{"icon":"fa-solid fa-globe","label":"Website","url":"https://e5k.github.io"}];
+        const showOrcid = true;
+        let anchor = author.querySelector('.quarto-title-author-orcid');
+        if (anchor && !showOrcid) {
+          anchor.remove();
+          anchor = null;
+        }
+        if (anchor) {
+          anchor.title = 'ORCID';
+          anchor.setAttribute('aria-label', 'ORCID');
+          const icon = document.createElement('i');
+          icon.className = 'fa-brands fa-orcid';
+          icon.setAttribute('aria-hidden', 'true');
+          anchor.replaceChildren(icon);
+        }
+        links.forEach(function (item) {
+          const link = document.createElement('a');
+          link.href = item.url;
+          link.className = 'author-profile-link';
+          link.title = item.label;
+          link.setAttribute('aria-label', item.label);
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          const icon = document.createElement('i');
+          icon.className = item.icon;
+          icon.setAttribute('aria-hidden', 'true');
+          link.appendChild(icon);
+          if (anchor) anchor.after(link); else author.appendChild(link);
+          anchor = link;
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', addAuthorLinks);
+      } else addAuthorLinks();
+    })();
+    </script>
     
 
 </body></html>
