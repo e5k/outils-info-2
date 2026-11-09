@@ -135,20 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -161,6 +147,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -452,6 +452,12 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Décrire une relation par une régression linéaire</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -606,7 +612,7 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   <li><a href="#gestion-des-environnements-conda-à-taper-dans-le-terminal-anaconda-prompt" id="toc-gestion-des-environnements-conda-à-taper-dans-le-terminal-anaconda-prompt" class="nav-link" data-scroll-target="#gestion-des-environnements-conda-à-taper-dans-le-terminal-anaconda-prompt"><span class="header-section-number">1.5.2</span> Gestion des environnements Conda (à taper dans le Terminal / Anaconda Prompt)</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/e5k/outils-info-2/edit/main/course/semaine_01.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/e5k/outils-info-2/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li><li><a href="https://github.com/e5k/outils-info-2/blob/main/course/semaine_01.qmd" class="toc-action"><i class="bi empty"></i>Voir la source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -743,7 +749,7 @@ Astuce&nbsp;1.1: Indicateur de réussite
 </ul></li>
 <li><strong>Téléchargez et installez</strong> <a href="https://code.visualstudio.com/">Visual Studio Code</a></li>
 <li>Ouvrez VS Code.</li>
-<li>Allez dans l’onglet <strong>Extensions</strong> (icône en forme de carrés sur la barre latérale gauche; <code>A</code> dans <a href="../appendices/intro_jupyter.html#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>I.1</span></a> ou raccourci <code>Ctrl+Shift+X</code> / <code>Cmd+Shift+X</code>).</li>
+<li>Allez dans l’onglet <strong>Extensions</strong> (icône en forme de carrés sur la barre latérale gauche; <code>A</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> ou raccourci <code>Ctrl+Shift+X</code> / <code>Cmd+Shift+X</code>).</li>
 <li>Recherchez et installez les trois extensions suivantes (publiées par Microsoft):
 <ul>
 <li><strong>Python</strong></li>
@@ -752,7 +758,7 @@ Astuce&nbsp;1.1: Indicateur de réussite
 </ul></li>
 <li><strong>Ajouter votre dossier du cours</strong>
 <ul>
-<li>Ouvrez le dossier du cours créé en 1) dans VS Code (<code>File</code> &gt; <code>Open Folder</code>). Il devrait maintenant apparaître dans le navigateur de fichier (premier icône sur la barre latérale gauche; <code>B</code> dans <a href="../appendices/intro_jupyter.html#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>I.1</span></a> ou raccourci <code>Ctrl+Shift+E</code> / <code>Cmd+Shift+E</code>).</li>
+<li>Ouvrez le dossier du cours créé en 1) dans VS Code (<code>File</code> &gt; <code>Open Folder</code>). Il devrait maintenant apparaître dans le navigateur de fichier (premier icône sur la barre latérale gauche; <code>B</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> ou raccourci <code>Ctrl+Shift+E</code> / <code>Cmd+Shift+E</code>).</li>
 <li>Sauvez votre “Workspace” VS Code (<code>File</code> &gt; <code>Save workspace as</code>)</li>
 </ul></li>
 </ol>
@@ -804,11 +810,11 @@ Figure&nbsp;1.1: Fenêtre Jupyter Notebook dans VS Code
 <span id="cb7-13"><a href="#cb7-13"></a>plt.title(<span class="st">'Test de visualisation - Outils Info Géosciences'</span>)</span>
 <span id="cb7-14"><a href="#cb7-14"></a>plt.grid(axis<span class="op">=</span><span class="st">'y'</span>, linestyle<span class="op">=</span><span class="st">'--'</span>, alpha<span class="op">=</span><span class="fl">0.7</span>)</span>
 <span id="cb7-15"><a href="#cb7-15"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><strong>Exécutez la cellule</strong> en cliquant sur la petite flèche “Play” (▶) située à gauche de la cellule (<code>C</code> dans <a href="../appendices/intro_jupyter.html#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>I.1</span></a>), ou en utilisant le raccourci clavier <code>Shift + Entrée</code>.</p></li>
+<li><p><strong>Exécutez la cellule</strong> en cliquant sur la petite flèche “Play” (▶) située à gauche de la cellule (<code>C</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>), ou en utilisant le raccourci clavier <code>Shift + Entrée</code>.</p></li>
 <li><p>Si besoin, choisissez l’environment <strong><code>outils-info</code></strong> (il devrait indiquer quelque chose comme <code>Python 3.10.x ('outils-info': conda)</code>), soit:</p>
 <ul>
 <li>S’il est automatiquement demandé</li>
-<li>Ou en le choisissant manuellement (<code>ENV</code> dans <a href="../appendices/intro_jupyter.html#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>I.1</span></a>)</li>
+<li>Ou en le choisissant manuellement (<code>ENV</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>)</li>
 </ul></li>
 <li><p>Si le message de félicitations s’affiche sous la cellule et qu’un graphique à barres apparaît, <strong>vous êtes prêt pour le cours!</strong></p></li>
 </ol>
@@ -822,7 +828,7 @@ Figure&nbsp;1.1: Fenêtre Jupyter Notebook dans VS Code
 <section id="sec-jupyter-notebooks" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="sec-jupyter-notebooks"><span class="header-section-number">1.3</span> Introduction aux Jupyter notebooks</h2>
 <p>Un notebook Jupyter est un moyen d’exécuter des fragments de code de façon interactive et de les documenter en <a href="../appendices/intro_markdown.html">markdown</a>. Nous utiliserons cette approche dans ce cours et, au besoin, pourrons discuter d’alternatives. L’important ici est d’apprendre à <strong>documenter</strong> vos notebooks: voyez-les comme un journal que vous tiendriez pour garder le fil de votre recherche.</p>
-<p>Pour créer un nouveau notebook dans VS Code, ouvrez la palette de commande (<a href="#tip-palette-commandes" class="quarto-xref">Tip&nbsp;<span>1.2</span></a>) et tapez “jupyter”. Sélectionnez l’entrée la plus proche de <code>Créer un Jupyter Notebook</code>. <a href="../appendices/intro_jupyter.html#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>I.1</span></a> illustre ce à quoi un notebook ressemble dans VS Code et identifie quelques fonctions utiles:</p>
+<p>Pour créer un nouveau notebook dans VS Code, ouvrez la palette de commande (<a href="#tip-palette-commandes" class="quarto-xref">Tip&nbsp;<span>1.2</span></a>) et tapez “jupyter”. Sélectionnez l’entrée la plus proche de <code>Créer un Jupyter Notebook</code>. <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> illustre ce à quoi un notebook ressemble dans VS Code et identifie quelques fonctions utiles:</p>
 <ul>
 <li><code>I</code>: Ajouter une cellule de code</li>
 <li><code>II</code>: Ajouter une cellule de <a href="../appendices/intro_markdown.html">markdown</a> - super utile pour <strong>documenter</strong> votre recherche</li>
@@ -838,14 +844,14 @@ Figure&nbsp;1.1: Fenêtre Jupyter Notebook dans VS Code
 <h4 data-number="1.3.1.1" class="anchored" data-anchor-id="les-deux-types-de-cellules"><span class="header-section-number">1.3.1.1</span> Les deux types de cellules</h4>
 <p>Un notebook est découpé en blocs appelés “cellules”. Il en existe deux principaux:</p>
 <ul>
-<li><strong>Cellules de Code</strong> (<code>I</code> dans <a href="../appendices/intro_jupyter.html#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>I.1</span></a>): Elles contiennent du code Python. Lorsque vous les exécutez, le résultat (texte, tableau ou graphique) s’affiche immédiatement en dessous.</li>
-<li><strong>Cellules de Markdown</strong> (<code>II</code> dans <a href="../appendices/intro_jupyter.html#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>I.1</span></a>): Elles contiennent du texte formaté (titres, listes, explications, équations LaTeX). Pour les éditer, double-cliquez simplement dessus.</li>
+<li><strong>Cellules de Code</strong> (<code>I</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>): Elles contiennent du code Python. Lorsque vous les exécutez, le résultat (texte, tableau ou graphique) s’affiche immédiatement en dessous.</li>
+<li><strong>Cellules de Markdown</strong> (<code>II</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>): Elles contiennent du texte formaté (titres, listes, explications, équations LaTeX). Pour les éditer, double-cliquez simplement dessus.</li>
 </ul>
 </section>
 <section id="le-fonctionnement-du-kernel-noyau" class="level4" data-number="1.3.1.2">
 <h4 data-number="1.3.1.2" class="anchored" data-anchor-id="le-fonctionnement-du-kernel-noyau"><span class="header-section-number">1.3.1.2</span> Le fonctionnement du “Kernel” (Noyau)</h4>
-<p>Le <em>kernel</em> est le moteur Python qui tourne en arrière-plan. Il conserve en mémoire toutes les variables et fonctions que vous avez définies. Le kernel est associé à l’environnement Python que l’on utilise (<code>ENV</code> dans <a href="../appendices/intro_jupyter.html#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>I.1</span></a>).</p>
-<p><strong>En cas de comportement étrange</strong>: Si vos résultats ne correspondent pas à votre code, le kernel est peut-être dans un état incohérent et doit être redémarré. Cliquez sur le bouton “Restart” (↻) en haut de la fenêtre (<code>III</code> &amp; <code>IV</code> dans <a href="../appendices/intro_jupyter.html#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>I.1</span></a>), puis réexécutez toutes les cellules dans l’ordre (menu: <em>Run</em> &gt; <em>Run All</em>).</p>
+<p>Le <em>kernel</em> est le moteur Python qui tourne en arrière-plan. Il conserve en mémoire toutes les variables et fonctions que vous avez définies. Le kernel est associé à l’environnement Python que l’on utilise (<code>ENV</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>).</p>
+<p><strong>En cas de comportement étrange</strong>: Si vos résultats ne correspondent pas à votre code, le kernel est peut-être dans un état incohérent et doit être redémarré. Cliquez sur le bouton “Restart” (↻) en haut de la fenêtre (<code>III</code> &amp; <code>IV</code> dans <a href="#fig-jupyter-vscode" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>), puis réexécutez toutes les cellules dans l’ordre (menu: <em>Run</em> &gt; <em>Run All</em>).</p>
 <div id="imp-jupyter-execution-cellules" class="callout callout-style-default callout-important callout-titled" title="Règle d'or">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1765,7 +1771,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>   
     <div class="nav-footer-center">
 <p>© 2026 - <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr">CC BY-NC-SA 4.0</a> - Sébastien Biass</p>
-</div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/e5k/outils-info-2/edit/main/course/semaine_01.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/e5k/outils-info-2/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li><li><a href="https://github.com/e5k/outils-info-2/blob/main/course/semaine_01.qmd" class="toc-action"><i class="bi empty"></i>Voir la source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

@@ -436,6 +436,12 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./course/semaine_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Décrire une relation par une régression linéaire</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -569,6 +575,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   <li><a href="#livres" id="toc-livres" class="nav-link" data-scroll-target="#livres">Livres</a></li>
   <li><a href="#cheat-sheets" id="toc-cheat-sheets" class="nav-link" data-scroll-target="#cheat-sheets">Cheat sheets</a></li>
   <li><a href="#documentation" id="toc-documentation" class="nav-link" data-scroll-target="#documentation">Documentation</a></li>
+  <li><a href="#data-repo" id="toc-data-repo" class="nav-link" data-scroll-target="#data-repo">Data repositories</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#informations-pratiques" id="toc-informations-pratiques" class="nav-link" data-scroll-target="#informations-pratiques">Informations pratiques</a>
@@ -577,7 +584,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   <li><a href="#réutilisation" id="toc-réutilisation" class="nav-link" data-scroll-target="#réutilisation">Réutilisation</a></li>
   </ul></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/e5k/outils-info-2/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/e5k/outils-info-2/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li><li><a href="https://github.com/e5k/outils-info-2/blob/main/index.qmd" class="toc-action"><i class="bi empty"></i>Voir la source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -682,7 +689,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 </tr>
 <tr class="odd">
 <td style="text-align: left;">20/11/2026</td>
-<td style="text-align: left;">Semaine 7</td>
+<td style="text-align: left;"><a href="./course/semaine_07.html">Semaine 7</a></td>
 <td style="text-align: left;"><a href="./course/semaine_06-08_intro.html">Statistiques bivariées</a></td>
 <td style="text-align: left;">Décrire une relation par une régression linéaire</td>
 </tr>
@@ -745,7 +752,7 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 </ol></li>
 <li>D’une présentation en <strong>Semaine 10</strong> à toute la classe. La présentation suivra la même logique que le notebook</li>
 </ul>
-<p>La note sera composée de notes attribuées au notebook et à la présentation à parts égales. Une session de travail dédiée au projet est prévue en <strong>Semaine 9</strong>.</p>
+<p>La note sera composée de notes attribuées au notebook et à la présentation à parts égales. Une session de travail dédiée au projet est prévue en <strong>Semaine 9</strong>. Des examples de sources de donnée sont disponibles <a href="#data-repo">ci-dessous</a></p>
 </section>
 <section id="support-du-cours" class="level3">
 <h3 class="anchored" data-anchor-id="support-du-cours">Support du cours</h3>
@@ -772,13 +779,13 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 </ul>
 <p><strong>Matplotlib cheat sheets</strong></p>
 <ul>
-<li><strong>Dataquest</strong>: <a href="assets/matplotlib-cheat-sheet_dataquest.pdf">PDF</a> | <a href="https://www.dataquest.io/cheat-sheet/matplotlib-cheat-sheet/">Référence</a></li>
-<li><strong>Datacamp</strong>: <a href="assets/Matplotlib_Cheat_Sheet_datacamp.pdf">PDF</a> | <a href="https://www.datacamp.com/cheat-sheet/matplotlib-cheat-sheet-plotting-in-python">Référence</a></li>
+<li><strong>Dataquest</strong>: <a href="assets/cheatsheets/matplotlib-cheat-sheet_dataquest.pdf">PDF</a> | <a href="https://www.dataquest.io/cheat-sheet/matplotlib-cheat-sheet/">Référence</a></li>
+<li><strong>Datacamp</strong>: <a href="assets/cheatsheets/Matplotlib_Cheat_Sheet_datacamp.pdf">PDF</a> | <a href="https://www.datacamp.com/cheat-sheet/matplotlib-cheat-sheet-plotting-in-python">Référence</a></li>
 <li><strong>Matplotlib</strong>: <a href="https://matplotlib.org/cheatsheets/">Référence</a></li>
 </ul>
 <p><strong>Seaborn cheat sheets</strong></p>
 <ul>
-<li><strong>Datacamp</strong>: <a href="assets/Seaborn_Cheat_Sheet_datacamp.pdf">PDF</a> | <a href="https://www.datacamp.com/cheat-sheet/python-seaborn-cheat-sheet">Référence</a></li>
+<li><strong>Datacamp</strong>: <a href="assets/cheatsheets/Seaborn_Cheat_Sheet.pdf">PDF</a> | <a href="https://www.datacamp.com/cheat-sheet/python-seaborn-cheat-sheet">Référence</a></li>
 </ul>
 </section>
 <section id="documentation" class="level4">
@@ -789,6 +796,111 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
 <li><a href="./appendices/doc_visualisation.html">Matplotlib &amp; Seaborn</a></li>
 <li><a href="./appendices/doc_numpy_scipy.html">NumPy &amp; SciPy</a></li>
 </ul>
+</section>
+<section id="data-repo" class="level4">
+<h4 class="anchored" data-anchor-id="data-repo">Data repositories</h4>
+<p>Ci-dessous se trouvent quelques exemples de <em>data repositories</em> en accès libre pour les géosciences.</p>
+<section id="données-globales" class="level5">
+<h5 class="anchored" data-anchor-id="données-globales">Données globales</h5>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Domaine</th>
+<th>Dépôt ou portail</th>
+<th>Données utiles</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Géosciences et environnement</td>
+<td><a href="https://www.pangaea.de/">PANGAEA</a></td>
+<td>Mesures géoréférencées, sédiments, océans, climat</td>
+</tr>
+<tr class="even">
+<td>Géochimie</td>
+<td><a href="https://georoc.eu/georoc/precompiled/">GEOROC</a></td>
+<td>Compositions de roches, verres et minéraux</td>
+</tr>
+<tr class="odd">
+<td>Géochimie</td>
+<td><a href="https://ecl.earthchem.org/home.php">EarthChem Library</a></td>
+<td>Données analytiques et synthèses publiées</td>
+</tr>
+<tr class="even">
+<td>Volcanologie</td>
+<td><a href="https://volcano.si.edu/database/webservices.cfm">Smithsonian GVP</a></td>
+<td>Volcans et éruptions, avec export CSV et géospatial</td>
+</tr>
+<tr class="odd">
+<td>Forages océaniques</td>
+<td><a href="https://iodp3.org/resources/data-samples/">IODP³</a></td>
+<td>Carottes et mesures d’expédition</td>
+</tr>
+<tr class="even">
+<td>Sismologie</td>
+<td><a href="https://www.earthscope.org/data/">EarthScope Data Services</a></td>
+<td>Formes d’onde et métadonnées de stations</td>
+</tr>
+<tr class="odd">
+<td>Paléoclimatologie</td>
+<td><a href="https://www.ncei.noaa.gov/products/paleoclimatology">NOAA Paleoclimatology</a></td>
+<td>Carottes de glace, coraux, sédiments, cernes d’arbres</td>
+</tr>
+<tr class="even">
+<td>Géologie et risques</td>
+<td><a href="https://www.usgs.gov/tools/sciencebase">USGS ScienceBase</a></td>
+<td>Jeux publiés par projet, cartes et données de terrain</td>
+</tr>
+<tr class="odd">
+<td>Observation de la Terre</td>
+<td><a href="https://dataspace.copernicus.eu/explore-data">Copernicus Data Space</a></td>
+<td>Images Sentinel et produits associés</td>
+</tr>
+<tr class="even">
+<td>Observation et climat</td>
+<td><a href="https://search.earthdata.nasa.gov/">NASA Earthdata Search</a></td>
+<td>Atmosphère, océans, cryosphère et surface terrestre</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="données-suisses" class="level5">
+<h5 class="anchored" data-anchor-id="données-suisses">Données suisses</h5>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Données à utiliser</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.swisstopo.admin.ch/en/geological-maps-and-data-online">swisstopo</a></td>
+<td>Cartes géologiques et modèles de terrain</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.seismo.ethz.ch/en/knowledge/earthquake-data-and-analysis-tools/earthquake-catalogues/">Service sismologique suisse</a></td>
+<td>Catalogue des séismes: date, position, profondeur, magnitude</td>
+</tr>
+<tr class="odd">
+<td><a href="https://opendatadocs.meteoswiss.ch/a-data-groundbased">MétéoSuisse</a></td>
+<td>Température et précipitations mesurées par station</td>
+</tr>
+<tr class="even">
+<td><a href="https://api.data-platform.cloud.bafu.admin.ch/en/dataproduct-water-observations">OFEV</a></td>
+<td>Débit, niveau et température des cours d’eau</td>
+</tr>
+<tr class="odd">
+<td><a href="https://glamos.ch/downloads">GLAMOS</a></td>
+<td>Variations de longueur et bilans de masse des glaciers</td>
+</tr>
+<tr class="even">
+<td><a href="https://sitg.ge.ch/ressources/modalites-et-formats-de-telechargement-de-donnees">SITG</a></td>
+<td>Géodonnées du canton de Genève</td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 </section>
 </section>
@@ -1654,7 +1766,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>   
     <div class="nav-footer-center">
 <p>© 2026 - <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr">CC BY-NC-SA 4.0</a> - Sébastien Biass</p>
-</div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/e5k/outils-info-2/edit/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/e5k/outils-info-2/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li><li><a href="https://github.com/e5k/outils-info-2/blob/main/index.qmd" class="toc-action"><i class="bi empty"></i>Voir la source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

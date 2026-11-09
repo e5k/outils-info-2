@@ -500,6 +500,12 @@ window.Quarto = {
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Décrire une relation par une régression linéaire</span></span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -628,7 +634,7 @@ window.Quarto = {
   <li><a href="#sec-data-gres-export" id="toc-sec-data-gres-export" class="nav-link" data-scroll-target="#sec-data-gres-export"><span class="header-section-number">H.4</span> Écrire et contrôler le fichier pédagogique</a></li>
   <li><a href="#sec-data-gres-structure" id="toc-sec-data-gres-structure" class="nav-link" data-scroll-target="#sec-data-gres-structure"><span class="header-section-number">H.5</span> Structure finale</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/e5k/outils-info-2/edit/main/appendices/data_sandstones.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/e5k/outils-info-2/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li><li><a href="https://github.com/e5k/outils-info-2/blob/main/appendices/data_sandstones.qmd" class="toc-action"><i class="bi empty"></i>Voir la source</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -667,7 +673,7 @@ window.Quarto = {
 <section id="sec-data-gres-lecture" class="level2" data-number="H.2">
 <h2 data-number="H.2" class="anchored" data-anchor-id="sec-data-gres-lecture"><span class="header-section-number">H.2</span> Lire et renommer les variables</h2>
 <p><a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> charge les 38 lignes sans filtre. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html"><code>rename()</code></a> remplace ensuite les en-têtes longs par des noms qui conservent explicitement les unités.</p>
-<div id="cd416bf6" class="cell" data-execution_count="1">
+<div id="f29759f8" class="cell" data-execution_count="1">
 <div id="lst-python-charger-volcans-gres-lecture" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-gres-lecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -719,7 +725,7 @@ k_{\mathrm{mD}}
 \frac{k_{\mathrm{source}}\times10^{-15}}{9.869233\times10^{-16}}.
 \tag{H.1}\]</span></span></p>
 <p>Dans <a href="#eq-data-gres-module-sec" class="quarto-xref">Équation&nbsp;<span>H.1</span></a>, <span class="math inline">\(k_{\mathrm{source}}\)</span> est la valeur numérique fournie dans l’unité <span class="math inline">\(10^{-15}\)</span> m², <span class="math inline">\(9.869233\times10^{-16}\)</span> m² est la valeur d’un millidarcy et <span class="math inline">\(k_{\mathrm{mD}}\)</span> est la perméabilité convertie. Cette conversion change l’unité, pas la propriété physique mesurée. La variable booléenne <code>permeability_detected</code> signale ensuite les valeurs strictement positives compatibles avec une transformation logarithmique. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.insert.html"><code>insert()</code></a> place les nouvelles variables à proximité de la colonne dont elles dérivent, <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.rename.html"><code>rename()</code></a> remplace le nom temporaire après la conversion et <a href="../appendices/doc_pandas.html#pandas-round"><code>round()</code></a> limite le résultat à trois décimales, une précision suffisante au regard des valeurs publiées.</p>
-<div id="940a9f28" class="cell" data-execution_count="2">
+<div id="9613db17" class="cell" data-execution_count="2">
 <div id="lst-python-charger-volcans-gres-variables-derivees" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-gres-variables-derivees-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -779,7 +785,7 @@ Listing&nbsp;H.2: Dériver le champ, la porosité en pourcentage et la perméabi
 </section>
 <section id="sec-data-gres-export" class="level2" data-number="H.4">
 <h2 data-number="H.4" class="anchored" data-anchor-id="sec-data-gres-export"><span class="header-section-number">H.4</span> Écrire et contrôler le fichier pédagogique</h2>
-<div id="62f9561e" class="cell" data-execution_count="3">
+<div id="a9bd5c15" class="cell" data-execution_count="3">
 <div id="lst-python-charger-volcans-gres-export" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-python-charger-volcans-gres-export-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1727,7 +1733,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>   
     <div class="nav-footer-center">
 <p>© 2026 - <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr">CC BY-NC-SA 4.0</a> - Sébastien Biass</p>
-</div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/e5k/outils-info-2/edit/main/appendices/data_sandstones.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/e5k/outils-info-2/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li><li><a href="https://github.com/e5k/outils-info-2/blob/main/appendices/data_sandstones.qmd" class="toc-action"><i class="bi empty"></i>Voir la source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>

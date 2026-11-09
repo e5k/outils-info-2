@@ -149,6 +149,7 @@
     font-size: 0.9em;
   }
   </style>
+  <script>window.courseSlideOptions = {"repeatedSlideTitles":true};</script>
 </head>
 <body class="quarto-light">
 <script src="mathjax-config.js"></script>
@@ -270,7 +271,7 @@ Une différence entre deux groupes et une association entre deux variables numé
 </section>
 <section id="types-dassociation" class="slide level2">
 <h2>Types d’association</h2>
-<div id="88251bf0" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
+<div id="812095b7" class="cell" data-fig-class="nostretch" data-fig-height="3.2" data-fig-width="11" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -303,7 +304,7 @@ Une différence entre deux groupes et une association entre deux variables numé
 </section>
 <section id="porosité-et-perméabilité-déchantillons-de-grès" class="slide level2">
 <h2>Porosité et perméabilité d’échantillons de grès</h2>
-<div id="f27f65da" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="3">
+<div id="5766c34a" class="cell" data-fig-class="nostretch" data-fig-height="4.2" data-fig-width="9" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -558,13 +559,70 @@ Une ligne représente **un échantillon**. Le [fichier pédagogique](../course/d
           display:block!important;
       }</style></aside>
 </section>
+<section id="pearson-sur-les-valeurs-spearman-sur-les-rangs" class="slide level2">
+<h2>Pearson sur les valeurs, Spearman sur les rangs</h2>
+<div class="r-stack">
+<div class="fragment fade-out" data-fragment-index="1">
+<div id="ae2f6dd7" class="cell" data-fig-class="nostretch" data-fig-height="4.1" data-fig-width="10.5" data-execution_count="5">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-6-output-1.png" width="967" height="361"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment fade-in-then-out" data-fragment-index="1">
+<div id="b8ca61df" class="cell" data-fig-class="nostretch" data-fig-height="4.1" data-fig-width="10.5" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-7-output-1.png" width="988" height="360"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="2">
+<div id="6c4eff1b" class="cell" data-fig-class="nostretch" data-fig-height="4.1" data-fig-width="10.5" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides_semaine_06_files/figure-revealjs/cell-8-output-1.png" width="975" height="360"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="fragment" data-fragment-index="1" style="font-size:0.8em;">
+<p>Spearman calcule Pearson après avoir remplacé les valeurs par leurs <strong>rangs</strong>.</p>
+</div>
+<div class="fragment" data-fragment-index="2" style="font-size:0.8em;">
+<p>Le point orange devient plus extrême, mais garde son rang: <span class="math inline">\(r\)</span> change, <span class="math inline">\(r_s\)</span> reste identique.</p>
+</div>
+<aside class="notes">
+<p>Ces dix points sont fictifs. La relation est monotone mais courbe: Pearson vaut environ 0.84, tandis que Spearman vaut 1. En augmentant uniquement la valeur de Y du dernier point, sans changer l’ordre des observations, Pearson descend à environ 0.66 et Spearman reste à 1. Cela ne signifie pas que Spearman résiste à toutes les valeurs atypiques: un point qui change l’ordre des observations peut aussi modifier son coefficient. Ne pas interpréter la diagonale du panneau de droite comme une régression des données originales.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="à-vous" class="slide level2">
 <h2>À vous</h2>
 <ol type="1">
 <li>Créez un notebook <code>semaine_06.ipynb</code> dans le dossier <code>outils_info</code>.</li>
 <li>Téléchargez les <a href="../course/data/sandstones_norway.csv">données des grès</a> et placez-les dans <code>outils_info/data</code>.</li>
 <li>Suivez la <a href="../course/semaine_06.html">Semaine 6</a>: représentez les paires avant de calculer un coefficient et répondez aux questions.</li>
-<li>Utilisez l’<a href="../course/semaine_06.html#aide-memoire">aide-mémoire de la semaine</a> et la <a href="../appendices/doc_numpy_scipy.html">documentation simplifiée</a> pour découvrir les nouvelles fonctions.</li>
+<li>Utilisez l’<a href="../course/semaine_06.html#sec-gres-correlation-aide-memoire">aide-mémoire de la semaine</a> et la <a href="../appendices/doc_numpy_scipy.html">documentation simplifiée</a> pour découvrir les nouvelles fonctions.</li>
 <li>Terminez par une conclusion qui distingue <strong>association observée</strong>, <strong>mécanisme possible</strong> et <strong>portée des données</strong>.</li>
 </ol>
 <aside class="notes">
@@ -836,10 +894,13 @@ Qin X, Han D-H, Zhao L (2022) Measurement of Grain Bulk Modulus on Sandstone Sam
     </script>
     <script>
     (function () {
+      const originalTitles = new WeakMap();
+
       function boot() {
         if (!window.Reveal) return setTimeout(boot, 50);
 
         function update() {
+          if (window.courseSlideOptions?.repeatedSlideTitles === false) return;
           const slides = Array.from(document.querySelectorAll(".reveal .slides section"))
             .filter(s => !s.classList.contains("stack"))
             // ignore hidden slides
@@ -850,7 +911,8 @@ Qin X, Han D-H, Zhao L (2022) Measurement of Grain Bulk Modulus on Sandstone Sam
           for (const slide of slides) {
             const h = slide.querySelector("h1, h2, h3");
             if (!h) continue;
-            const t = h.textContent.trim();
+            if (!originalTitles.has(h)) originalTitles.set(h, h.textContent.trim());
+            const t = originalTitles.get(h);
             if (!groups.has(t)) groups.set(t, []);
             groups.get(t).push(h);
           }
@@ -1208,6 +1270,67 @@ Qin X, Han D-H, Zhao L (2022) Measurement of Grain Bulk Modulus on Sandstone Sam
         }
       });
       </script>
+    <style>
+    .reveal .quarto-title-author-name a.author-profile-link,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid {
+      color: #2F4647; opacity: .55;
+      transition: opacity .15s ease;
+    }
+    .reveal .quarto-title-author-name a.author-profile-link:hover,
+    .reveal .quarto-title-author-name a.author-profile-link:focus-visible,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid:hover,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid:focus-visible {
+      color: #2F4647; opacity: 1;
+    }
+    .quarto-title-author-name .quarto-title-author-orcid {
+      font-size: 16px; vertical-align: middle; line-height: 1;
+    }
+    .quarto-title-author-name .author-profile-link {
+      display: inline-block; margin-left: .3em; font-size: 16px;
+      vertical-align: middle; line-height: 1; text-decoration: none;
+    }
+    </style>
+    <script>
+    (function () {
+      function addAuthorLinks() {
+        const author = document.querySelector('.quarto-title-author-name');
+        if (!author || author.querySelector('.author-profile-link')) return;
+        const links = [{"icon":"fa-brands fa-researchgate","label":"ResearchGate","url":"https://www.researchgate.net/profile/Sebastien-Biass?ev=hdr_xprf"},{"icon":"fa-brands fa-github","label":"GitHub","url":"https://github.com/e5k"},{"icon":"fa-solid fa-graduation-cap","label":"Google Scholar","url":"https://scholar.google.com/citations?user=Vs5kVHEAAAAJ&hl=en"},{"icon":"fa-solid fa-globe","label":"Website","url":"https://e5k.github.io"}];
+        const showOrcid = true;
+        let anchor = author.querySelector('.quarto-title-author-orcid');
+        if (anchor && !showOrcid) {
+          anchor.remove();
+          anchor = null;
+        }
+        if (anchor) {
+          anchor.title = 'ORCID';
+          anchor.setAttribute('aria-label', 'ORCID');
+          const icon = document.createElement('i');
+          icon.className = 'fa-brands fa-orcid';
+          icon.setAttribute('aria-hidden', 'true');
+          anchor.replaceChildren(icon);
+        }
+        links.forEach(function (item) {
+          const link = document.createElement('a');
+          link.href = item.url;
+          link.className = 'author-profile-link';
+          link.title = item.label;
+          link.setAttribute('aria-label', item.label);
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          const icon = document.createElement('i');
+          icon.className = item.icon;
+          icon.setAttribute('aria-hidden', 'true');
+          link.appendChild(icon);
+          if (anchor) anchor.after(link); else author.appendChild(link);
+          anchor = link;
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', addAuthorLinks);
+      } else addAuthorLinks();
+    })();
+    </script>
     
 
 </body></html>

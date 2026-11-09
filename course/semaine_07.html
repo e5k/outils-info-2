@@ -83,6 +83,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-dark-c5c61e0acef2fd5b058002a9d8c917ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-05fd3b2c43771801963e4106b10cfe89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -130,14 +132,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  document
-    .querySelectorAll('.quarto-other-links a[href$=".ipynb"]')
-    .forEach((link) => link.setAttribute("download", ""));
-});
-</script>
-<meta name="quarto:status" content="draft">
+<style>.quarto-other-links { display: none !important; }</style>
 <style>
 div.callout-answer.callout {
   border-left-color: #2e8b57;
@@ -368,7 +363,7 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Brouillon</div>
+  <header id="quarto-header" class="headroom fixed-top">
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -483,6 +478,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../course/semaine_06.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Visualiser et quantifier une association</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../course/semaine_07.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Décrire une relation par une régression linéaire</span></span></a>
   </div>
 </li>
       </ul>
@@ -610,24 +611,24 @@ window.Quarto = {
   <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">7.1</span> Introduction</a>
   <ul>
   <li><a href="#question-fil-rouge" id="toc-question-fil-rouge" class="nav-link" data-scroll-target="#question-fil-rouge"><span class="header-section-number">7.1.1</span> Question fil rouge</a></li>
+  <li><a href="#sec-gres-regression-modele" id="toc-sec-gres-regression-modele" class="nav-link" data-scroll-target="#sec-gres-regression-modele"><span class="header-section-number">7.1.2</span> Formuler un modèle reliant les variables</a></li>
   </ul></li>
   <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise"><span class="header-section-number">7.2</span> Exercise</a>
   <ul>
-  <li><a href="#sec-gres-regression-modele" id="toc-sec-gres-regression-modele" class="nav-link" data-scroll-target="#sec-gres-regression-modele"><span class="header-section-number">7.2.1</span> Formuler un modèle reliant les variables</a></li>
-  <li><a href="#sec-gres-regression-pente" id="toc-sec-gres-regression-pente" class="nav-link" data-scroll-target="#sec-gres-regression-pente"><span class="header-section-number">7.2.2</span> Interpréter la pente dans l’unité scientifique</a></li>
-  <li><a href="#sec-gres-regression-residus" id="toc-sec-gres-regression-residus" class="nav-link" data-scroll-target="#sec-gres-regression-residus"><span class="header-section-number">7.2.3</span> Représenter la droite et calculer les résidus</a></li>
-  <li><a href="#sec-gres-regression-r2" id="toc-sec-gres-regression-r2" class="nav-link" data-scroll-target="#sec-gres-regression-r2"><span class="header-section-number">7.2.4</span> Quantifier la part de variation décrite</a></li>
-  <li><a href="#sec-gres-regression-ic-pente" id="toc-sec-gres-regression-ic-pente" class="nav-link" data-scroll-target="#sec-gres-regression-ic-pente"><span class="header-section-number">7.2.5</span> Estimer l’incertitude sur la pente</a></li>
-  <li><a href="#sec-gres-regression-intervalles" id="toc-sec-gres-regression-intervalles" class="nav-link" data-scroll-target="#sec-gres-regression-intervalles"><span class="header-section-number">7.2.6</span> Distinguer intervalle de confiance et de prédiction</a></li>
-  <li><a href="#sec-gres-regression-predire" id="toc-sec-gres-regression-predire" class="nav-link" data-scroll-target="#sec-gres-regression-predire"><span class="header-section-number">7.2.7</span> Prévoir sans extrapoler</a></li>
+  <li><a href="#sec-gres-regression-pente" id="toc-sec-gres-regression-pente" class="nav-link" data-scroll-target="#sec-gres-regression-pente"><span class="header-section-number">7.2.1</span> Interpréter la pente dans l’unité scientifique</a></li>
+  <li><a href="#sec-gres-regression-residus" id="toc-sec-gres-regression-residus" class="nav-link" data-scroll-target="#sec-gres-regression-residus"><span class="header-section-number">7.2.2</span> Représenter la droite et calculer les résidus</a></li>
+  <li><a href="#sec-gres-regression-r2" id="toc-sec-gres-regression-r2" class="nav-link" data-scroll-target="#sec-gres-regression-r2"><span class="header-section-number">7.2.3</span> Quantifier la part de variation décrite</a></li>
+  <li><a href="#sec-gres-regression-ic-pente" id="toc-sec-gres-regression-ic-pente" class="nav-link" data-scroll-target="#sec-gres-regression-ic-pente"><span class="header-section-number">7.2.4</span> Estimer l’incertitude sur la pente</a></li>
+  <li><a href="#sec-gres-regression-intervalles" id="toc-sec-gres-regression-intervalles" class="nav-link" data-scroll-target="#sec-gres-regression-intervalles"><span class="header-section-number">7.2.5</span> Distinguer intervalle de confiance et de prédiction</a></li>
+  <li><a href="#sec-gres-regression-predire" id="toc-sec-gres-regression-predire" class="nav-link" data-scroll-target="#sec-gres-regression-predire"><span class="header-section-number">7.2.6</span> Prévoir sans extrapoler</a></li>
   </ul></li>
   <li><a href="#sec-gres-regression-questions-supplementaires" id="toc-sec-gres-regression-questions-supplementaires" class="nav-link" data-scroll-target="#sec-gres-regression-questions-supplementaires"><span class="header-section-number">7.3</span> Questions de recherche supplémentaires</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">7.4</span> Conclusion</a>
   <ul>
-  <li><a href="#aide-mémoire" id="toc-aide-mémoire" class="nav-link" data-scroll-target="#aide-mémoire"><span class="header-section-number">7.4.1</span> Aide-mémoire</a></li>
+  <li><a href="#sec-gres-regression-aide-memoire" id="toc-sec-gres-regression-aide-memoire" class="nav-link" data-scroll-target="#sec-gres-regression-aide-memoire"><span class="header-section-number">7.4.1</span> Aide-mémoire</a></li>
   </ul></li>
   </ul>
-<div class="quarto-other-links"><h2>Autres formats</h2><ul><li><a href="semaine_07.ipynb"><i class="bi bi-file-earmark-code"></i>Notebook Jupyter</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/e5k/outils-info-2/edit/main/course/semaine_07.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/e5k/outils-info-2/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li><li><a href="https://github.com/e5k/outils-info-2/blob/main/course/semaine_07.qmd" class="toc-action"><i class="bi empty"></i>Voir la source</a></li></ul></div><div class="quarto-other-links"><h2>Autres formats</h2><ul><li><a href="semaine_07.ipynb"><i class="bi bi-file-earmark-code"></i>Notebook Jupyter</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -652,22 +653,20 @@ window.Quarto = {
 </header>
 
 
+<p><a href="data/sandstones_norway_clean.csv" class="btn btn-download" download="sandstones_norway_clean.csv"><i class="fa-solid fa-download" aria-label="download"></i> Télécharger les données</a> <a href="../slides/slides_semaine_06.html" class="btn btn-download" target="_blank"><i class="fa-solid fa-display" aria-label="display"></i> Présentation HTML</a> <a href="../slides/slides_semaine_06.pdf" class="btn btn-download" target="_blank"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Présentation PDF</a></p>
 <section id="introduction" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">7.1</span> Introduction</h2>
-<p>La <a href="@sec-gres-correlation-pearson">semaine 6</a> a montré une forte association entre porosité et log-perméabilité. Une corrélation répond à la question « les deux variables varient-elles ensemble? », mais elle est symétrique: échanger <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> ne change pas le coefficient. Une régression répond à une autre question: <strong>comment la perméabilité attendue varie-t-elle lorsque la porosité change?</strong></p>
+<p>La semaine 6 (<a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref"><span>Section 6.2.4.1</span></a>) a montré une forte association entre porosité et log-perméabilité. Une corrélation répond à la question « les deux variables varient-elles ensemble? », mais elle est symétrique: échanger <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> ne change pas le coefficient. Une régression répond à une autre question: <strong>comment la perméabilité attendue varie-t-elle lorsque la porosité change?</strong></p>
 <p>Cette asymétrie correspond à notre raisonnement physique. La porosité décrit l’espace disponible pour les fluides; la perméabilité est une réponse du réseau poreux. Le modèle ne prétend pas que la porosité est l’unique contrôle. Il décrit une <strong>tendance moyenne</strong>, puis mesure la <strong>dispersion des échantillons</strong> autour de cette tendance.</p>
-<p>Nous allons utiliser une nouvelle bibliothèque - <a href="https://www.statsmodels.org/stable/index.html">statsmodels</a> - qui est la boîte à outils en Python pour les statistiques avancées. Sa philosophie vient du language de programmation <a href="https://www.r-project.org">R</a>, et sa syntaxe peut paraître différente (par exemple: <a href="#lst-gres-regression-preparer" class="quarto-xref">Listing&nbsp;<span>7.1</span></a>). N’oubliez pas de consulter la documentation des fonctions en cas de doute.</p>
+<p>Nous allons utiliser une nouvelle bibliothèque - <a href="https://www.statsmodels.org/stable/index.html">statsmodels</a> - qui est la boîte à outils en Python pour les statistiques avancées. Sa philosophie vient du language de programmation <a href="https://www.r-project.org">R</a>, et sa syntaxe peut paraître différente (par exemple: <a href="#lst-gres-regression-preparer" class="quarto-xref">Listing&nbsp;<span>7.2</span></a>). N’oubliez pas de consulter la documentation des fonctions en cas de doute.</p>
 <section id="question-fil-rouge" class="level3" data-number="7.1.1">
 <h3 data-number="7.1.1" class="anchored" data-anchor-id="question-fil-rouge"><span class="header-section-number">7.1.1</span> Question fil rouge</h3>
 <blockquote class="blockquote">
 <p>Quelle variation de perméabilité est associée à un point de pourcentage de porosité, et avec quelle incertitude peut-on estimer la moyenne ou prédire un nouvel échantillon?</p>
 </blockquote>
 </section>
-</section>
-<section id="exercise" class="level2" data-number="7.2">
-<h2 data-number="7.2" class="anchored" data-anchor-id="exercise"><span class="header-section-number">7.2</span> Exercise</h2>
-<section id="sec-gres-regression-modele" class="level3" data-number="7.2.1">
-<h3 data-number="7.2.1" class="anchored" data-anchor-id="sec-gres-regression-modele"><span class="header-section-number">7.2.1</span> Formuler un modèle reliant les variables</h3>
+<section id="sec-gres-regression-modele" class="level3" data-number="7.1.2">
+<h3 data-number="7.1.2" class="anchored" data-anchor-id="sec-gres-regression-modele"><span class="header-section-number">7.1.2</span> Formuler un modèle reliant les variables</h3>
 <p>Une régression linéaire simple sépare la tendance moyenne de la variabilité qui reste inexpliquée:</p>
 <p><span id="eq-gres-regression-modele"><span class="math display">\[
 Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
@@ -680,33 +679,67 @@ Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
 <li><span class="math inline">\(\beta_1\)</span> la variation moyenne de <span class="math inline">\(Y\)</span> pour un point de pourcentage de porosité;</li>
 <li><span class="math inline">\(\varepsilon_i\)</span> l’écart propre à l’échantillon, non décrit par la droite.</li>
 </ul>
-<p>Les coefficients inconnus sont estimés par les <a href="https://fr.wikipedia.org/wiki/Méthode_des_moindres_carrés">moindres carrés</a>: la droite choisie minimise la somme des résidus au carré. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) recharge les données; <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>), <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-tables" class="quarto-xref"><span>Section 3.2.5</span></a>) et <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.1.1</span></a>) reproduisent exactement l’échantillon défini en <a href="@sec-gres-correlation-log">semaine 6</a>. <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> construit ensuite le modèle à partir d’une formule, puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>.fit()</code></a> estime ses coefficients.</p>
-<div id="5d6e5a13" class="cell" data-execution_count="1">
-<div id="lst-gres-regression-preparer" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
-<figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-preparer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;7.1: Préparer les mesures positives et ajuster le modèle linéaire.
+<p>Les coefficients inconnus sont estimés par les <a href="https://fr.wikipedia.org/wiki/Méthode_des_moindres_carrés">moindres carrés</a>: la droite choisie minimise la somme des résidus au carré.</p>
+</section>
+</section>
+<section id="exercise" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="exercise"><span class="header-section-number">7.2</span> Exercise</h2>
+<p>Commencez par:</p>
+<ul>
+<li>Importer les différentes bibliothèques: <code>pandas</code>, <code>numpy</code>, <code>matplotlib.pyplot</code>, <code>seaborn</code> et <code>statsmodels</code> avec <code>statsmodels.formula.api as smf</code></li>
+<li>Charger le fichier <code>"data/sandstones_norway_clean.csv"</code> créé en <a href="../course/semaine_06.html">semaine 6</a> (<a href="semaine_06.html#lst-gres-correlation-log" class="quarto-xref">Listing&nbsp;<span>6.3</span></a>) dans une variable nommée <code>df</code></li>
+<li><a href="#fig-cloud" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> résume la relation entre porosité et perméabilité pour le jeu de données préparé en <a href="../course/semaine_06.html">semaine 6</a>.</li>
+</ul>
+<div class="cell" data-execution_count="2">
+<div id="fig-cloud" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="fig-cloud-1" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-cloud-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<pre><code>Text(0, 0.5, 'log₁₀[perméabilité (mD)]')</code></pre>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-cloud-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(a) Nuage de points pour le jeu de données créé en <a href="../course/semaine_06.html">semaine 6</a>.
 </figcaption>
-<div aria-describedby="lst-gres-regression-preparer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+</figure>
+</div>
+<div class="cell-output cell-output-display">
+<div id="fig-cloud-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="588" height="429">
+<figure class="quarto-float quarto-subfloat-fig figure">
+<div aria-describedby="fig-cloud-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="semaine_07_files/figure-html/fig-cloud-output-2.png" id="fig-cloud-2" data-ref-parent="fig-cloud" width="588" height="429" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-cloud-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+(b)
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1
+</figcaption>
+</figure>
+</div>
+</div>
+<div id="0594cb5f" class="cell" data-execution_count="1">
+<div id="lst-gres-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;7.1: Préparer les données
+</figcaption>
+<div aria-describedby="lst-gres-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1">1</button><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="annotated-cell-1-2"><a href="#annotated-cell-1-2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="annotated-cell-1-3"><a href="#annotated-cell-1-3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="annotated-cell-1-4"><a href="#annotated-cell-1-4"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="annotated-cell-1-5"><a href="#annotated-cell-1-5"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
 <span id="annotated-cell-1-6"><a href="#annotated-cell-1-6"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/sandstones_norway.csv"</span>)</span>
-<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3">3</button><span id="annotated-cell-1-9" class="code-annotation-target"><a href="#annotated-cell-1-9"></a>mesures <span class="op">=</span> df.loc[df[<span class="st">"permeability_detected"</span>]].copy()</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4">4</button><span id="annotated-cell-1-10" class="code-annotation-target"><a href="#annotated-cell-1-10"></a>mesures[<span class="st">"log10_permeability_md"</span>] <span class="op">=</span> np.log10(</span>
-<span id="annotated-cell-1-11"><a href="#annotated-cell-1-11"></a>    mesures[<span class="st">"permeability_md"</span>]</span>
-<span id="annotated-cell-1-12"><a href="#annotated-cell-1-12"></a>)</span>
-<span id="annotated-cell-1-13"><a href="#annotated-cell-1-13"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="5">5</button><span id="annotated-cell-1-14" class="code-annotation-target"><a href="#annotated-cell-1-14"></a>modele <span class="op">=</span> smf.ols(</span>
-<span id="annotated-cell-1-15"><a href="#annotated-cell-1-15"></a>    <span class="st">"log10_permeability_md ~ porosity_pct"</span>,</span>
-<span id="annotated-cell-1-16"><a href="#annotated-cell-1-16"></a>    data<span class="op">=</span>mesures,</span>
-<span id="annotated-cell-1-17"><a href="#annotated-cell-1-17"></a>).fit()</span>
-<span id="annotated-cell-1-18"><a href="#annotated-cell-1-18"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="6">6</button><span id="annotated-cell-1-19" class="code-annotation-target"><a href="#annotated-cell-1-19"></a>modele.params</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7"></a>mesures <span class="op">=</span> pd.read_csv(<span class="st">"data/sandstones_norway_clean.csv"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </figure>
 </div>
@@ -718,27 +751,41 @@ Listing&nbsp;7.1: Préparer les mesures positives et ajuster le modèle linéair
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="2">Rechargez le jeu documenté.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="9" data-code-annotation="3">Reproduisez la sélection justifiée en semaine 6.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="10" data-code-annotation="4">Reproduisez la transformation logarithmique.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="5">5</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="14" data-code-annotation="5">Estimez la log-perméabilité comme fonction de la porosité. Cette syntaxe s’inspire fortement du language de programmation R.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="6">6</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="19" data-code-annotation="6">Affichez les coefficients estimés.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="2">Rechargez le jeu de donnés préparé.</span>
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="1">
+</div>
+<p>On peut maintenant utiliser la fonction <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> de la bibliothèque <code>seaborn</code> pour estimer un modèle linéaire basé sur la méthode des moindres carrés. <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> construit le modèle à partir d’une formule dont la grammaire est inspirée du langage <em>R</em>, puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>.fit()</code></a> estime ses coefficients.</p>
+<div id="bee9122a" class="cell" data-execution_count="3">
+<div id="lst-gres-regression-preparer" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-preparer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;7.2: Préparer les mesures positives et ajuster le modèle linéaire.
+</figcaption>
+<div aria-describedby="lst-gres-regression-preparer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>modele <span class="op">=</span> smf.ols(</span>
+<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2"></a>    <span class="st">"log10_permeability_md ~ porosity_pct"</span>,</span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3"></a>    data<span class="op">=</span>mesures,</span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4"></a>).fit()</span>
+<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2">2</button><span id="annotated-cell-2-6" class="code-annotation-target"><a href="#annotated-cell-2-6"></a>modele.params</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Estimez la log-perméabilité comme fonction de la porosité. Cette syntaxe s’inspire fortement du language de programmation R.</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="6" data-code-annotation="2">Affichez les coefficients estimés.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>Intercept      -2.152447
 porosity_pct    0.179803
 dtype: float64</code></pre>
@@ -755,63 +802,40 @@ dtype: float64</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Remplacez <span class="math inline">\(\beta_0\)</span> et <span class="math inline">\(\beta_1\)</span> dans l’<a href="#eq-gres-regression-modele" class="quarto-xref">Équation&nbsp;<span>7.1</span></a> par leurs estimations. Quelle variable est prédite et quelle variable sert de prédicteur?</p>
+<p>Remplacez <span class="math inline">\(\beta_0\)</span> et <span class="math inline">\(\beta_1\)</span> dans l’<a href="#eq-gres-regression-modele" class="quarto-xref">Équation&nbsp;<span>7.1</span></a> par leurs estimations obtenues dans <code>modele.params</code>. Quelle variable est prédite et quelle variable sert de prédicteur?</p>
 </div>
 </div>
-<div id="sol-gres-regression-equation" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 7.1</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Le modèle estimé est approximativement</p>
-<p><span class="math display">\[
-\widehat{\log_{10}(k)}=-2.15+0.180\,\phi,
-\]</span></p>
-<p>où <span class="math inline">\(k\)</span> est la perméabilité en mD et <span class="math inline">\(\phi\)</span> la porosité en pourcentage. Le modèle prédit donc la log-perméabilité à partir de la porosité.</p>
-<p>Retour à la <a href="#exr-gres-regression-equation" class="quarto-xref">question&nbsp;<span>7.1</span></a></p>
-</div>
-</div>
-</div>
-</section>
-<section id="sec-gres-regression-pente" class="level3" data-number="7.2.2">
-<h3 data-number="7.2.2" class="anchored" data-anchor-id="sec-gres-regression-pente"><span class="header-section-number">7.2.2</span> Interpréter la pente dans l’unité scientifique</h3>
+<section id="sec-gres-regression-pente" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="sec-gres-regression-pente"><span class="header-section-number">7.2.1</span> Interpréter la pente dans l’unité scientifique</h3>
 <p>La pente vaut environ 0.180 unité log₁₀ par point de pourcentage de porosité. Sur l’échelle originale, une différence additive en logarithme devient un facteur multiplicatif:</p>
 <p><span id="eq-gres-regression-facteur-pente"><span class="math display">\[
 \frac{\widehat{k}(\phi+1)}{\widehat{k}(\phi)}=10^{\widehat{\beta}_1}.
 \tag{7.2}\]</span></span></p>
-<p>L’ordonnée à l’origine correspond à la valeur prédite pour une porosité nulle. Comme 0 % est loin du domaine observé, elle sert à positionner mathématiquement la droite mais ne doit pas être interprétée comme une mesure de roche compacte.</p>
-<div id="e55593de" class="cell" data-execution_count="2">
+<p>L’ordonnée à l’origine correspond à la valeur prédite pour une porosité nulle. Comme 0 % est loin du domaine observé dans ce jeu de données, elle sert à positionner mathématiquement la droite mais ne doit pas être interprétée comme une mesure de roche compacte.</p>
+<div id="e21e4929" class="cell" data-execution_count="4">
 <div id="lst-gres-regression-pente" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;7.2: Retraduire la pente en facteur de perméabilité.
+Listing&nbsp;7.3: Retraduire la pente en facteur de perméabilité.
 </figcaption>
 <div aria-describedby="lst-gres-regression-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-1" class="code-annotation-target"><a href="#annotated-cell-2-1"></a>pente <span class="op">=</span> modele.params[<span class="st">"porosity_pct"</span>]</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2">2</button><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2"></a>facteur <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> pente</span>
-<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3"></a></span>
-<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4"></a><span class="bu">print</span>(<span class="ss">f"Pente : </span><span class="sc">{</span>pente<span class="sc">:.3f}</span><span class="ss"> unité log₁₀ par point de %"</span>)</span>
-<span id="annotated-cell-2-5"><a href="#annotated-cell-2-5"></a><span class="bu">print</span>(<span class="ss">f"Facteur multiplicatif : </span><span class="sc">{</span>facteur<span class="sc">:.2f}</span><span class="ss">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>pente <span class="op">=</span> modele.params[<span class="st">"porosity_pct"</span>]</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2">2</button><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2"></a>facteur <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> pente</span>
+<span id="annotated-cell-3-3"><a href="#annotated-cell-3-3"></a></span>
+<span id="annotated-cell-3-4"><a href="#annotated-cell-3-4"></a><span class="bu">print</span>(<span class="ss">f"Pente : </span><span class="sc">{</span>pente<span class="sc">:.3f}</span><span class="ss"> unité log₁₀ par point de %"</span>)</span>
+<span id="annotated-cell-3-5"><a href="#annotated-cell-3-5"></a><span class="bu">print</span>(<span class="ss">f"Facteur multiplicatif : </span><span class="sc">{</span>facteur<span class="sc">:.2f}</span><span class="ss">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="1" data-code-annotation="1">Extrayez la pente associée à la porosité.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Extrayez la pente associée à la porosité.</span>
 </dd>
-<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2">Retransformez une différence logarithmique en rapport de perméabilité.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="2" data-code-annotation="2">Retransformez une différence logarithmique en rapport de perméabilité.</span>
 </dd>
 </dl>
 </div>
@@ -830,8 +854,8 @@ Astuce&nbsp;7.1: Afficher des résultats avec une f-string
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Une <strong>f-string</strong> est un texte précédé de <code>f</code> (<a href="#lst-gres-regression-pente" class="quarto-xref">Listing&nbsp;<span>7.2</span></a>). Python remplace les expressions entre accolades par leur valeur:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1"></a><span class="bu">print</span>(<span class="ss">f"Pente: </span><span class="sc">{</span>pente<span class="sc">:.3f}</span><span class="ss"> unité log₁₀ par point de %"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Une <strong>f-string</strong> est un texte précédé de <code>f</code> (<a href="#lst-gres-regression-pente" class="quarto-xref">Listing&nbsp;<span>7.3</span></a>). Python remplace les expressions entre accolades par leur valeur:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1"></a><span class="bu">print</span>(<span class="ss">f"Pente: </span><span class="sc">{</span>pente<span class="sc">:.3f}</span><span class="ss"> unité log₁₀ par point de %"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Dans <code>{pente:.3f}</code>, <code>pente</code> est la valeur à afficher; <code>:</code> introduit le format; <code>.3f</code> signifie <strong>trois chiffres après la virgule décimale</strong>. Le nombre sous-jacent n’est pas modifié: seul son affichage est arrondi.</p>
 <table class="caption-top table">
 <colgroup>
@@ -885,96 +909,79 @@ Astuce&nbsp;7.1: Afficher des résultats avec une f-string
 <p>Interprétez le facteur obtenu pour deux échantillons dont la porosité diffère d’un point de pourcentage. Pourquoi cette interprétation décrit-elle une moyenne plutôt qu’une règle exacte?</p>
 </div>
 </div>
-<div id="sol-gres-regression-pente" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 7.2</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Le modèle associe un point de pourcentage de porosité supplémentaire à une perméabilité moyenne multipliée par environ 1.51. Deux échantillons individuels peuvent s’écarter fortement de ce facteur, car la connectivité, les goulots de pores et la minéralogie ne figurent pas dans le modèle.</p>
-<p>Retour à la <a href="#exr-gres-regression-pente" class="quarto-xref">question&nbsp;<span>7.2</span></a></p>
-</div>
-</div>
-</div>
 </section>
-<section id="sec-gres-regression-residus" class="level3" data-number="7.2.3">
-<h3 data-number="7.2.3" class="anchored" data-anchor-id="sec-gres-regression-residus"><span class="header-section-number">7.2.3</span> Représenter la droite et calculer les résidus</h3>
+<section id="sec-gres-regression-residus" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="sec-gres-regression-residus"><span class="header-section-number">7.2.2</span> Représenter la droite et calculer les résidus</h3>
 <p>Pour chaque échantillon, la valeur ajustée <span class="math inline">\(\widehat{Y}_i\)</span> est la réponse moyenne prédite par la droite. Le <strong>résidu</strong> est</p>
 <p><span id="eq-gres-regression-residu"><span class="math display">\[
 e_i=Y_i-\widehat{Y}_i,
 \tag{7.3}\]</span></span></p>
-<p>où <span class="math inline">\(Y_i\)</span> est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse. Les attributs <code>.fittedvalues</code> et <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>.resid</code></a> donnent ces deux quantités. <a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) affiche les mesures et <a href="../appendices/doc_visualisation.html#seaborn-lineplot"><code>sns.lineplot()</code></a> trace les valeurs ajustées après leur tri.</p>
-<div id="ec85c551" class="cell" data-execution_count="3">
+<p>où <span class="math inline">\(Y_i\)</span> est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse.</p>
+<p>Les attributs <code>.fittedvalues</code> et <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>.resid</code></a> donnent ces deux quantités. <a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) affiche les mesures et <a href="../appendices/doc_visualisation.html#seaborn-lineplot"><code>sns.lineplot()</code></a> trace les valeurs ajustées après leur tri.</p>
+<div id="520608bb" class="cell" data-execution_count="5">
 <div id="lst-gres-regression-droite-residus" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-droite-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;7.3: Visualiser la droite ajustée et calculer les résidus.
+Listing&nbsp;7.4: Visualiser la droite ajustée et calculer les résidus.
 </figcaption>
 <div aria-describedby="lst-gres-regression-droite-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1"></a>mesures[<span class="st">"log10_permeability_md_pred"</span>] <span class="op">=</span> modele.fittedvalues</span>
-<span id="annotated-cell-3-2"><a href="#annotated-cell-3-2"></a>mesures[<span class="st">"residu"</span>] <span class="op">=</span> modele.resid</span>
-<span id="annotated-cell-3-3"><a href="#annotated-cell-3-3"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2">2</button><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3">3</button><span id="annotated-cell-3-5" class="code-annotation-target"><a href="#annotated-cell-3-5"></a>sns.scatterplot(</span>
-<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6"></a>    data<span class="op">=</span>mesures,</span>
-<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
-<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md"</span>,</span>
-<span id="annotated-cell-3-9"><a href="#annotated-cell-3-9"></a>    hue<span class="op">=</span><span class="st">"field"</span>,</span>
-<span id="annotated-cell-3-10"><a href="#annotated-cell-3-10"></a>    s<span class="op">=</span><span class="dv">60</span>,</span>
-<span id="annotated-cell-3-11"><a href="#annotated-cell-3-11"></a>    ax<span class="op">=</span>ax,</span>
-<span id="annotated-cell-3-12"><a href="#annotated-cell-3-12"></a>)</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="4">4</button><span id="annotated-cell-3-13" class="code-annotation-target"><a href="#annotated-cell-3-13"></a>sns.lineplot(</span>
-<span id="annotated-cell-3-14"><a href="#annotated-cell-3-14"></a>    data<span class="op">=</span>mesures.sort_values(<span class="st">"porosity_pct"</span>),</span>
-<span id="annotated-cell-3-15"><a href="#annotated-cell-3-15"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
-<span id="annotated-cell-3-16"><a href="#annotated-cell-3-16"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md_pred"</span>,</span>
-<span id="annotated-cell-3-17"><a href="#annotated-cell-3-17"></a>    color<span class="op">=</span><span class="st">"k"</span>,</span>
-<span id="annotated-cell-3-18"><a href="#annotated-cell-3-18"></a>    legend<span class="op">=</span><span class="va">False</span>,</span>
-<span id="annotated-cell-3-19"><a href="#annotated-cell-3-19"></a>    ax<span class="op">=</span>ax,</span>
-<span id="annotated-cell-3-20"><a href="#annotated-cell-3-20"></a>)</span>
-<span id="annotated-cell-3-21"><a href="#annotated-cell-3-21"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="5">5</button><span id="annotated-cell-3-22" class="code-annotation-target"><a href="#annotated-cell-3-22"></a>ax.set_xlabel(<span class="st">"Porosité (%)"</span>)</span>
-<span id="annotated-cell-3-23"><a href="#annotated-cell-3-23"></a>ax.set_ylabel(<span class="st">"log₁₀[perméabilité (mD)]"</span>)</span>
-<span id="annotated-cell-3-24"><a href="#annotated-cell-3-24"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="6">6</button><span id="annotated-cell-3-25" class="code-annotation-target"><a href="#annotated-cell-3-25"></a>mesures[[<span class="st">"sample_id"</span>, <span class="st">"residu"</span>]].head(<span class="dv">6</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>mesures[<span class="st">"log10_permeability_md_pred"</span>] <span class="op">=</span> modele.fittedvalues</span>
+<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2"></a>mesures[<span class="st">"residu"</span>] <span class="op">=</span> modele.resid</span>
+<span id="annotated-cell-4-3"><a href="#annotated-cell-4-3"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2">2</button><span id="annotated-cell-4-4" class="code-annotation-target"><a href="#annotated-cell-4-4"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="3">3</button><span id="annotated-cell-4-5" class="code-annotation-target"><a href="#annotated-cell-4-5"></a>sns.scatterplot(</span>
+<span id="annotated-cell-4-6"><a href="#annotated-cell-4-6"></a>    data<span class="op">=</span>mesures,</span>
+<span id="annotated-cell-4-7"><a href="#annotated-cell-4-7"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
+<span id="annotated-cell-4-8"><a href="#annotated-cell-4-8"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md"</span>,</span>
+<span id="annotated-cell-4-9"><a href="#annotated-cell-4-9"></a>    hue<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-4-10"><a href="#annotated-cell-4-10"></a>    s<span class="op">=</span><span class="dv">60</span>,</span>
+<span id="annotated-cell-4-11"><a href="#annotated-cell-4-11"></a>    ax<span class="op">=</span>ax,</span>
+<span id="annotated-cell-4-12"><a href="#annotated-cell-4-12"></a>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="4">4</button><span id="annotated-cell-4-13" class="code-annotation-target"><a href="#annotated-cell-4-13"></a>sns.lineplot(</span>
+<span id="annotated-cell-4-14"><a href="#annotated-cell-4-14"></a>    data<span class="op">=</span>mesures.sort_values(<span class="st">"porosity_pct"</span>),</span>
+<span id="annotated-cell-4-15"><a href="#annotated-cell-4-15"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
+<span id="annotated-cell-4-16"><a href="#annotated-cell-4-16"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md_pred"</span>,</span>
+<span id="annotated-cell-4-17"><a href="#annotated-cell-4-17"></a>    color<span class="op">=</span><span class="st">"k"</span>,</span>
+<span id="annotated-cell-4-18"><a href="#annotated-cell-4-18"></a>    legend<span class="op">=</span><span class="va">False</span>,</span>
+<span id="annotated-cell-4-19"><a href="#annotated-cell-4-19"></a>    ax<span class="op">=</span>ax,</span>
+<span id="annotated-cell-4-20"><a href="#annotated-cell-4-20"></a>)</span>
+<span id="annotated-cell-4-21"><a href="#annotated-cell-4-21"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="5">5</button><span id="annotated-cell-4-22" class="code-annotation-target"><a href="#annotated-cell-4-22"></a>ax.set_xlabel(<span class="st">"Porosité (%)"</span>)</span>
+<span id="annotated-cell-4-23"><a href="#annotated-cell-4-23"></a>ax.set_ylabel(<span class="st">"log₁₀[perméabilité (mD)]"</span>)</span>
+<span id="annotated-cell-4-24"><a href="#annotated-cell-4-24"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="6">6</button><span id="annotated-cell-4-25" class="code-annotation-target"><a href="#annotated-cell-4-25"></a>mesures[[<span class="st">"sample_id"</span>, <span class="st">"residu"</span>]].head(<span class="dv">6</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="1,2" data-code-annotation="1">Ajoutez les valeurs ajustées et les résidus au tableau.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="1,2" data-code-annotation="1">Ajoutez les valeurs ajustées et les résidus au tableau.</span>
 </dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="4" data-code-annotation="2">Créez la figure.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="4" data-code-annotation="2">Créez la figure.</span>
 </dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="3">Tracez les observations et leur champ.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="5" data-code-annotation="3">Tracez les observations et leur champ.</span>
 </dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="13" data-code-annotation="4">Tracez la réponse moyenne ajustée. Une couleur “k” signifie noir</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="13" data-code-annotation="4">Tracez la réponse moyenne ajustée. Une couleur “k” signifie noir</span>
 </dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="5">5</dt>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="22,23" data-code-annotation="5">Explicitez les deux axes.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="22,23" data-code-annotation="5">Explicitez les deux axes.</span>
 </dd>
-<dt data-target-cell="annotated-cell-3" data-target-annotation="6">6</dt>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="6">6</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="25" data-code-annotation="6">Affichez simplement les six premiers résidus avec leur identifiant.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="25" data-code-annotation="6">Affichez simplement les six premiers résidus avec leur identifiant.</span>
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 
 
@@ -1025,7 +1032,7 @@ Listing&nbsp;7.3: Visualiser la droite ajustée et calculer les résidus.
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="semaine_07_files/figure-html/cell-4-output-2.png" width="588" height="429" class="figure-img"></p>
+<p><img src="semaine_07_files/figure-html/cell-6-output-2.png" width="588" height="429" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1044,55 +1051,37 @@ Listing&nbsp;7.3: Visualiser la droite ajustée et calculer les résidus.
 <p>Repérez un résidu positif et un résidu négatif. Quelle interprétation géologique pouvez-vous leur donner sans conclure immédiatement à une erreur de mesure?</p>
 </div>
 </div>
-<div id="sol-gres-regression-residus" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 7.3</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>À porosité donnée, un résidu positif correspond à un réseau laissant circuler le fluide plus facilement que la tendance moyenne; un résidu négatif peut indiquer une connectivité plus faible ou des goulots plus étroits. Une erreur analytique reste possible, mais les résidus peuvent aussi porter l’information sur des mécanismes absents du modèle.</p>
-<p>Retour à la <a href="#exr-gres-regression-residus" class="quarto-xref">question&nbsp;<span>7.3</span></a></p>
-</div>
-</div>
-</div>
 </section>
-<section id="sec-gres-regression-r2" class="level3" data-number="7.2.4">
-<h3 data-number="7.2.4" class="anchored" data-anchor-id="sec-gres-regression-r2"><span class="header-section-number">7.2.4</span> Quantifier la part de variation décrite</h3>
+<section id="sec-gres-regression-r2" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="sec-gres-regression-r2"><span class="header-section-number">7.2.3</span> Quantifier la part de variation décrite</h3>
 <p>Le coefficient de détermination compare la variation des résidus à la variation totale de la réponse:</p>
 <p><span id="eq-gres-regression-r2"><span class="math display">\[
 R^2=1-\frac{\sum_{i=1}^{n}(Y_i-\widehat{Y}_i)^2}
 {\sum_{i=1}^{n}(Y_i-\bar{Y})^2},
 \tag{7.4}\]</span></span></p>
-<p>où <span class="math inline">\(\bar{Y}\)</span> est la moyenne des log-perméabilités. <span class="math inline">\(R^2\)</span> mesure la proportion de la variation <strong>observée dans cet échantillon</strong> que la droite décrit mieux qu’une prédiction constante égale à la moyenne.</p>
+<p>où <span class="math inline">\(\bar{Y}\)</span> est la moyenne des log-perméabilités. <span class="math inline">\(R^2\)</span> mesure la proportion de la variation <strong>observée dans cet échantillon</strong> que la droite décrit.</p>
 <p>Ce résultat doit être relié à la corrélation de Pearson calculée en semaine 6 (<a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref"><span>Section 6.2.4.1</span></a>). Dans une régression linéaire simple avec un seul prédicteur et une ordonnée à l’origine, <span class="math inline">\(R^2=r^2\)</span>. Nous avions trouvé <span class="math inline">\(r\approx0.90\)</span>; son carré vaut environ 0.81. Les nombres diffèrent parce qu’ils répondent à deux questions: <span class="math inline">\(r\)</span> conserve le signe et mesure la force d’une association linéaire, tandis que <span class="math inline">\(R^2\)</span> est positif et mesure la proportion de variation de la réponse décrite par la droite.</p>
-<div id="99904722" class="cell" data-execution_count="4">
+<div id="c7dd1cca" class="cell" data-execution_count="6">
 <div id="lst-gres-regression-r2" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;7.4: Extraire la qualité descriptive globale du modèle.
+Listing&nbsp;7.5: Extraire la qualité descriptive globale du modèle.
 </figcaption>
 <div aria-describedby="lst-gres-regression-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a><span class="bu">print</span>(<span class="ss">f"R² = </span><span class="sc">{</span>modele<span class="sc">.</span>rsquared<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2">2</button><span id="annotated-cell-4-2" class="code-annotation-target"><a href="#annotated-cell-4-2"></a><span class="bu">print</span>(<span class="ss">f"n = </span><span class="sc">{</span><span class="bu">int</span>(modele.nobs)<span class="sc">}</span><span class="ss">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a><span class="bu">print</span>(<span class="ss">f"R² = </span><span class="sc">{</span>modele<span class="sc">.</span>rsquared<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="2">2</button><span id="annotated-cell-5-2" class="code-annotation-target"><a href="#annotated-cell-5-2"></a><span class="bu">print</span>(<span class="ss">f"n = </span><span class="sc">{</span><span class="bu">int</span>(modele.nobs)<span class="sc">}</span><span class="ss">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="1" data-code-annotation="1">Affichez la proportion de variation décrite par la droite.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">Affichez la proportion de variation décrite par la droite.</span>
 </dd>
-<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="2" data-code-annotation="2">Rappelez le nombre d’observations effectivement utilisées.</span>
+<span data-code-cell="annotated-cell-5" data-code-lines="2" data-code-annotation="2">Rappelez le nombre d’observations effectivement utilisées.</span>
 </dd>
 </dl>
 </div>
@@ -1115,61 +1104,43 @@ n = 34</code></pre>
 <p>Interprétez <span class="math inline">\(R^2\approx0.81\)</span>. Peut-on écrire que la porosité « cause 81 % » de la perméabilité?</p>
 </div>
 </div>
-<div id="sol-gres-regression-r2" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 7.4</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Dans ces 34 mesures positives, la droite fondée sur la porosité décrit environ 81 % de la variation de la log-perméabilité autour de sa moyenne. Ce nombre ne partitionne pas les causes physiques et ne démontre pas que la porosité produit 81 % de la perméabilité.</p>
-<p>Retour à la <a href="#exr-gres-regression-r2" class="quarto-xref">question&nbsp;<span>7.4</span></a></p>
-</div>
-</div>
-</div>
 </section>
-<section id="sec-gres-regression-ic-pente" class="level3" data-number="7.2.5">
-<h3 data-number="7.2.5" class="anchored" data-anchor-id="sec-gres-regression-ic-pente"><span class="header-section-number">7.2.5</span> Estimer l’incertitude sur la pente</h3>
+<section id="sec-gres-regression-ic-pente" class="level3" data-number="7.2.4">
+<h3 data-number="7.2.4" class="anchored" data-anchor-id="sec-gres-regression-ic-pente"><span class="header-section-number">7.2.4</span> Estimer l’incertitude sur la pente</h3>
 <p>La pente calculée dépend des échantillons disponibles. Son intervalle de confiance décrit les valeurs de la pente de population compatibles avec le modèle et les données. La méthode <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>.conf_int()</code></a> renvoie les intervalles de tous les coefficients.</p>
-<div id="d68dec33" class="cell" data-execution_count="5">
+<div id="7944a2da" class="cell" data-execution_count="7">
 <div id="lst-gres-regression-ic-pente" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-ic-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;7.5: Calculer l’intervalle de confiance de la pente.
+Listing&nbsp;7.6: Calculer l’intervalle de confiance de la pente.
 </figcaption>
 <div aria-describedby="lst-gres-regression-ic-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>ic_pente <span class="op">=</span> modele.conf_int().loc[<span class="st">"porosity_pct"</span>]</span>
-<span id="annotated-cell-5-2"><a href="#annotated-cell-5-2"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="2">2</button><span id="annotated-cell-5-3" class="code-annotation-target"><a href="#annotated-cell-5-3"></a><span class="bu">print</span>(</span>
-<span id="annotated-cell-5-4"><a href="#annotated-cell-5-4"></a>    <span class="st">"IC 95 </span><span class="sc">% d</span><span class="st">e la pente : "</span></span>
-<span id="annotated-cell-5-5"><a href="#annotated-cell-5-5"></a>    <span class="ss">f"[</span><span class="sc">{</span>ic_pente<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">, </span><span class="sc">{</span>ic_pente<span class="sc">.</span>iloc[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">]"</span></span>
-<span id="annotated-cell-5-6"><a href="#annotated-cell-5-6"></a>)</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="3">3</button><span id="annotated-cell-5-7" class="code-annotation-target"><a href="#annotated-cell-5-7"></a><span class="bu">print</span>(</span>
-<span id="annotated-cell-5-8"><a href="#annotated-cell-5-8"></a>    <span class="st">"Facteur par point de porosité : "</span></span>
-<span id="annotated-cell-5-9"><a href="#annotated-cell-5-9"></a>    <span class="ss">f"[</span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_pente<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_pente<span class="sc">.</span>iloc[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">]"</span></span>
-<span id="annotated-cell-5-10"><a href="#annotated-cell-5-10"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>ic_pente <span class="op">=</span> modele.conf_int().loc[<span class="st">"porosity_pct"</span>]</span>
+<span id="annotated-cell-6-2"><a href="#annotated-cell-6-2"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2">2</button><span id="annotated-cell-6-3" class="code-annotation-target"><a href="#annotated-cell-6-3"></a><span class="bu">print</span>(</span>
+<span id="annotated-cell-6-4"><a href="#annotated-cell-6-4"></a>    <span class="st">"IC 95 </span><span class="sc">% d</span><span class="st">e la pente : "</span></span>
+<span id="annotated-cell-6-5"><a href="#annotated-cell-6-5"></a>    <span class="ss">f"[</span><span class="sc">{</span>ic_pente<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">, </span><span class="sc">{</span>ic_pente<span class="sc">.</span>iloc[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">]"</span></span>
+<span id="annotated-cell-6-6"><a href="#annotated-cell-6-6"></a>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="3">3</button><span id="annotated-cell-6-7" class="code-annotation-target"><a href="#annotated-cell-6-7"></a><span class="bu">print</span>(</span>
+<span id="annotated-cell-6-8"><a href="#annotated-cell-6-8"></a>    <span class="st">"Facteur par point de porosité : "</span></span>
+<span id="annotated-cell-6-9"><a href="#annotated-cell-6-9"></a>    <span class="ss">f"[</span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_pente<span class="sc">.</span>iloc[<span class="dv">0</span>]<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_pente<span class="sc">.</span>iloc[<span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">]"</span></span>
+<span id="annotated-cell-6-10"><a href="#annotated-cell-6-10"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">Sélectionnez l’intervalle du coefficient de porosité.</span>
+<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Sélectionnez l’intervalle du coefficient de porosité.</span>
 </dd>
-<dt data-target-cell="annotated-cell-5" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-6" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-5" data-code-lines="3" data-code-annotation="2">Exprimez cet intervalle sur l’échelle log₁₀.</span>
+<span data-code-cell="annotated-cell-6" data-code-lines="3" data-code-annotation="2">Exprimez cet intervalle sur l’échelle log₁₀.</span>
 </dd>
-<dt data-target-cell="annotated-cell-5" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-6" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-5" data-code-lines="7" data-code-annotation="3">Retransformez les bornes en facteurs multiplicatifs.</span>
+<span data-code-cell="annotated-cell-6" data-code-lines="7" data-code-annotation="3">Retransformez les bornes en facteurs multiplicatifs.</span>
 </dd>
 </dl>
 </div>
@@ -1192,76 +1163,58 @@ Facteur par point de porosité : [1.41, 1.63]</code></pre>
 <p>L’intervalle contient-il zéro? Quelle plage de facteurs de perméabilité est compatible avec une augmentation d’un point de porosité?</p>
 </div>
 </div>
-<div id="sol-gres-regression-ic-pente" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 7.5</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>L’intervalle est approximativement <span class="math inline">\([0.149;0.211]\)</span> et ne contient pas zéro. Il correspond à un facteur d’environ 1.41 à 1.63 par point de pourcentage de porosité, dans le cadre du modèle et de l’échantillon étudié.</p>
-<p>Retour à la <a href="#exr-gres-regression-ic-pente" class="quarto-xref">question&nbsp;<span>7.5</span></a></p>
-</div>
-</div>
-</div>
 </section>
-<section id="sec-gres-regression-intervalles" class="level3" data-number="7.2.6">
-<h3 data-number="7.2.6" class="anchored" data-anchor-id="sec-gres-regression-intervalles"><span class="header-section-number">7.2.6</span> Distinguer intervalle de confiance et de prédiction</h3>
+<section id="sec-gres-regression-intervalles" class="level3" data-number="7.2.5">
+<h3 data-number="7.2.5" class="anchored" data-anchor-id="sec-gres-regression-intervalles"><span class="header-section-number">7.2.5</span> Distinguer intervalle de confiance et de prédiction</h3>
 <p>Deux incertitudes répondent à deux questions différentes:</p>
 <ul>
 <li>L’<strong>intervalle de confiance</strong> concerne la log-perméabilité moyenne de cette population à 20% de porosité. Notre échantillon ne permet pas de connaître exactement cette moyenne: avec d’autres grès échantillonnés, la droite ajustée serait légèrement différente. L’intervalle exprime cette incertitude sur la position de la tendance moyenne, pas la plage de perméabilités de toutes les roches.</li>
 <li>L’<strong>intervalle de prédiction</strong> concerne la log-perméabilité d’un nouveau grès individuel à 20% de porosité. Sa valeur peut s’éloigner de la tendance moyenne, car une même proportion de pores ne garantit ni la même connexion entre eux, ni la même taille des goulots, ni le même degré de cimentation. Ces différences, ainsi que d’autres facteurs non représentés par le modèle, contribuent à la dispersion des résidus. L’intervalle de prédiction inclut cette dispersion en plus de l’incertitude sur la moyenne: il est donc plus large.</li>
 </ul>
 <!-- [`np.linspace()`](../appendices/doc_numpy_scipy.qmd#numpy-linspace) crée une grille limitée aux porosités observées; [`pd.DataFrame()`](../appendices/doc_pandas.qmd#pandas-dataframe) (@sec-tsunamis-preparation-groupby) la place dans une table et [`get_prediction().summary_frame()`](../appendices/doc_statsmodels.qmd#statsmodels-prediction) calcule les deux intervalles. [`ax.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot) trace la moyenne et [`ax.fill_between()`](../appendices/doc_visualisation.qmd#matplotlib-fill-between) colore les intervalles dans  -->
-<p><a href="#fig-gres-regression-intervalles" class="quarto-xref">Figure&nbsp;<span>7.1</span></a> illustre ces deux intervalles.</p>
-<div id="cell-fig-gres-regression-intervalles" class="cell" data-execution_count="6">
+<p><a href="#fig-gres-regression-intervalles" class="quarto-xref">Figure&nbsp;<span>7.2</span></a> illustre ces deux intervalles.</p>
+<div id="cell-fig-gres-regression-intervalles" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Afficher le code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1"></a>grille <span class="op">=</span> pd.DataFrame({</span>
-<span id="cb6-2"><a href="#cb6-2"></a>    <span class="st">"porosity_pct"</span>: np.linspace(</span>
-<span id="cb6-3"><a href="#cb6-3"></a>        mesures[<span class="st">"porosity_pct"</span>].<span class="bu">min</span>(),</span>
-<span id="cb6-4"><a href="#cb6-4"></a>        mesures[<span class="st">"porosity_pct"</span>].<span class="bu">max</span>(),</span>
-<span id="cb6-5"><a href="#cb6-5"></a>        <span class="dv">150</span>,</span>
-<span id="cb6-6"><a href="#cb6-6"></a>    )</span>
-<span id="cb6-7"><a href="#cb6-7"></a>})</span>
-<span id="cb6-8"><a href="#cb6-8"></a></span>
-<span id="cb6-9"><a href="#cb6-9"></a>prediction <span class="op">=</span> modele.get_prediction(grille).summary_frame()</span>
-<span id="cb6-10"><a href="#cb6-10"></a></span>
-<span id="cb6-11"><a href="#cb6-11"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
-<span id="cb6-12"><a href="#cb6-12"></a>sns.scatterplot(</span>
-<span id="cb6-13"><a href="#cb6-13"></a>    data<span class="op">=</span>mesures,</span>
-<span id="cb6-14"><a href="#cb6-14"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
-<span id="cb6-15"><a href="#cb6-15"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md"</span>,</span>
-<span id="cb6-16"><a href="#cb6-16"></a>    color<span class="op">=</span><span class="st">"0.25"</span>,</span>
-<span id="cb6-17"><a href="#cb6-17"></a>    ax<span class="op">=</span>ax,</span>
-<span id="cb6-18"><a href="#cb6-18"></a>)</span>
-<span id="cb6-19"><a href="#cb6-19"></a>ax.plot(grille[<span class="st">"porosity_pct"</span>], prediction[<span class="st">"mean"</span>], color<span class="op">=</span><span class="st">"tab:orange"</span>)</span>
-<span id="cb6-20"><a href="#cb6-20"></a>ax.fill_between(</span>
-<span id="cb6-21"><a href="#cb6-21"></a>    grille[<span class="st">"porosity_pct"</span>],</span>
-<span id="cb6-22"><a href="#cb6-22"></a>    prediction[<span class="st">"mean_ci_lower"</span>],</span>
-<span id="cb6-23"><a href="#cb6-23"></a>    prediction[<span class="st">"mean_ci_upper"</span>],</span>
-<span id="cb6-24"><a href="#cb6-24"></a>    color<span class="op">=</span><span class="st">"tab:orange"</span>,</span>
-<span id="cb6-25"><a href="#cb6-25"></a>    alpha<span class="op">=</span><span class="fl">0.35</span>,</span>
-<span id="cb6-26"><a href="#cb6-26"></a>    label<span class="op">=</span><span class="st">"IC 95 </span><span class="sc">% d</span><span class="st">e la moyenne"</span>,</span>
-<span id="cb6-27"><a href="#cb6-27"></a>)</span>
-<span id="cb6-28"><a href="#cb6-28"></a>ax.fill_between(</span>
-<span id="cb6-29"><a href="#cb6-29"></a>    grille[<span class="st">"porosity_pct"</span>],</span>
-<span id="cb6-30"><a href="#cb6-30"></a>    prediction[<span class="st">"obs_ci_lower"</span>],</span>
-<span id="cb6-31"><a href="#cb6-31"></a>    prediction[<span class="st">"obs_ci_upper"</span>],</span>
-<span id="cb6-32"><a href="#cb6-32"></a>    color<span class="op">=</span><span class="st">"tab:blue"</span>,</span>
-<span id="cb6-33"><a href="#cb6-33"></a>    alpha<span class="op">=</span><span class="fl">0.15</span>,</span>
-<span id="cb6-34"><a href="#cb6-34"></a>    label<span class="op">=</span><span class="st">"IP 95 </span><span class="sc">% d</span><span class="st">’une observation"</span>,</span>
-<span id="cb6-35"><a href="#cb6-35"></a>)</span>
-<span id="cb6-36"><a href="#cb6-36"></a>ax.set_xlabel(<span class="st">"Porosité (%)"</span>)</span>
-<span id="cb6-37"><a href="#cb6-37"></a>ax.set_ylabel(<span class="st">"log₁₀[perméabilité (mD)]"</span>)</span>
-<span id="cb6-38"><a href="#cb6-38"></a>ax.legend(frameon<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb6-39"><a href="#cb6-39"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1"></a>grille <span class="op">=</span> pd.DataFrame({</span>
+<span id="cb7-2"><a href="#cb7-2"></a>    <span class="st">"porosity_pct"</span>: np.linspace(</span>
+<span id="cb7-3"><a href="#cb7-3"></a>        mesures[<span class="st">"porosity_pct"</span>].<span class="bu">min</span>(),</span>
+<span id="cb7-4"><a href="#cb7-4"></a>        mesures[<span class="st">"porosity_pct"</span>].<span class="bu">max</span>(),</span>
+<span id="cb7-5"><a href="#cb7-5"></a>        <span class="dv">150</span>,</span>
+<span id="cb7-6"><a href="#cb7-6"></a>    )</span>
+<span id="cb7-7"><a href="#cb7-7"></a>})</span>
+<span id="cb7-8"><a href="#cb7-8"></a></span>
+<span id="cb7-9"><a href="#cb7-9"></a>prediction <span class="op">=</span> modele.get_prediction(grille).summary_frame()</span>
+<span id="cb7-10"><a href="#cb7-10"></a></span>
+<span id="cb7-11"><a href="#cb7-11"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<span id="cb7-12"><a href="#cb7-12"></a>sns.scatterplot(</span>
+<span id="cb7-13"><a href="#cb7-13"></a>    data<span class="op">=</span>mesures,</span>
+<span id="cb7-14"><a href="#cb7-14"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
+<span id="cb7-15"><a href="#cb7-15"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md"</span>,</span>
+<span id="cb7-16"><a href="#cb7-16"></a>    color<span class="op">=</span><span class="st">"0.25"</span>,</span>
+<span id="cb7-17"><a href="#cb7-17"></a>    ax<span class="op">=</span>ax,</span>
+<span id="cb7-18"><a href="#cb7-18"></a>)</span>
+<span id="cb7-19"><a href="#cb7-19"></a>ax.plot(grille[<span class="st">"porosity_pct"</span>], prediction[<span class="st">"mean"</span>], color<span class="op">=</span><span class="st">"tab:orange"</span>)</span>
+<span id="cb7-20"><a href="#cb7-20"></a>ax.fill_between(</span>
+<span id="cb7-21"><a href="#cb7-21"></a>    grille[<span class="st">"porosity_pct"</span>],</span>
+<span id="cb7-22"><a href="#cb7-22"></a>    prediction[<span class="st">"mean_ci_lower"</span>],</span>
+<span id="cb7-23"><a href="#cb7-23"></a>    prediction[<span class="st">"mean_ci_upper"</span>],</span>
+<span id="cb7-24"><a href="#cb7-24"></a>    color<span class="op">=</span><span class="st">"tab:orange"</span>,</span>
+<span id="cb7-25"><a href="#cb7-25"></a>    alpha<span class="op">=</span><span class="fl">0.35</span>,</span>
+<span id="cb7-26"><a href="#cb7-26"></a>    label<span class="op">=</span><span class="st">"IC 95 </span><span class="sc">% d</span><span class="st">e la moyenne"</span>,</span>
+<span id="cb7-27"><a href="#cb7-27"></a>)</span>
+<span id="cb7-28"><a href="#cb7-28"></a>ax.fill_between(</span>
+<span id="cb7-29"><a href="#cb7-29"></a>    grille[<span class="st">"porosity_pct"</span>],</span>
+<span id="cb7-30"><a href="#cb7-30"></a>    prediction[<span class="st">"obs_ci_lower"</span>],</span>
+<span id="cb7-31"><a href="#cb7-31"></a>    prediction[<span class="st">"obs_ci_upper"</span>],</span>
+<span id="cb7-32"><a href="#cb7-32"></a>    color<span class="op">=</span><span class="st">"tab:blue"</span>,</span>
+<span id="cb7-33"><a href="#cb7-33"></a>    alpha<span class="op">=</span><span class="fl">0.15</span>,</span>
+<span id="cb7-34"><a href="#cb7-34"></a>    label<span class="op">=</span><span class="st">"IP 95 </span><span class="sc">% d</span><span class="st">’une observation"</span>,</span>
+<span id="cb7-35"><a href="#cb7-35"></a>)</span>
+<span id="cb7-36"><a href="#cb7-36"></a>ax.set_xlabel(<span class="st">"Porosité (%)"</span>)</span>
+<span id="cb7-37"><a href="#cb7-37"></a>ax.set_ylabel(<span class="st">"log₁₀[perméabilité (mD)]"</span>)</span>
+<span id="cb7-38"><a href="#cb7-38"></a>ax.legend(frameon<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb7-39"><a href="#cb7-39"></a>plt.show()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div id="fig-gres-regression-intervalles" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -1270,32 +1223,27 @@ Facteur par point de porosité : [1.41, 1.63]</code></pre>
 <img src="semaine_07_files/figure-html/fig-gres-regression-intervalles-output-1.png" width="588" height="432" class="figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gres-regression-intervalles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.1: Moyenne ajustée, intervalle de confiance de la moyenne et intervalle de prédiction d’une nouvelle roche.
+Figure&nbsp;7.2: Moyenne ajustée, intervalle de confiance de la moyenne et intervalle de prédiction d’une nouvelle roche.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Pour obtenir les bornes numériques à 20% de porosité, nous utilisons les mêmes <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>pd.DataFrame()</code></a> et <a href="../appendices/doc_statsmodels.html#statsmodels-prediction"><code>get_prediction().summary_frame()</code></a> avec une seule valeur. Dans <a href="#lst-gres-regression-intervalles-20pct" class="quarto-xref">Listing&nbsp;<span>7.6</span></a>, <code>mean_ci_lower</code> et <code>mean_ci_upper</code> encadrent la moyenne; <code>obs_ci_lower</code> et <code>obs_ci_upper</code> encadrent une nouvelle observation.</p>
-<div id="b39d8f9a" class="cell" data-execution_count="7">
+<p>Pour obtenir les bornes numériques à 20% de porosité, nous utilisons les mêmes <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>pd.DataFrame()</code></a> et <a href="../appendices/doc_statsmodels.html#statsmodels-prediction"><code>get_prediction().summary_frame()</code></a> avec une seule valeur. Dans <a href="#lst-gres-regression-intervalles-20pct" class="quarto-xref">Listing&nbsp;<span>7.7</span></a>, <code>mean_ci_lower</code> et <code>mean_ci_upper</code> encadrent la moyenne; <code>obs_ci_lower</code> et <code>obs_ci_upper</code> encadrent une nouvelle observation.</p>
+<div id="ebba0fb5" class="cell" data-execution_count="9">
 <div id="lst-gres-regression-intervalles-20pct" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-intervalles-20pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;7.6: Comparer les deux intervalles à 20% de porosité.
+Listing&nbsp;7.7: Comparer les deux intervalles à 20% de porosité.
 </figcaption>
 <div aria-describedby="lst-gres-regression-intervalles-20pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1"></a>nouvelle <span class="op">=</span> pd.DataFrame({<span class="st">"porosity_pct"</span>: [<span class="dv">20</span>]})</span>
-<span id="cb7-2"><a href="#cb7-2"></a>resultat <span class="op">=</span> modele.get_prediction(nouvelle).summary_frame()</span>
-<span id="cb7-3"><a href="#cb7-3"></a>resultat</span>
-<span id="cb7-4"><a href="#cb7-4"></a></span>
-<span id="cb7-5"><a href="#cb7-5"></a><span class="co"># resultat[[</span></span>
-<span id="cb7-6"><a href="#cb7-6"></a><span class="co">#     "mean", "mean_ci_lower", "mean_ci_upper",</span></span>
-<span id="cb7-7"><a href="#cb7-7"></a><span class="co">#     "obs_ci_lower", "obs_ci_upper",</span></span>
-<span id="cb7-8"><a href="#cb7-8"></a><span class="co"># ]]</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1"></a>nouvelle <span class="op">=</span> pd.DataFrame({<span class="st">"porosity_pct"</span>: [<span class="dv">20</span>]})</span>
+<span id="cb8-2"><a href="#cb8-2"></a>resultat <span class="op">=</span> modele.get_prediction(nouvelle).summary_frame()</span>
+<span id="cb8-3"><a href="#cb8-3"></a>resultat</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div>
 
 
@@ -1341,56 +1289,38 @@ Listing&nbsp;7.6: Comparer les deux intervalles à 20% de porosité.
 <p>Un ingénieur veut estimer la perméabilité d’une carotte encore non mesurée dont la porosité vaut 20 %. Doit-il utiliser l’intervalle de confiance ou l’intervalle de prédiction? Justifiez à partir de la source de variabilité.</p>
 </div>
 </div>
-<div id="sol-gres-regression-intervalles" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 7.6</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Il doit utiliser l’intervalle de prédiction, car il s’intéresse à une roche individuelle. Même si la droite moyenne était connue précisément, cette carotte pourrait s’en écarter à cause de propriétés du réseau poreux absentes du modèle.</p>
-<p>Retour à la <a href="#exr-gres-regression-intervalles" class="quarto-xref">question&nbsp;<span>7.6</span></a></p>
-</div>
-</div>
-</div>
 </section>
-<section id="sec-gres-regression-predire" class="level3" data-number="7.2.7">
-<h3 data-number="7.2.7" class="anchored" data-anchor-id="sec-gres-regression-predire"><span class="header-section-number">7.2.7</span> Prévoir sans extrapoler</h3>
-<p>La régression permet une prédiction numérique, mais seulement dans le domaine où le modèle a été confronté aux données. Nous reprenons le résultat à 20% de porosité calculé dans <a href="#lst-gres-regression-intervalles-20pct" class="quarto-xref">Listing&nbsp;<span>7.6</span></a>; la retransformation <code>10 ** valeur</code> le rend dans l’unité originale.</p>
-<div id="bf953678" class="cell" data-execution_count="8">
+<section id="sec-gres-regression-predire" class="level3" data-number="7.2.6">
+<h3 data-number="7.2.6" class="anchored" data-anchor-id="sec-gres-regression-predire"><span class="header-section-number">7.2.6</span> Prévoir sans extrapoler</h3>
+<p>La régression permet une prédiction numérique, mais seulement dans le domaine où le modèle a été confronté aux données. Nous reprenons le résultat à 20% de porosité calculé dans <a href="#lst-gres-regression-intervalles-20pct" class="quarto-xref">Listing&nbsp;<span>7.7</span></a>; la retransformation <code>10 ** valeur</code> le rend dans l’unité originale.</p>
+<div id="8ce3d6a8" class="cell" data-execution_count="10">
 <div id="lst-gres-regression-predire" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-predire-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;7.7: Prédire la perméabilité d’une roche de 20 % de porosité.
+Listing&nbsp;7.8: Prédire la perméabilité d’une roche de 20 % de porosité.
 </figcaption>
 <div aria-describedby="lst-gres-regression-predire-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1">1</button><span id="annotated-cell-8-1" class="code-annotation-target"><a href="#annotated-cell-8-1"></a>resultat_original <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> resultat[[</span>
-<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2"></a>    <span class="st">"mean"</span>,</span>
-<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3"></a>    <span class="st">"mean_ci_lower"</span>,</span>
-<span id="annotated-cell-8-4"><a href="#annotated-cell-8-4"></a>    <span class="st">"mean_ci_upper"</span>,</span>
-<span id="annotated-cell-8-5"><a href="#annotated-cell-8-5"></a>    <span class="st">"obs_ci_lower"</span>,</span>
-<span id="annotated-cell-8-6"><a href="#annotated-cell-8-6"></a>    <span class="st">"obs_ci_upper"</span>,</span>
-<span id="annotated-cell-8-7"><a href="#annotated-cell-8-7"></a>]]</span>
-<span id="annotated-cell-8-8"><a href="#annotated-cell-8-8"></a></span>
-<span id="annotated-cell-8-9"><a href="#annotated-cell-8-9"></a>resultat_original</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>resultat_original <span class="op">=</span> <span class="dv">10</span> <span class="op">**</span> resultat[[</span>
+<span id="annotated-cell-9-2"><a href="#annotated-cell-9-2"></a>    <span class="st">"mean"</span>,</span>
+<span id="annotated-cell-9-3"><a href="#annotated-cell-9-3"></a>    <span class="st">"mean_ci_lower"</span>,</span>
+<span id="annotated-cell-9-4"><a href="#annotated-cell-9-4"></a>    <span class="st">"mean_ci_upper"</span>,</span>
+<span id="annotated-cell-9-5"><a href="#annotated-cell-9-5"></a>    <span class="st">"obs_ci_lower"</span>,</span>
+<span id="annotated-cell-9-6"><a href="#annotated-cell-9-6"></a>    <span class="st">"obs_ci_upper"</span>,</span>
+<span id="annotated-cell-9-7"><a href="#annotated-cell-9-7"></a>]]</span>
+<span id="annotated-cell-9-8"><a href="#annotated-cell-9-8"></a></span>
+<span id="annotated-cell-9-9"><a href="#annotated-cell-9-9"></a>resultat_original</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
 <div class="cell-annotation">
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-9" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-8" data-code-lines="1" data-code-annotation="1">Retransformez toutes les bornes en mD.</span>
+<span data-code-cell="annotated-cell-9" data-code-lines="1" data-code-annotation="1">Retransformez toutes les bornes en mD.</span>
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div>
 
 
@@ -1434,24 +1364,6 @@ Listing&nbsp;7.7: Prédire la perméabilité d’une roche de 20 % de porosité.
 <p>Serait-il défendable d’appliquer directement ce modèle à une roche de 2 % ou de 40 % de porosité? Que faudrait-il vérifier avant d’utiliser le modèle pour un autre bassin sédimentaire?</p>
 </div>
 </div>
-<div id="sol-gres-regression-extrapolation" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 7.7</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Ces porosités sont hors du domaine observé: la droite n’a pas été testée dans ces conditions et la relation pourrait y changer. Pour un autre bassin, il faudrait vérifier la lithologie, la diagenèse, les méthodes de mesure et la présence de valeurs comparables avant toute généralisation.</p>
-<p>Retour à la <a href="#exr-gres-regression-extrapolation" class="quarto-xref">question&nbsp;<span>7.7</span></a></p>
-</div>
-</div>
-</div>
 </section>
 </section>
 <section id="sec-gres-regression-questions-supplementaires" class="level2" data-number="7.3">
@@ -1466,9 +1378,9 @@ Listing&nbsp;7.7: Prédire la perméabilité d’une roche de 20 % de porosité.
 <section id="conclusion" class="level2" data-number="7.4">
 <h2 data-number="7.4" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">7.4</span> Conclusion</h2>
 <p>La régression a transformé une association en relation quantitative: dans l’échantillon positif, un point de porosité supplémentaire est associé à une perméabilité moyenne multipliée par environ 1.5. <span class="math inline">\(R^2\)</span> décrit la variation observée capturée par la droite; l’intervalle de confiance mesure la précision de la moyenne et l’intervalle de prédiction reconnaît la variabilité d’une nouvelle roche.</p>
-<p>Ces résultats reposent toutefois sur des hypothèses qu’un coefficient élevé ne vérifie pas. La <a href="@sec-gres-diagnostic-residus">semaine 8</a> examinera les résidus, les observations influentes et la sensibilité des conclusions.</p>
-<section id="aide-mémoire" class="level3" data-number="7.4.1">
-<h3 data-number="7.4.1" class="anchored" data-anchor-id="aide-mémoire"><span class="header-section-number">7.4.1</span> Aide-mémoire</h3>
+<p>Ces résultats reposent toutefois sur des hypothèses qu’un coefficient élevé ne vérifie pas. La semaine 8 (<a href="semaine_08.html#sec-gres-diagnostic-residus" class="quarto-xref"><span>Section 8.2.2</span></a>) examinera les résidus, les observations influentes et la sensibilité des conclusions.</p>
+<section id="sec-gres-regression-aide-memoire" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="sec-gres-regression-aide-memoire"><span class="header-section-number">7.4.1</span> Aide-mémoire</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2344,7 +2256,7 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>   
     <div class="nav-footer-center">
 <p>© 2026 - <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr">CC BY-NC-SA 4.0</a> - Sébastien Biass</p>
-</div>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/e5k/outils-info-2/edit/main/course/semaine_07.qmd" class="toc-action"><i class="bi bi-github"></i>Modifier cette page</a></li><li><a href="https://github.com/e5k/outils-info-2/issues/new" class="toc-action"><i class="bi empty"></i>Faire part d'un problème</a></li><li><a href="https://github.com/e5k/outils-info-2/blob/main/course/semaine_07.qmd" class="toc-action"><i class="bi empty"></i>Voir la source</a></li></ul></div></div>
     <div class="nav-footer-right">
       &nbsp;
     </div>
