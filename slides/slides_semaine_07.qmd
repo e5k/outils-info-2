@@ -355,7 +355,7 @@ Le travail pratique suit les sections de la semaine 7. L'objectif n'est pas de r
 
 1. Créez un notebook `semaine_07.ipynb` et réutilisez les [données des grès](../course/data/sandstones_norway.csv) de la semaine 6.
 2. Suivez la [Semaine 7](../course/semaine_07.html): ajustez le modèle et répondez aux questions avant de lire les réponses.
-3. Utilisez l'[aide-mémoire de la semaine](../course/semaine_07.html#aide-memoire) et la [documentation simplifiée de statsmodels](../appendices/doc_statsmodels.html) pour les nouvelles fonctions.
+3. Utilisez l'[aide-mémoire de la semaine](../course/semaine_07.html#sec-gres-regression-aide-memoire) et la [documentation simplifiée de statsmodels](../appendices/doc_statsmodels.html) pour les nouvelles fonctions.
 4. Terminez par une conclusion qui distingue **tendance moyenne**, **variabilité individuelle** et **domaine observé**.
 
 

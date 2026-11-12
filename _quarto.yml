@@ -5,6 +5,7 @@ project:
   output-dir: _book
   resources:
   - course/*.ipynb
+  - course/data/sandstones_norway.csv
   - slides/*.html
   - slides/*.pdf
   - slides/*_files/**

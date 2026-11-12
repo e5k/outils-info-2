@@ -1,16 +1,18 @@
 ---
 title: "Décrire une relation par une régression linéaire"
 draft: false
-answers: true
+answers: false
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code
     href: semaine_07.ipynb
 ---
 
+[{{< fa download >}} Télécharger les données](data/sandstones_norway_clean.csv){.btn .btn-download download="sandstones_norway_clean.csv"} [{{< fa display >}} Présentation HTML](../slides/slides_semaine_07.html){.btn .btn-download target="_blank"} [{{< fa file-pdf >}} Présentation PDF](../slides/slides_semaine_07.pdf){.btn .btn-download target="_blank"}
+
 ## Introduction
 
-La [semaine 6](@sec-gres-correlation-pearson) a montré une forte association entre porosité et log-perméabilité. Une corrélation répond à la question « les deux variables varient-elles ensemble? », mais elle est symétrique: échanger $X$ et $Y$ ne change pas le coefficient. Une régression répond à une autre question: **comment la perméabilité attendue varie-t-elle lorsque la porosité change?**
+La semaine 6 (@sec-gres-correlation-pearson) a montré une forte association entre porosité et log-perméabilité. Une corrélation répond à la question « les deux variables varient-elles ensemble? », mais elle est symétrique: échanger $X$ et $Y$ ne change pas le coefficient. Une régression répond à une autre question: **comment la perméabilité attendue varie-t-elle lorsque la porosité change?**
 
 Cette asymétrie correspond à notre raisonnement physique. La porosité décrit l’espace disponible pour les fluides; la perméabilité est une réponse du réseau poreux. Le modèle ne prétend pas que la porosité est l’unique contrôle. Il décrit une **tendance moyenne**, puis mesure la **dispersion des échantillons** autour de cette tendance.
 
@@ -36,16 +38,15 @@ où:
 -   $\beta_1$ la variation moyenne de $Y$ pour un point de pourcentage de porosité;
 -   $\varepsilon_i$ l’écart propre à l’échantillon, non décrit par la droite.
 
-Les coefficients inconnus sont estimés par les [moindres carrés](https://fr.wikipedia.org/wiki/Méthode_des_moindres_carrés): la droite choisie minimise la somme des résidus au carré. 
+Les coefficients inconnus sont estimés par les [moindres carrés](https://fr.wikipedia.org/wiki/Méthode_des_moindres_carrés): la droite choisie minimise la somme des résidus au carré.
 
 ## Exercise
 
 Commencez par:
 
 -   Importer les différentes bibliothèques: `pandas`, `numpy`, `matplotlib.pyplot`, `seaborn` et `statsmodels` avec `statsmodels.formula.api as smf`
--   Charger le fichier `"data/sandstones_norway.csv"` dans une variable nommée `df`
--   Extraire les lignes de `df` où la colonne `permeability_detected` est `True`, et la sauver dans une variable nommée `mesures`. Noubliez-pas de dupliquer les valeurs (@tip-copy)
--   Calculer le log10 de `permeability_md` dans une nouvelle colonne nommée `log10_permeability_md`
+-   Charger le fichier `"data/sandstones_norway_clean.csv"` créé en [semaine 6](semaine_06.qmd) (@lst-gres-correlation-log) dans une variable nommée `df`
+-   @fig-cloud résume la relation entre porosité et perméabilité pour le jeu de données préparé en [semaine 6](semaine_06.qmd).
 
 ```{python}
 #| lst-label: lst-gres-charger
@@ -58,22 +59,31 @@ import matplotlib.pyplot as plt            # <1>
 import seaborn as sns                       # <1>
 import statsmodels.formula.api as smf       # <1>
 
-df = pd.read_csv("data/sandstones_norway.csv")  # <2>
-
-mesures = df.loc[df["permeability_detected"]].copy()  # <3>
-mesures["log10_permeability_md"] = np.log10(          # <4>
-    mesures["permeability_md"]
-)
+mesures = pd.read_csv("data/sandstones_norway_clean.csv")  # <2>
 
 ```
 
+```{python}
+#| echo: false
+#| label: fig-cloud
+#| fig-cap: Nuage de points pour le jeu de données créé en [semaine 6](semaine_06.qmd).
+fig, ax = plt.subplots()                       
+sns.scatterplot(                               
+    data=mesures,
+    x="porosity_pct",
+    y="log10_permeability_md",
+    hue="field",
+    s=65,
+    ax=ax,
+)
+ax.set_xlabel("Porosité (%)")                 
+ax.set_ylabel("log₁₀[perméabilité (mD)]")         
+```
+
 1.  Importez les bibliothèques de données, visualisation et modélisation.
-2.  Rechargez le jeu documenté.
-3.  Reproduisez la sélection justifiée en semaine 6.
-4.  Reproduisez la transformation logarithmique.
+2.  Rechargez le jeu de donnés préparé.
 
-
-[`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) construit ensuite le modèle à partir d’une formule, puis [`.fit()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) estime ses coefficients.
+On peut maintenant utiliser la fonction [`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) de la bibliothèque `seaborn` pour estimer un modèle linéaire basé sur la méthode des moindres carrés. [`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) construit le modèle à partir d’une formule dont la grammaire est inspirée du langage *R*, puis [`.fit()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) estime ses coefficients.
 
 ```{python}
 #| lst-label: lst-gres-regression-preparer
@@ -86,7 +96,6 @@ modele = smf.ols(                             # <1>
 
 modele.params                                 # <2>
 ```
-
 
 1.  Estimez la log-perméabilité comme fonction de la porosité. Cette syntaxe s'inspire fortement du language de programmation R.
 2.  Affichez les coefficients estimés.
@@ -117,7 +126,7 @@ $$
 \frac{\widehat{k}(\phi+1)}{\widehat{k}(\phi)}=10^{\widehat{\beta}_1}.
 $$ {#eq-gres-regression-facteur-pente}
 
-L’ordonnée à l’origine correspond à la valeur prédite pour une porosité nulle. Comme 0 % est loin du domaine observé, elle sert à positionner mathématiquement la droite mais ne doit pas être interprétée comme une mesure de roche compacte.
+L’ordonnée à l’origine correspond à la valeur prédite pour une porosité nulle. Comme 0 % est loin du domaine observé dans ce jeu de données, elle sert à positionner mathématiquement la droite mais ne doit pas être interprétée comme une mesure de roche compacte.
 
 ```{python}
 #| lst-label: lst-gres-regression-pente
@@ -133,26 +142,22 @@ print(f"Facteur multiplicatif : {facteur:.2f}")
 1.  Extrayez la pente associée à la porosité.
 2.  Retransformez une différence logarithmique en rapport de perméabilité.
 
-
 ::: {#tip-fstrings .callout-tip title="Afficher des résultats avec une f-string"}
 Une **f-string** est un texte précédé de `f` (@lst-gres-regression-pente). Python remplace les expressions entre accolades par leur valeur:
 
-```python
+``` python
 print(f"Pente: {pente:.3f} unité log₁₀ par point de %")
 ```
 
 Dans `{pente:.3f}`, `pente` est la valeur à afficher; `:` introduit le format; `.3f` signifie **trois chiffres après la virgule décimale**. Le nombre sous-jacent n’est pas modifié: seul son affichage est arrondi.
 
 | Format | Usage | Exemple de résultat |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | `{n:d}` | Entier (`n` doit être de type `int`) | `38` |
 | `{pente:.2f}` | Nombre décimal avec deux chiffres après le point | `0.12` |
 | `{pente:.3f}` | Nombre décimal avec trois chiffres après le point | `0.123` |
 | `{p:.2e}` | Notation scientifique avec deux chiffres après le point | `4.20e-05` |
-
 :::
-
-
 
 ::: {#exr-gres-regression-pente .question title="Donner un sens physique à la pente"}
 Interprétez le facteur obtenu pour deux échantillons dont la porosité diffère d’un point de pourcentage. Pourquoi cette interprétation décrit-elle une moyenne plutôt qu’une règle exacte?
@@ -174,7 +179,7 @@ $$
 e_i=Y_i-\widehat{Y}_i,
 $$ {#eq-gres-regression-residu}
 
-où $Y_i$ est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse. 
+où $Y_i$ est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse.
 
 Les attributs `.fittedvalues` et [`.resid`](../appendices/doc_statsmodels.qmd#statsmodels-residuals) donnent ces deux quantités. [`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) (@sec-gres-correlation-scatterplot) affiche les mesures et [`sns.lineplot()`](../appendices/doc_visualisation.qmd#seaborn-lineplot) trace les valeurs ajustées après leur tri.
 
@@ -237,7 +242,7 @@ R^2=1-\frac{\sum_{i=1}^{n}(Y_i-\widehat{Y}_i)^2}
 {\sum_{i=1}^{n}(Y_i-\bar{Y})^2},
 $$ {#eq-gres-regression-r2}
 
-où $\bar{Y}$ est la moyenne des log-perméabilités. $R^2$ mesure la proportion de la variation **observée dans cet échantillon** que la droite décrit mieux qu’une prédiction constante égale à la moyenne.
+où $\bar{Y}$ est la moyenne des log-perméabilités. $R^2$ mesure la proportion de la variation **observée dans cet échantillon** que la droite décrit.
 
 Ce résultat doit être relié à la corrélation de Pearson calculée en semaine 6 (@sec-gres-correlation-pearson). Dans une régression linéaire simple avec un seul prédicteur et une ordonnée à l’origine, $R^2=r^2$. Nous avions trouvé $r\approx0.90$; son carré vaut environ 0.81. Les nombres diffèrent parce qu’ils répondent à deux questions: $r$ conserve le signe et mesure la force d’une association linéaire, tandis que $R^2$ est positif et mesure la proportion de variation de la réponse décrite par la droite.
 
@@ -304,8 +309,8 @@ Retour à la @exr-gres-regression-ic-pente
 
 Deux incertitudes répondent à deux questions différentes:
 
-- L’**intervalle de confiance** concerne la log-perméabilité moyenne de cette population à 20% de porosité. Notre échantillon ne permet pas de connaître exactement cette moyenne: avec d’autres grès échantillonnés, la droite ajustée serait légèrement différente. L’intervalle exprime cette incertitude sur la position de la tendance moyenne, pas la plage de perméabilités de toutes les roches.
-- L’**intervalle de prédiction** concerne la log-perméabilité d’un nouveau grès individuel à 20% de porosité. Sa valeur peut s’éloigner de la tendance moyenne, car une même proportion de pores ne garantit ni la même connexion entre eux, ni la même taille des goulots, ni le même degré de cimentation. Ces différences, ainsi que d’autres facteurs non représentés par le modèle, contribuent à la dispersion des résidus. L’intervalle de prédiction inclut cette dispersion en plus de l’incertitude sur la moyenne: il est donc plus large.
+-   L’**intervalle de confiance** concerne la log-perméabilité moyenne de cette population à 20% de porosité. Notre échantillon ne permet pas de connaître exactement cette moyenne: avec d’autres grès échantillonnés, la droite ajustée serait légèrement différente. L’intervalle exprime cette incertitude sur la position de la tendance moyenne, pas la plage de perméabilités de toutes les roches.
+-   L’**intervalle de prédiction** concerne la log-perméabilité d’un nouveau grès individuel à 20% de porosité. Sa valeur peut s’éloigner de la tendance moyenne, car une même proportion de pores ne garantit ni la même connexion entre eux, ni la même taille des goulots, ni le même degré de cimentation. Ces différences, ainsi que d’autres facteurs non représentés par le modèle, contribuent à la dispersion des résidus. L’intervalle de prédiction inclut cette dispersion en plus de l’incertitude sur la moyenne: il est donc plus large.
 
 <!-- [`np.linspace()`](../appendices/doc_numpy_scipy.qmd#numpy-linspace) crée une grille limitée aux porosités observées; [`pd.DataFrame()`](../appendices/doc_pandas.qmd#pandas-dataframe) (@sec-tsunamis-preparation-groupby) la place dans une table et [`get_prediction().summary_frame()`](../appendices/doc_statsmodels.qmd#statsmodels-prediction) calcule les deux intervalles. [`ax.plot()`](../appendices/doc_visualisation.qmd#matplotlib-plot) trace la moyenne et [`ax.fill_between()`](../appendices/doc_visualisation.qmd#matplotlib-fill-between) colore les intervalles dans  -->
 
@@ -426,9 +431,9 @@ Retour à la @exr-gres-regression-extrapolation
 
 La régression a transformé une association en relation quantitative: dans l’échantillon positif, un point de porosité supplémentaire est associé à une perméabilité moyenne multipliée par environ 1.5. $R^2$ décrit la variation observée capturée par la droite; l’intervalle de confiance mesure la précision de la moyenne et l’intervalle de prédiction reconnaît la variabilité d’une nouvelle roche.
 
-Ces résultats reposent toutefois sur des hypothèses qu’un coefficient élevé ne vérifie pas. La [semaine 8](@sec-gres-diagnostic-residus) examinera les résidus, les observations influentes et la sensibilité des conclusions.
+Ces résultats reposent toutefois sur des hypothèses qu’un coefficient élevé ne vérifie pas. La semaine 8 (@sec-gres-diagnostic-residus) examinera les résidus, les observations influentes et la sensibilité des conclusions.
 
-### Aide-mémoire
+### Aide-mémoire {#sec-gres-regression-aide-memoire}
 
 | Besoin scientifique | Code simple |
 |------------------------------------|------------------------------------|

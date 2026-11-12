@@ -148,7 +148,7 @@ Plusieurs figures acceptent une variable numérique mais ne répondent pas à la
 
 ### Représenter une distribution {#sec-tsunamis-description-distribution}
 
-Un histogramme compte combien d’observations tombent dans chaque intervalle, ou *bin*. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend de la taille d'intervalle choisie. [`plt.subplots()`](#0) crée la figure (@tip-subplots), [`sns.histplot()`](#0) construit les classes et les [méthodes d’axes](#0) explicitent variable, unité et quantité comptée.
+Un histogramme compte combien d’observations tombent dans chaque intervalle, ou *bin*. Il rend visibles les valeurs fréquentes, l’étendue et les valeurs extrêmes, mais sa forme dépend de la taille d'intervalle choisie. [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) crée la figure (@tip-subplots), [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) construit les classes et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels) explicitent variable, unité et quantité comptée.
 
 ```{python}
 #| eval: false
@@ -188,7 +188,7 @@ Ici, nous utilisons [`plt.subplots()`](../appendices/doc_visualisation.qmd#matpl
 
 ### Changer d’échelle, pas de données {#sec-tsunamis-description-echelle-log}
 
-Sur l’échelle linéaire, quelques volumes immenses étirent l’axe et compriment la majorité des observations. Une échelle logarithmique compare les ordres de grandeur. Avec `log_scale=True`, [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) construit aussi des classes régulières dans l’espace logarithmique. La figure réutilise [`plt.subplots()`](#0) et les [méthodes d’axes](#0).
+Sur l’échelle linéaire, quelques volumes immenses étirent l’axe et compriment la majorité des observations. Une échelle logarithmique compare les ordres de grandeur. Avec `log_scale=True`, [`sns.histplot()`](../appendices/doc_visualisation.qmd#seaborn-histplot) construit aussi des classes régulières dans l’espace logarithmique. La figure réutilise [`plt.subplots()`](../appendices/doc_visualisation.qmd#matplotlib-subplots) et les [méthodes d’axes](../appendices/doc_visualisation.qmd#matplotlib-labels).
 
 ::: {#exr-tsunamis-description-histogramme-log .question title="Construire un histogramme logarithmique"}
 Adaptez @lst-tsunamis-description-viz-histogramme avec `log_scale=True`. Décrivez ce qui devient visible et ce qui n’a pas changé dans l’échantillon.
@@ -702,7 +702,7 @@ La correction doit évaluer la cohérence entre l’échantillon, la figure et l
 
 Les volumes couvrent plusieurs ordres de grandeur et présentent une forte asymétrie. Une échelle logarithmique, la médiane et l’IQR décrivent donc mieux la majorité des observations que la moyenne seule. La conclusion dépend toutefois de la complétude du catalogue et ne décrit que les événements dont le volume a été publié.
 
-La [semaine 5](@sec-tsunamis-inference-distributions)transférera ce principe — regarder la distribution avant de résumer — à la comparaison de deux mécanismes déclencheurs et à l’incertitude d’échantillonnage.
+La semaine 5 (@sec-tsunamis-inference-distributions) transférera ce principe — regarder la distribution avant de résumer — à la comparaison de deux mécanismes déclencheurs et à l’incertitude d’échantillonnage.
 
 ### Aide-mémoire
 

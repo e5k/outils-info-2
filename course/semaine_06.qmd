@@ -8,6 +8,8 @@ other-links:
     href: semaine_06.ipynb
 ---
 
+[{{< fa download >}} Télécharger les données](data/sandstones_norway.csv){.btn .btn-download download="sandstones_norway.csv"} [{{< fa display >}} Présentation HTML](../slides/slides_semaine_06.html){.btn .btn-download target="_blank"} [{{< fa file-pdf >}} Présentation PDF](../slides/slides_semaine_06.pdf){.btn .btn-download target="_blank"}
+
 ## Introduction
 
 Le [premier bloc](semaine_03-05_intro.qmd) étudiait une variable à la fois. Nous ouvrons maintenant le bloc de [statistiques bivariées](semaine_06-08_intro.qmd): la question n’est plus seulement «comment une propriété est-elle distribuée?», mais «comment deux propriétés varient-elles ensemble?». Pour ce bloc, nous utiliserons 38 échantillons de grès provenant de trois champs du plateau continental norvégien [@Qin2022]. La [page de préparation des données](../appendices/data_sandstones.qmd) documente la source, les unités et chaque transformation. Plusieurs propriétés seront au centre du raisonnement scientifique:
@@ -29,14 +31,14 @@ Cette semaine vous confrontera à un nouveau jeu de données que vous devez **ex
 
 À la fin de cette séance, vous serez capables de:
 
-- distinguer association, corrélation et causalité;
-- construire et interpréter un nuage de points;
-- examiner la direction, la forme, la dispersion et les valeurs extrêmes d’une relation;
-- transformer une variable lorsque son échelle masque la structure de la relation;
-- utiliser les coefficients de Pearson et de Spearman selon la forme des données et les hypothèses de chaque méthode;
-- interpréter la valeur $p$ associée à un coefficient de corrélation;
-- explorer plusieurs variables avec un pairplot et une matrice de corrélation;
-- déterminer si une association globale peut être influencée par la structure des groupes.
+-   distinguer association, corrélation et causalité;
+-   construire et interpréter un nuage de points;
+-   examiner la direction, la forme, la dispersion et les valeurs extrêmes d’une relation;
+-   transformer une variable lorsque son échelle masque la structure de la relation;
+-   utiliser les coefficients de Pearson et de Spearman selon la forme des données et les hypothèses de chaque méthode;
+-   interpréter la valeur $p$ associée à un coefficient de corrélation;
+-   explorer plusieurs variables avec un pairplot et une matrice de corrélation;
+-   déterminer si une association globale peut être influencée par la structure des groupes.
 
 ## Exercise
 
@@ -126,6 +128,7 @@ sns.scatterplot(                                      # <2>
 ax.set_xlabel("Porosité (%)")                        # <3>
 ax.set_ylabel("Perméabilité (mD)")                   # <3>
 ax.legend(title="Champ", frameon=False)              # <4>
+
 ```
 
 1.  Créez une figure et un axe.
@@ -154,6 +157,7 @@ Quatre valeurs ont des perméabilités nulles dans le fichier de données. Or, c
 -   Filtrez les lignes ayant une perméabilité non-nulle (@sec-volcans-filtrer-lignes). Sauvez le résultat sous une variable nommée `mesures`. N'oubliez pas d'en sauver une copie au risque d'altérer les données initiales (@tip-copy)!
 -   Ajoutez une nouvelle colonne `log10_permeability_md` à la variable `mesures` (@sec-tsunamis-inference-distributions)
 -   Affichez le nouveau nuage de point
+-   Sauvez les données avec [`to_csv()`](../appendices/doc_pandas.qmd#pandas-to-csv) (@lst-tsunamis-preparation-sauvegarder-valides) dans un fichier nommé `sandstones_norway_clean.csv` dans votre dossier `data`. Choisissez de ne pas écrire l'index dans le fichier avec `index=False`
 
 ```{python}
 #| lst-label: lst-gres-correlation-log
@@ -176,6 +180,8 @@ sns.scatterplot(                               # <4>
 )
 ax.set_xlabel("Porosité (%)")                 # <5>
 ax.set_ylabel("log₁₀[perméabilité (mD)]")         # <5>
+
+mesures.to_csv("data/sandstones_norway_clean.csv", index=False)       #<6>
 ```
 
 1.  Conservez les mesures strictement positives signalées dans la préparation.
@@ -183,6 +189,7 @@ ax.set_ylabel("log₁₀[perméabilité (mD)]")         # <5>
 3.  Créez la figure.
 4.  Représentez la relation sur l’échelle adaptée.
 5.  Signalez la transformation dans l’étiquette.
+6.  Sauvez les données dans un nouveau fichier csv. `index=False` n'écrit pas l'index dans le fichier.
 
 ::: {#exr-gres-correlation-log .question title="Comparer les deux échelles"}
 Qu’est-ce que la transformation change dans la forme et la dispersion du nuage?
@@ -202,22 +209,18 @@ Les deux sections précédentes vous ont fait pratiquer les concepts appris dura
 
 La fonction [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairplot) combine distributions univariées sur la diagonale et nuages de points hors diagonale pour toutes les variables spécifiées, ce qui en fait un outil utile dans l'exploration initiale des données.
 
-
 ::: {#exr-gres-correlation-matrice .question title="Transformer un motif en question scientifique"}
-
-- Créez une nouvelle liste (@sec-volcans-selection-colonnes) contenant les colonnes suivantes: "porosity_pct", "log10_permeability_md", "bulk_density_g_cm3", "grain_bulk_modulus_gpa".
-- Utilisez [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairplot). Consultez la documentation pour:
-  - Utiliser la variable `mesures` comme données (@lst-gres-correlation-log)
-  - Utiliser la liste de colonnes que vous venez de créer pour l'argument `vars`
-  - Utiliser la colonne `field` pour contrôler la couleur des points
-- Utilisez aussi `corner=True` et `diag_kind="hist"`
-- Choisissez une association autre que porosité–perméabilité. Formulez une explication physique possible et au moins une explication alternative ou un facteur de confusion.
+-   Créez une nouvelle liste (@sec-volcans-selection-colonnes) contenant les colonnes suivantes: "porosity_pct", "log10_permeability_md", "bulk_density_g_cm3", "grain_bulk_modulus_gpa".
+-   Utilisez [`sns.pairplot()`](../appendices/doc_visualisation.qmd#seaborn-pairplot). Consultez la documentation pour:
+    -   Utiliser la variable `mesures` comme données (@lst-gres-correlation-log)
+    -   Utiliser la liste de colonnes que vous venez de créer pour l'argument `vars`
+    -   Utiliser la colonne `field` pour contrôler la couleur des points
+-   Utilisez aussi `corner=True` et `diag_kind="hist"`
+-   Choisissez une association autre que porosité–perméabilité. Formulez une explication physique possible et au moins une explication alternative ou un facteur de confusion.
 :::
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-gres-correlation-matrice .answer title="Réponse"}
-
-
 ```{python}
 #| lst-label: lst-gres-correlation-pairplot
 #| lst-cap: "Explorer plusieurs associations."
@@ -281,7 +284,11 @@ La *covariance* mesure la tendance conjointe de deux variables géologiques à v
 
 La fonction [`stats.pearsonr()`](../appendices/doc_numpy_scipy.qmd#scipy-pearsonr) calcule $r$ et teste l’hypothèse $H_0:\rho=0$, où $\rho$ est la corrélation linéaire dans la population dont proviennent les échantillons. La valeur $p$ répond à la question suivante: si $\rho=0$ (→ no corrélation, $H_0$ est vrai), quelle est la probabilité d’obtenir, par variabilité d’échantillonnage (→ par hasard), un coefficient $|r|$ au moins aussi éloigné de zéro que celui observé?
 
-Si le résultat de [`stats.pearsonr()`](../appendices/doc_numpy_scipy.qmd#scipy-pearsonr) est une variable nommée `pearson`: `person.statistic` retourne la valeur $r$, et `person.pvalue` retourne la valeur $p$.
+Si le résultat de [`stats.pearsonr()`](../appendices/doc_numpy_scipy.qmd#scipy-pearsonr) est une variable nommée `pearson`, alors:
+
+-    `pearson.statistic` retourne la valeur $r$
+
+-   `pearson.pvalue` retourne la valeur $p$
 
 <!-- Ici, $p\approx4\times10^{-13}$ indique qu’un coefficient de cette amplitude serait extrêmement improbable sous $H_0$. Cette valeur ne donne pas la probabilité que $H_0$ soit vraie et ne démontre pas que la porosité est l’unique cause de la perméabilité. -->
 
@@ -356,14 +363,14 @@ Retour à la @exr-gres-correlation-spearman
 
 ### Résumer avec une matrice de corrélation {#sec-gres-correlation-heatmap}
 
-Nous avons calculé les coefficients pour une seule paire de variables en utilisant la bibliothèque `scipy`, ce qui permet de définir la valeur $p$. `pandas` implémente la méthode [`corr()`](../appendices/doc_pandas.qmd#pandas-corr), qui peut être directement appliquée à un objet `pd` et étend le calcul à toutes les paires de variables numériques. Par défaut, elle calcule le coefficient de Pearson. La matrice obtenue constitue un outil d'exploration: elle aide à repérer les relations qui méritent un examen plus approfondi.
+Nous avons calculé les coefficients pour une seule paire de variables en utilisant la bibliothèque `scipy`, ce qui permet de définir la valeur $p$. `pandas` implémente la méthode [`corr()`](../appendices/doc_pandas.qmd#pandas-corr), qui peut être directement appliquée à une *dataframe* et étend le calcul à toutes les paires de variables numériques. Par défaut, elle calcule le coefficient de Pearson. La matrice obtenue constitue un outil d'exploration: elle aide à repérer les relations qui méritent un examen plus approfondi.
 
 Une matrice numérique peut être difficile à lire. [`sns.heatmap()`](../appendices/doc_visualisation.qmd#seaborn-heatmap) associe chaque coefficient à une couleur. Les arguments `vmin=-1` et `vmax=1` imposent la même échelle à toutes les cellules, tandis que `annot=True` affiche les valeurs numériques.
 
 ::: {#exr-gres-correlation-heatmap .question title="Construire et interpréter une matrice de corrélation"}
 -   Utilisez `mesures[variables]` et [`corr()`](../appendices/doc_pandas.qmd#pandas-corr) pour calculer la matrice de corrélation. Sauvez le résultat sous une variable nommée `correlations`.
 -   Représentez cette matrice avec [`sns.heatmap()`](../appendices/doc_visualisation.qmd#seaborn-heatmap).
--   Après porosité–perméabilité, quelles sont les associations les plus fortes? Leur signe est-il cohérent avec les graphiques de @lst-gres-correlation-pairplot?
+-   Après porosité–perméabilité, quelles sont les associations les plus fortes? Leur signe est-il cohérent avec les graphiques produits dans @exr-gres-correlation-matrice?
 :::
 
 :::: {.content-visible when-meta="answers"}
@@ -373,6 +380,7 @@ Une matrice numérique peut être difficile à lire. [`sns.heatmap()`](../append
 #| lst-cap: "Représenter les corrélations entre plusieurs propriétés des grès."
 
 correlations = mesures[variables].corr()  # <1>
+print(correlations)
 
 fig, ax = plt.subplots()                  # <2>
 sns.heatmap(                              # <3>
@@ -399,19 +407,15 @@ Retour à la @exr-gres-correlation-heatmap
 
 Dans le jeu de données des grès, les échantillons proviennent de plusieurs champs pétroliers. Chaque champ peut avoir une histoire géologique, une composition minéralogique ou une évolution diagénétique différente. Une corrélation globale entre porosité et perméabilité, comme nous les avons observées et quantifiées jusqu'à maintenant, peut provenir de phénomènes distincts:
 
-- une relation observée au sein de chaque champ: dans un même contexte géologique, les grès les plus poreux tendent aussi à être plus perméables;
-- une différence entre les champs: un champ peut présenter simultanément des porosités et des perméabilités plus élevées qu’un autre, même si la relation est faible à l’intérieur de chaque champ.
+-   une relation observée au sein de chaque champ: dans un même contexte géologique, les grès les plus poreux tendent aussi à être plus perméables;
+-   une différence entre les champs: un champ peut présenter simultanément des porosités et des perméabilités plus élevées qu’un autre, même si la relation est faible à l’intérieur de chaque champ.
 
 Le but est donc de vérifier si la tendance globale décrit un mécanisme commun aux échantillons ou si elle résulte principalement de la juxtaposition de groupes différents. Comme pour beaucoup de ces tâches, `seaborn` a la réponse: [`sns.lmplot()`](../appendices/doc_visualisation.qmd#seaborn-lmplot) permet de créer un axe par valeur dans une colonne catégorique et qui, en plus:
 
-- elle garde les mêmes échelles pour les axes *x* et *y* dans tous les panneaux, ce qui permet une comparaison directe;
-- elle ajoute une droite de régression, que nous étudierons en [semaine 7](semaine_07.qmd).
-
-
-1.  Créez un panneau par champ et ajoute une droite descriptive sans intervalle.
+-   elle garde les mêmes échelles pour les axes *x* et *y* dans tous les panneaux, ce qui permet une comparaison directe;
+-   elle ajoute une droite de régression, que nous étudierons en [semaine 7](semaine_07.qmd).
 
 ::: {#exr-gres-correlation-groupes .question title="Évaluer ce que les groupes permettent"}
-
 Représentez les données avec [`sns.lmplot()`](../appendices/doc_visualisation.qmd#seaborn-lmplot), utilisant la porosité en *x* et la perméabilité en *y*. Utilisez la colonne `field` pour créer trois colonnes et pour contrôler la couleur. Utilisez aussi les arguments suivants: `height=3`, `aspect=0.9` et `ci=None`. Les deux premiers contrôlent la taille du graphique, le dernier empêche la création d'un intervalle de confiance.
 
 Les trois panneaux couvrent-ils la même étendue de porosité et contiennent-ils assez d’échantillons pour comparer solidement leurs pentes? Quelle conclusion prudente peut-on néanmoins conserver?
@@ -419,7 +423,6 @@ Les trois panneaux couvrent-ils la même étendue de porosité et contiennent-il
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-gres-correlation-groupes .answer title="Réponse"}
-
 ```{python}
 #| lst-label: lst-gres-correlation-groupes
 #| lst-cap: "Examiner la relation séparément dans chaque champ."
@@ -453,9 +456,9 @@ Retour à la @exr-gres-correlation-groupes
 
 La figure a précédé le coefficient et a déterminé l’échelle pertinente. Pearson a quantifié une association linéaire forte entre porosité et log-perméabilité; Spearman a confirmé que l’ordre des échantillons est également fortement monotone. Ces résultats sont cohérents avec le rôle du réseau poreux, mais la dispersion rappelle que la porosité ne décrit pas sa connectivité complète.
 
-Une corrélation résume une association symétrique; elle ne fournit ni équation de prédiction ni intervalle pour un nouvel échantillon. La [semaine 7 @sec-gres-regression-modele] introduira la régression linéaire pour répondre à ces deux besoins.
+Une corrélation résume une association symétrique; elle ne fournit ni équation de prédiction ni intervalle pour un nouvel échantillon. La [semaine 7](semaine_07.qmd) introduira la régression linéaire pour répondre à ces deux besoins.
 
-### Aide-mémoire
+### Aide-mémoire {#sec-gres-correlation-aide-memoire}
 
 | Besoin scientifique | Code simple |
 |------------------------------------|------------------------------------|

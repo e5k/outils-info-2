@@ -604,7 +604,7 @@ plt.show()
 
 1. Créez un notebook `semaine_05.ipynb` dans le dossier `outils_info`.
 2. Téléchargez le [jeu de données synthétique](../course/data/landslides_volumes_synthetic.csv) et placez-le dans `outils_info/data`.
-3. Suivez la [Semaine 5](../course/semaine_05.qmd): exécutez le code et répondez aux questions avant de consulter les propositions de réponse.
+3. Suivez la [Semaine 5](../course/semaine_05.html): exécutez le code et répondez aux questions avant de consulter les propositions de réponse.
 4. Pour chaque résultat, écrivez ce qu’il signifie pour la comparaison des deux groupes.
 5. Terminez par une conclusion qui distingue les résultats du jeu synthétique de ce que permet d’affirmer le catalogue réel.
 

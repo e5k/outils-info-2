@@ -306,7 +306,7 @@ resume = (
 
 ### `.size()` après `groupby()` {#pandas-groupby-size}
 
-[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.core.groupby.DataFrameGroupBy.size.html)
+[Documentation officielle](https://pandas.pydata.org/docs/reference/api/pandas.api.typing.DataFrameGroupBy.size.html)
 
 **Objectif**: compter le nombre de lignes dans chaque groupe, y compris lorsque certaines valeurs des autres colonnes sont manquantes.
 

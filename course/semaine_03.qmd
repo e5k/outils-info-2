@@ -240,7 +240,7 @@ df[["status_clean"]].value_counts(dropna=False).reset_index(name="n")   # <2>
 -   *drop*: supprimer, abandonner
 -   *na*: *non-available* - ou *pas disponible*
 
-Dans @tsunamis-preparation-statuts, `dropna` contrôle le comportement de la fonction.
+Dans @lst-tsunamis-preparation-statuts, `dropna` contrôle le comportement de la fonction.
 
 -   `dropna=True`: La fonction applique son comportement en ignorant les valeurs non disponibles
 -   `dropna=False`: La fonction les garde.

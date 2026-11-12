@@ -5,7 +5,7 @@ draft: false
 
 ## Pourquoi étudier deux variables ensemble? {#sec-bivarie-importance}
 
-Les géosciences cherchent souvent à comprendre comment deux propriétés varient ensemble: la porosité et la perméabilité d’une roche, la profondeur et l’âge d’un sédiment, ou la composition de deux éléments partageant un processus géologique. Les statistiques [univariées](@sec-univarie-importance) décrivent séparément chaque distribution, mais elles ne montrent pas si les grandes valeurs d’une variable sont systématiquement associées aux grandes ou petites valeurs d’une autre.
+Les géosciences cherchent souvent à comprendre comment deux propriétés varient ensemble: la porosité et la perméabilité d’une roche, la profondeur et l’âge d’un sédiment, ou la composition de deux éléments partageant un processus géologique. Les statistiques univariées (@sec-univarie-importance) décrivent séparément chaque distribution, mais elles ne montrent pas si les grandes valeurs d’une variable sont systématiquement associées aux grandes ou petites valeurs d’une autre.
 
 Petrelli introduit l’analyse bivariée par le nuage de points, puis distingue covariance, corrélation et régression [@Petrelli2021a]. Trauth insiste sur une étape supplémentaire: une droite ajustée ne devient crédible qu’après examen des résidus, de l’incertitude et de la capacité de prédiction [@Trauth2022]. Nous suivrons cette progression sans confondre ses trois objectifs: **observer une association**, **décrire une relation** et **évaluer un modèle**.
 

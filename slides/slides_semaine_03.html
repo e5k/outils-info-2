@@ -149,6 +149,7 @@
     font-size: 0.9em;
   }
   </style>
+  <script>window.courseSlideOptions = {"repeatedSlideTitles":true};</script>
 </head>
 <body class="quarto-light">
 <script src="mathjax-config.js"></script>
@@ -238,7 +239,7 @@ Sébastien Biass <a href="https://orcid.org/0000-0002-1919-9473" class="quarto-t
 </tr>
 </tbody>
 </table>
-<div id="334f7776" class="cell" data-fig-class="nostretch" data-fig-height="3.6" data-fig-width="12" data-execution_count="1">
+<div id="5c923681" class="cell" data-fig-class="nostretch" data-fig-height="3.6" data-fig-width="12" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -1013,10 +1014,13 @@ Dohmen K, Blum P, Braun A, Fernandez-Steeger TM (2025) Landslide-Triggered Tsuna
     </script>
     <script>
     (function () {
+      const originalTitles = new WeakMap();
+
       function boot() {
         if (!window.Reveal) return setTimeout(boot, 50);
 
         function update() {
+          if (window.courseSlideOptions?.repeatedSlideTitles === false) return;
           const slides = Array.from(document.querySelectorAll(".reveal .slides section"))
             .filter(s => !s.classList.contains("stack"))
             // ignore hidden slides
@@ -1027,7 +1031,8 @@ Dohmen K, Blum P, Braun A, Fernandez-Steeger TM (2025) Landslide-Triggered Tsuna
           for (const slide of slides) {
             const h = slide.querySelector("h1, h2, h3");
             if (!h) continue;
-            const t = h.textContent.trim();
+            if (!originalTitles.has(h)) originalTitles.set(h, h.textContent.trim());
+            const t = originalTitles.get(h);
             if (!groups.has(t)) groups.set(t, []);
             groups.get(t).push(h);
           }
@@ -1385,6 +1390,67 @@ Dohmen K, Blum P, Braun A, Fernandez-Steeger TM (2025) Landslide-Triggered Tsuna
         }
       });
       </script>
+    <style>
+    .reveal .quarto-title-author-name a.author-profile-link,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid {
+      color: #2F4647; opacity: .55;
+      transition: opacity .15s ease;
+    }
+    .reveal .quarto-title-author-name a.author-profile-link:hover,
+    .reveal .quarto-title-author-name a.author-profile-link:focus-visible,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid:hover,
+    .reveal .quarto-title-author-name a.quarto-title-author-orcid:focus-visible {
+      color: #2F4647; opacity: 1;
+    }
+    .quarto-title-author-name .quarto-title-author-orcid {
+      font-size: 16px; vertical-align: middle; line-height: 1;
+    }
+    .quarto-title-author-name .author-profile-link {
+      display: inline-block; margin-left: .3em; font-size: 16px;
+      vertical-align: middle; line-height: 1; text-decoration: none;
+    }
+    </style>
+    <script>
+    (function () {
+      function addAuthorLinks() {
+        const author = document.querySelector('.quarto-title-author-name');
+        if (!author || author.querySelector('.author-profile-link')) return;
+        const links = [{"icon":"fa-brands fa-researchgate","label":"ResearchGate","url":"https://www.researchgate.net/profile/Sebastien-Biass?ev=hdr_xprf"},{"icon":"fa-brands fa-github","label":"GitHub","url":"https://github.com/e5k"},{"icon":"fa-solid fa-graduation-cap","label":"Google Scholar","url":"https://scholar.google.com/citations?user=Vs5kVHEAAAAJ&hl=en"},{"icon":"fa-solid fa-globe","label":"Website","url":"https://e5k.github.io"}];
+        const showOrcid = true;
+        let anchor = author.querySelector('.quarto-title-author-orcid');
+        if (anchor && !showOrcid) {
+          anchor.remove();
+          anchor = null;
+        }
+        if (anchor) {
+          anchor.title = 'ORCID';
+          anchor.setAttribute('aria-label', 'ORCID');
+          const icon = document.createElement('i');
+          icon.className = 'fa-brands fa-orcid';
+          icon.setAttribute('aria-hidden', 'true');
+          anchor.replaceChildren(icon);
+        }
+        links.forEach(function (item) {
+          const link = document.createElement('a');
+          link.href = item.url;
+          link.className = 'author-profile-link';
+          link.title = item.label;
+          link.setAttribute('aria-label', item.label);
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          const icon = document.createElement('i');
+          icon.className = item.icon;
+          icon.setAttribute('aria-hidden', 'true');
+          link.appendChild(icon);
+          if (anchor) anchor.after(link); else author.appendChild(link);
+          anchor = link;
+        });
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', addAuthorLinks);
+      } else addAuthorLinks();
+    })();
+    </script>
     
 
 </body></html>

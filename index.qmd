@@ -79,7 +79,7 @@ Cette recherche devra être accompagnée:
   5. **Discussion & conclusion**: Dans quelle mesure l'analyse répond-elle à la question initiale?
 - D'une présentation en **Semaine 10** à toute la classe. La présentation suivra la même logique que le notebook
 
-La note sera composée de notes attribuées au notebook et à la présentation à parts égales. Une session de travail dédiée au projet est prévue en **Semaine 9**.
+La note sera composée de notes attribuées au notebook et à la présentation à parts égales. Une session de travail dédiée au projet est prévue en **Semaine 9**. Des examples de sources de donnée sont disponibles [ci-dessous](#data-repo)
 
 
 ### Support du cours
@@ -108,13 +108,13 @@ Plusieurs *cheat sheets* existent pour les bibliothèques que nous allons utilis
 
 **Matplotlib cheat sheets**
 
-- **Dataquest**: [PDF](assets/matplotlib-cheat-sheet_dataquest.pdf) | [Référence](https://www.dataquest.io/cheat-sheet/matplotlib-cheat-sheet/)
-- **Datacamp**: [PDF](assets/Matplotlib_Cheat_Sheet_datacamp.pdf) | [Référence](https://www.datacamp.com/cheat-sheet/matplotlib-cheat-sheet-plotting-in-python)
+- **Dataquest**: [PDF](assets/cheatsheets/matplotlib-cheat-sheet_dataquest.pdf) | [Référence](https://www.dataquest.io/cheat-sheet/matplotlib-cheat-sheet/)
+- **Datacamp**: [PDF](assets/cheatsheets/Matplotlib_Cheat_Sheet_datacamp.pdf) | [Référence](https://www.datacamp.com/cheat-sheet/matplotlib-cheat-sheet-plotting-in-python)
 - **Matplotlib**: [Référence](https://matplotlib.org/cheatsheets/)
 
 **Seaborn cheat sheets**
 
-- **Datacamp**: [PDF](assets/Seaborn_Cheat_Sheet_datacamp.pdf) | [Référence](https://www.datacamp.com/cheat-sheet/python-seaborn-cheat-sheet)
+- **Datacamp**: [PDF](assets/cheatsheets/Seaborn_Cheat_Sheet.pdf) | [Référence](https://www.datacamp.com/cheat-sheet/python-seaborn-cheat-sheet)
 
 #### Documentation
 
@@ -125,7 +125,36 @@ Des versions simplifiées des documentations des diverses bibliothèques utilis�
 - [NumPy & SciPy](appendices/doc_numpy_scipy.qmd)
 
 
+#### Data repositories {#data-repo}
 
+Ci-dessous se trouvent quelques exemples de *data repositories* en accès libre pour les géosciences.
+
+##### Données globales
+
+| Domaine                      | Dépôt ou portail                                                             | Données utiles                                        |
+|------------------------------|------------------------------------------------------------------------------|-------------------------------------------------------|
+| Géosciences et environnement | [PANGAEA](https://www.pangaea.de/)                                           | Mesures géoréférencées, sédiments, océans, climat     |
+| Géochimie                    | [GEOROC](https://georoc.eu/georoc/precompiled/)                              | Compositions de roches, verres et minéraux            |
+| Géochimie                    | [EarthChem Library](https://ecl.earthchem.org/home.php)                      | Données analytiques et synthèses publiées             |
+| Volcanologie                 | [Smithsonian GVP](https://volcano.si.edu/database/webservices.cfm)           | Volcans et éruptions, avec export CSV et géospatial   |
+| Forages océaniques           | [IODP³](https://iodp3.org/resources/data-samples/)                           | Carottes et mesures d’expédition                      |
+| Sismologie                   | [EarthScope Data Services](https://www.earthscope.org/data/)                 | Formes d’onde et métadonnées de stations              |
+| Paléoclimatologie            | [NOAA Paleoclimatology](https://www.ncei.noaa.gov/products/paleoclimatology) | Carottes de glace, coraux, sédiments, cernes d’arbres |
+| Géologie et risques          | [USGS ScienceBase](https://www.usgs.gov/tools/sciencebase)                   | Jeux publiés par projet, cartes et données de terrain |
+| Observation de la Terre      | [Copernicus Data Space](https://dataspace.copernicus.eu/explore-data)        | Images Sentinel et produits associés                  |
+| Observation et climat        | [NASA Earthdata Search](https://search.earthdata.nasa.gov/)                  | Atmosphère, océans, cryosphère et surface terrestre   |
+
+
+##### Données suisses
+
+| Source                                                                                                                           | Données à utiliser                                           |
+|----------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------|
+| [swisstopo](https://www.swisstopo.admin.ch/en/geological-maps-and-data-online)                                                   | Cartes géologiques et modèles de terrain                     |
+| [Service sismologique suisse](https://www.seismo.ethz.ch/en/knowledge/earthquake-data-and-analysis-tools/earthquake-catalogues/) | Catalogue des séismes: date, position, profondeur, magnitude |
+| [MétéoSuisse](https://opendatadocs.meteoswiss.ch/a-data-groundbased)                                                             | Température et précipitations mesurées par station           |
+| [OFEV](https://api.data-platform.cloud.bafu.admin.ch/en/dataproduct-water-observations)                                          | Débit, niveau et température des cours d’eau                 |
+| [GLAMOS](https://glamos.ch/downloads)                                                                                            | Variations de longueur et bilans de masse des glaciers       |
+| [SITG](https://sitg.ge.ch/ressources/modalites-et-formats-de-telechargement-de-donnees)                                          | Géodonnées du canton de Genève                               |
 
 
 ## Informations pratiques
