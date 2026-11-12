@@ -730,8 +730,8 @@ Figure&nbsp;6.1: Corrélation entre le syndrome de la vache folle et le vote du 
 <li>Sélectionner les colonnes <code>"porosity_pct","permeability_md"</code> et utiliser <a href="../appendices/doc_pandas.html#pandas-describe"><code>describe()</code></a> pour afficher un aperçu rapide des distributions</li>
 <li>Afficher les histogrammes des deux distributions (<a href="semaine_04.html#sec-tsunamis-description-distribution" class="quarto-xref"><span>Section 4.2.2</span></a>)</li>
 </ul>
-<div id="af65f727" class="cell" data-execution_count="1">
-<div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
+<div id="e1192912" class="cell" data-execution_count="1">
+<div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables principales.
@@ -821,8 +821,8 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 <li>L’axe des <code>y</code> représente la perméabilité</li>
 <li>La couleur (<code>hue</code>) représente le champ d’origine comme troisième dimension visuelle.</li>
 </ul>
-<div id="133a35fe" class="cell" data-execution_count="2">
-<div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
+<div id="e81bc168" class="cell" data-execution_count="2">
+<div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-scatter-brut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
@@ -898,8 +898,8 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 <li>Affichez le nouveau nuage de point</li>
 <li>Sauvez les données avec <a href="../appendices/doc_pandas.html#pandas-to-csv"><code>to_csv()</code></a> (<a href="semaine_03.html#lst-tsunamis-preparation-sauvegarder-valides" class="quarto-xref">Listing&nbsp;<span>3.10</span></a>) dans un fichier nommé <code>sandstones_norway_clean.csv</code> dans votre dossier <code>data</code>. Choisissez de ne pas écrire l’index dans le fichier avec <code>index=False</code></li>
 </ul>
-<div id="6eb4832e" class="cell" data-execution_count="3">
-<div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
+<div id="a5a85413" class="cell" data-execution_count="3">
+<div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et les transformer.
@@ -1052,8 +1052,8 @@ Note&nbsp;6.1: Qu’est-ce que la covariance?
 <p>La fonction <a href="../appendices/doc_numpy_scipy.html#scipy-pearsonr"><code>stats.pearsonr()</code></a> calcule <span class="math inline">\(r\)</span> et teste l’hypothèse <span class="math inline">\(H_0:\rho=0\)</span>, où <span class="math inline">\(\rho\)</span> est la corrélation linéaire dans la population dont proviennent les échantillons. La valeur <span class="math inline">\(p\)</span> répond à la question suivante: si <span class="math inline">\(\rho=0\)</span> (→ no corrélation, <span class="math inline">\(H_0\)</span> est vrai), quelle est la probabilité d’obtenir, par variabilité d’échantillonnage (→ par hasard), un coefficient <span class="math inline">\(|r|\)</span> au moins aussi éloigné de zéro que celui observé?</p>
 <p>Si le résultat de <a href="../appendices/doc_numpy_scipy.html#scipy-pearsonr"><code>stats.pearsonr()</code></a> est une variable nommée <code>pearson</code>, alors:</p>
 <ul>
-<li><p><code>person.statistic</code> retourne la valeur <span class="math inline">\(r\)</span></p></li>
-<li><p><code>person.pvalue</code> retourne la valeur <span class="math inline">\(p\)</span></p></li>
+<li><p><code>pearson.statistic</code> retourne la valeur <span class="math inline">\(r\)</span></p></li>
+<li><p><code>pearson.pvalue</code> retourne la valeur <span class="math inline">\(p\)</span></p></li>
 </ul>
 <!-- Ici, $p\approx4\times10^{-13}$ indique qu’un coefficient de cette amplitude serait extrêmement improbable sous $H_0$. Cette valeur ne donne pas la probabilité que $H_0$ soit vraie et ne démontre pas que la porosité est l’unique cause de la perméabilité. -->
 <div id="exr-gres-correlation-pearson" class="callout callout-style-default callout-question callout-titled theorem exercise">

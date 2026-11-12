@@ -134,20 +134,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <style>.quarto-other-links { display: none !important; }</style>
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -160,6 +146,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -653,7 +653,7 @@ window.Quarto = {
 </header>
 
 
-<p><a href="data/sandstones_norway_clean.csv" class="btn btn-download" download="sandstones_norway_clean.csv"><i class="fa-solid fa-download" aria-label="download"></i> Télécharger les données</a> <a href="../slides/slides_semaine_06.html" class="btn btn-download" target="_blank"><i class="fa-solid fa-display" aria-label="display"></i> Présentation HTML</a> <a href="../slides/slides_semaine_06.pdf" class="btn btn-download" target="_blank"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Présentation PDF</a></p>
+<p><a href="data/sandstones_norway_clean.csv" class="btn btn-download" download="sandstones_norway_clean.csv"><i class="fa-solid fa-download" aria-label="download"></i> Télécharger les données</a> <a href="../slides/slides_semaine_07.html" class="btn btn-download" target="_blank"><i class="fa-solid fa-display" aria-label="display"></i> Présentation HTML</a> <a href="../slides/slides_semaine_07.pdf" class="btn btn-download" target="_blank"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Présentation PDF</a></p>
 <section id="introduction" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">7.1</span> Introduction</h2>
 <p>La semaine 6 (<a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref"><span>Section 6.2.4.1</span></a>) a montré une forte association entre porosité et log-perméabilité. Une corrélation répond à la question « les deux variables varient-elles ensemble? », mais elle est symétrique: échanger <span class="math inline">\(X\)</span> et <span class="math inline">\(Y\)</span> ne change pas le coefficient. Une régression répond à une autre question: <strong>comment la perméabilité attendue varie-t-elle lorsque la porosité change?</strong></p>
@@ -694,7 +694,7 @@ Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
 <div id="fig-cloud" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="fig-cloud-1" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
+<div id="fig-cloud-1" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="12">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-cloud-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <pre><code>Text(0, 0.5, 'log₁₀[perméabilité (mD)]')</code></pre>
@@ -705,7 +705,7 @@ Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
 </figure>
 </div>
 <div class="cell-output cell-output-display">
-<div id="fig-cloud-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="588" height="429">
+<div id="fig-cloud-2" class="quarto-float quarto-figure quarto-figure-center anchored" height="429" width="588">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-cloud-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="semaine_07_files/figure-html/fig-cloud-output-2.png" id="fig-cloud-2" data-ref-parent="fig-cloud" width="588" height="429" class="figure-img">
@@ -723,7 +723,7 @@ Figure&nbsp;7.1
 </figure>
 </div>
 </div>
-<div id="0594cb5f" class="cell" data-execution_count="1">
+<div id="545321c2" class="cell" data-execution_count="1">
 <div id="lst-gres-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -757,7 +757,7 @@ Listing&nbsp;7.1: Préparer les données
 </div>
 </div>
 <p>On peut maintenant utiliser la fonction <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> de la bibliothèque <code>seaborn</code> pour estimer un modèle linéaire basé sur la méthode des moindres carrés. <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> construit le modèle à partir d’une formule dont la grammaire est inspirée du langage <em>R</em>, puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>.fit()</code></a> estime ses coefficients.</p>
-<div id="bee9122a" class="cell" data-execution_count="3">
+<div id="e5527c1d" class="cell" data-execution_count="3">
 <div id="lst-gres-regression-preparer" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-preparer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -785,7 +785,7 @@ Listing&nbsp;7.2: Préparer les mesures positives et ajuster le modèle linéair
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="13">
 <pre><code>Intercept      -2.152447
 porosity_pct    0.179803
 dtype: float64</code></pre>
@@ -812,7 +812,7 @@ dtype: float64</code></pre>
 \frac{\widehat{k}(\phi+1)}{\widehat{k}(\phi)}=10^{\widehat{\beta}_1}.
 \tag{7.2}\]</span></span></p>
 <p>L’ordonnée à l’origine correspond à la valeur prédite pour une porosité nulle. Comme 0 % est loin du domaine observé dans ce jeu de données, elle sert à positionner mathématiquement la droite mais ne doit pas être interprétée comme une mesure de roche compacte.</p>
-<div id="e21e4929" class="cell" data-execution_count="4">
+<div id="8c1f5907" class="cell" data-execution_count="4">
 <div id="lst-gres-regression-pente" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -918,7 +918,7 @@ e_i=Y_i-\widehat{Y}_i,
 \tag{7.3}\]</span></span></p>
 <p>où <span class="math inline">\(Y_i\)</span> est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse.</p>
 <p>Les attributs <code>.fittedvalues</code> et <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>.resid</code></a> donnent ces deux quantités. <a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) affiche les mesures et <a href="../appendices/doc_visualisation.html#seaborn-lineplot"><code>sns.lineplot()</code></a> trace les valeurs ajustées après leur tri.</p>
-<div id="520608bb" class="cell" data-execution_count="5">
+<div id="19048b38" class="cell" data-execution_count="5">
 <div id="lst-gres-regression-droite-residus" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-droite-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -981,7 +981,7 @@ Listing&nbsp;7.4: Visualiser la droite ajustée et calculer les résidus.
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="15">
 <div>
 
 
@@ -1061,7 +1061,7 @@ R^2=1-\frac{\sum_{i=1}^{n}(Y_i-\widehat{Y}_i)^2}
 \tag{7.4}\]</span></span></p>
 <p>où <span class="math inline">\(\bar{Y}\)</span> est la moyenne des log-perméabilités. <span class="math inline">\(R^2\)</span> mesure la proportion de la variation <strong>observée dans cet échantillon</strong> que la droite décrit.</p>
 <p>Ce résultat doit être relié à la corrélation de Pearson calculée en semaine 6 (<a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref"><span>Section 6.2.4.1</span></a>). Dans une régression linéaire simple avec un seul prédicteur et une ordonnée à l’origine, <span class="math inline">\(R^2=r^2\)</span>. Nous avions trouvé <span class="math inline">\(r\approx0.90\)</span>; son carré vaut environ 0.81. Les nombres diffèrent parce qu’ils répondent à deux questions: <span class="math inline">\(r\)</span> conserve le signe et mesure la force d’une association linéaire, tandis que <span class="math inline">\(R^2\)</span> est positif et mesure la proportion de variation de la réponse décrite par la droite.</p>
-<div id="c7dd1cca" class="cell" data-execution_count="6">
+<div id="682f3986" class="cell" data-execution_count="6">
 <div id="lst-gres-regression-r2" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1108,7 +1108,7 @@ n = 34</code></pre>
 <section id="sec-gres-regression-ic-pente" class="level3" data-number="7.2.4">
 <h3 data-number="7.2.4" class="anchored" data-anchor-id="sec-gres-regression-ic-pente"><span class="header-section-number">7.2.4</span> Estimer l’incertitude sur la pente</h3>
 <p>La pente calculée dépend des échantillons disponibles. Son intervalle de confiance décrit les valeurs de la pente de population compatibles avec le modèle et les données. La méthode <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>.conf_int()</code></a> renvoie les intervalles de tous les coefficients.</p>
-<div id="7944a2da" class="cell" data-execution_count="7">
+<div id="06357b09" class="cell" data-execution_count="7">
 <div id="lst-gres-regression-ic-pente" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-ic-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1230,7 +1230,7 @@ Figure&nbsp;7.2: Moyenne ajustée, intervalle de confiance de la moyenne et inte
 </div>
 </div>
 <p>Pour obtenir les bornes numériques à 20% de porosité, nous utilisons les mêmes <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>pd.DataFrame()</code></a> et <a href="../appendices/doc_statsmodels.html#statsmodels-prediction"><code>get_prediction().summary_frame()</code></a> avec une seule valeur. Dans <a href="#lst-gres-regression-intervalles-20pct" class="quarto-xref">Listing&nbsp;<span>7.7</span></a>, <code>mean_ci_lower</code> et <code>mean_ci_upper</code> encadrent la moyenne; <code>obs_ci_lower</code> et <code>obs_ci_upper</code> encadrent une nouvelle observation.</p>
-<div id="ebba0fb5" class="cell" data-execution_count="9">
+<div id="5559b458" class="cell" data-execution_count="9">
 <div id="lst-gres-regression-intervalles-20pct" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-intervalles-20pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1243,7 +1243,7 @@ Listing&nbsp;7.7: Comparer les deux intervalles à 20% de porosité.
 </div>
 </figure>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="19">
 <div>
 
 
@@ -1293,7 +1293,7 @@ Listing&nbsp;7.7: Comparer les deux intervalles à 20% de porosité.
 <section id="sec-gres-regression-predire" class="level3" data-number="7.2.6">
 <h3 data-number="7.2.6" class="anchored" data-anchor-id="sec-gres-regression-predire"><span class="header-section-number">7.2.6</span> Prévoir sans extrapoler</h3>
 <p>La régression permet une prédiction numérique, mais seulement dans le domaine où le modèle a été confronté aux données. Nous reprenons le résultat à 20% de porosité calculé dans <a href="#lst-gres-regression-intervalles-20pct" class="quarto-xref">Listing&nbsp;<span>7.7</span></a>; la retransformation <code>10 ** valeur</code> le rend dans l’unité originale.</p>
-<div id="8ce3d6a8" class="cell" data-execution_count="10">
+<div id="88b1dcc6" class="cell" data-execution_count="10">
 <div id="lst-gres-regression-predire" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-predire-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1320,7 +1320,7 @@ Listing&nbsp;7.8: Prédire la perméabilité d’une roche de 20 % de porosité.
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="10">
+<div class="cell-output cell-output-display" data-execution_count="20">
 <div>
 
 
