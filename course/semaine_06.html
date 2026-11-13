@@ -148,7 +148,13 @@ div.csl-indent {
     document.body.classList.add('hypothesis-enabled');
   });
 </script>
-<style>.quarto-other-links { display: none !important; }</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    .querySelectorAll('.quarto-other-links a[href$=".ipynb"]')
+    .forEach((link) => link.setAttribute("download", ""));
+});
+</script>
 <style>
 div.callout-answer.callout {
   border-left-color: #2e8b57;
@@ -730,8 +736,8 @@ Figure&nbsp;6.1: Corrélation entre le syndrome de la vache folle et le vote du 
 <li>Sélectionner les colonnes <code>"porosity_pct","permeability_md"</code> et utiliser <a href="../appendices/doc_pandas.html#pandas-describe"><code>describe()</code></a> pour afficher un aperçu rapide des distributions</li>
 <li>Afficher les histogrammes des deux distributions (<a href="semaine_04.html#sec-tsunamis-description-distribution" class="quarto-xref"><span>Section 4.2.2</span></a>)</li>
 </ul>
-<div id="e1192912" class="cell" data-execution_count="1">
-<div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
+<div id="a1bedbca" class="cell" data-execution_count="1">
+<div id="lst-gres-correlation-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables principales.
@@ -811,6 +817,28 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 </ol>
 </div>
 </div>
+<div id="sol-gres-correlation-unites" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.1</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>La porosité semble symétrique. La perméabilité semble asymétrique et décalée vers la gauche. Que signifie une quantité plus importante de valeurs faibles qu’élevées?</li>
+<li>On attend généralement une association positive: davantage d’espace poreux peut faciliter l’écoulement.</li>
+<li>Deux roches de même porosité peuvent différer si leurs pores ne sont pas aussi bien connectés, si leurs goulots sont de tailles différentes ou si des argiles obstruent une partie du réseau.</li>
+</ol>
+<p>Retour à la <a href="#exr-gres-correlation-unites" class="quarto-xref">question&nbsp;<span>6.1</span></a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-gres-correlation-scatterplot" class="level3" data-number="6.2.2">
 <h3 data-number="6.2.2" class="anchored" data-anchor-id="sec-gres-correlation-scatterplot"><span class="header-section-number">6.2.2</span> Représentation graphique</h3>
@@ -821,8 +849,8 @@ Listing&nbsp;6.1: Charger les propriétés des grès et inspecter les variables 
 <li>L’axe des <code>y</code> représente la perméabilité</li>
 <li>La couleur (<code>hue</code>) représente le champ d’origine comme troisième dimension visuelle.</li>
 </ul>
-<div id="e81bc168" class="cell" data-execution_count="2">
-<div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
+<div id="b966088d" class="cell" data-execution_count="2">
+<div id="lst-gres-correlation-scatter-brut" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-scatter-brut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
@@ -888,6 +916,24 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 <p>Décrivez la direction, la forme et la dispersion du nuage. La relation paraît-elle linéaire sur l’échelle brute? Les champs occupent-ils exactement le même domaine de porosité?</p>
 </div>
 </div>
+<div id="sol-gres-correlation-scatter" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.2</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La perméabilité augmente globalement avec la porosité, mais les grandes valeurs étirent fortement l’axe vertical et la dispersion croît. La relation n’est pas droite sur l’échelle brute. Les champs ne couvrent pas exactement les mêmes valeurs: la couleur doit donc servir à examiner <strong>un éventuel effet de structure</strong>, pas à comparer naïvement trois groupes équivalents.</p>
+<p>Retour à la <a href="#exr-gres-correlation-scatter" class="quarto-xref">question&nbsp;<span>6.2</span></a></p>
+</div>
+</div>
+</div>
 <section id="sec-gres-correlation-log" class="level4" data-number="6.2.2.1">
 <h4 data-number="6.2.2.1" class="anchored" data-anchor-id="sec-gres-correlation-log"><span class="header-section-number">6.2.2.1</span> Transformer la perméabilité</h4>
 <p>Toutes ces premières analyses tendent à démontrer que la perméabilité varie sur plusieurs ordres de grandeur. Comme pour les volumes en <a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref">semaine 5&nbsp;<span>5.2.1.1</span></a>, <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.1.1</span></a>) transforme un facteur 10 en une différence de 1 et rend la relation plus proche d’une droite.</p>
@@ -898,8 +944,8 @@ Listing&nbsp;6.2: Représenter la perméabilité en fonction de la porosité.
 <li>Affichez le nouveau nuage de point</li>
 <li>Sauvez les données avec <a href="../appendices/doc_pandas.html#pandas-to-csv"><code>to_csv()</code></a> (<a href="semaine_03.html#lst-tsunamis-preparation-sauvegarder-valides" class="quarto-xref">Listing&nbsp;<span>3.10</span></a>) dans un fichier nommé <code>sandstones_norway_clean.csv</code> dans votre dossier <code>data</code>. Choisissez de ne pas écrire l’index dans le fichier avec <code>index=False</code></li>
 </ul>
-<div id="a5a85413" class="cell" data-execution_count="3">
-<div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
+<div id="d5883b4d" class="cell" data-execution_count="3">
+<div id="lst-gres-correlation-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et les transformer.
@@ -978,6 +1024,24 @@ Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et l
 <p>Qu’est-ce que la transformation change dans la forme et la dispersion du nuage?</p>
 </div>
 </div>
+<div id="sol-gres-correlation-log" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.3</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La relation devient approximativement rectiligne et les grandes perméabilités ne dominent plus la figure. Les quatre échantillons restent dans le jeu géologique; ils sont exclus de cette analyse parce que leur valeur logarithmique est indéfinie. Cette restriction doit accompagner toute conclusion.</p>
+<p>Retour à la <a href="#exr-gres-correlation-log" class="quarto-xref">question&nbsp;<span>6.3</span></a></p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-gres-correlation-matrice" class="level3" data-number="6.2.3">
@@ -1008,6 +1072,68 @@ Listing&nbsp;6.3: Construire l’échantillon des perméabilités positives et l
 </ul>
 </div>
 </div>
+<div id="sol-gres-correlation-matrice" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.4</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="2ad4d21d" class="cell" data-execution_count="4">
+<div id="lst-gres-correlation-pairplot" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pairplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.4: Explorer plusieurs associations.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-pairplot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-4"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="1">1</button><span id="annotated-cell-4-1" class="code-annotation-target"><a href="#annotated-cell-4-1"></a>variables <span class="op">=</span> [</span>
+<span id="annotated-cell-4-2"><a href="#annotated-cell-4-2"></a>    <span class="st">"porosity_pct"</span>,</span>
+<span id="annotated-cell-4-3"><a href="#annotated-cell-4-3"></a>    <span class="st">"log10_permeability_md"</span>,</span>
+<span id="annotated-cell-4-4"><a href="#annotated-cell-4-4"></a>    <span class="st">"bulk_density_g_cm3"</span>,</span>
+<span id="annotated-cell-4-5"><a href="#annotated-cell-4-5"></a>    <span class="st">"grain_bulk_modulus_gpa"</span>,</span>
+<span id="annotated-cell-4-6"><a href="#annotated-cell-4-6"></a>]</span>
+<span id="annotated-cell-4-7"><a href="#annotated-cell-4-7"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-4" data-target-annotation="2">2</button><span id="annotated-cell-4-8" class="code-annotation-target"><a href="#annotated-cell-4-8"></a>sns.pairplot(</span>
+<span id="annotated-cell-4-9"><a href="#annotated-cell-4-9"></a>    data<span class="op">=</span>mesures,</span>
+<span id="annotated-cell-4-10"><a href="#annotated-cell-4-10"></a>    <span class="bu">vars</span><span class="op">=</span>variables,</span>
+<span id="annotated-cell-4-11"><a href="#annotated-cell-4-11"></a>    hue<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-4-12"><a href="#annotated-cell-4-12"></a>    corner<span class="op">=</span><span class="va">True</span>,</span>
+<span id="annotated-cell-4-13"><a href="#annotated-cell-4-13"></a>    diag_kind<span class="op">=</span><span class="st">"hist"</span>,</span>
+<span id="annotated-cell-4-14"><a href="#annotated-cell-4-14"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-4" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="1" data-code-annotation="1">Sélectionnez quatre propriétés interprétables avec leurs unités documentées.</span>
+</dd>
+<dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-4" data-code-lines="8" data-code-annotation="2">Affichez chaque distribution et chaque paire une seule fois, en conservant le champ comme contexte.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="semaine_06_files/figure-html/cell-5-output-1.png" width="1060" height="945" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Exemple: la densité volumique tend à diminuer lorsque la porosité augmente, car les pores remplacent une partie du volume minéral. Mais une différence de densité des grains entre lithologies peut aussi déplacer cette relation. Il faudrait donc examiner <code>grain_density_g_cm3</code> avant d’attribuer toute la variation à la porosité.</p>
+<p>Retour à la <a href="#exr-gres-correlation-matrice" class="quarto-xref">question&nbsp;<span>6.4</span></a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="mesurer-lassociation-entre-deux-variables" class="level3" data-number="6.2.4">
 <h3 data-number="6.2.4" class="anchored" data-anchor-id="mesurer-lassociation-entre-deux-variables"><span class="header-section-number">6.2.4</span> Mesurer l’association entre deux variables</h3>
@@ -1034,7 +1160,7 @@ r
 \tag{6.1}\]</span></span></p>
 <p>où <span class="math inline">\(Cov(X,Y)\)</span> est la covariance, <span class="math inline">\(s_x\)</span> et <span class="math inline">\(s_y\)</span> sont les écarts-types, <span class="math inline">\(n\)</span> est le nombre de paires, <span class="math inline">\(x_i\)</span> et <span class="math inline">\(y_i\)</span> les observations, et <span class="math inline">\(\bar{x}\)</span> et <span class="math inline">\(\bar{y}\)</span> leurs moyennes. <span class="math inline">\(r\)</span> varie entre <span class="math inline">\(-1\)</span> et <span class="math inline">\(1\)</span>; son signe donne la direction et sa valeur absolue la proximité avec une droite. L’équivalent de <span class="math inline">\(r\)</span> dans la <em>population</em> est <span class="math inline">\(\rho\)</span>.</p>
 <div id="nte-covariance" class="callout callout-style-default callout-note callout-titled" title="Qu'est-ce que la covariance?">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1043,7 +1169,7 @@ Note&nbsp;6.1: Qu’est-ce que la covariance?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>La <em>covariance</em> mesure la tendance conjointe de deux variables géologiques à varier dans le même sens (positive) ou en sens opposé (négative), comme la porosité et la perméabilité d’un réservoir. Cependant, sa valeur brute est inexploitable car elle dépend entièrement des unités de mesure (par exemple, des millidarcys pour la perméabilité contre des pourcents pour la porosité). Un chiffre brut est donc impossible à interpréter, car changer d’échelle modifierait ce résultat sans altérer la réalité physique du terrain. Pour corriger cela, on normalise la covariance en la divisant par le produit des écarts-types des deux variables. Cette opération annule les unités et ramène le résultat sur une échelle universelle de -1 à +1 (le coefficient de Pearson), permettant d’évaluer objectivement la force du lien entre les propriétés du sous-sol.</p>
 </div>
@@ -1072,6 +1198,58 @@ Note&nbsp;6.1: Qu’est-ce que la covariance?
 <li>Interprétez le signe et l’amplitude de <span class="math inline">\(r\)</span>.</li>
 <li>Que permet d’ajouter la valeur <span class="math inline">\(p\)</span>?</li>
 </ul>
+</div>
+</div>
+<div id="sol-gres-correlation-pearson" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.5</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="6c16e00a" class="cell" data-execution_count="5">
+<div id="lst-gres-correlation-pearson" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.5: Calculer la corrélation linéaire entre porosité et log-perméabilité.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-pearson-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="1">1</button><span id="annotated-cell-5-1" class="code-annotation-target"><a href="#annotated-cell-5-1"></a>pearson <span class="op">=</span> stats.pearsonr(</span>
+<span id="annotated-cell-5-2"><a href="#annotated-cell-5-2"></a>    mesures[<span class="st">"porosity_pct"</span>],</span>
+<span id="annotated-cell-5-3"><a href="#annotated-cell-5-3"></a>    mesures[<span class="st">"log10_permeability_md"</span>],</span>
+<span id="annotated-cell-5-4"><a href="#annotated-cell-5-4"></a>)</span>
+<span id="annotated-cell-5-5"><a href="#annotated-cell-5-5"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-5" data-target-annotation="2">2</button><span id="annotated-cell-5-6" class="code-annotation-target"><a href="#annotated-cell-5-6"></a><span class="bu">print</span>(<span class="ss">f"r de Pearson = </span><span class="sc">{</span>pearson<span class="sc">.</span>statistic<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="annotated-cell-5-7"><a href="#annotated-cell-5-7"></a><span class="bu">print</span>(<span class="ss">f"p = </span><span class="sc">{</span>pearson<span class="sc">.</span>pvalue<span class="sc">:.3g}</span><span class="ss">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-5" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="1" data-code-annotation="1">Calculez le coefficient à partir des 34 paires disponibles.</span>
+</dd>
+<dt data-target-cell="annotated-cell-5" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-5" data-code-lines="6,7" data-code-annotation="2">Affichez la force de l’association et le test d’une corrélation nulle.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>r de Pearson = 0.90
+p = 4.13e-13</code></pre>
+</div>
+</div>
+<p><span class="math inline">\(r\approx0.90\)</span> indique une association linéaire positive forte entre porosité et log-perméabilité dans les 34 mesures positives. Sous l’hypothèse d’une corrélation de population nulle, obtenir un coefficient au moins aussi extrême serait exceptionnel: <span class="math inline">\(p\approx4\times10^{-13}\)</span>. Cette valeur rend <span class="math inline">\(H_0\)</span> peu compatible avec les données et les hypothèses du test.</p>
+<p>Retour à la <a href="#exr-gres-correlation-pearson" class="quarto-xref">question&nbsp;<span>6.5</span></a></p>
+</div>
 </div>
 </div>
 <div id="wrn-pearson-hypotheses" class="callout callout-style-default callout-warning callout-titled" title="Quand Pearson convient-il?">
@@ -1109,6 +1287,58 @@ Avertissement&nbsp;6.1: Quand Pearson convient-il?
 </ul>
 </div>
 </div>
+<div id="sol-gres-correlation-spearman" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.6</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="41bf0833" class="cell" data-execution_count="6">
+<div id="lst-gres-correlation-spearman" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.6: Calculer la corrélation de Spearman.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-spearman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>spearman <span class="op">=</span> stats.spearmanr(</span>
+<span id="annotated-cell-7-2"><a href="#annotated-cell-7-2"></a>    mesures[<span class="st">"porosity_pct"</span>],</span>
+<span id="annotated-cell-7-3"><a href="#annotated-cell-7-3"></a>    mesures[<span class="st">"permeability_md"</span>],</span>
+<span id="annotated-cell-7-4"><a href="#annotated-cell-7-4"></a>)</span>
+<span id="annotated-cell-7-5"><a href="#annotated-cell-7-5"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="2">2</button><span id="annotated-cell-7-6" class="code-annotation-target"><a href="#annotated-cell-7-6"></a><span class="bu">print</span>(<span class="ss">f"r de Spearman = </span><span class="sc">{</span>spearman<span class="sc">.</span>statistic<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="annotated-cell-7-7"><a href="#annotated-cell-7-7"></a><span class="bu">print</span>(<span class="ss">f"p = </span><span class="sc">{</span>spearman<span class="sc">.</span>pvalue<span class="sc">:.3g}</span><span class="ss">"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-7" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-7" data-code-lines="1" data-code-annotation="1">Calculez l’association entre les rangs de porosité et de perméabilité brute.</span>
+</dd>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-7" data-code-lines="6,7" data-code-annotation="2">Affichez la force de l’association et le test d’une corrélation nulle.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>r de Spearman = 0.90
+p = 2.98e-13</code></pre>
+</div>
+</div>
+<p>Le logarithme conserve l’ordre des valeurs positives; leurs rangs ne changent donc pas. Spearman est identique avant et après cette transformation monotone. La proximité des deux coefficients suggère que l’association est à la fois monotone et approximativement linéaire sur l’échelle logarithmique.</p>
+<p>Retour à la <a href="#exr-gres-correlation-spearman" class="quarto-xref">question&nbsp;<span>6.6</span></a></p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-gres-correlation-heatmap" class="level3" data-number="6.2.5">
@@ -1131,6 +1361,83 @@ Avertissement&nbsp;6.1: Quand Pearson convient-il?
 <li>Représentez cette matrice avec <a href="../appendices/doc_visualisation.html#seaborn-heatmap"><code>sns.heatmap()</code></a>.</li>
 <li>Après porosité–perméabilité, quelles sont les associations les plus fortes? Leur signe est-il cohérent avec les graphiques produits dans <a href="#exr-gres-correlation-matrice" class="quarto-xref">question&nbsp;<span>6.4</span></a>?</li>
 </ul>
+</div>
+</div>
+<div id="sol-gres-correlation-heatmap" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.7</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="7dab3eec" class="cell" data-execution_count="7">
+<div id="lst-gres-correlation-heatmap" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.7: Représenter les corrélations entre plusieurs propriétés des grès.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-heatmap-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-1" class="code-annotation-target"><a href="#annotated-cell-9-1"></a>correlations <span class="op">=</span> mesures[variables].corr()</span>
+<span id="annotated-cell-9-2"><a href="#annotated-cell-9-2"></a><span class="bu">print</span>(correlations)</span>
+<span id="annotated-cell-9-3"><a href="#annotated-cell-9-3"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="2">2</button><span id="annotated-cell-9-4" class="code-annotation-target"><a href="#annotated-cell-9-4"></a>fig, ax <span class="op">=</span> plt.subplots()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="3">3</button><span id="annotated-cell-9-5" class="code-annotation-target"><a href="#annotated-cell-9-5"></a>sns.heatmap(</span>
+<span id="annotated-cell-9-6"><a href="#annotated-cell-9-6"></a>    correlations,</span>
+<span id="annotated-cell-9-7"><a href="#annotated-cell-9-7"></a>    annot<span class="op">=</span><span class="va">True</span>,</span>
+<span id="annotated-cell-9-8"><a href="#annotated-cell-9-8"></a>    vmin<span class="op">=-</span><span class="dv">1</span>,</span>
+<span id="annotated-cell-9-9"><a href="#annotated-cell-9-9"></a>    vmax<span class="op">=</span><span class="dv">1</span>,</span>
+<span id="annotated-cell-9-10"><a href="#annotated-cell-9-10"></a>    cmap<span class="op">=</span><span class="st">"vlag"</span>,</span>
+<span id="annotated-cell-9-11"><a href="#annotated-cell-9-11"></a>    ax<span class="op">=</span>ax,</span>
+<span id="annotated-cell-9-12"><a href="#annotated-cell-9-12"></a>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-9" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-9" data-code-lines="1" data-code-annotation="1">Calculez le coefficient de Pearson pour chaque paire de variables.</span>
+</dd>
+<dt data-target-cell="annotated-cell-9" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-9" data-code-lines="4" data-code-annotation="2">Créez une figure et un axe.</span>
+</dd>
+<dt data-target-cell="annotated-cell-9" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-9" data-code-lines="5" data-code-annotation="3">Représentez les coefficients sur une échelle commune allant de <span class="math inline">\(-1\)</span> à <span class="math inline">\(1\)</span>.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                        porosity_pct  log10_permeability_md  \
+porosity_pct                1.000000               0.900500   
+log10_permeability_md       0.900500               1.000000   
+bulk_density_g_cm3         -0.994562              -0.893600   
+grain_bulk_modulus_gpa     -0.905421              -0.808622   
+
+                        bulk_density_g_cm3  grain_bulk_modulus_gpa  
+porosity_pct                     -0.994562               -0.905421  
+log10_permeability_md            -0.893600               -0.808622  
+bulk_density_g_cm3                1.000000                0.908199  
+grain_bulk_modulus_gpa            0.908199                1.000000  </code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="semaine_06_files/figure-html/cell-8-output-2.png" width="705" height="568" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>La porosité et la densité volumique présentent une très forte corrélation négative: une augmentation de la fraction occupée par les pores réduit la proportion de matière solide par unité de volume. La porosité et le module d’incompressibilité des grains présentent aussi une corrélation négative. Ce second motif ne démontre cependant pas un mécanisme direct: il pourrait également refléter des différences de composition ou de provenance entre les échantillons.</p>
+<p>Retour à la <a href="#exr-gres-correlation-heatmap" class="quarto-xref">question&nbsp;<span>6.7</span></a></p>
+</div>
 </div>
 </div>
 </section>
@@ -1159,6 +1466,52 @@ Avertissement&nbsp;6.1: Quand Pearson convient-il?
 <div class="callout-body-container callout-body">
 <p>Représentez les données avec <a href="../appendices/doc_visualisation.html#seaborn-lmplot"><code>sns.lmplot()</code></a>, utilisant la porosité en <em>x</em> et la perméabilité en <em>y</em>. Utilisez la colonne <code>field</code> pour créer trois colonnes et pour contrôler la couleur. Utilisez aussi les arguments suivants: <code>height=3</code>, <code>aspect=0.9</code> et <code>ci=None</code>. Les deux premiers contrôlent la taille du graphique, le dernier empêche la création d’un intervalle de confiance.</p>
 <p>Les trois panneaux couvrent-ils la même étendue de porosité et contiennent-ils assez d’échantillons pour comparer solidement leurs pentes? Quelle conclusion prudente peut-on néanmoins conserver?</p>
+</div>
+</div>
+<div id="sol-gres-correlation-groupes" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 6.8</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="70439ed3" class="cell" data-execution_count="8">
+<div id="lst-gres-correlation-groupes" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-correlation-groupes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;6.8: Examiner la relation séparément dans chaque champ.
+</figcaption>
+<div aria-describedby="lst-gres-correlation-groupes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy"><code class="sourceCode python"><span id="annotated-cell-11-1"><a href="#annotated-cell-11-1"></a>sns.lmplot(</span>
+<span id="annotated-cell-11-2"><a href="#annotated-cell-11-2"></a>    data<span class="op">=</span>mesures,</span>
+<span id="annotated-cell-11-3"><a href="#annotated-cell-11-3"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
+<span id="annotated-cell-11-4"><a href="#annotated-cell-11-4"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md"</span>,</span>
+<span id="annotated-cell-11-5"><a href="#annotated-cell-11-5"></a>    col<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-11-6"><a href="#annotated-cell-11-6"></a>    hue<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-11-7"><a href="#annotated-cell-11-7"></a>    height<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="annotated-cell-11-8"><a href="#annotated-cell-11-8"></a>    aspect<span class="op">=</span><span class="fl">0.9</span>,</span>
+<span id="annotated-cell-11-9"><a href="#annotated-cell-11-9"></a>    ci<span class="op">=</span><span class="va">None</span>,</span>
+<span id="annotated-cell-11-10"><a href="#annotated-cell-11-10"></a>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="semaine_06_files/figure-html/cell-9-output-1.png" width="767" height="275" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Non. Les étendues et effectifs diffèrent, en particulier pour Grane. Une comparaison formelle des pentes serait fragile. On peut néanmoins vérifier que l’association positive globale n’est pas uniquement créée par un seul amas totalement séparé; la quantification principale reste celle des 34 échantillons réunis.</p>
+<p>Retour à la <a href="#exr-gres-correlation-groupes" class="quarto-xref">question&nbsp;<span>6.8</span></a></p>
+</div>
 </div>
 </div>
 </section>
