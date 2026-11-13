@@ -132,22 +132,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-<style>.quarto-other-links { display: none !important; }</style>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document
+    .querySelectorAll('.quarto-other-links a[href$=".ipynb"]')
+    .forEach((link) => link.setAttribute("download", ""));
+});
+</script>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -160,6 +152,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -694,7 +700,7 @@ Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
 <div id="fig-cloud" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-cloud-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div id="fig-cloud-1" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="12">
+<div id="fig-cloud-1" class="cell-output cell-output-display quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-cloud-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <pre><code>Text(0, 0.5, 'log₁₀[perméabilité (mD)]')</code></pre>
@@ -705,7 +711,7 @@ Y_i=\beta_0+\beta_1X_i+\varepsilon_i,
 </figure>
 </div>
 <div class="cell-output cell-output-display">
-<div id="fig-cloud-2" class="quarto-float quarto-figure quarto-figure-center anchored" height="429" width="588">
+<div id="fig-cloud-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="588" height="429">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-cloud-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="semaine_07_files/figure-html/fig-cloud-output-2.png" id="fig-cloud-2" data-ref-parent="fig-cloud" width="588" height="429" class="figure-img">
@@ -723,7 +729,7 @@ Figure&nbsp;7.1
 </figure>
 </div>
 </div>
-<div id="545321c2" class="cell" data-execution_count="1">
+<div id="a88e13f6" class="cell" data-execution_count="1">
 <div id="lst-gres-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -757,7 +763,7 @@ Listing&nbsp;7.1: Préparer les données
 </div>
 </div>
 <p>On peut maintenant utiliser la fonction <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> de la bibliothèque <code>seaborn</code> pour estimer un modèle linéaire basé sur la méthode des moindres carrés. <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> construit le modèle à partir d’une formule dont la grammaire est inspirée du langage <em>R</em>, puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>.fit()</code></a> estime ses coefficients.</p>
-<div id="e5527c1d" class="cell" data-execution_count="3">
+<div id="6b0aa132" class="cell" data-execution_count="3">
 <div id="lst-gres-regression-preparer" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-preparer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -785,7 +791,7 @@ Listing&nbsp;7.2: Préparer les mesures positives et ajuster le modèle linéair
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="13">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>Intercept      -2.152447
 porosity_pct    0.179803
 dtype: float64</code></pre>
@@ -805,6 +811,28 @@ dtype: float64</code></pre>
 <p>Remplacez <span class="math inline">\(\beta_0\)</span> et <span class="math inline">\(\beta_1\)</span> dans l’<a href="#eq-gres-regression-modele" class="quarto-xref">Équation&nbsp;<span>7.1</span></a> par leurs estimations obtenues dans <code>modele.params</code>. Quelle variable est prédite et quelle variable sert de prédicteur?</p>
 </div>
 </div>
+<div id="sol-gres-regression-equation" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 7.1</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Le modèle estimé est approximativement</p>
+<p><span class="math display">\[
+\widehat{\log_{10}(k)}=-2.15+0.180\,\phi,
+\]</span></p>
+<p>où <span class="math inline">\(k\)</span> est la perméabilité en mD et <span class="math inline">\(\phi\)</span> la porosité en pourcentage. Le modèle prédit donc la log-perméabilité à partir de la porosité.</p>
+<p>Retour à la <a href="#exr-gres-regression-equation" class="quarto-xref">question&nbsp;<span>7.1</span></a></p>
+</div>
+</div>
+</div>
 <section id="sec-gres-regression-pente" class="level3" data-number="7.2.1">
 <h3 data-number="7.2.1" class="anchored" data-anchor-id="sec-gres-regression-pente"><span class="header-section-number">7.2.1</span> Interpréter la pente dans l’unité scientifique</h3>
 <p>La pente vaut environ 0.180 unité log₁₀ par point de pourcentage de porosité. Sur l’échelle originale, une différence additive en logarithme devient un facteur multiplicatif:</p>
@@ -812,7 +840,7 @@ dtype: float64</code></pre>
 \frac{\widehat{k}(\phi+1)}{\widehat{k}(\phi)}=10^{\widehat{\beta}_1}.
 \tag{7.2}\]</span></span></p>
 <p>L’ordonnée à l’origine correspond à la valeur prédite pour une porosité nulle. Comme 0 % est loin du domaine observé dans ce jeu de données, elle sert à positionner mathématiquement la droite mais ne doit pas être interprétée comme une mesure de roche compacte.</p>
-<div id="8c1f5907" class="cell" data-execution_count="4">
+<div id="e71b61c4" class="cell" data-execution_count="4">
 <div id="lst-gres-regression-pente" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -909,6 +937,24 @@ Astuce&nbsp;7.1: Afficher des résultats avec une f-string
 <p>Interprétez le facteur obtenu pour deux échantillons dont la porosité diffère d’un point de pourcentage. Pourquoi cette interprétation décrit-elle une moyenne plutôt qu’une règle exacte?</p>
 </div>
 </div>
+<div id="sol-gres-regression-pente" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 7.2</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Le modèle associe un point de pourcentage de porosité supplémentaire à une perméabilité moyenne multipliée par environ 1.51. Deux échantillons individuels peuvent s’écarter fortement de ce facteur, car la connectivité, les goulots de pores et la minéralogie ne figurent pas dans le modèle.</p>
+<p>Retour à la <a href="#exr-gres-regression-pente" class="quarto-xref">question&nbsp;<span>7.2</span></a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-gres-regression-residus" class="level3" data-number="7.2.2">
 <h3 data-number="7.2.2" class="anchored" data-anchor-id="sec-gres-regression-residus"><span class="header-section-number">7.2.2</span> Représenter la droite et calculer les résidus</h3>
@@ -918,7 +964,7 @@ e_i=Y_i-\widehat{Y}_i,
 \tag{7.3}\]</span></span></p>
 <p>où <span class="math inline">\(Y_i\)</span> est la valeur observée. Un résidu positif indique une roche plus perméable que prévu par sa seule porosité; un résidu négatif indique l’inverse.</p>
 <p>Les attributs <code>.fittedvalues</code> et <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>.resid</code></a> donnent ces deux quantités. <a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) affiche les mesures et <a href="../appendices/doc_visualisation.html#seaborn-lineplot"><code>sns.lineplot()</code></a> trace les valeurs ajustées après leur tri.</p>
-<div id="19048b38" class="cell" data-execution_count="5">
+<div id="b1a1b2cb" class="cell" data-execution_count="5">
 <div id="lst-gres-regression-droite-residus" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-droite-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -981,7 +1027,7 @@ Listing&nbsp;7.4: Visualiser la droite ajustée et calculer les résidus.
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="15">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 
 
@@ -1051,6 +1097,24 @@ Listing&nbsp;7.4: Visualiser la droite ajustée et calculer les résidus.
 <p>Repérez un résidu positif et un résidu négatif. Quelle interprétation géologique pouvez-vous leur donner sans conclure immédiatement à une erreur de mesure?</p>
 </div>
 </div>
+<div id="sol-gres-regression-residus" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 7.3</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>À porosité donnée, un résidu positif correspond à un réseau laissant circuler le fluide plus facilement que la tendance moyenne; un résidu négatif peut indiquer une connectivité plus faible ou des goulots plus étroits. Une erreur analytique reste possible, mais les résidus peuvent aussi porter l’information sur des mécanismes absents du modèle.</p>
+<p>Retour à la <a href="#exr-gres-regression-residus" class="quarto-xref">question&nbsp;<span>7.3</span></a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-gres-regression-r2" class="level3" data-number="7.2.3">
 <h3 data-number="7.2.3" class="anchored" data-anchor-id="sec-gres-regression-r2"><span class="header-section-number">7.2.3</span> Quantifier la part de variation décrite</h3>
@@ -1061,7 +1125,7 @@ R^2=1-\frac{\sum_{i=1}^{n}(Y_i-\widehat{Y}_i)^2}
 \tag{7.4}\]</span></span></p>
 <p>où <span class="math inline">\(\bar{Y}\)</span> est la moyenne des log-perméabilités. <span class="math inline">\(R^2\)</span> mesure la proportion de la variation <strong>observée dans cet échantillon</strong> que la droite décrit.</p>
 <p>Ce résultat doit être relié à la corrélation de Pearson calculée en semaine 6 (<a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref"><span>Section 6.2.4.1</span></a>). Dans une régression linéaire simple avec un seul prédicteur et une ordonnée à l’origine, <span class="math inline">\(R^2=r^2\)</span>. Nous avions trouvé <span class="math inline">\(r\approx0.90\)</span>; son carré vaut environ 0.81. Les nombres diffèrent parce qu’ils répondent à deux questions: <span class="math inline">\(r\)</span> conserve le signe et mesure la force d’une association linéaire, tandis que <span class="math inline">\(R^2\)</span> est positif et mesure la proportion de variation de la réponse décrite par la droite.</p>
-<div id="682f3986" class="cell" data-execution_count="6">
+<div id="ca09dc31" class="cell" data-execution_count="6">
 <div id="lst-gres-regression-r2" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-r2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1104,11 +1168,29 @@ n = 34</code></pre>
 <p>Interprétez <span class="math inline">\(R^2\approx0.81\)</span>. Peut-on écrire que la porosité « cause 81 % » de la perméabilité?</p>
 </div>
 </div>
+<div id="sol-gres-regression-r2" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 7.4</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dans ces 34 mesures positives, la droite fondée sur la porosité décrit environ 81 % de la variation de la log-perméabilité autour de sa moyenne. Ce nombre ne partitionne pas les causes physiques et ne démontre pas que la porosité produit 81 % de la perméabilité.</p>
+<p>Retour à la <a href="#exr-gres-regression-r2" class="quarto-xref">question&nbsp;<span>7.4</span></a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-gres-regression-ic-pente" class="level3" data-number="7.2.4">
 <h3 data-number="7.2.4" class="anchored" data-anchor-id="sec-gres-regression-ic-pente"><span class="header-section-number">7.2.4</span> Estimer l’incertitude sur la pente</h3>
 <p>La pente calculée dépend des échantillons disponibles. Son intervalle de confiance décrit les valeurs de la pente de population compatibles avec le modèle et les données. La méthode <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>.conf_int()</code></a> renvoie les intervalles de tous les coefficients.</p>
-<div id="06357b09" class="cell" data-execution_count="7">
+<div id="47706f65" class="cell" data-execution_count="7">
 <div id="lst-gres-regression-ic-pente" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-ic-pente-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1161,6 +1243,24 @@ Facteur par point de porosité : [1.41, 1.63]</code></pre>
 </div>
 <div class="callout-body-container callout-body">
 <p>L’intervalle contient-il zéro? Quelle plage de facteurs de perméabilité est compatible avec une augmentation d’un point de porosité?</p>
+</div>
+</div>
+<div id="sol-gres-regression-ic-pente" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 7.5</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>L’intervalle est approximativement <span class="math inline">\([0.149;0.211]\)</span> et ne contient pas zéro. Il correspond à un facteur d’environ 1.41 à 1.63 par point de pourcentage de porosité, dans le cadre du modèle et de l’échantillon étudié.</p>
+<p>Retour à la <a href="#exr-gres-regression-ic-pente" class="quarto-xref">question&nbsp;<span>7.5</span></a></p>
+</div>
 </div>
 </div>
 </section>
@@ -1230,7 +1330,7 @@ Figure&nbsp;7.2: Moyenne ajustée, intervalle de confiance de la moyenne et inte
 </div>
 </div>
 <p>Pour obtenir les bornes numériques à 20% de porosité, nous utilisons les mêmes <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>pd.DataFrame()</code></a> et <a href="../appendices/doc_statsmodels.html#statsmodels-prediction"><code>get_prediction().summary_frame()</code></a> avec une seule valeur. Dans <a href="#lst-gres-regression-intervalles-20pct" class="quarto-xref">Listing&nbsp;<span>7.7</span></a>, <code>mean_ci_lower</code> et <code>mean_ci_upper</code> encadrent la moyenne; <code>obs_ci_lower</code> et <code>obs_ci_upper</code> encadrent une nouvelle observation.</p>
-<div id="5559b458" class="cell" data-execution_count="9">
+<div id="511c446c" class="cell" data-execution_count="9">
 <div id="lst-gres-regression-intervalles-20pct" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-intervalles-20pct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1243,7 +1343,7 @@ Listing&nbsp;7.7: Comparer les deux intervalles à 20% de porosité.
 </div>
 </figure>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="19">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div>
 
 
@@ -1289,11 +1389,29 @@ Listing&nbsp;7.7: Comparer les deux intervalles à 20% de porosité.
 <p>Un ingénieur veut estimer la perméabilité d’une carotte encore non mesurée dont la porosité vaut 20 %. Doit-il utiliser l’intervalle de confiance ou l’intervalle de prédiction? Justifiez à partir de la source de variabilité.</p>
 </div>
 </div>
+<div id="sol-gres-regression-intervalles" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 7.6</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Il doit utiliser l’intervalle de prédiction, car il s’intéresse à une roche individuelle. Même si la droite moyenne était connue précisément, cette carotte pourrait s’en écarter à cause de propriétés du réseau poreux absentes du modèle.</p>
+<p>Retour à la <a href="#exr-gres-regression-intervalles" class="quarto-xref">question&nbsp;<span>7.6</span></a></p>
+</div>
+</div>
+</div>
 </section>
 <section id="sec-gres-regression-predire" class="level3" data-number="7.2.6">
 <h3 data-number="7.2.6" class="anchored" data-anchor-id="sec-gres-regression-predire"><span class="header-section-number">7.2.6</span> Prévoir sans extrapoler</h3>
 <p>La régression permet une prédiction numérique, mais seulement dans le domaine où le modèle a été confronté aux données. Nous reprenons le résultat à 20% de porosité calculé dans <a href="#lst-gres-regression-intervalles-20pct" class="quarto-xref">Listing&nbsp;<span>7.7</span></a>; la retransformation <code>10 ** valeur</code> le rend dans l’unité originale.</p>
-<div id="88b1dcc6" class="cell" data-execution_count="10">
+<div id="78939c09" class="cell" data-execution_count="10">
 <div id="lst-gres-regression-predire" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-regression-predire-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1320,7 +1438,7 @@ Listing&nbsp;7.8: Prédire la perméabilité d’une roche de 20 % de porosité.
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="20">
+<div class="cell-output cell-output-display" data-execution_count="10">
 <div>
 
 
@@ -1362,6 +1480,24 @@ Listing&nbsp;7.8: Prédire la perméabilité d’une roche de 20 % de porosité.
 </div>
 <div class="callout-body-container callout-body">
 <p>Serait-il défendable d’appliquer directement ce modèle à une roche de 2 % ou de 40 % de porosité? Que faudrait-il vérifier avant d’utiliser le modèle pour un autre bassin sédimentaire?</p>
+</div>
+</div>
+<div id="sol-gres-regression-extrapolation" class="callout callout-style-default callout-answer callout-titled proof solution">
+<p><span class="proof-title"><em>Solution 7.7</em>. </span></p>
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Answer</span>Réponse
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Ces porosités sont hors du domaine observé: la droite n’a pas été testée dans ces conditions et la relation pourrait y changer. Pour un autre bassin, il faudrait vérifier la lithologie, la diagenèse, les méthodes de mesure et la présence de valeurs comparables avant toute généralisation.</p>
+<p>Retour à la <a href="#exr-gres-regression-extrapolation" class="quarto-xref">question&nbsp;<span>7.7</span></a></p>
+</div>
 </div>
 </div>
 </section>
