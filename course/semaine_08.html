@@ -673,7 +673,7 @@ window.Quarto = {
 <section id="sec-gres-diagnostic-reproduire" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="sec-gres-diagnostic-reproduire"><span class="header-section-number">8.2.1</span> Reconstruire exactement le modèle évalué</h3>
 <p>Un diagnostic doit porter sur le même échantillon, la même transformation et la même équation que le modèle original. Modifier silencieusement l’une de ces étapes empêcherait de relier les erreurs aux résultats de la semaine 7 (<a href="semaine_07.html#sec-gres-regression-pente" class="quarto-xref"><span>Section 7.2.1</span></a>). Nous réutilisons donc <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>), <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>), <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-tables" class="quarto-xref"><span>Section 3.2.5</span></a>) et <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.1.1</span></a>) tels qu’ils ont été documentés dans la préparation du modèle (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.1.2</span></a>), puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.1.2</span></a>) ajuste la même formule.</p>
-<div id="8bd68a55" class="cell" data-execution_count="1">
+<div id="41fd37e9" class="cell" data-execution_count="1">
 <div id="lst-gres-diagnostic-modele" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-modele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -755,7 +755,7 @@ Listing&nbsp;8.1: Reproduire le modèle porosité–log-perméabilité.
 </ul>
 <p>Cette vérification complète deux résultats antérieurs: la corrélation de Pearson (<a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref"><span>Section 6.2.4.1</span></a>) mesurait une association globale de <span class="math inline">\(r\approx0.90\)</span>, puis la régression simple (<a href="semaine_07.html#sec-gres-regression-r2" class="quarto-xref"><span>Section 7.2.3</span></a>) donnait <span class="math inline">\(R^2\approx0.81=r^2\)</span>. Ces valeurs élevées ne montrent pas <strong>si</strong> ni <strong>où</strong> le modèle échoue. Comme elles résument tout l’échantillon par un seul nombre, une courbure locale, une variance croissante ou un groupe systématiquement décalé peuvent rester invisibles. Les résidus replacent donc la qualité globale du modèle dans la structure réelle des erreurs.</p>
 <p><a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) affiche les résidus et <a href="../appendices/doc_visualisation.html#matplotlib-axhline"><code>ax.axhline()</code></a> trace la ligne zéro.</p>
-<div id="3abc55b1" class="cell" data-execution_count="2">
+<div id="0270db9e" class="cell" data-execution_count="2">
 <div id="lst-gres-diagnostic-residus" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -848,7 +848,7 @@ Avertissement&nbsp;8.1: Quelles hypothèses faut-il vérifier?
 <li><strong>Le graphique quantile–quantile (Q–Q)</strong> aide à vérifier si les erreurs sont approximativement normales. Si les points suivent à peu près une droite, les résidus sont compatibles avec cette hypothèse. Une courbure nette ou des écarts aux extrémités indiquent des différences avec une loi normale.</li>
 </ul>
 <p>La fonction <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>sm.qqplot()</code></a> trace le graphique Q–Q.</p>
-<div id="41100461" class="cell" data-execution_count="3">
+<div id="f4be0d89" class="cell" data-execution_count="3">
 <div id="lst-gres-diagnostic-distribution" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -934,7 +934,7 @@ Listing&nbsp;8.3: Comparer la distribution des résidus à une référence norma
 <section id="sec-gres-diagnostic-champs" class="level3" data-number="8.2.4">
 <h3 data-number="8.2.4" class="anchored" data-anchor-id="sec-gres-diagnostic-champs"><span class="header-section-number">8.2.4</span> Comparer les résidus entre champs</h3>
 <p>Si les résidus d’un champ sont systématiquement positifs ou négatifs, la porosité seule n’en capture peut-être pas toutes les propriétés. Un boxplot par champ permet d’explorer cette possibilité. Il faut cependant conserver les limites identifiées en semaine 6 (<a href="semaine_06.html#sec-gres-correlation-groupes" class="quarto-xref"><span>Section 6.2.6</span></a>): les champs n’ont ni les mêmes effectifs ni exactement le même domaine de porosité.</p>
-<div id="eab10e44" class="cell" data-execution_count="4">
+<div id="c50df59b" class="cell" data-execution_count="4">
 <div id="lst-gres-diagnostic-residus-champs" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-residus-champs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1032,7 +1032,7 @@ D_i = \frac{\displaystyle\sum_{j=1}^{n}
 </ul>
 <p><strong>On retire un point, puis on mesure combien les prédictions changent pour l’ensemble des observations.</strong> Plus <span class="math inline">\(D_i\)</span> est grand, plus ce point influence l’ajustement. Ici, les valeurs prédites sont des log-perméabilités.</p>
 <p><a href="../appendices/doc_statsmodels.html#statsmodels-influence"><code>get_influence().summary_frame()</code></a> calcule les diagnostics de chaque ligne. Nous ajoutons la colonne <code>cooks_d</code> au tableau pour retrouver les échantillons concernés. <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> (<a href="semaine_02.html#sec-volcans-trier-observations" class="quarto-xref"><span>Section 2.2.2.4</span></a>) classe les observations, puis <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a> (<a href="semaine_02.html#sec-volcans-inspecter-tableau" class="quarto-xref"><span>Section 2.2.2</span></a>) conserve les cinq premières.</p>
-<div id="32b6c50e" class="cell" data-execution_count="5">
+<div id="03aa8333" class="cell" data-execution_count="5">
 <div id="lst-gres-diagnostic-cook" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-cook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1146,7 +1146,7 @@ Listing&nbsp;8.5: Repérer les observations qui influencent le plus la droite.
 </div>
 <p>Le nuage de points ci-dessous reprend la porosité et la log-perméabilité. Avec <a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a>, <code>size="cooks_d"</code> fait varier la taille des points selon la distance de Cook: <strong>les plus gros points sont les plus influents</strong>. La couleur distingue les champs.</p>
 <div id="cell-fig-gres-diagnostic-cook-scatter" class="cell" data-execution_count="6">
-<div id="lst-gres-diagnostic-cook-scatter" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
+<div id="lst-gres-diagnostic-cook-scatter" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-summary="Afficher le code" data-code-fold="true">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-cook-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Listing&nbsp;8.6: Afficher l’influence des observations par la taille des points.
@@ -1228,7 +1228,7 @@ Figure&nbsp;8.1: Porosité et log-perméabilité: la taille des points représen
 <section id="sec-gres-diagnostic-sensibilite" class="level3" data-number="8.2.6">
 <h3 data-number="8.2.6" class="anchored" data-anchor-id="sec-gres-diagnostic-sensibilite"><span class="header-section-number">8.2.6</span> Vérifier si un seul point change la conclusion</h3>
 <p>Refaisons le calcul sans le point le plus influent pour voir si la conclusion change. C’est une <strong>analyse de sensibilité</strong>: elle sert à vérifier la stabilité du résultat, pas à choisir celui qui nous arrange. <a href="../appendices/doc_pandas.html#pandas-idxmax"><code>idxmax()</code></a> repère l’index de la plus grande distance de Cook et <a href="../appendices/doc_pandas.html#pandas-drop"><code>drop()</code></a> crée un tableau sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et <span class="math inline">\(R^2\)</span> dans un <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>DataFrame</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>).</p>
-<div id="40adf8fb" class="cell" data-execution_count="7">
+<div id="dd6281ca" class="cell" data-execution_count="7">
 <div id="lst-gres-diagnostic-sensibilite" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-sensibilite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
