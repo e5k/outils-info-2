@@ -130,29 +130,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-  document
-    .querySelectorAll('.quarto-other-links a[href$=".ipynb"]')
-    .forEach((link) => link.setAttribute("download", ""));
-});
-</script>
-<meta name="quarto:status" content="draft">
+<style>.quarto-other-links { display: none !important; }</style>
 <style>
-div.callout-answer.callout {
-  border-left-color: #2e8b57;
-}
-div.callout-answer.callout-style-default .callout-header {
-  background-color: rgba(46, 139, 87, 0.13);
-}
-div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f058' !important;
-  background-image: none;
-}
 div.callout-question.callout {
   border-left-color: #6f42c1;
 }
@@ -165,6 +144,20 @@ div.callout-question.callout-style-default .callout-icon::before, div.callout-qu
   font-weight: 900;
   font-style: normal;
   content: '\f059' !important;
+  background-image: none;
+}
+div.callout-answer.callout {
+  border-left-color: #2e8b57;
+}
+div.callout-answer.callout-style-default .callout-header {
+  background-color: rgba(46, 139, 87, 0.13);
+}
+div.callout-answer .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-answer.callout-style-default .callout-icon::before, div.callout-answer.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f058' !important;
   background-image: none;
 }
 </style>
@@ -368,7 +361,7 @@ window.Quarto = {
   </script>
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Brouillon</div>
+  <header id="quarto-header" class="headroom fixed-top">
   <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -628,10 +621,10 @@ window.Quarto = {
   <li><a href="#sec-gres-diagnostic-reproduire" id="toc-sec-gres-diagnostic-reproduire" class="nav-link" data-scroll-target="#sec-gres-diagnostic-reproduire"><span class="header-section-number">8.2.1</span> Reconstruire exactement le modèle évalué</a></li>
   <li><a href="#sec-gres-diagnostic-residus" id="toc-sec-gres-diagnostic-residus" class="nav-link" data-scroll-target="#sec-gres-diagnostic-residus"><span class="header-section-number">8.2.2</span> Rechercher une structure dans les résidus</a></li>
   <li><a href="#sec-gres-diagnostic-distribution" id="toc-sec-gres-diagnostic-distribution" class="nav-link" data-scroll-target="#sec-gres-diagnostic-distribution"><span class="header-section-number">8.2.3</span> Examiner la distribution des erreurs</a></li>
-  <li><a href="#sec-gres-diagnostic-champs" id="toc-sec-gres-diagnostic-champs" class="nav-link" data-scroll-target="#sec-gres-diagnostic-champs"><span class="header-section-number">8.2.4</span> Tester l’existence d’une structure géologique résiduelle</a></li>
+  <li><a href="#sec-gres-diagnostic-champs" id="toc-sec-gres-diagnostic-champs" class="nav-link" data-scroll-target="#sec-gres-diagnostic-champs"><span class="header-section-number">8.2.4</span> Comparer les résidus entre champs</a></li>
   <li><a href="#sec-gres-diagnostic-influence" id="toc-sec-gres-diagnostic-influence" class="nav-link" data-scroll-target="#sec-gres-diagnostic-influence"><span class="header-section-number">8.2.5</span> Identifier les observations influentes</a></li>
-  <li><a href="#sec-gres-diagnostic-sensibilite" id="toc-sec-gres-diagnostic-sensibilite" class="nav-link" data-scroll-target="#sec-gres-diagnostic-sensibilite"><span class="header-section-number">8.2.6</span> Quantifier la sensibilité de la conclusion</a></li>
-  <li><a href="#sec-gres-diagnostic-validite" id="toc-sec-gres-diagnostic-validite" class="nav-link" data-scroll-target="#sec-gres-diagnostic-validite"><span class="header-section-number">8.2.7</span> Formuler le domaine de validité</a></li>
+  <li><a href="#sec-gres-diagnostic-sensibilite" id="toc-sec-gres-diagnostic-sensibilite" class="nav-link" data-scroll-target="#sec-gres-diagnostic-sensibilite"><span class="header-section-number">8.2.6</span> Vérifier si un seul point change la conclusion</a></li>
+  <li><a href="#sec-gres-diagnostic-validite" id="toc-sec-gres-diagnostic-validite" class="nav-link" data-scroll-target="#sec-gres-diagnostic-validite"><span class="header-section-number">8.2.7</span> Préciser à quelles données le résultat s’applique</a></li>
   </ul></li>
   <li><a href="#sec-gres-diagnostic-questions-supplementaires" id="toc-sec-gres-diagnostic-questions-supplementaires" class="nav-link" data-scroll-target="#sec-gres-diagnostic-questions-supplementaires"><span class="header-section-number">8.3</span> Questions de recherche supplémentaires</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">8.4</span> Conclusion</a>
@@ -666,12 +659,12 @@ window.Quarto = {
 
 <section id="introduction" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">8.1</span> Introduction</h2>
-<p>La <a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref">semaine 7&nbsp;<span>7.1.2</span></a> a ajusté une droite reliant porosité et log-perméabilité. Une équation, une petite valeur <span class="math inline">\(p\)</span> ou un <span class="math inline">\(R^2\)</span> élevé ne suffisent pourtant pas à valider un modèle. Les erreurs du modèle doivent encore être examinées: leur structure indique si la droite simplifie raisonnablement les données ou si elle masque un mécanisme important.</p>
-<p>Les <strong>résidus</strong> ne sont donc pas des déchets à éliminer. Dans ce jeu de grès, ils représentent la part de log-perméabilité que la porosité seule ne décrit pas. Ils peuvent révéler une non-linéarité, une dispersion changeante, un effet de groupe, une mesure inhabituelle ou des propriétés physiques absentes telles que la taille et la connectivité des goulots de pores.</p>
+<p>La <a href="../course/semaine_07.html">semaine 7</a> a ajusté une droite reliant porosité et log-perméabilité en utilisant la méthode des moindres carrés implémentée dans <code>statsmodels</code>. Une équation, une petite valeur <span class="math inline">\(p\)</span> ou un <span class="math inline">\(R^2\)</span> élevé ne suffisent pas à valider un modèle. <strong>Les erreurs du modèle doivent être examinées</strong>: leur structure indique si la droite simplifie raisonnablement les données ou si elle masque un mécanisme important.</p>
+<p>Les <strong>résidus</strong> ne doivent pas être ignorés. Dans ce jeu de données, ils représentent la part de log-perméabilité que la porosité seule ne décrit pas. Ils peuvent révéler une non-linéarité, une dispersion changeante, un effet de groupe, une mesure inhabituelle ou des propriétés physiques absentes telles que la taille et la connectivité des goulots de pores.</p>
 <section id="question-fil-rouge" class="level3" data-number="8.1.1">
 <h3 data-number="8.1.1" class="anchored" data-anchor-id="question-fil-rouge"><span class="header-section-number">8.1.1</span> Question fil rouge</h3>
 <blockquote class="blockquote">
-<p>La relation porosité–perméabilité est-elle suffisamment stable pour résumer ces échantillons, et quelles observations ou structures limitent son interprétation?</p>
+<p>La droite décrit-elle bien la relation porosité–perméabilité? Où fonctionne-t-elle moins bien, et pourquoi?</p>
 </blockquote>
 </section>
 </section>
@@ -679,8 +672,8 @@ window.Quarto = {
 <h2 data-number="8.2" class="anchored" data-anchor-id="exercise"><span class="header-section-number">8.2</span> Exercise</h2>
 <section id="sec-gres-diagnostic-reproduire" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="sec-gres-diagnostic-reproduire"><span class="header-section-number">8.2.1</span> Reconstruire exactement le modèle évalué</h3>
-<p>Un diagnostic doit porter sur le même échantillon, la même transformation et la même équation que le modèle original. Modifier silencieusement l’une de ces étapes empêcherait de relier les erreurs aux résultats de la <a href="semaine_07.html#sec-gres-regression-pente" class="quarto-xref">semaine 7&nbsp;<span>7.2.1</span></a>. Nous réutilisons donc <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>), <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>), <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-tables" class="quarto-xref"><span>Section 3.2.5</span></a>) et <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.1.1</span></a>) tels qu’ils ont été documentés dans la <a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref">préparation du modèle&nbsp;<span>7.1.2</span></a>, puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.1.2</span></a>) ajuste la même formule.</p>
-<div id="ba66a7ff" class="cell" data-execution_count="1">
+<p>Un diagnostic doit porter sur le même échantillon, la même transformation et la même équation que le modèle original. Modifier silencieusement l’une de ces étapes empêcherait de relier les erreurs aux résultats de la semaine 7 (<a href="semaine_07.html#sec-gres-regression-pente" class="quarto-xref"><span>Section 7.2.1</span></a>). Nous réutilisons donc <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>), <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>), <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-tables" class="quarto-xref"><span>Section 3.2.5</span></a>) et <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.1.1</span></a>) tels qu’ils ont été documentés dans la préparation du modèle (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.1.2</span></a>), puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.1.2</span></a>) ajuste la même formule.</p>
+<div id="8bd68a55" class="cell" data-execution_count="1">
 <div id="lst-gres-diagnostic-modele" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-modele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -733,7 +726,7 @@ Listing&nbsp;8.1: Reproduire le modèle porosité–log-perméabilité.
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="6">6</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="18,19" data-code-annotation="6">Stockez les prédictions moyennes et leurs écarts observés.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="18,19" data-code-annotation="6">Ajoutez au tableau les valeurs prédites et les résidus (valeur observée − valeur prédite).</span>
 </dd>
 </dl>
 </div>
@@ -749,34 +742,20 @@ Listing&nbsp;8.1: Reproduire le modèle porosité–log-perméabilité.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Comparez la pente et <span class="math inline">\(R^2\)</span> aux résultats des <a href="semaine_07.html#sec-gres-regression-pente" class="quarto-xref">Listings 2 et 5 de la semaine 7&nbsp;<span>7.2.1</span></a>. Pourquoi cette vérification précède-t-elle tout diagnostic?</p>
-</div>
-</div>
-<div id="sol-gres-diagnostic-reproduire" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 8.1</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>La pente doit rester proche de 0.180 et <span class="math inline">\(R^2\)</span> de 0.81. Si ces valeurs changent, l’échantillon, la transformation ou la formule n’est plus identique; les diagnostics ne décriraient alors pas le modèle discuté précédemment.</p>
-<p>Retour à la <a href="#exr-gres-diagnostic-reproduire" class="quarto-xref">question&nbsp;<span>8.1</span></a></p>
-</div>
+<p>Comparez la pente et <span class="math inline">\(R^2\)</span> aux résultats de la semaine 7 (<a href="semaine_07.html#lst-gres-regression-preparer" class="quarto-xref">Listing&nbsp;<span>7.2</span></a> et <a href="semaine_07.html#lst-gres-regression-r2" class="quarto-xref">Listing&nbsp;<span>7.5</span></a>). Pourquoi cette vérification précède-t-elle tout diagnostic?</p>
 </div>
 </div>
 </section>
 <section id="sec-gres-diagnostic-residus" class="level3" data-number="8.2.2">
 <h3 data-number="8.2.2" class="anchored" data-anchor-id="sec-gres-diagnostic-residus"><span class="header-section-number">8.2.2</span> Rechercher une structure dans les résidus</h3>
-<p>Le graphique résidus–valeurs ajustées confronte directement les erreurs à la réponse prédite. Pour un modèle linéaire raisonnable, les résidus doivent former un nuage sans courbure systématique autour de zéro et avec une dispersion approximativement stable. Une forme en arc indique une relation moyenne non linéaire; un entonnoir suggère que la variance des erreurs change avec la prédiction.</p>
-<p>Cette vérification complète deux résultats antérieurs: la <a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref">corrélation de Pearson&nbsp;<span>6.2.4.1</span></a> mesurait une association globale de <span class="math inline">\(r\approx0.90\)</span>, puis la <a href="semaine_07.html#sec-gres-regression-r2" class="quarto-xref">régression simple&nbsp;<span>7.2.3</span></a> donnait <span class="math inline">\(R^2\approx0.81=r^2\)</span>. Ces valeurs élevées ne montrent pas <strong>où</strong> le modèle échoue. Comme elles résument tout l’échantillon par un seul nombre, une courbure locale, une variance croissante ou un groupe systématiquement décalé peuvent rester invisibles. Les résidus replacent donc la qualité globale du modèle dans la structure réelle des erreurs.</p>
-<p><a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) représente les erreurs et <a href="../appendices/doc_visualisation.html#matplotlib-axhline"><code>ax.axhline()</code></a> marque l’absence d’écart.</p>
-<div id="eba23005" class="cell" data-execution_count="2">
+<p>Le graphique résidus–valeurs ajustées compare les erreurs à la réponse prédite. Pour un modèle linéaire raisonnable, les résidus doivent former <strong>un nuage sans courbure systématique autour de zéro</strong> et avec <strong>une dispersion approximativement stable</strong>:</p>
+<ul>
+<li>Une forme en arc indique une relation moyenne non linéaire;</li>
+<li>Un entonnoir suggère que la variance des erreurs change avec la prédiction.</li>
+</ul>
+<p>Cette vérification complète deux résultats antérieurs: la corrélation de Pearson (<a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref"><span>Section 6.2.4.1</span></a>) mesurait une association globale de <span class="math inline">\(r\approx0.90\)</span>, puis la régression simple (<a href="semaine_07.html#sec-gres-regression-r2" class="quarto-xref"><span>Section 7.2.3</span></a>) donnait <span class="math inline">\(R^2\approx0.81=r^2\)</span>. Ces valeurs élevées ne montrent pas <strong>si</strong> ni <strong>où</strong> le modèle échoue. Comme elles résument tout l’échantillon par un seul nombre, une courbure locale, une variance croissante ou un groupe systématiquement décalé peuvent rester invisibles. Les résidus replacent donc la qualité globale du modèle dans la structure réelle des erreurs.</p>
+<p><a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) affiche les résidus et <a href="../appendices/doc_visualisation.html#matplotlib-axhline"><code>ax.axhline()</code></a> trace la ligne zéro.</p>
+<div id="3abc55b1" class="cell" data-execution_count="2">
 <div id="lst-gres-diagnostic-residus" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -807,15 +786,15 @@ Listing&nbsp;8.2: Examiner les résidus en fonction des valeurs ajustées.
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2">Représentez chaque erreur et conservez le champ comme information contextuelle.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="2">Affichez les résidus et utilisez une couleur par champ.</span>
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="10" data-code-annotation="3">Marquez la valeur attendue en l’absence de biais local.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="10" data-code-annotation="3">Tracez une ligne à zéro.</span>
 </dd>
 <dt data-target-cell="annotated-cell-2" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="11,12,13" data-code-annotation="4">Nommez les quantités et la catégorie.</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="11,12,13" data-code-annotation="4">Nommez les axes et la légende.</span>
 </dd>
 </dl>
 </div>
@@ -838,45 +817,38 @@ Listing&nbsp;8.2: Examiner les résidus en fonction des valeurs ajustées.
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Voyez-vous une courbure ou un entonnoir suffisamment net pour invalider immédiatement la droite? Certaines zones du modèle sont-elles moins bien échantillonnées?</p>
+<p>Voyez-vous une courbure ou une forme en entonnoir? Dans quelles zones y a-t-il peu d’observations?</p>
 </div>
 </div>
-<div id="sol-gres-diagnostic-structure" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 8.2</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Le petit échantillon ne montre pas de structure spectaculaire permettant de rejeter immédiatement la forme linéaire sur l’échelle logarithmique. Les extrémités du domaine contiennent toutefois moins d’observations; l’absence de motif visible n’y constitue pas une preuve de validité.</p>
-<p>Retour à la <a href="#exr-gres-diagnostic-structure" class="quarto-xref">question&nbsp;<span>8.2</span></a></p>
-</div>
-</div>
-</div>
-<div id="wrn-regression-hypotheses-inference" class="callout callout-style-default callout-warning callout-titled" title="Hypothèses utilisées pour l’inférence">
+<div id="wrn-regression-hypotheses-inference" class="callout callout-style-default callout-warning callout-titled" title="Quelles hypothèses faut-il vérifier?">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-Avertissement&nbsp;8.1: Hypothèses utilisées pour l’inférence
+Avertissement&nbsp;8.1: Quelles hypothèses faut-il vérifier?
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les intervalles et tests usuels du modèle supposent notamment une relation moyenne correctement spécifiée, des observations indépendantes et une variance résiduelle approximativement constante. La normalité des résidus concerne surtout la précision des tests et intervalles dans un petit échantillon. Elle ne signifie pas que la porosité ou la perméabilité brute doivent être normales.</p>
+<p>Pour utiliser les tests et les intervalles de confiance de cette régression, on suppose que:</p>
+<ul>
+<li>une droite décrit correctement la relation moyenne;</li>
+<li>les observations sont indépendantes;</li>
+<li>la dispersion des erreurs reste à peu près constante.</li>
+</ul>
+<p>Avec un petit échantillon, les tests et intervalles classiques supposent aussi des erreurs approximativement normales. <strong>Cette hypothèse concerne les erreurs du modèle, pas la porosité ni la perméabilité brute.</strong></p>
 </div>
 </div>
 </section>
 <section id="sec-gres-diagnostic-distribution" class="level3" data-number="8.2.3">
 <h3 data-number="8.2.3" class="anchored" data-anchor-id="sec-gres-diagnostic-distribution"><span class="header-section-number">8.2.3</span> Examiner la distribution des erreurs</h3>
-<p>Une distribution très asymétrique ou dominée par quelques erreurs extrêmes peut rendre les intervalles fondés sur un petit échantillon fragiles. L’histogramme décrit la forme; le graphique quantile–quantile compare les résidus ordonnés aux quantiles d’une distribution normale. <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>statsmodels.api.qqplot()</code></a> fournit ce second diagnostic.</p>
-<div id="2635af23" class="cell" data-execution_count="3">
+<p>Avec peu d’observations, des erreurs très asymétriques ou quelques valeurs extrêmes peuvent rendre les intervalles de confiance peu fiables. Pour les repérer, examinons deux graphiques:</p>
+<ul>
+<li><strong>L’histogramme</strong> montre la distribution des résidus: est-elle symétrique? Y a-t-il des valeurs extrêmes?</li>
+<li><strong>Le graphique quantile–quantile (Q–Q)</strong> aide à vérifier si les erreurs sont approximativement normales. Si les points suivent à peu près une droite, les résidus sont compatibles avec cette hypothèse. Une courbure nette ou des écarts aux extrémités indiquent des différences avec une loi normale.</li>
+</ul>
+<p>La fonction <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>sm.qqplot()</code></a> trace le graphique Q–Q.</p>
+<div id="41100461" class="cell" data-execution_count="3">
 <div id="lst-gres-diagnostic-distribution" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -909,19 +881,19 @@ Listing&nbsp;8.3: Comparer la distribution des résidus à une référence norma
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Importez les graphiques statistiques de Statsmodels.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Importez le module de Statsmodels qui contient <code>qqplot()</code>.</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="2">Créez deux axes dans une même figure, comme introduit en <a href="semaine_04.html#sec-tsunamis-description-subplots" class="quarto-xref">semaine 4&nbsp;<span>4.2.7</span></a>.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="2">Créez deux axes dans une même figure, comme introduit en semaine 4 (<a href="semaine_04.html#sec-tsunamis-description-subplots" class="quarto-xref"><span>Section 4.2.7</span></a>).</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="3">Représentez la distribution empirique des erreurs.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="5" data-code-annotation="3">Tracez l’histogramme des résidus.</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="14" data-code-annotation="4">Comparez leurs quantiles à une référence normale.</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="14" data-code-annotation="4">Tracez le graphique Q–Q pour comparer les résidus à une loi normale.</span>
 </dd>
 </dl>
 </div>
@@ -936,6 +908,14 @@ Listing&nbsp;8.3: Comparer la distribution des résidus à une référence norma
 </div>
 </div>
 </div>
+<p><strong>Comment lire les axes du graphique Q–Q?</strong></p>
+<p>Chaque point compare deux valeurs qui occupent le même rang dans leur distribution:</p>
+<ul>
+<li><strong>Axe horizontal:</strong> les quantiles théoriques d’une loi normale de moyenne 0 et d’écart-type 1.</li>
+<li><strong>Axe vertical:</strong> les résidus observés, classés du plus petit au plus grand, dans leur unité d’origine.</li>
+</ul>
+<p>Par exemple, <strong>−1.5 sur l’axe horizontal ne signifie pas une probabilité négative</strong>. C’est une valeur située 1.5 écart-type sous la moyenne de la loi normale. Environ <strong>6.7 %</strong> des valeurs de cette loi sont inférieures à −1.5. Un point proche de cette abscisse compare donc le résidu situé vers le <strong>6.7ᵉ percentile</strong> aux données attendues à ce rang sous une loi normale.</p>
+<p>Autrement dit, le graphique compare les petites valeurs entre elles, puis les valeurs centrales, puis les grandes valeurs. Si les points suivent à peu près une droite, la forme de la distribution des résidus ressemble à celle d’une loi normale.</p>
 <div id="exr-gres-diagnostic-normalite" class="callout callout-style-default callout-question callout-titled theorem exercise">
 <p><span class="theorem-title"><strong>Question 8.3</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
@@ -947,32 +927,14 @@ Listing&nbsp;8.3: Comparer la distribution des résidus à une référence norma
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les points s’écartent-ils surtout au centre ou dans les extrémités du graphique quantile–quantile? Pourquoi ne faut-il pas transformer ce diagnostic en verdict binaire « normal / non normal »?</p>
-</div>
-</div>
-<div id="sol-gres-diagnostic-normalite" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 8.3</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Les écarts éventuels se lisent surtout dans les queues, où quelques observations suffisent à déplacer les points. Avec 34 valeurs, le graphique a lui-même une forte incertitude. Il sert à repérer une incompatibilité manifeste, pas à prouver que la distribution réelle est exactement normale.</p>
-<p>Retour à la <a href="#exr-gres-diagnostic-normalite" class="quarto-xref">question&nbsp;<span>8.3</span></a></p>
-</div>
+<p>Les écarts à la droite sont-ils surtout au centre ou aux extrémités du graphique Q–Q? Avec si peu de points, peut-on conclure simplement « normal » ou « non normal »?</p>
 </div>
 </div>
 </section>
 <section id="sec-gres-diagnostic-champs" class="level3" data-number="8.2.4">
-<h3 data-number="8.2.4" class="anchored" data-anchor-id="sec-gres-diagnostic-champs"><span class="header-section-number">8.2.4</span> Tester l’existence d’une structure géologique résiduelle</h3>
-<p>Si les résidus d’un champ sont systématiquement positifs ou négatifs, la porosité seule n’en capture peut-être pas toutes les propriétés. Un boxplot par champ permet d’explorer cette possibilité. Il faut cependant conserver les limites identifiées en <a href="semaine_06.html#sec-gres-correlation-groupes" class="quarto-xref">semaine 6&nbsp;<span>6.2.6</span></a>: les champs n’ont ni les mêmes effectifs ni exactement le même domaine de porosité.</p>
-<div id="ec083c96" class="cell" data-execution_count="4">
+<h3 data-number="8.2.4" class="anchored" data-anchor-id="sec-gres-diagnostic-champs"><span class="header-section-number">8.2.4</span> Comparer les résidus entre champs</h3>
+<p>Si les résidus d’un champ sont systématiquement positifs ou négatifs, la porosité seule n’en capture peut-être pas toutes les propriétés. Un boxplot par champ permet d’explorer cette possibilité. Il faut cependant conserver les limites identifiées en semaine 6 (<a href="semaine_06.html#sec-gres-correlation-groupes" class="quarto-xref"><span>Section 6.2.6</span></a>): les champs n’ont ni les mêmes effectifs ni exactement le même domaine de porosité.</p>
+<div id="eab10e44" class="cell" data-execution_count="4">
 <div id="lst-gres-diagnostic-residus-champs" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-residus-champs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1009,19 +971,19 @@ Listing&nbsp;8.4: Comparer les résidus entre champs sans confondre exploration 
 </dd>
 <dt data-target-cell="annotated-cell-4" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="2" data-code-annotation="2">Résumez la position et la dispersion des erreurs par champ.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="2" data-code-annotation="2">Tracez un boxplot des résidus pour chaque champ.</span>
 </dd>
 <dt data-target-cell="annotated-cell-4" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="9" data-code-annotation="3">Montrez les observations derrière le résumé.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="9" data-code-annotation="3">Ajoutez les points pour voir chaque observation.</span>
 </dd>
 <dt data-target-cell="annotated-cell-4" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="17" data-code-annotation="4">Marquez la valeur prédite sans écart.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="17" data-code-annotation="4">Tracez une ligne à zéro.</span>
 </dd>
 <dt data-target-cell="annotated-cell-4" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-4" data-code-lines="18,19" data-code-annotation="5">Explicitez les axes.</span>
+<span data-code-cell="annotated-cell-4" data-code-lines="18,19" data-code-annotation="5">Nommez les axes.</span>
 </dd>
 </dl>
 </div>
@@ -1043,37 +1005,34 @@ Listing&nbsp;8.4: Comparer les résidus entre champs sans confondre exploration 
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Passer du motif à une hypothèse
+<span class="screen-reader-only">Question</span>Proposer une explication géologique
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Quel champ semble présenter les résidus les plus négatifs? Formulez une hypothèse physique testable et expliquez pourquoi ce graphique ne suffit pas à l’établir.</p>
-</div>
-</div>
-<div id="sol-gres-diagnostic-champs" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 8.4</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Grane présente en moyenne des résidus plus négatifs: à porosité comparable selon le modèle global, ses perméabilités tendent à être plus faibles. Une connectivité différente ou davantage de cimentation serait une hypothèse. Mais le faible effectif et le domaine de porosité propre au champ empêchent de séparer proprement l’effet du champ de celui de l’échantillonnage.</p>
-<p>Retour à la <a href="#exr-gres-diagnostic-champs" class="quarto-xref">question&nbsp;<span>8.4</span></a></p>
-</div>
+<p>Quel champ a les résidus les plus négatifs? Proposez une explication physique et expliquez pourquoi ce graphique ne suffit pas à la confirmer.</p>
 </div>
 </div>
 </section>
 <section id="sec-gres-diagnostic-influence" class="level3" data-number="8.2.5">
 <h3 data-number="8.2.5" class="anchored" data-anchor-id="sec-gres-diagnostic-influence"><span class="header-section-number">8.2.5</span> Identifier les observations influentes</h3>
-<p>Une observation peut avoir un grand résidu, une porosité extrême, ou les deux. La <strong>distance de Cook</strong> combine ces informations pour mesurer combien l’ajustement global changerait si l’observation était retirée. Elle sert à prioriser une vérification, jamais à justifier automatiquement une suppression.</p>
-<p><a href="../appendices/doc_statsmodels.html#statsmodels-influence"><code>get_influence().summary_frame()</code></a> calcule les diagnostics de chaque ligne. Nous retenons ici <code>cooks_d</code> et l’associons à l’identifiant de la carotte. <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> (<a href="semaine_02.html#sec-volcans-trier-observations" class="quarto-xref"><span>Section 2.2.2.4</span></a>) classe les observations, puis <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a> (<a href="semaine_02.html#sec-volcans-inspecter-tableau" class="quarto-xref"><span>Section 2.2.2</span></a>) conserve les cinq premières.</p>
-<div id="4f7c8de3" class="cell" data-execution_count="5">
+<p>Certains points pèsent plus que d’autres sur la droite ajustée. La <strong>distance de Cook</strong> mesure cet effet en combinant la taille du résidu et la position du point parmi les porosités observées. Une grande distance de Cook signale un point à vérifier, pas un point à supprimer automatiquement.</p>
+<p>Pour l’observation <span class="math inline">\(i\)</span>, elle s’écrit:</p>
+<p><span id="eq-gres-diagnostic-cook"><span class="math display">\[
+D_i = \frac{\displaystyle\sum_{j=1}^{n}
+\left(\widehat{y}_j-\widehat{y}_{j(-i)}\right)^2}
+{p\,\widehat{\sigma}^{\,2}}.
+\tag{8.1}\]</span></span></p>
+<p>où:</p>
+<ul>
+<li><span class="math inline">\(\widehat{y}_j\)</span> est la valeur prédite pour l’observation <span class="math inline">\(j\)</span> avec le modèle complet;</li>
+<li><span class="math inline">\(\widehat{y}_{j(-i)}\)</span> est la valeur prédite pour cette même observation après avoir réajusté le modèle sans l’observation <span class="math inline">\(i\)</span>;</li>
+<li><span class="math inline">\(n\)</span> est le nombre d’observations du modèle complet;</li>
+<li><span class="math inline">\(p\)</span> est le nombre de coefficients estimés, ordonnée à l’origine comprise: <strong>ici, <span class="math inline">\(p=2\)</span></strong>;</li>
+<li><span class="math inline">\(\widehat{\sigma}^{\,2}=\sum_{j=1}^{n}e_j^2/(n-p)\)</span> est la variance des erreurs estimée à partir des résidus <span class="math inline">\(e_j\)</span> du modèle complet.</li>
+</ul>
+<p><strong>On retire un point, puis on mesure combien les prédictions changent pour l’ensemble des observations.</strong> Plus <span class="math inline">\(D_i\)</span> est grand, plus ce point influence l’ajustement. Ici, les valeurs prédites sont des log-perméabilités.</p>
+<p><a href="../appendices/doc_statsmodels.html#statsmodels-influence"><code>get_influence().summary_frame()</code></a> calcule les diagnostics de chaque ligne. Nous ajoutons la colonne <code>cooks_d</code> au tableau pour retrouver les échantillons concernés. <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> (<a href="semaine_02.html#sec-volcans-trier-observations" class="quarto-xref"><span>Section 2.2.2.4</span></a>) classe les observations, puis <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a> (<a href="semaine_02.html#sec-volcans-inspecter-tableau" class="quarto-xref"><span>Section 2.2.2</span></a>) conserve les cinq premières.</p>
+<div id="32b6c50e" class="cell" data-execution_count="5">
 <div id="lst-gres-diagnostic-cook" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-cook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1185,67 +1144,40 @@ Listing&nbsp;8.5: Repérer les observations qui influencent le plus la droite.
 </div>
 </div>
 </div>
-<div id="exr-gres-diagnostic-influence" class="callout callout-style-default callout-question callout-titled theorem exercise">
-<p><span class="theorem-title"><strong>Question 8.5</strong></span> &nbsp;</p>
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Question</span>Décider quoi vérifier, pas quoi supprimer
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Pour l’observation la plus influente, quelles informations vérifieriez-vous dans les données originales ou les métadonnées avant d’envisager une analyse de sensibilité?</p>
-</div>
-</div>
-<div id="sol-gres-diagnostic-influence" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 8.5</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Il faut vérifier l’identifiant, l’unité, une éventuelle limite de mesure, la transcription, les conditions expérimentales et le contexte pétrophysique. Si la valeur est valide, son influence est un résultat scientifique: elle indique une région du domaine où peu d’échantillons contraignent fortement la droite.</p>
-<p>Retour à la <a href="#exr-gres-diagnostic-influence" class="quarto-xref">question&nbsp;<span>8.5</span></a></p>
-</div>
-</div>
-</div>
-</section>
-<section id="sec-gres-diagnostic-sensibilite" class="level3" data-number="8.2.6">
-<h3 data-number="8.2.6" class="anchored" data-anchor-id="sec-gres-diagnostic-sensibilite"><span class="header-section-number">8.2.6</span> Quantifier la sensibilité de la conclusion</h3>
-<p>Une analyse de sensibilité ne cherche pas la version donnant le résultat préféré. Elle demande si la conclusion principale dépend d’une seule observation. <a href="../appendices/doc_pandas.html#pandas-idxmax"><code>idxmax()</code></a> repère l’index de la plus grande distance et <a href="../appendices/doc_pandas.html#pandas-drop"><code>drop()</code></a> crée le scénario sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et <span class="math inline">\(R^2\)</span> dans un <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>DataFrame</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>).</p>
-<div id="543de49a" class="cell" data-execution_count="6">
-<div id="lst-gres-diagnostic-sensibilite" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<p>Le nuage de points ci-dessous reprend la porosité et la log-perméabilité. Avec <a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a>, <code>size="cooks_d"</code> fait varier la taille des points selon la distance de Cook: <strong>les plus gros points sont les plus influents</strong>. La couleur distingue les champs.</p>
+<div id="cell-fig-gres-diagnostic-cook-scatter" class="cell" data-execution_count="6">
+<div id="lst-gres-diagnostic-cook-scatter" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored" data-code-fold="true" data-code-summary="Afficher le code">
 <figure class="quarto-float quarto-float-lst figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-sensibilite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Listing&nbsp;8.6: Comparer le modèle complet à un ajustement sans l’observation la plus influente.
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-cook-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;8.6: Afficher l’influence des observations par la taille des points.
 </figcaption>
-<div aria-describedby="lst-gres-diagnostic-sensibilite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>index_max <span class="op">=</span> mesures[<span class="st">"cooks_d"</span>].idxmax()</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2">2</button><span id="annotated-cell-6-2" class="code-annotation-target"><a href="#annotated-cell-6-2"></a>mesures_sans_max <span class="op">=</span> mesures.drop(index<span class="op">=</span>index_max)</span>
-<span id="annotated-cell-6-3"><a href="#annotated-cell-6-3"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="3">3</button><span id="annotated-cell-6-4" class="code-annotation-target"><a href="#annotated-cell-6-4"></a>modele_sans_max <span class="op">=</span> smf.ols(</span>
-<span id="annotated-cell-6-5"><a href="#annotated-cell-6-5"></a>    <span class="st">"log10_permeability_md ~ porosity_pct"</span>,</span>
-<span id="annotated-cell-6-6"><a href="#annotated-cell-6-6"></a>    data<span class="op">=</span>mesures_sans_max,</span>
-<span id="annotated-cell-6-7"><a href="#annotated-cell-6-7"></a>).fit()</span>
-<span id="annotated-cell-6-8"><a href="#annotated-cell-6-8"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="4">4</button><span id="annotated-cell-6-9" class="code-annotation-target"><a href="#annotated-cell-6-9"></a>sensibilite <span class="op">=</span> pd.DataFrame({</span>
-<span id="annotated-cell-6-10"><a href="#annotated-cell-6-10"></a>    <span class="st">"modèle"</span>: [<span class="st">"complet"</span>, <span class="st">"sans le point le plus influent"</span>],</span>
-<span id="annotated-cell-6-11"><a href="#annotated-cell-6-11"></a>    <span class="st">"pente"</span>: [</span>
-<span id="annotated-cell-6-12"><a href="#annotated-cell-6-12"></a>        modele.params[<span class="st">"porosity_pct"</span>],</span>
-<span id="annotated-cell-6-13"><a href="#annotated-cell-6-13"></a>        modele_sans_max.params[<span class="st">"porosity_pct"</span>],</span>
-<span id="annotated-cell-6-14"><a href="#annotated-cell-6-14"></a>    ],</span>
-<span id="annotated-cell-6-15"><a href="#annotated-cell-6-15"></a>    <span class="st">"R2"</span>: [modele.rsquared, modele_sans_max.rsquared],</span>
-<span id="annotated-cell-6-16"><a href="#annotated-cell-6-16"></a>})</span>
-<span id="annotated-cell-6-17"><a href="#annotated-cell-6-17"></a></span>
-<span id="annotated-cell-6-18"><a href="#annotated-cell-6-18"></a>sensibilite</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div aria-describedby="lst-gres-diagnostic-cook-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<details class="code-fold">
+<summary>Afficher le code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-6"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="1">1</button><span id="annotated-cell-6-1" class="code-annotation-target"><a href="#annotated-cell-6-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="fl">4.5</span>))</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="2">2</button><span id="annotated-cell-6-2" class="code-annotation-target"><a href="#annotated-cell-6-2"></a>sns.scatterplot(</span>
+<span id="annotated-cell-6-3"><a href="#annotated-cell-6-3"></a>    data<span class="op">=</span>mesures,</span>
+<span id="annotated-cell-6-4"><a href="#annotated-cell-6-4"></a>    x<span class="op">=</span><span class="st">"porosity_pct"</span>,</span>
+<span id="annotated-cell-6-5"><a href="#annotated-cell-6-5"></a>    y<span class="op">=</span><span class="st">"log10_permeability_md"</span>,</span>
+<span id="annotated-cell-6-6"><a href="#annotated-cell-6-6"></a>    hue<span class="op">=</span><span class="st">"field"</span>,</span>
+<span id="annotated-cell-6-7"><a href="#annotated-cell-6-7"></a>    size<span class="op">=</span><span class="st">"cooks_d"</span>,</span>
+<span id="annotated-cell-6-8"><a href="#annotated-cell-6-8"></a>    sizes<span class="op">=</span>(<span class="dv">35</span>, <span class="dv">350</span>),</span>
+<span id="annotated-cell-6-9"><a href="#annotated-cell-6-9"></a>    alpha<span class="op">=</span><span class="fl">0.8</span>,</span>
+<span id="annotated-cell-6-10"><a href="#annotated-cell-6-10"></a>    ax<span class="op">=</span>ax,</span>
+<span id="annotated-cell-6-11"><a href="#annotated-cell-6-11"></a>)</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-6" data-target-annotation="3">3</button><span id="annotated-cell-6-12" class="code-annotation-target"><a href="#annotated-cell-6-12"></a>droite <span class="op">=</span> mesures.sort_values(<span class="st">"porosity_pct"</span>)</span>
+<span id="annotated-cell-6-13"><a href="#annotated-cell-6-13"></a>ax.plot(</span>
+<span id="annotated-cell-6-14"><a href="#annotated-cell-6-14"></a>    droite[<span class="st">"porosity_pct"</span>],</span>
+<span id="annotated-cell-6-15"><a href="#annotated-cell-6-15"></a>    droite[<span class="st">"valeur_ajustee"</span>],</span>
+<span id="annotated-cell-6-16"><a href="#annotated-cell-6-16"></a>    color<span class="op">=</span><span class="st">"0.2"</span>,</span>
+<span id="annotated-cell-6-17"><a href="#annotated-cell-6-17"></a>    linewidth<span class="op">=</span><span class="fl">1.5</span>,</span>
+<span id="annotated-cell-6-18"><a href="#annotated-cell-6-18"></a>    label<span class="op">=</span><span class="st">"Régression linéaire"</span>,</span>
+<span id="annotated-cell-6-19"><a href="#annotated-cell-6-19"></a>)</span>
+<span id="annotated-cell-6-20"><a href="#annotated-cell-6-20"></a>ax.set_xlabel(<span class="st">"Porosité (%)"</span>)</span>
+<span id="annotated-cell-6-21"><a href="#annotated-cell-6-21"></a>ax.set_ylabel(<span class="st">"log₁₀[perméabilité (mD)]"</span>)</span>
+<span id="annotated-cell-6-22"><a href="#annotated-cell-6-22"></a>ax.legend(bbox_to_anchor<span class="op">=</span>(<span class="fl">1.02</span>, <span class="dv">1</span>), loc<span class="op">=</span><span class="st">"upper left"</span>)</span>
+<span id="annotated-cell-6-23"><a href="#annotated-cell-6-23"></a>fig.tight_layout()</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
 </div>
 </figure>
 </div>
@@ -1253,23 +1185,98 @@ Listing&nbsp;8.6: Comparer le modèle complet à un ajustement sans l’observat
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-6" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Repérez l’index du diagnostic maximal.</span>
+<span data-code-cell="annotated-cell-6" data-code-lines="1" data-code-annotation="1">Créez la figure.</span>
 </dd>
 <dt data-target-cell="annotated-cell-6" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="2" data-code-annotation="2">Créez une copie analytique sans cette ligne, sans modifier les données sources.</span>
+<span data-code-cell="annotated-cell-6" data-code-lines="2" data-code-annotation="2">Utilisez la couleur pour le champ et la taille pour la distance de Cook. <code>sizes</code> fixe les tailles minimale et maximale des points.</span>
 </dd>
 <dt data-target-cell="annotated-cell-6" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="4" data-code-annotation="3">Réajustez la même équation.</span>
-</dd>
-<dt data-target-cell="annotated-cell-6" data-target-annotation="4">4</dt>
-<dd>
-<span data-code-cell="annotated-cell-6" data-code-lines="9" data-code-annotation="4">Comparez les deux résultats essentiels.</span>
+<span data-code-cell="annotated-cell-6" data-code-lines="12,20,21,22,23" data-code-annotation="3">Triez les porosités et tracez les valeurs prédites par le modèle. Nommez les axes, placez la légende à droite et ajustez l’espacement.</span>
 </dd>
 </dl>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div id="fig-gres-diagnostic-cook-scatter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gres-diagnostic-cook-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="semaine_08_files/figure-html/fig-gres-diagnostic-cook-scatter-output-1.png" width="755" height="420" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gres-diagnostic-cook-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Porosité et log-perméabilité: la taille des points représente la distance de Cook, et leur couleur le champ. La droite noire représente le modèle ajusté.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div id="exr-gres-diagnostic-influence" class="callout callout-style-default callout-question callout-titled theorem exercise">
+<p><span class="theorem-title"><strong>Question 8.5</strong></span> &nbsp;</p>
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Question</span>Vérifier un point influent
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Pour le point le plus influent, que vérifieriez-vous dans les données originales et les métadonnées avant de refaire l’analyse sans ce point?</p>
+</div>
+</div>
+</section>
+<section id="sec-gres-diagnostic-sensibilite" class="level3" data-number="8.2.6">
+<h3 data-number="8.2.6" class="anchored" data-anchor-id="sec-gres-diagnostic-sensibilite"><span class="header-section-number">8.2.6</span> Vérifier si un seul point change la conclusion</h3>
+<p>Refaisons le calcul sans le point le plus influent pour voir si la conclusion change. C’est une <strong>analyse de sensibilité</strong>: elle sert à vérifier la stabilité du résultat, pas à choisir celui qui nous arrange. <a href="../appendices/doc_pandas.html#pandas-idxmax"><code>idxmax()</code></a> repère l’index de la plus grande distance de Cook et <a href="../appendices/doc_pandas.html#pandas-drop"><code>drop()</code></a> crée un tableau sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et <span class="math inline">\(R^2\)</span> dans un <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>DataFrame</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>).</p>
+<div id="40adf8fb" class="cell" data-execution_count="7">
+<div id="lst-gres-diagnostic-sensibilite" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
+<figure class="quarto-float quarto-float-lst figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-sensibilite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Listing&nbsp;8.7: Comparer le modèle complet à un ajustement sans l’observation la plus influente.
+</figcaption>
+<div aria-describedby="lst-gres-diagnostic-sensibilite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode numberSource python code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-1" class="code-annotation-target"><a href="#annotated-cell-7-1"></a>index_max <span class="op">=</span> mesures[<span class="st">"cooks_d"</span>].idxmax()</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="2">2</button><span id="annotated-cell-7-2" class="code-annotation-target"><a href="#annotated-cell-7-2"></a>mesures_sans_max <span class="op">=</span> mesures.drop(index<span class="op">=</span>index_max)</span>
+<span id="annotated-cell-7-3"><a href="#annotated-cell-7-3"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="3">3</button><span id="annotated-cell-7-4" class="code-annotation-target"><a href="#annotated-cell-7-4"></a>modele_sans_max <span class="op">=</span> smf.ols(</span>
+<span id="annotated-cell-7-5"><a href="#annotated-cell-7-5"></a>    <span class="st">"log10_permeability_md ~ porosity_pct"</span>,</span>
+<span id="annotated-cell-7-6"><a href="#annotated-cell-7-6"></a>    data<span class="op">=</span>mesures_sans_max,</span>
+<span id="annotated-cell-7-7"><a href="#annotated-cell-7-7"></a>).fit()</span>
+<span id="annotated-cell-7-8"><a href="#annotated-cell-7-8"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="4">4</button><span id="annotated-cell-7-9" class="code-annotation-target"><a href="#annotated-cell-7-9"></a>sensibilite <span class="op">=</span> pd.DataFrame({</span>
+<span id="annotated-cell-7-10"><a href="#annotated-cell-7-10"></a>    <span class="st">"modèle"</span>: [<span class="st">"complet"</span>, <span class="st">"sans le point le plus influent"</span>],</span>
+<span id="annotated-cell-7-11"><a href="#annotated-cell-7-11"></a>    <span class="st">"pente"</span>: [</span>
+<span id="annotated-cell-7-12"><a href="#annotated-cell-7-12"></a>        modele.params[<span class="st">"porosity_pct"</span>],</span>
+<span id="annotated-cell-7-13"><a href="#annotated-cell-7-13"></a>        modele_sans_max.params[<span class="st">"porosity_pct"</span>],</span>
+<span id="annotated-cell-7-14"><a href="#annotated-cell-7-14"></a>    ],</span>
+<span id="annotated-cell-7-15"><a href="#annotated-cell-7-15"></a>    <span class="st">"R2"</span>: [modele.rsquared, modele_sans_max.rsquared],</span>
+<span id="annotated-cell-7-16"><a href="#annotated-cell-7-16"></a>})</span>
+<span id="annotated-cell-7-17"><a href="#annotated-cell-7-17"></a></span>
+<span id="annotated-cell-7-18"><a href="#annotated-cell-7-18"></a>sensibilite</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</figure>
+</div>
+<div class="cell-annotation">
+<dl class="code-annotation-container-hidden code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-7" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-7" data-code-lines="1" data-code-annotation="1">Repérez le point dont la distance de Cook est la plus grande.</span>
+</dd>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-7" data-code-lines="2" data-code-annotation="2">Créez un tableau sans ce point, en conservant les données originales.</span>
+</dd>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-7" data-code-lines="4" data-code-annotation="3">Ajustez à nouveau le même modèle.</span>
+</dd>
+<dt data-target-cell="annotated-cell-7" data-target-annotation="4">4</dt>
+<dd>
+<span data-code-cell="annotated-cell-7" data-code-lines="9" data-code-annotation="4">Comparez la pente et le <span class="math inline">\(R^2\)</span> des deux modèles.</span>
+</dd>
+</dl>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="7">
 <div>
 
 
@@ -1312,31 +1319,13 @@ Listing&nbsp;8.6: Comparer le modèle complet à un ajustement sans l’observat
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>La pente change-t-elle de signe ou d’ordre de grandeur? Comment rapporter cette analyse sans présenter le second modèle comme automatiquement meilleur?</p>
-</div>
-</div>
-<div id="sol-gres-diagnostic-sensibilite" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 8.6</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>La conclusion d’une association positive forte doit rester qualitativement stable si la pente conserve son signe et une amplitude proche. Le second ajustement est un scénario de sensibilité, pas un remplacement: l’observation exclue demeure valide tant qu’aucune erreur n’est démontrée.</p>
-<p>Retour à la <a href="#exr-gres-diagnostic-sensibilite" class="quarto-xref">question&nbsp;<span>8.6</span></a></p>
-</div>
+<p>Sans ce point, la pente change-t-elle de signe ou beaucoup de valeur? Comment présenter ce résultat sans affirmer que retirer le point améliore le modèle?</p>
 </div>
 </div>
 </section>
 <section id="sec-gres-diagnostic-validite" class="level3" data-number="8.2.7">
-<h3 data-number="8.2.7" class="anchored" data-anchor-id="sec-gres-diagnostic-validite"><span class="header-section-number">8.2.7</span> Formuler le domaine de validité</h3>
-<p>Le diagnostic final consiste à définir où la conclusion s’applique. Le modèle concerne 34 mesures positives, issues de grès de trois champs norvégiens, dans le domaine de porosité réellement observé. Il décrit une association moyenne sur l’échelle logarithmique; il ne représente explicitement ni les valeurs sous la limite de détection, ni la connectivité des pores, ni tous les bassins sédimentaires.</p>
+<h3 data-number="8.2.7" class="anchored" data-anchor-id="sec-gres-diagnostic-validite"><span class="header-section-number">8.2.7</span> Préciser à quelles données le résultat s’applique</h3>
+<p>Notre modèle décrit 34 mesures positives de grès provenant de trois champs norvégiens. Ses conclusions concernent la gamme de porosités observée. Il ne prend pas en compte les perméabilités sous la limite de détection ni la connectivité des pores. On ne peut pas supposer que la même droite décrit les grès de tous les bassins.</p>
 <div id="exr-gres-diagnostic-conclusion" class="callout callout-style-default callout-question callout-titled theorem exercise">
 <p><span class="theorem-title"><strong>Question 8.7</strong></span> &nbsp;</p>
 <div class="callout-header d-flex align-content-center">
@@ -1348,25 +1337,7 @@ Listing&nbsp;8.6: Comparer le modèle complet à un ajustement sans l’observat
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Rédigez trois phrases contenant: (1) le résultat quantitatif principal, (2) son interprétation mécanistique prudente, et (3) une limite déterminée par les diagnostics.</p>
-</div>
-</div>
-<div id="sol-gres-diagnostic-conclusion" class="callout callout-style-default callout-answer callout-titled proof solution">
-<p><span class="proof-title"><em>Solution 8.7</em>. </span></p>
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Answer</span>Réponse
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-15" class="callout-15-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Dans les 34 mesures positives, un point de pourcentage de porosité supplémentaire est associé à une perméabilité moyenne environ 1.5 fois plus élevée. Cette relation est cohérente avec le rôle de l’espace poreux, mais sa dispersion montre que la connectivité et la géométrie des pores restent importantes. Les diagnostics ne révèlent pas d’échec manifeste de la forme log-linéaire, mais le petit effectif, les différences entre champs et les mesures non détectées limitent sa généralisation.</p>
-<p>Retour à la <a href="#exr-gres-diagnostic-conclusion" class="quarto-xref">question&nbsp;<span>8.7</span></a></p>
-</div>
+<p>Rédigez trois phrases: (1) donnez le résultat principal avec un nombre, (2) proposez une explication physique sans la présenter comme prouvée, (3) indiquez une limite montrée par les diagnostics.</p>
 </div>
 </div>
 </section>
@@ -1374,16 +1345,16 @@ Listing&nbsp;8.6: Comparer le modèle complet à un ajustement sans l’observat
 <section id="sec-gres-diagnostic-questions-supplementaires" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="sec-gres-diagnostic-questions-supplementaires"><span class="header-section-number">8.3</span> Questions de recherche supplémentaires</h2>
 <ol type="1">
-<li>Une variable décrivant la minéralogie réduit-elle la structure des résidus entre champs?</li>
-<li>Comment un modèle pour données censurées modifierait-il l’analyse des quatre perméabilités codées zéro?</li>
-<li>La relation log-linéaire conserve-t-elle la même pente dans un jeu de grès provenant d’un autre bassin?</li>
-<li>Quelles nouvelles mesures de géométrie des pores permettraient de tester l’interprétation donnée aux résidus?</li>
+<li>Ajouter la minéralogie au modèle réduit-il les différences de résidus entre champs?</li>
+<li>Comment analyser les quatre perméabilités codées zéro en tenant compte de leur limite de détection?</li>
+<li>Retrouve-t-on la même pente dans les grès d’un autre bassin?</li>
+<li>Quelles mesures de la géométrie des pores permettraient de vérifier nos explications des résidus?</li>
 </ol>
 </section>
 <section id="conclusion" class="level2" data-number="8.4">
 <h2 data-number="8.4" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">8.4</span> Conclusion</h2>
-<p>Cette séance a déplacé l’attention du résultat vers les conditions qui le rendent crédible. Les résidus ont permis d’examiner la forme moyenne, la dispersion et les différences entre champs; la distance de Cook a identifié les observations à vérifier; l’analyse de sensibilité a évalué la dépendance de la pente à un seul point.</p>
-<p>Le modèle reste utile précisément parce que ses limites sont explicites. Il résume une relation porosité–perméabilité forte dans le domaine observé, tout en montrant où des variables supplémentaires et de nouvelles données seraient nécessaires. Les <a href="semaine_06.html#sec-gres-correlation-questions-supplementaires" class="quarto-xref">questions supplémentaires des semaines 6 à 8&nbsp;<span>6.3</span></a> peuvent désormais servir de départ à une analyse plus autonome.</p>
+<p>Nous avons vérifié ce que la droite décrit bien et ce qu’elle laisse inexpliqué. Les résidus servent à repérer une courbure, une dispersion variable ou des différences entre champs. La distance de Cook signale les points à vérifier. L’analyse de sensibilité montre si un seul point change la conclusion.</p>
+<p>Le modèle reste utile précisément parce que ses limites sont explicites. Il résume une relation porosité–perméabilité forte dans le domaine observé, tout en montrant où des variables supplémentaires et de nouvelles données seraient nécessaires. Les questions supplémentaires des semaines 6 à 8 (<a href="semaine_06.html#sec-gres-correlation-questions-supplementaires" class="quarto-xref"><span>Section 6.3</span></a>) peuvent désormais servir de départ à une analyse plus autonome.</p>
 <section id="aide-mémoire" class="level3" data-number="8.4.1">
 <h3 data-number="8.4.1" class="anchored" data-anchor-id="aide-mémoire"><span class="header-section-number">8.4.1</span> Aide-mémoire</h3>
 <table class="caption-top table">

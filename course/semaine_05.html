@@ -696,7 +696,7 @@ window.Quarto = {
 <section id="sec-tsunamis-inference-echantillons" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-tsunamis-inference-echantillons"><span class="header-section-number">5.2.1</span> Charger les données</h3>
 <p>Une ligne du fichier représente un volume simulé. La colonne <code>landslide_cause</code> indique la population dont il a été tiré et <code>landslide_volume_m3</code> contient sa valeur en mètres cubes. <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>) charge le fichier, tandis que <a href="../appendices/doc_pandas.html#pandas-value-counts"><code>value_counts()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-categories" class="quarto-xref"><span>Section 3.2.4</span></a>) vérifie la taille des deux échantillons.</p>
-<div id="3e4b03b6" class="cell" data-execution_count="1">
+<div id="57b32d23" class="cell" data-execution_count="1">
 <div id="lst-tsunamis-inference-charger" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-charger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -745,7 +745,7 @@ Name: count, dtype: int64</code></pre>
 <h4 data-number="5.2.1.1" class="anchored" data-anchor-id="sec-tsunamis-inference-distributions"><span class="header-section-number">5.2.1.1</span> Transformer les volumes pour les calculs</h4>
 <p>En semaine 4 (<a href="semaine_04.html#sec-tsunamis-description-echelle-log" class="quarto-xref"><span>Section 4.2.3</span></a>), nous avons vu que les volumes de glissements sont asymétriques et couvrent plusieurs ordres de grandeur. L’échelle logarithmique rendait leur distribution plus lisible, mais ne changeait que le graphique.</p>
 <p>Ici, nous voulons <strong>calculer</strong> et comparer les moyennes des deux groupes, pas seulement visualiser leurs volumes. Nous transformons donc chaque volume strictement positif avec <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> et enregistrons le résultat dans une nouvelle colonne, comme en semaine 2 (<a href="semaine_02.html#sec-volcans-operation-colonne" class="quarto-xref"><span>Section 2.2.5</span></a>).</p>
-<div id="f9b7de4b" class="cell" data-execution_count="2">
+<div id="d0883f92" class="cell" data-execution_count="2">
 <div id="lst-tsunamis-inference-log" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -856,7 +856,7 @@ Astuce&nbsp;5.1: Calculer plusieurs résumés avec agg()
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="dce54971" class="cell" data-execution_count="4">
+<div id="f238d3f2" class="cell" data-execution_count="4">
 <div id="lst-tsunamis-inference-resume" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-resume-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1061,7 +1061,7 @@ La comparaison de $p$ et $\alpha$ guide la décision statistique, mais ne mesure
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="e63679dc" class="cell" data-execution_count="5">
+<div id="65daa7f2" class="cell" data-execution_count="5">
 <div id="lst-tsunamis-inference-welch" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-welch-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1120,7 +1120,7 @@ Note&nbsp;5.3: Un exemple concret
 </div>
 </div>
 <p>Pour calculer l’intervalle de confiance, on peut utiliser la fonction <a href="../appendices/doc_numpy_scipy.html#scipy-ttest-ind"><code>confidence_interval()</code></a> directement depuis la variable retournée par le test de Welch (ici <code>welch</code> selon <a href="#sec-tsunamis-inference-welch" class="quarto-xref"><span>Section 5.2.4</span></a>). Ce processus est illustré dans <a href="#lst-tsunamis-inference-intervalle" class="quarto-xref">Listing&nbsp;<span>5.5</span></a></p>
-<div id="e01e6135" class="cell" data-execution_count="6">
+<div id="f2b789fc" class="cell" data-execution_count="6">
 <div id="lst-tsunamis-inference-intervalle" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-tsunamis-inference-intervalle-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1186,7 +1186,7 @@ Rapport plausible : [1.38, 7.21]</code></pre>
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="272aed80" class="cell" data-execution_count="7">
+<div id="afb11d94" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1"></a><span class="bu">print</span>(<span class="ss">f"Différence : </span><span class="sc">{</span>difference_moyenne<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2"></a><span class="bu">print</span>(<span class="ss">f"IC 95 % : [</span><span class="sc">{</span>ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span>ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3"></a><span class="bu">print</span>(<span class="ss">f"Rapport plausible : [</span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_low<span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">10</span> <span class="op">**</span> ic_high<span class="sc">:.2f}</span><span class="ss">]"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
