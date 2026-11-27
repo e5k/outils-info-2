@@ -83,6 +83,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-dark-c5c61e0acef2fd5b058002a9d8c917ec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-05fd3b2c43771801963e4106b10cfe89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/fontawesome-7-free-7.2.0/fontawesome.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/all.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/fontawesome6-6.7.2/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -132,20 +134,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <style>.quarto-other-links { display: none !important; }</style>
 <style>
-div.callout-question.callout {
-  border-left-color: #6f42c1;
-}
-div.callout-question.callout-style-default .callout-header {
-  background-color: rgba(111, 66, 193, 0.13);
-}
-div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
-div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
-  font-family: 'Font Awesome 7 Free';
-  font-weight: 900;
-  font-style: normal;
-  content: '\f059' !important;
-  background-image: none;
-}
 div.callout-answer.callout {
   border-left-color: #2e8b57;
 }
@@ -158,6 +146,20 @@ div.callout-answer.callout-style-default .callout-icon::before, div.callout-answ
   font-weight: 900;
   font-style: normal;
   content: '\f058' !important;
+  background-image: none;
+}
+div.callout-question.callout {
+  border-left-color: #6f42c1;
+}
+div.callout-question.callout-style-default .callout-header {
+  background-color: rgba(111, 66, 193, 0.13);
+}
+div.callout-question .callout-toggle::before {  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="rgb(33, 37, 41)" class="bi bi-chevron-down" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/></svg>');}
+div.callout-question.callout-style-default .callout-icon::before, div.callout-question.callout-titled .callout-icon::before {
+  font-family: 'Font Awesome 7 Free';
+  font-weight: 900;
+  font-style: normal;
+  content: '\f059' !important;
   background-image: none;
 }
 </style>
@@ -657,6 +659,7 @@ window.Quarto = {
 </header>
 
 
+<p><a href="data/sandstones_norway_clean.csv" class="btn btn-download" download="sandstones_norway_clean.csv"><i class="fa-solid fa-download" aria-label="download"></i> Télécharger les données</a> <a href="../slides/slides_semaine_08.html" class="btn btn-download" target="_blank"><i class="fa-solid fa-display" aria-label="display"></i> Présentation HTML</a> <a href="../slides/slides_semaine_08.pdf" class="btn btn-download" target="_blank"><i class="fa-solid fa-file-pdf" aria-label="file-pdf"></i> Présentation PDF</a></p>
 <section id="introduction" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">8.1</span> Introduction</h2>
 <p>La <a href="../course/semaine_07.html">semaine 7</a> a ajusté une droite reliant porosité et log-perméabilité en utilisant la méthode des moindres carrés implémentée dans <code>statsmodels</code>. Une équation, une petite valeur <span class="math inline">\(p\)</span> ou un <span class="math inline">\(R^2\)</span> élevé ne suffisent pas à valider un modèle. <strong>Les erreurs du modèle doivent être examinées</strong>: leur structure indique si la droite simplifie raisonnablement les données ou si elle masque un mécanisme important.</p>
@@ -672,8 +675,8 @@ window.Quarto = {
 <h2 data-number="8.2" class="anchored" data-anchor-id="exercise"><span class="header-section-number">8.2</span> Exercise</h2>
 <section id="sec-gres-diagnostic-reproduire" class="level3" data-number="8.2.1">
 <h3 data-number="8.2.1" class="anchored" data-anchor-id="sec-gres-diagnostic-reproduire"><span class="header-section-number">8.2.1</span> Reconstruire exactement le modèle évalué</h3>
-<p>Un diagnostic doit porter sur le même échantillon, la même transformation et la même équation que le modèle original. Modifier silencieusement l’une de ces étapes empêcherait de relier les erreurs aux résultats de la semaine 7 (<a href="semaine_07.html#sec-gres-regression-pente" class="quarto-xref"><span>Section 7.2.1</span></a>). Nous réutilisons donc <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>), <a href="../appendices/doc_pandas.html#pandas-loc"><code>loc[]</code></a> (<a href="semaine_02.html#sec-volcans-loc-iloc" class="quarto-xref"><span>Section 2.2.3.2</span></a>), <a href="../appendices/doc_pandas.html#pandas-copy"><code>copy()</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-tables" class="quarto-xref"><span>Section 3.2.5</span></a>) et <a href="../appendices/doc_numpy_scipy.html#numpy-log10"><code>np.log10()</code></a> (<a href="semaine_05.html#sec-tsunamis-inference-distributions" class="quarto-xref"><span>Section 5.2.1.1</span></a>) tels qu’ils ont été documentés dans la préparation du modèle (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.1.2</span></a>), puis <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.1.2</span></a>) ajuste la même formule.</p>
-<div id="41fd37e9" class="cell" data-execution_count="1">
+<p>Pour comparer les diagnostics aux résultats de la semaine 7 (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.1.2</span></a>), gardez les mêmes données et la même formule. Chargez le fichier <code>data/sandstones_norway_clean.csv</code> avec <a href="../appendices/doc_pandas.html#pandas-read-csv"><code>pd.read_csv()</code></a> (<a href="semaine_02.html#sec-volcans-charger-donnees" class="quarto-xref"><span>Section 2.2.1</span></a>). Il contient déjà les <strong>34 perméabilités positives</strong> et la colonne <strong><code>log10_permeability_md</code></strong> calculée en semaine 6 (<a href="semaine_06.html#lst-gres-correlation-log" class="quarto-xref">Listing&nbsp;<span>6.3</span></a>): inutile de refaire le filtre ou le logarithme. Réajustez ensuite le modèle avec <a href="../appendices/doc_statsmodels.html#statsmodels-ols"><code>smf.ols()</code></a> (<a href="semaine_07.html#sec-gres-regression-modele" class="quarto-xref"><span>Section 7.1.2</span></a>).</p>
+<div id="a189700b" class="cell" data-execution_count="1">
 <div id="lst-gres-diagnostic-modele" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-modele-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -686,19 +689,15 @@ Listing&nbsp;8.1: Reproduire le modèle porosité–log-perméabilité.
 <span id="annotated-cell-1-4"><a href="#annotated-cell-1-4"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="annotated-cell-1-5"><a href="#annotated-cell-1-5"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
 <span id="annotated-cell-1-6"><a href="#annotated-cell-1-6"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7"></a>df <span class="op">=</span> pd.read_csv(<span class="st">"data/sandstones_norway.csv"</span>)</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3">3</button><span id="annotated-cell-1-8" class="code-annotation-target"><a href="#annotated-cell-1-8"></a>mesures <span class="op">=</span> df.loc[df[<span class="st">"permeability_detected"</span>]].copy()</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4">4</button><span id="annotated-cell-1-9" class="code-annotation-target"><a href="#annotated-cell-1-9"></a>mesures[<span class="st">"log10_permeability_md"</span>] <span class="op">=</span> np.log10(</span>
-<span id="annotated-cell-1-10"><a href="#annotated-cell-1-10"></a>    mesures[<span class="st">"permeability_md"</span>]</span>
-<span id="annotated-cell-1-11"><a href="#annotated-cell-1-11"></a>)</span>
-<span id="annotated-cell-1-12"><a href="#annotated-cell-1-12"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="5">5</button><span id="annotated-cell-1-13" class="code-annotation-target"><a href="#annotated-cell-1-13"></a>modele <span class="op">=</span> smf.ols(</span>
-<span id="annotated-cell-1-14"><a href="#annotated-cell-1-14"></a>    <span class="st">"log10_permeability_md ~ porosity_pct"</span>,</span>
-<span id="annotated-cell-1-15"><a href="#annotated-cell-1-15"></a>    data<span class="op">=</span>mesures,</span>
-<span id="annotated-cell-1-16"><a href="#annotated-cell-1-16"></a>).fit()</span>
-<span id="annotated-cell-1-17"><a href="#annotated-cell-1-17"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="6">6</button><span id="annotated-cell-1-18" class="code-annotation-target"><a href="#annotated-cell-1-18"></a>mesures[<span class="st">"valeur_ajustee"</span>] <span class="op">=</span> modele.fittedvalues</span>
-<span id="annotated-cell-1-19"><a href="#annotated-cell-1-19"></a>mesures[<span class="st">"residu"</span>] <span class="op">=</span> modele.resid</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-7" class="code-annotation-target"><a href="#annotated-cell-1-7"></a>mesures <span class="op">=</span> pd.read_csv(<span class="st">"data/sandstones_norway_clean.csv"</span>)</span>
+<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3">3</button><span id="annotated-cell-1-9" class="code-annotation-target"><a href="#annotated-cell-1-9"></a>modele <span class="op">=</span> smf.ols(</span>
+<span id="annotated-cell-1-10"><a href="#annotated-cell-1-10"></a>    <span class="st">"log10_permeability_md ~ porosity_pct"</span>,</span>
+<span id="annotated-cell-1-11"><a href="#annotated-cell-1-11"></a>    data<span class="op">=</span>mesures,</span>
+<span id="annotated-cell-1-12"><a href="#annotated-cell-1-12"></a>).fit()</span>
+<span id="annotated-cell-1-13"><a href="#annotated-cell-1-13"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="4">4</button><span id="annotated-cell-1-14" class="code-annotation-target"><a href="#annotated-cell-1-14"></a>mesures[<span class="st">"valeur_ajustee"</span>] <span class="op">=</span> modele.fittedvalues</span>
+<span id="annotated-cell-1-15"><a href="#annotated-cell-1-15"></a>mesures[<span class="st">"residu"</span>] <span class="op">=</span> modele.resid</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </figure>
 </div>
@@ -710,23 +709,15 @@ Listing&nbsp;8.1: Reproduire le modèle porosité–log-perméabilité.
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="2">Rechargez les mêmes données documentées.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="7" data-code-annotation="2">Chargez les 34 mesures du fichier nettoyé, avec leur log-perméabilité déjà calculée.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="8" data-code-annotation="3">Conservez les mêmes 34 perméabilités positives.</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="9" data-code-annotation="3">Réajustez exactement la même formule.</span>
 </dd>
 <dt data-target-cell="annotated-cell-1" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="9" data-code-annotation="4">Appliquez la même transformation logarithmique.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="5">5</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="13" data-code-annotation="5">Réajustez exactement la même formule.</span>
-</dd>
-<dt data-target-cell="annotated-cell-1" data-target-annotation="6">6</dt>
-<dd>
-<span data-code-cell="annotated-cell-1" data-code-lines="18,19" data-code-annotation="6">Ajoutez au tableau les valeurs prédites et les résidus (valeur observée − valeur prédite).</span>
+<span data-code-cell="annotated-cell-1" data-code-lines="14,15" data-code-annotation="4">Ajoutez au tableau les valeurs prédites et les résidus (valeur observée − valeur prédite).</span>
 </dd>
 </dl>
 </div>
@@ -755,7 +746,7 @@ Listing&nbsp;8.1: Reproduire le modèle porosité–log-perméabilité.
 </ul>
 <p>Cette vérification complète deux résultats antérieurs: la corrélation de Pearson (<a href="semaine_06.html#sec-gres-correlation-pearson" class="quarto-xref"><span>Section 6.2.4.1</span></a>) mesurait une association globale de <span class="math inline">\(r\approx0.90\)</span>, puis la régression simple (<a href="semaine_07.html#sec-gres-regression-r2" class="quarto-xref"><span>Section 7.2.3</span></a>) donnait <span class="math inline">\(R^2\approx0.81=r^2\)</span>. Ces valeurs élevées ne montrent pas <strong>si</strong> ni <strong>où</strong> le modèle échoue. Comme elles résument tout l’échantillon par un seul nombre, une courbure locale, une variance croissante ou un groupe systématiquement décalé peuvent rester invisibles. Les résidus replacent donc la qualité globale du modèle dans la structure réelle des erreurs.</p>
 <p><a href="../appendices/doc_visualisation.html#seaborn-scatterplot"><code>sns.scatterplot()</code></a> (<a href="semaine_06.html#sec-gres-correlation-scatterplot" class="quarto-xref"><span>Section 6.2.2</span></a>) affiche les résidus et <a href="../appendices/doc_visualisation.html#matplotlib-axhline"><code>ax.axhline()</code></a> trace la ligne zéro.</p>
-<div id="0270db9e" class="cell" data-execution_count="2">
+<div id="a6139aa0" class="cell" data-execution_count="2">
 <div id="lst-gres-diagnostic-residus" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-residus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -848,7 +839,7 @@ Avertissement&nbsp;8.1: Quelles hypothèses faut-il vérifier?
 <li><strong>Le graphique quantile–quantile (Q–Q)</strong> aide à vérifier si les erreurs sont approximativement normales. Si les points suivent à peu près une droite, les résidus sont compatibles avec cette hypothèse. Une courbure nette ou des écarts aux extrémités indiquent des différences avec une loi normale.</li>
 </ul>
 <p>La fonction <a href="../appendices/doc_statsmodels.html#statsmodels-residuals"><code>sm.qqplot()</code></a> trace le graphique Q–Q.</p>
-<div id="f4be0d89" class="cell" data-execution_count="3">
+<div id="1618361b" class="cell" data-execution_count="3">
 <div id="lst-gres-diagnostic-distribution" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -934,7 +925,7 @@ Listing&nbsp;8.3: Comparer la distribution des résidus à une référence norma
 <section id="sec-gres-diagnostic-champs" class="level3" data-number="8.2.4">
 <h3 data-number="8.2.4" class="anchored" data-anchor-id="sec-gres-diagnostic-champs"><span class="header-section-number">8.2.4</span> Comparer les résidus entre champs</h3>
 <p>Si les résidus d’un champ sont systématiquement positifs ou négatifs, la porosité seule n’en capture peut-être pas toutes les propriétés. Un boxplot par champ permet d’explorer cette possibilité. Il faut cependant conserver les limites identifiées en semaine 6 (<a href="semaine_06.html#sec-gres-correlation-groupes" class="quarto-xref"><span>Section 6.2.6</span></a>): les champs n’ont ni les mêmes effectifs ni exactement le même domaine de porosité.</p>
-<div id="c50df59b" class="cell" data-execution_count="4">
+<div id="d9ef16ca" class="cell" data-execution_count="4">
 <div id="lst-gres-diagnostic-residus-champs" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-residus-champs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1032,7 +1023,7 @@ D_i = \frac{\displaystyle\sum_{j=1}^{n}
 </ul>
 <p><strong>On retire un point, puis on mesure combien les prédictions changent pour l’ensemble des observations.</strong> Plus <span class="math inline">\(D_i\)</span> est grand, plus ce point influence l’ajustement. Ici, les valeurs prédites sont des log-perméabilités.</p>
 <p><a href="../appendices/doc_statsmodels.html#statsmodels-influence"><code>get_influence().summary_frame()</code></a> calcule les diagnostics de chaque ligne. Nous ajoutons la colonne <code>cooks_d</code> au tableau pour retrouver les échantillons concernés. <a href="../appendices/doc_pandas.html#pandas-sort-values"><code>sort_values()</code></a> (<a href="semaine_02.html#sec-volcans-trier-observations" class="quarto-xref"><span>Section 2.2.2.4</span></a>) classe les observations, puis <a href="../appendices/doc_pandas.html#pandas-head"><code>head()</code></a> (<a href="semaine_02.html#sec-volcans-inspecter-tableau" class="quarto-xref"><span>Section 2.2.2</span></a>) conserve les cinq premières.</p>
-<div id="03aa8333" class="cell" data-execution_count="5">
+<div id="0ccbd033" class="cell" data-execution_count="5">
 <div id="lst-gres-diagnostic-cook" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-cook-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1228,7 +1219,7 @@ Figure&nbsp;8.1: Porosité et log-perméabilité: la taille des points représen
 <section id="sec-gres-diagnostic-sensibilite" class="level3" data-number="8.2.6">
 <h3 data-number="8.2.6" class="anchored" data-anchor-id="sec-gres-diagnostic-sensibilite"><span class="header-section-number">8.2.6</span> Vérifier si un seul point change la conclusion</h3>
 <p>Refaisons le calcul sans le point le plus influent pour voir si la conclusion change. C’est une <strong>analyse de sensibilité</strong>: elle sert à vérifier la stabilité du résultat, pas à choisir celui qui nous arrange. <a href="../appendices/doc_pandas.html#pandas-idxmax"><code>idxmax()</code></a> repère l’index de la plus grande distance de Cook et <a href="../appendices/doc_pandas.html#pandas-drop"><code>drop()</code></a> crée un tableau sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et <span class="math inline">\(R^2\)</span> dans un <a href="../appendices/doc_pandas.html#pandas-dataframe"><code>DataFrame</code></a> (<a href="semaine_03.html#sec-tsunamis-preparation-groupby" class="quarto-xref"><span>Section 3.2.6</span></a>).</p>
-<div id="dd6281ca" class="cell" data-execution_count="7">
+<div id="ea30e50e" class="cell" data-execution_count="7">
 <div id="lst-gres-diagnostic-sensibilite" class="python cell-code listing quarto-float quarto-figure quarto-figure-left anchored">
 <figure class="quarto-float quarto-float-lst figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-lst" id="lst-gres-diagnostic-sensibilite-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
