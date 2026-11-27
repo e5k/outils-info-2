@@ -1,7 +1,7 @@
 ---
 title: "Décrire une relation par une régression linéaire"
 draft: false
-answers: false
+answers: true
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code

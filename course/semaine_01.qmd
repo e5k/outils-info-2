@@ -91,7 +91,7 @@ Maintenant que nous sommes dans l'environnement, nous allons installer les outil
 Exécutez cette commande (cela peut prendre quelques minutes selon votre connexion):
 
 ``` bash
-conda install -c conda-forge pandas matplotlib numpy seaborn scikit-learn jupyter jupyterlab ipykernel -y
+conda install -c conda-forge pandas matplotlib numpy seaborn scikit-learn jupyter jupyterlab ipykernel statsmodels -y
 ```
 
 ## Configuration de VS Code

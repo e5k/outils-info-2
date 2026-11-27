@@ -16,41 +16,39 @@ sns.set_context("talk")
 plt.style.use("assets/plots.mplstyle")
 ```
 
-## Types d'association
+# Examen {background-color="#2F4647"}
 
-```{python}
-#| echo: false
-#| fig-width: 11
-#| fig-height: 3.2
-#| out-width: 95%
-#| fig-class: nostretch
+## Objectif
 
-rng = np.random.default_rng(6)
-x = np.linspace(0.05, 1, 30)
-exemples = [
-    ("Linéaire", x + rng.normal(0, 0.10, len(x))),
-    ("Monotone, courbe", x**3 + rng.normal(0, 0.06, len(x))),
-    ("Non monotone (en U)", 4 * (x - x.mean())**2 + rng.normal(0, 0.08, len(x))),
-]
+Pratiquer le processus de **raisonnement scientifique** dans un contexte simplifié:
 
-fig, axes = plt.subplots(1, 3, figsize=(11, 3.2), sharex=True, sharey=True)
-for ax, (titre, y) in zip(axes, exemples):
-    ax.scatter(x, y, color="darkorange", s=45)
-    ax.set_title(titre)
-    ax.set_xticks([])
-    ax.set_yticks([])
-    ax.spines[["top", "right"]].set_visible(False)
-axes[1].set_xlabel("Propriété X")
-axes[0].set_ylabel("Propriété Y")
-fig.tight_layout()
-```
+- Vous avez des [données]{.alert}
+- Vos **analyses** génèrent de [l'information]{.alert}
+- Votre façon de structurer et de communiquer cette information génère de la [connaissance]{.alert}
 
-- **Question**: Comment $Y$ se comporte quand $X$ varie?
-- **Prochaine étape**: [Modélisation]{.alert} d'une [relation]{.alert}
+**Rappel**:
 
-::: {.notes}
-Demander ce qui arrive à Y lorsque X augmente. Une relation monotone garde le même sens de variation, même si elle n'est pas rectiligne. Dans le troisième panneau, Y diminue puis augmente: une structure nette peut ainsi donner des coefficients de Pearson et de Spearman proches de zéro. Ces figures ne représentent pas les grès du cours.
-:::
+- [Données]{.alert}: Observations peu interprétées
+- [Information]{.alert}: Analyses dans un contexte
+- [Connaissance]{.alert}: Tester hypothèse, compréhension d'un mécanisme...
+
+## Approche
+
+**Approche abductive**: observations et hypothèses évoluent ensemble
+
+- [Introduction]{.alert}: Contexte, pourquoi, données
+- [Méthode]{.alert}: Question de recherche, sélection, traitement
+- [Résultat]{.alert}: Qu'observe-t-on?
+- [Discussion]{.alert}: Pourquoi observe-t-on cela? Dans quel domaine de validité?
+
+**Présentation + rapport**:
+
+- Même structure → 4 slides / sections
+- 3-5 min **lightning talk**
+  - Bullet point, pas de la prose
+  - Les slides sont un **support** à votre message
+
+# Aujourd'hui {background-color="#2F4647"}
 
 ## Porosité et perméabilité d'échantillons de grès
 
@@ -128,10 +126,371 @@ axes[0].set_ylabel("Résidu")
 fig.tight_layout()
 ```
 
-- **Résidu** = valeur observée [moins]{.alert} valeur prédite
+- **Résidu:** $e_i=y_i-\widehat{y}_i$ = valeur observée [moins]{.alert} valeur prédite
   - Un [motif]{.alert} dans les résidus révèle [une relation manquée]{.alert}
   - Des [résidus nuls]{.alert} ne garantissent pas de [bonnes prédictions]{.alert}
 
 ::: {.notes}
 Les panneaux reprennent les observations et les trois modèles présentés en semaine 7. À gauche, les résidus augmentent avec X: le modèle constant manque la tendance linéaire. Au centre, ils fluctuent autour de zéro sans motif évident. À droite, le modèle passe par tous les points et donne des résidus nuls sur ces données, mais il peut mal prédire de nouvelles observations. Cette dernière propriété ne peut pas être évaluée à partir des seuls résidus d'ajustement.
+:::
+
+
+# Examiner les résidus {background-color="#2F4647"}
+
+<!-- ## Retrouver le modèle de la semaine 7
+
+- **Même échantillon:** 34 perméabilités positives, trois champs norvégiens.
+- **Même transformation:** $Y=\log_{10}(k)$.
+- **Même prédicteur:** la porosité $\phi$, en %.
+
+$$
+\widehat{\log_{10}(k)}\approx -2.15+0.180\,\phi,
+\qquad R^2\approx0.81.
+$$
+
+Avant tout diagnostic, [retrouvez les mêmes résultats]{.alert}.
+
+::: {.notes}
+Les trois premières illustrations sont des rappels, dont un exemple indépendant provenant de Volve. À partir de cette diapositive, les graphiques utilisent les mêmes 34 mesures positives de Qin et al. que les exercices des semaines 6 à 8. Les quatre mesures sous la limite de détection restent exclues du modèle logarithmique. Ne pas confondre un changement de modèle avec un problème révélé par les diagnostics.
+:::
+
+-->
+
+```{python}
+#| include: false
+
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+gres = pd.read_csv("../course/data/sandstones_norway_clean.csv")
+modele_gres = smf.ols("log10_permeability_md ~ porosity_pct", data=gres).fit()
+gres["ajustee"] = modele_gres.fittedvalues
+gres["residu"] = modele_gres.resid
+gres["cooks_d"] = modele_gres.get_influence().summary_frame()["cooks_d"]
+champs = ["Grane", "Kristin", "Statfjord"]
+palette_champs = dict(zip(champs, sns.color_palette("colorblind", 3)))
+
+def axes_diagnostic(figsize=(9, 4)):
+    fig, ax = plt.subplots(figsize=figsize)
+    ax.spines[["top", "right"]].set_visible(False)
+    return fig, ax
+```
+
+
+## Un grand $R^2$ ne suffit pas
+
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4
+#| out-width: 85%
+#| fig-class: nostretch
+
+fig, ax = axes_diagnostic()
+sns.scatterplot(data=gres, x="ajustee", y="residu", hue="field",
+                hue_order=champs, palette=palette_champs, s=65, ax=ax)
+ax.axhline(0, color="0.3", linestyle="--")
+ax.set_xlabel("Log-perméabilité ajustée")
+ax.set_ylabel("Résidu observé − ajusté")
+ax.legend(title="Champ", fontsize=12, title_fontsize=13)
+fig.tight_layout()
+```
+
+Cherchez une [courbure]{.alert}, un [entonnoir]{.alert} ou un [groupe décalé]{.alert}.
+
+::: {.notes}
+Le R² décrit globalement la variation expliquée; il ne localise pas les erreurs. Faire lire d'abord les axes. Un point au-dessus de zéro correspond à une sous-estimation. Le nuage ne montre pas de courbure ou d'entonnoir net, mais les extrémités contiennent peu d'observations. Les couleurs aident à repérer les différences entre champs.
+:::
+
+## Quels motifs faut-il chercher?
+
+```{python}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.2
+#| out-width: 95%
+#| fig-class: nostretch
+
+rng_diag = np.random.default_rng(8)
+x_diag = np.linspace(-2, 2, 70)
+exemples_diag = [
+    ("Sans motif net", rng_diag.normal(0, 0.4, len(x_diag))),
+    ("Courbure", 0.7 * (x_diag**2 - np.mean(x_diag**2))
+     + rng_diag.normal(0, 0.2, len(x_diag))),
+    ("Entonnoir", rng_diag.normal(0, 0.15 + 0.35 * (x_diag + 2), len(x_diag))),
+]
+fig, axes = plt.subplots(1, 3, figsize=(11, 3.2))
+for ax, (titre, residus_diag) in zip(axes, exemples_diag):
+    ax.scatter(x_diag, residus_diag, color="darkorange", s=23, alpha=0.8)
+    ax.axhline(0, color="0.3", linestyle="--")
+    ax.set_title(titre)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.spines[["top", "right"]].set_visible(False)
+axes[0].set_ylabel("Résidu")
+axes[1].set_xlabel("Valeur ajustée")
+fig.tight_layout()
+```
+
+- **Courbure:** la droite manque une partie de la relation.
+- **Entonnoir:** la dispersion des erreurs change.
+
+::: {.notes}
+Exemples simulés, distincts des données des grès. Une courbure suggère de revoir la forme de la relation. Un entonnoir remet en question l'hypothèse de variance constante utilisée par les intervalles et tests classiques. Aucun de ces motifs ne dicte à lui seul une correction particulière.
+:::
+
+## Quelles hypothèses vérifier?
+
+Pour les tests et intervalles classiques de la régression:
+
+- Une droite décrit la [relation moyenne]{.alert}.
+- Les observations sont [indépendantes]{.alert}.
+- La dispersion des erreurs reste à peu près [constante]{.alert}.
+- Avec peu de données, les erreurs sont approximativement [normales]{.alert}.
+
+La normalité concerne les **erreurs**, pas la porosité ni la perméabilité brute.
+
+::: {.notes}
+Les graphiques de résidus permettent d'examiner certaines hypothèses, pas toutes. L'indépendance s'évalue surtout à partir du plan d'échantillonnage: provenance des carottes, proximité des prélèvements, répétitions. Un graphique rassurant ne suffit pas à garantir que les observations sont indépendantes.
+:::
+
+## Les erreurs sont-elles approximativement normales?
+
+```{python}
+#| echo: false
+#| fig-width: 11
+#| fig-height: 3.5
+#| out-width: 95%
+#| fig-class: nostretch
+
+fig, axes = plt.subplots(1, 2, figsize=(11, 3.5))
+sns.histplot(data=gres, x="residu", bins=10, color="darkorange", ax=axes[0])
+axes[0].axvline(0, color="0.3", linestyle="--")
+axes[0].set_xlabel("Résidu")
+axes[0].set_ylabel("Effectif")
+axes[0].set_title("Histogramme")
+sm.qqplot(gres["residu"], line="s", ax=axes[1],
+          markerfacecolor="darkorange", markeredgecolor="darkorange", alpha=0.8)
+axes[1].set_xlabel("Quantiles normaux théoriques")
+axes[1].set_ylabel("Résidus ordonnés")
+axes[1].set_title("Graphique Q–Q")
+for ax in axes:
+    ax.spines[["top", "right"]].set_visible(False)
+fig.tight_layout()
+```
+
+Avec [34 observations]{.alert}, repérez les gros écarts sans chercher un verdict définitif.
+
+::: {.notes}
+Sur l’axe horizontal, −1.5 correspond à 1.5 écart-type sous la moyenne d’une normale standard: environ 6.7 % des valeurs sont plus petites. L’axe vertical montre le résidu observé au même rang; ce n’est pas une probabilité négative.
+
+L'histogramme montre l'asymétrie et les valeurs extrêmes, mais son allure dépend des classes. Le graphique Q–Q compare les rangs des résidus à ceux d'une normale. La droite de référence utilise ici la moyenne et l'écart-type des résidus (line="s"), car ils ne sont pas standardisés: la diagonale y=x serait une référence de position et d'échelle inadaptée. Une forme approximativement droite est compatible avec la normalité; elle ne la prouve pas.
+:::
+
+## Les erreurs dépendent-elles du champ?
+
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4
+#| out-width: 85%
+#| fig-class: nostretch
+
+fig, ax = axes_diagnostic()
+sns.boxplot(data=gres, x="field", y="residu", order=champs,
+            color="0.85", showfliers=False, ax=ax)
+sns.stripplot(data=gres, x="field", y="residu", order=champs,
+              hue="field", hue_order=champs, palette=palette_champs,
+              jitter=False, size=6, ax=ax)
+if ax.get_legend() is not None:
+    ax.get_legend().remove()
+ax.axhline(0, color="0.3", linestyle="--")
+ax.set_xlabel("Champ")
+ax.set_ylabel("Résidu de log-perméabilité")
+fig.tight_layout()
+```
+
+Un champ aux résidus négatifs a des perméabilités [surestimées]{.alert} par le modèle.
+
+::: {.notes}
+Grane présente en moyenne des résidus plus négatifs. Proposer une différence de connectivité des pores ou de cimentation, puis demander quelles nouvelles mesures permettraient de la tester. Les champs n'ont ni les mêmes effectifs ni la même gamme de porosités: le graphique ne prouve pas un effet géologique propre au champ.
+:::
+
+# Identifier les points influents {background-color="#2F4647"}
+
+## La distance de Cook
+
+$$
+D_i=\frac{\displaystyle\sum_{j=1}^{n}
+\left(\widehat{y}_j-\widehat{y}_{j(-i)}\right)^2}
+{p\,\widehat{\sigma}^{\,2}}
+$$
+
+- $\widehat{y}_j$: prédiction du modèle complet.
+- $\widehat{y}_{j(-i)}$: prédiction après retrait du point $i$ et réajustement.
+- $p$: nombre de coefficients, **ici 2** (constante et pente).
+- $\widehat{\sigma}^{\,2}$: variance des erreurs estimée sur le modèle complet.
+
+Plus les prédictions changent, plus [$D_i$ est grand]{.alert}.
+
+::: {.notes}
+La somme porte sur les n observations initiales, y compris la prédiction au point retiré. La variance estimée est la somme des résidus au carré divisée par n−p. Les prédictions sont ici des log-perméabilités. On ne présente pas la décomposition équivalente en résidu et levier.
+:::
+
+## Stabilité du modèle
+
+```{python}
+#| include: false
+
+from matplotlib.lines import Line2D
+
+# Classement fixé sur le modèle complet, sans recalculer les rangs après retrait.
+indices_cook = gres["cooks_d"].nlargest(3).index.tolist()
+ordre_gres = gres.sort_values("porosity_pct")
+modeles_cook = [modele_gres]
+for nombre in range(1, 4):
+    sous_ensemble = gres.drop(index=indices_cook[:nombre])
+    modeles_cook.append(
+        smf.ols("log10_permeability_md ~ porosity_pct", data=sous_ensemble).fit()
+    )
+
+# Les tailles, les couleurs et les axes restent identiques à chaque étape.
+cook_min, cook_max = gres["cooks_d"].min(), gres["cooks_d"].max()
+tailles_cook = 35 + 315 * (gres["cooks_d"] - cook_min) / (cook_max - cook_min)
+couleurs_droites = ["0.25", "darkorange", "#0072B2", "#8E44AD"]
+
+def tracer_retraits_cook(nombre):
+    fig, ax = axes_diagnostic()
+    retires = gres.index.isin(indices_cook[:nombre])
+    for champ in champs:
+        for exclu, transparence in [(False, 0.8), (True, 0.12)]:
+            masque = (gres["field"] == champ) & (retires == exclu)
+            ax.scatter(
+                gres.loc[masque, "porosity_pct"],
+                gres.loc[masque, "log10_permeability_md"],
+                s=tailles_cook.loc[masque], color=palette_champs[champ],
+                alpha=transparence, edgecolors="none", zorder=3,
+            )
+    for etape in range(nombre + 1):
+        ax.plot(
+            ordre_gres["porosity_pct"], modeles_cook[etape].predict(ordre_gres),
+            color=couleurs_droites[etape],
+            linewidth=2.5 if etape == nombre else 1.5,
+            linestyle="-" if etape == 0 else "--",
+            alpha=1 if etape == nombre else 0.65,
+        )
+    legende_champs = [
+        Line2D([], [], marker="o", linestyle="none", color=palette_champs[c], label=c)
+        for c in champs
+    ]
+    legende_modeles = [
+        Line2D([], [], color=couleurs_droites[k],
+               linestyle="-" if k == 0 else "--",
+               label="Modèle complet" if k == 0 else f"Sans les {k} premiers" if k > 1 else "Sans le premier")
+        for k in range(nombre + 1)
+    ]
+    ax.legend(handles=legende_champs + legende_modeles,
+              bbox_to_anchor=(1.02, 1), loc="upper left", fontsize=10, frameon=False)
+    ax.set_xlim(gres["porosity_pct"].min() - 1.5, gres["porosity_pct"].max() + 1.5)
+    ax.set_ylim(gres["log10_permeability_md"].min() - 0.3,
+                gres["log10_permeability_md"].max() + 0.3)
+    ax.set_xlabel("Porosité (%)")
+    ax.set_ylabel(r"$\log_{10}$[perméabilité (mD)]")
+    titre = "Tous les points" if nombre == 0 else f"{nombre} point exclu" if nombre == 1 else f"{nombre} points exclus"
+    ax.set_title(titre, fontsize=16)
+    fig.tight_layout()
+    return fig
+```
+
+:::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="0"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4
+#| out-width: 90%
+#| fig-class: nostretch
+
+tracer_retraits_cook(0);
+```
+:::
+::: {.fragment .fade-in-then-out data-fragment-index="0"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4
+#| out-width: 90%
+#| fig-class: nostretch
+
+tracer_retraits_cook(1);
+```
+:::
+::: {.fragment .fade-in-then-out data-fragment-index="1"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4
+#| out-width: 90%
+#| fig-class: nostretch
+
+tracer_retraits_cook(2);
+```
+:::
+::: {.fragment .fade-in data-fragment-index="2"}
+```{python}
+#| echo: false
+#| fig-width: 9
+#| fig-height: 4
+#| out-width: 90%
+#| fig-class: nostretch
+
+tracer_retraits_cook(3);
+```
+:::
+::::
+
+Les points exclus restent [transparents]{.alert}; chaque retrait ajoute une [droite réajustée]{.alert}.
+
+::: {.notes}
+Trois clics retirent successivement les points classés premier, deuxième et troisième selon la distance de Cook du modèle complet. Ce classement, les tailles et les axes restent fixes. Les droites précédentes restent visibles pour comparer les ajustements. Il s’agit d’une analyse de sensibilité, pas d’une justification pour supprimer des mesures correctes. Vérifier la provenance, les unités et les conditions de mesure avant toute exclusion définitive.
+:::
+
+## La conclusion change-t-elle?
+
+Comparez vos deux ajustements:
+
+- La pente garde-t-elle le même **signe**?
+- De combien sa **valeur** change-t-elle?
+- Que devient le facteur de perméabilité pour **+1 point de porosité**?
+- Votre **interprétation physique** change-t-elle?
+
+Présentez vos résultats et [justifiez votre conclusion]{.alert}.
+
+::: {.notes}
+Laisser les étudiants calculer les résultats dans leur notebook. Cette diapositive donne les éléments à comparer, sans afficher les valeurs ni la réponse à l’exercice.
+:::
+
+<!-- ## Jusqu’où peut-on généraliser?
+
+Notre résultat concerne:
+
+- **34 mesures positives**, pas les quatre valeurs sous la limite de détection;
+- **trois champs norvégiens**, pas tous les bassins;
+- la **gamme de porosités observée**, pas des porosités arbitraires.
+
+La porosité ne décrit pas à elle seule la [connectivité]{.alert}, la [cimentation]{.alert} ou la [géométrie des pores]{.alert}.
+
+::: {.notes}
+Ne pas conclure que la corrélation démontre un mécanisme unique. Proposer des mesures supplémentaires de minéralogie et de géométrie des pores pour tester les interprétations. Les données sous la limite de détection nécessiteraient une méthode adaptée, pas un logarithme après remplacement arbitraire des zéros.
+::: -->
+
+## À vous
+
+1. Créez un notebook `semaine_08.ipynb` avec les [données nettoyées des grès](../course/data/sandstones_norway_clean.csv).
+2. Suivez la [Semaine 8](../course/semaine_08.html) et répondez aux questions avant de lire les réponses.
+3. Utilisez la [documentation de Statsmodels](../appendices/doc_statsmodels.html#statsmodels-influence) pour les diagnostics.
+4. Terminez par **trois phrases:** un résultat chiffré, une explication physique possible et une limite.
+
+::: {.notes}
+Conserver les mêmes 34 mesures, la transformation log₁₀ et la formule de la semaine 7. Ne pas retirer automatiquement le point le plus influent. Le rapport doit distinguer ce qui est mesuré, ce qui est suggéré par le modèle et ce qui demanderait de nouvelles données.
 :::

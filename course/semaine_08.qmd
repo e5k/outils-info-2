@@ -1,29 +1,31 @@
 ---
 title: "Diagnostiquer et évaluer un modèle"
-draft: true
-answers: true
+draft: false
+answers: false
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code
     href: semaine_08.ipynb
 ---
 
+[{{< fa download >}} Télécharger les données](data/sandstones_norway_clean.csv){.btn .btn-download download="sandstones_norway_clean.csv"} [{{< fa display >}} Présentation HTML](../slides/slides_semaine_08.html){.btn .btn-download target="_blank"} [{{< fa file-pdf >}} Présentation PDF](../slides/slides_semaine_08.pdf){.btn .btn-download target="_blank"}
+
 ## Introduction
 
-La [semaine 7 @sec-gres-regression-modele] a ajusté une droite reliant porosité et log-perméabilité. Une équation, une petite valeur $p$ ou un $R^2$ élevé ne suffisent pourtant pas à valider un modèle. Les erreurs du modèle doivent encore être examinées: leur structure indique si la droite simplifie raisonnablement les données ou si elle masque un mécanisme important.
+La [semaine 7](semaine_07.qmd) a ajusté une droite reliant porosité et log-perméabilité en utilisant la méthode des moindres carrés implémentée dans `statsmodels`. Une équation, une petite valeur $p$ ou un $R^2$ élevé ne suffisent pas à valider un modèle. **Les erreurs du modèle doivent être examinées**: leur structure indique si la droite simplifie raisonnablement les données ou si elle masque un mécanisme important.
 
-Les **résidus** ne sont donc pas des déchets à éliminer. Dans ce jeu de grès, ils représentent la part de log-perméabilité que la porosité seule ne décrit pas. Ils peuvent révéler une non-linéarité, une dispersion changeante, un effet de groupe, une mesure inhabituelle ou des propriétés physiques absentes telles que la taille et la connectivité des goulots de pores.
+Les **résidus** ne doivent pas être ignorés. Dans ce jeu de données, ils représentent la part de log-perméabilité que la porosité seule ne décrit pas. Ils peuvent révéler une non-linéarité, une dispersion changeante, un effet de groupe, une mesure inhabituelle ou des propriétés physiques absentes telles que la taille et la connectivité des goulots de pores.
 
 ### Question fil rouge
 
-> La relation porosité–perméabilité est-elle suffisamment stable pour résumer ces échantillons, et quelles observations ou structures limitent son interprétation?
+> La droite décrit-elle bien la relation porosité–perméabilité? Où fonctionne-t-elle moins bien, et pourquoi?
 
 
 ## Exercise
 
 ### Reconstruire exactement le modèle évalué {#sec-gres-diagnostic-reproduire}
 
-Un diagnostic doit porter sur le même échantillon, la même transformation et la même équation que le modèle original. Modifier silencieusement l’une de ces étapes empêcherait de relier les erreurs aux résultats de la [semaine 7 @sec-gres-regression-pente]. Nous réutilisons donc [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-volcans-charger-donnees), [`loc[]`](../appendices/doc_pandas.qmd#pandas-loc) (@sec-volcans-loc-iloc), [`copy()`](../appendices/doc_pandas.qmd#pandas-copy) (@sec-tsunamis-preparation-tables) et [`np.log10()`](../appendices/doc_numpy_scipy.qmd#numpy-log10) (@sec-tsunamis-inference-distributions) tels qu’ils ont été documentés dans la [préparation du modèle @sec-gres-regression-modele], puis [`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) (@sec-gres-regression-modele) ajuste la même formule.
+Pour comparer les diagnostics aux résultats de la semaine 7 (@sec-gres-regression-modele), gardez les mêmes données et la même formule. Chargez le fichier `data/sandstones_norway_clean.csv` avec [`pd.read_csv()`](../appendices/doc_pandas.qmd#pandas-read-csv) (@sec-volcans-charger-donnees). Il contient déjà les **34 perméabilités positives** et la colonne **`log10_permeability_md`** calculée en semaine 6 (@lst-gres-correlation-log): inutile de refaire le filtre ou le logarithme. Réajustez ensuite le modèle avec [`smf.ols()`](../appendices/doc_statsmodels.qmd#statsmodels-ols) (@sec-gres-regression-modele).
 
 ```{python}
 #| lst-label: lst-gres-diagnostic-modele
@@ -35,36 +37,30 @@ import matplotlib.pyplot as plt            # <1>
 import seaborn as sns                       # <1>
 import statsmodels.formula.api as smf       # <1>
 
-df = pd.read_csv("data/sandstones_norway.csv")  # <2>
-mesures = df.loc[df["permeability_detected"]].copy()  # <3>
-mesures["log10_permeability_md"] = np.log10(          # <4>
-    mesures["permeability_md"]
-)
+mesures = pd.read_csv("data/sandstones_norway_clean.csv")  # <2>
 
-modele = smf.ols(                             # <5>
+modele = smf.ols(                             # <3>
     "log10_permeability_md ~ porosity_pct",
     data=mesures,
 ).fit()
 
-mesures["valeur_ajustee"] = modele.fittedvalues  # <6>
-mesures["residu"] = modele.resid                  # <6>
+mesures["valeur_ajustee"] = modele.fittedvalues  # <4>
+mesures["residu"] = modele.resid                  # <4>
 ```
 
 1. Importez les mêmes bibliothèques de travail.
-2. Rechargez les mêmes données documentées.
-3. Conservez les mêmes 34 perméabilités positives.
-4. Appliquez la même transformation logarithmique.
-5. Réajustez exactement la même formule.
-6. Stockez les prédictions moyennes et leurs écarts observés.
+2. Chargez les 34 mesures du fichier nettoyé, avec leur log-perméabilité déjà calculée.
+3. Réajustez exactement la même formule.
+4. Ajoutez au tableau les valeurs prédites et les résidus (valeur observée − valeur prédite).
 
 ::: {#exr-gres-diagnostic-reproduire .question title="Vérifier la reproductibilité du modèle"}
-Comparez la pente et $R^2$ aux résultats des [Listings 2 et 5 de la semaine 7 @sec-gres-regression-pente]. Pourquoi cette vérification précède-t-elle tout diagnostic?
+Comparez la pente et $R^2$ aux résultats de la semaine 7 (@lst-gres-regression-preparer et @lst-gres-regression-r2). Pourquoi cette vérification précède-t-elle tout diagnostic?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-gres-diagnostic-reproduire .answer title="Réponse"}
-La pente doit rester proche de 0.180 et $R^2$ de 0.81. Si ces valeurs changent, l’échantillon, la transformation ou la formule n’est plus identique; les diagnostics ne décriraient alors pas le modèle discuté précédemment.
+Vous devez retrouver une pente proche de 0.180 et un $R^2$ proche de 0.81. Sinon, vérifiez les données, la transformation et la formule: vous n’avez pas reproduit le même modèle.
 
 Retour à la @exr-gres-diagnostic-reproduire
 :::
@@ -72,11 +68,14 @@ Retour à la @exr-gres-diagnostic-reproduire
 
 ### Rechercher une structure dans les résidus {#sec-gres-diagnostic-residus}
 
-Le graphique résidus–valeurs ajustées confronte directement les erreurs à la réponse prédite. Pour un modèle linéaire raisonnable, les résidus doivent former un nuage sans courbure systématique autour de zéro et avec une dispersion approximativement stable. Une forme en arc indique une relation moyenne non linéaire; un entonnoir suggère que la variance des erreurs change avec la prédiction.
+Le graphique résidus–valeurs ajustées compare les erreurs à la réponse prédite. Pour un modèle linéaire raisonnable, les résidus doivent former **un nuage sans courbure systématique autour de zéro** et avec **une dispersion approximativement stable**: 
 
-Cette vérification complète deux résultats antérieurs: la [corrélation de Pearson @sec-gres-correlation-pearson] mesurait une association globale de $r\approx0.90$, puis la [régression simple @sec-gres-regression-r2] donnait $R^2\approx0.81=r^2$. Ces valeurs élevées ne montrent pas **où** le modèle échoue. Comme elles résument tout l’échantillon par un seul nombre, une courbure locale, une variance croissante ou un groupe systématiquement décalé peuvent rester invisibles. Les résidus replacent donc la qualité globale du modèle dans la structure réelle des erreurs.
+- Une forme en arc indique une relation moyenne non linéaire; 
+- Un entonnoir suggère que la variance des erreurs change avec la prédiction.
 
-[`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) (@sec-gres-correlation-scatterplot) représente les erreurs et [`ax.axhline()`](../appendices/doc_visualisation.qmd#matplotlib-axhline) marque l’absence d’écart.
+Cette vérification complète deux résultats antérieurs: la corrélation de Pearson (@sec-gres-correlation-pearson) mesurait une association globale de $r\approx0.90$, puis la régression simple (@sec-gres-regression-r2) donnait $R^2\approx0.81=r^2$. Ces valeurs élevées ne montrent pas **si** ni **où** le modèle échoue. Comme elles résument tout l’échantillon par un seul nombre, une courbure locale, une variance croissante ou un groupe systématiquement décalé peuvent rester invisibles. Les résidus replacent donc la qualité globale du modèle dans la structure réelle des erreurs.
+
+[`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot) (@sec-gres-correlation-scatterplot) affiche les résidus et [`ax.axhline()`](../appendices/doc_visualisation.qmd#matplotlib-axhline) trace la ligne zéro.
 
 ```{python}
 #| lst-label: lst-gres-diagnostic-residus
@@ -98,30 +97,41 @@ ax.legend(title="Champ", frameon=False)               # <4>
 ```
 
 1. Créez la figure de diagnostic.
-2. Représentez chaque erreur et conservez le champ comme information contextuelle.
-3. Marquez la valeur attendue en l’absence de biais local.
-4. Nommez les quantités et la catégorie.
+2. Affichez les résidus et utilisez une couleur par champ.
+3. Tracez une ligne à zéro.
+4. Nommez les axes et la légende.
 
 ::: {#exr-gres-diagnostic-structure .question title="Diagnostiquer la forme moyenne et la variance"}
-Voyez-vous une courbure ou un entonnoir suffisamment net pour invalider immédiatement la droite? Certaines zones du modèle sont-elles moins bien échantillonnées?
+Voyez-vous une courbure ou une forme en entonnoir? Dans quelles zones y a-t-il peu d’observations?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-gres-diagnostic-structure .answer title="Réponse"}
-Le petit échantillon ne montre pas de structure spectaculaire permettant de rejeter immédiatement la forme linéaire sur l’échelle logarithmique. Les extrémités du domaine contiennent toutefois moins d’observations; l’absence de motif visible n’y constitue pas une preuve de validité.
+On ne voit pas de courbure ni d’entonnoir net. Une droite reste donc plausible sur l’échelle logarithmique. Mais il y a peu de points aux extrémités: le graphique ne permet pas de bien vérifier le modèle dans ces zones.
 
 Retour à la @exr-gres-diagnostic-structure
 :::
 ::::
 
-::: {#wrn-regression-hypotheses-inference .callout-warning title="Hypothèses utilisées pour l’inférence"}
-Les intervalles et tests usuels du modèle supposent notamment une relation moyenne correctement spécifiée, des observations indépendantes et une variance résiduelle approximativement constante. La normalité des résidus concerne surtout la précision des tests et intervalles dans un petit échantillon. Elle ne signifie pas que la porosité ou la perméabilité brute doivent être normales.
+::: {#wrn-regression-hypotheses-inference .callout-warning title="Quelles hypothèses faut-il vérifier?"}
+Pour utiliser les tests et les intervalles de confiance de cette régression, on suppose que:
+
+- une droite décrit correctement la relation moyenne;
+- les observations sont indépendantes;
+- la dispersion des erreurs reste à peu près constante.
+
+Avec un petit échantillon, les tests et intervalles classiques supposent aussi des erreurs approximativement normales. **Cette hypothèse concerne les erreurs du modèle, pas la porosité ni la perméabilité brute.**
 :::
 
 ### Examiner la distribution des erreurs {#sec-gres-diagnostic-distribution}
 
-Une distribution très asymétrique ou dominée par quelques erreurs extrêmes peut rendre les intervalles fondés sur un petit échantillon fragiles. L’histogramme décrit la forme; le graphique quantile–quantile compare les résidus ordonnés aux quantiles d’une distribution normale. [`statsmodels.api.qqplot()`](../appendices/doc_statsmodels.qmd#statsmodels-residuals) fournit ce second diagnostic.
+Avec peu d’observations, des erreurs très asymétriques ou quelques valeurs extrêmes peuvent rendre les intervalles de confiance peu fiables. Pour les repérer, examinons deux graphiques:
+
+- **L’histogramme** montre la distribution des résidus: est-elle symétrique? Y a-t-il des valeurs extrêmes?
+- **Le graphique quantile–quantile (Q–Q)** aide à vérifier si les erreurs sont approximativement normales. Si les points suivent à peu près une droite, les résidus sont compatibles avec cette hypothèse. Une courbure nette ou des écarts aux extrémités indiquent des différences avec une loi normale.
+
+La fonction [`sm.qqplot()`](../appendices/doc_statsmodels.qmd#statsmodels-residuals) trace le graphique Q–Q.
 
 ```{python}
 #| lst-label: lst-gres-diagnostic-distribution
@@ -148,27 +158,38 @@ sm.qqplot(                                      # <4>
 ax[1].set_title("Diagramme quantile–quantile")
 ```
 
-1. Importez les graphiques statistiques de Statsmodels.
-2. Créez deux axes dans une même figure, comme introduit en [semaine 4 @sec-tsunamis-description-subplots].
-3. Représentez la distribution empirique des erreurs.
-4. Comparez leurs quantiles à une référence normale.
+1. Importez le module de Statsmodels qui contient `qqplot()`.
+2. Créez deux axes dans une même figure, comme introduit en semaine 4 (@sec-tsunamis-description-subplots).
+3. Tracez l’histogramme des résidus.
+4. Tracez le graphique Q–Q pour comparer les résidus à une loi normale.
+
+**Comment lire les axes du graphique Q–Q?**
+
+Chaque point compare deux valeurs qui occupent le même rang dans leur distribution:
+
+- **Axe horizontal:** les quantiles théoriques d’une loi normale de moyenne 0 et d’écart-type 1.
+- **Axe vertical:** les résidus observés, classés du plus petit au plus grand, dans leur unité d’origine.
+
+Par exemple, **−1.5 sur l’axe horizontal ne signifie pas une probabilité négative**. C’est une valeur située 1.5 écart-type sous la moyenne de la loi normale. Environ **6.7 %** des valeurs de cette loi sont inférieures à −1.5. Un point proche de cette abscisse compare donc le résidu situé vers le **6.7ᵉ percentile** aux données attendues à ce rang sous une loi normale.
+
+Autrement dit, le graphique compare les petites valeurs entre elles, puis les valeurs centrales, puis les grandes valeurs. Si les points suivent à peu près une droite, la forme de la distribution des résidus ressemble à celle d’une loi normale.
 
 ::: {#exr-gres-diagnostic-normalite .question title="Interpréter un diagnostic avec peu d’observations"}
-Les points s’écartent-ils surtout au centre ou dans les extrémités du graphique quantile–quantile? Pourquoi ne faut-il pas transformer ce diagnostic en verdict binaire « normal / non normal »?
+Les écarts à la droite sont-ils surtout au centre ou aux extrémités du graphique Q–Q? Avec si peu de points, peut-on conclure simplement « normal » ou « non normal »?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-gres-diagnostic-normalite .answer title="Réponse"}
-Les écarts éventuels se lisent surtout dans les queues, où quelques observations suffisent à déplacer les points. Avec 34 valeurs, le graphique a lui-même une forte incertitude. Il sert à repérer une incompatibilité manifeste, pas à prouver que la distribution réelle est exactement normale.
+Les écarts apparaissent surtout aux extrémités, où il y a peu d’observations. Avec seulement 34 valeurs, quelques points peuvent changer l’allure du graphique. Le Q–Q permet de repérer de gros écarts à la normalité, mais pas de prouver que les erreurs suivent exactement une loi normale.
 
 Retour à la @exr-gres-diagnostic-normalite
 :::
 ::::
 
-### Tester l’existence d’une structure géologique résiduelle {#sec-gres-diagnostic-champs}
+### Comparer les résidus entre champs {#sec-gres-diagnostic-champs}
 
-Si les résidus d’un champ sont systématiquement positifs ou négatifs, la porosité seule n’en capture peut-être pas toutes les propriétés. Un boxplot par champ permet d’explorer cette possibilité. Il faut cependant conserver les limites identifiées en [semaine 6 @sec-gres-correlation-groupes]: les champs n’ont ni les mêmes effectifs ni exactement le même domaine de porosité.
+Si les résidus d’un champ sont systématiquement positifs ou négatifs, la porosité seule n’en capture peut-être pas toutes les propriétés. Un boxplot par champ permet d’explorer cette possibilité. Il faut cependant conserver les limites identifiées en semaine 6 (@sec-gres-correlation-groupes): les champs n’ont ni les mêmes effectifs ni exactement le même domaine de porosité.
 
 ```{python}
 #| lst-label: lst-gres-diagnostic-residus-champs
@@ -196,19 +217,19 @@ ax.set_ylabel("Résidu de log-perméabilité")           # <5>
 ```
 
 1. Créez la figure.
-2. Résumez la position et la dispersion des erreurs par champ.
-3. Montrez les observations derrière le résumé.
-4. Marquez la valeur prédite sans écart.
-5. Explicitez les axes.
+2. Tracez un boxplot des résidus pour chaque champ.
+3. Ajoutez les points pour voir chaque observation.
+4. Tracez une ligne à zéro.
+5. Nommez les axes.
 
-::: {#exr-gres-diagnostic-champs .question title="Passer du motif à une hypothèse"}
-Quel champ semble présenter les résidus les plus négatifs? Formulez une hypothèse physique testable et expliquez pourquoi ce graphique ne suffit pas à l’établir.
+::: {#exr-gres-diagnostic-champs .question title="Proposer une explication géologique"}
+Quel champ a les résidus les plus négatifs? Proposez une explication physique et expliquez pourquoi ce graphique ne suffit pas à la confirmer.
 
 :::
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-gres-diagnostic-champs .answer title="Réponse"}
-Grane présente en moyenne des résidus plus négatifs: à porosité comparable selon le modèle global, ses perméabilités tendent à être plus faibles. Une connectivité différente ou davantage de cimentation serait une hypothèse. Mais le faible effectif et le domaine de porosité propre au champ empêchent de séparer proprement l’effet du champ de celui de l’échantillonnage.
+Les résidus de Grane sont en moyenne plus négatifs: le modèle y surestime davantage la perméabilité. Des pores moins bien connectés ou une cimentation plus importante pourraient l’expliquer. Mais les champs n’ont ni les mêmes effectifs ni la même gamme de porosités. Ce graphique ne permet donc pas de distinguer une différence géologique d’un effet de l’échantillonnage.
 
 Retour à la @exr-gres-diagnostic-champs
 :::
@@ -216,9 +237,27 @@ Retour à la @exr-gres-diagnostic-champs
 
 ### Identifier les observations influentes {#sec-gres-diagnostic-influence}
 
-Une observation peut avoir un grand résidu, une porosité extrême, ou les deux. La **distance de Cook** combine ces informations pour mesurer combien l’ajustement global changerait si l’observation était retirée. Elle sert à prioriser une vérification, jamais à justifier automatiquement une suppression.
+Certains points pèsent plus que d’autres sur la droite ajustée. La **distance de Cook** mesure cet effet en combinant la taille du résidu et la position du point parmi les porosités observées. Une grande distance de Cook signale un point à vérifier, pas un point à supprimer automatiquement.
 
-[`get_influence().summary_frame()`](../appendices/doc_statsmodels.qmd#statsmodels-influence) calcule les diagnostics de chaque ligne. Nous retenons ici `cooks_d` et l’associons à l’identifiant de la carotte. [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) (@sec-volcans-trier-observations) classe les observations, puis [`head()`](../appendices/doc_pandas.qmd#pandas-head) (@sec-volcans-inspecter-tableau) conserve les cinq premières.
+Pour l’observation $i$, elle s’écrit:
+
+$$
+D_i = \frac{\displaystyle\sum_{j=1}^{n}
+\left(\widehat{y}_j-\widehat{y}_{j(-i)}\right)^2}
+{p\,\widehat{\sigma}^{\,2}}.
+$$ {#eq-gres-diagnostic-cook}
+
+où:
+
+- $\widehat{y}_j$ est la valeur prédite pour l’observation $j$ avec le modèle complet;
+- $\widehat{y}_{j(-i)}$ est la valeur prédite pour cette même observation après avoir réajusté le modèle sans l’observation $i$;
+- $n$ est le nombre d’observations du modèle complet;
+- $p$ est le nombre de coefficients estimés, ordonnée à l’origine comprise: **ici, $p=2$**;
+- $\widehat{\sigma}^{\,2}=\sum_{j=1}^{n}e_j^2/(n-p)$ est la variance des erreurs estimée à partir des résidus $e_j$ du modèle complet.
+
+**On retire un point, puis on mesure combien les prédictions changent pour l’ensemble des observations.** Plus $D_i$ est grand, plus ce point influence l’ajustement. Ici, les valeurs prédites sont des log-perméabilités.
+
+[`get_influence().summary_frame()`](../appendices/doc_statsmodels.qmd#statsmodels-influence) calcule les diagnostics de chaque ligne. Nous ajoutons la colonne `cooks_d` au tableau pour retrouver les échantillons concernés. [`sort_values()`](../appendices/doc_pandas.qmd#pandas-sort-values) (@sec-volcans-trier-observations) classe les observations, puis [`head()`](../appendices/doc_pandas.qmd#pandas-head) (@sec-volcans-inspecter-tableau) conserve les cinq premières.
 
 ```{python}
 #| lst-label: lst-gres-diagnostic-cook
@@ -248,22 +287,61 @@ influentes
 2. Ajoutez la distance de Cook au tableau dans le même ordre.
 3. Affichez les cinq échantillons les plus influents avec leur contexte.
 
-::: {#exr-gres-diagnostic-influence .question title="Décider quoi vérifier, pas quoi supprimer"}
-Pour l’observation la plus influente, quelles informations vérifieriez-vous dans les données originales ou les métadonnées avant d’envisager une analyse de sensibilité?
+Le nuage de points ci-dessous reprend la porosité et la log-perméabilité. Avec [`sns.scatterplot()`](../appendices/doc_visualisation.qmd#seaborn-scatterplot), `size="cooks_d"` fait varier la taille des points selon la distance de Cook: **les plus gros points sont les plus influents**. La couleur distingue les champs.
+
+```{python}
+#| lst-label: lst-gres-diagnostic-cook-scatter
+#| code-fold: true
+#| code-summary: "Afficher le code"
+#| lst-cap: "Afficher l’influence des observations par la taille des points."
+#| label: fig-gres-diagnostic-cook-scatter
+#| fig-cap: "Porosité et log-perméabilité: la taille des points représente la distance de Cook, et leur couleur le champ. La droite noire représente le modèle ajusté."
+
+fig, ax = plt.subplots(figsize=(8, 4.5))      # <1>
+sns.scatterplot(                            # <2>
+    data=mesures,
+    x="porosity_pct",
+    y="log10_permeability_md",
+    hue="field",
+    size="cooks_d",
+    sizes=(35, 350),
+    alpha=0.8,
+    ax=ax,
+)
+droite = mesures.sort_values("porosity_pct")  # <3>
+ax.plot(
+    droite["porosity_pct"],
+    droite["valeur_ajustee"],
+    color="0.2",
+    linewidth=1.5,
+    label="Régression linéaire",
+)
+ax.set_xlabel("Porosité (%)")               # <3>
+ax.set_ylabel("log₁₀[perméabilité (mD)]")     # <3>
+ax.legend(bbox_to_anchor=(1.02, 1), loc="upper left")  # <3>
+fig.tight_layout()                          # <3>
+```
+
+1. Créez la figure.
+2. Utilisez la couleur pour le champ et la taille pour la distance de Cook. `sizes` fixe les tailles minimale et maximale des points.
+3. Triez les porosités et tracez les valeurs prédites par le modèle. Nommez les axes, placez la légende à droite et ajustez l’espacement.
+
+::: {#exr-gres-diagnostic-influence .question title="Vérifier un point influent"}
+Pour le point le plus influent, que vérifieriez-vous dans les données originales et les métadonnées avant de refaire l’analyse sans ce point?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-gres-diagnostic-influence .answer title="Réponse"}
-Il faut vérifier l’identifiant, l’unité, une éventuelle limite de mesure, la transcription, les conditions expérimentales et le contexte pétrophysique. Si la valeur est valide, son influence est un résultat scientifique: elle indique une région du domaine où peu d’échantillons contraignent fortement la droite.
+Vérifiez l’identifiant, l’unité, la limite de mesure, la saisie des données, les conditions expérimentales et les propriétés de la roche. Si la mesure est correcte, gardez-la. Son influence peut venir du fait qu’il y a peu d’autres échantillons à cette porosité.
 
 Retour à la @exr-gres-diagnostic-influence
 :::
 ::::
 
-### Quantifier la sensibilité de la conclusion {#sec-gres-diagnostic-sensibilite}
+### Vérifier si un seul point change la conclusion {#sec-gres-diagnostic-sensibilite}
 
-Une analyse de sensibilité ne cherche pas la version donnant le résultat préféré. Elle demande si la conclusion principale dépend d’une seule observation. [`idxmax()`](../appendices/doc_pandas.qmd#pandas-idxmax) repère l’index de la plus grande distance et [`drop()`](../appendices/doc_pandas.qmd#pandas-drop) crée le scénario sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et $R^2$ dans un [`DataFrame`](../appendices/doc_pandas.qmd#pandas-dataframe) (@sec-tsunamis-preparation-groupby).
+Refaisons le calcul sans le point le plus influent pour voir si la conclusion change. C’est une **analyse de sensibilité**: elle sert à vérifier la stabilité du résultat, pas à choisir celui qui nous arrange. [`idxmax()`](../appendices/doc_pandas.qmd#pandas-idxmax) repère l’index de la plus grande distance de Cook et [`drop()`](../appendices/doc_pandas.qmd#pandas-drop) crée un tableau sans cette ligne. Nous réajustons ensuite le même modèle et comparons les pentes et $R^2$ dans un [`DataFrame`](../appendices/doc_pandas.qmd#pandas-dataframe) (@sec-tsunamis-preparation-groupby).
 
 ```{python}
 #| lst-label: lst-gres-diagnostic-sensibilite
@@ -289,36 +367,36 @@ sensibilite = pd.DataFrame({                       # <4>
 sensibilite
 ```
 
-1. Repérez l’index du diagnostic maximal.
-2. Créez une copie analytique sans cette ligne, sans modifier les données sources.
-3. Réajustez la même équation.
-4. Comparez les deux résultats essentiels.
+1. Repérez le point dont la distance de Cook est la plus grande.
+2. Créez un tableau sans ce point, en conservant les données originales.
+3. Ajustez à nouveau le même modèle.
+4. Comparez la pente et le $R^2$ des deux modèles.
 
 ::: {#exr-gres-diagnostic-sensibilite .question title="Évaluer la robustesse de la conclusion"}
-La pente change-t-elle de signe ou d’ordre de grandeur? Comment rapporter cette analyse sans présenter le second modèle comme automatiquement meilleur?
+Sans ce point, la pente change-t-elle de signe ou beaucoup de valeur? Comment présenter ce résultat sans affirmer que retirer le point améliore le modèle?
 
 :::
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-gres-diagnostic-sensibilite .answer title="Réponse"}
-La conclusion d’une association positive forte doit rester qualitativement stable si la pente conserve son signe et une amplitude proche. Le second ajustement est un scénario de sensibilité, pas un remplacement: l’observation exclue demeure valide tant qu’aucune erreur n’est démontrée.
+Si la pente reste positive et proche de la valeur initiale, la conclusion change peu. Présentez les deux ajustements pour montrer l’effet du point. Le modèle sans ce point ne remplace pas automatiquement le modèle complet: une mesure correcte doit rester dans l’analyse.
 
 Retour à la @exr-gres-diagnostic-sensibilite
 :::
 ::::
 
-### Formuler le domaine de validité {#sec-gres-diagnostic-validite}
+### Préciser à quelles données le résultat s’applique {#sec-gres-diagnostic-validite}
 
-Le diagnostic final consiste à définir où la conclusion s’applique. Le modèle concerne 34 mesures positives, issues de grès de trois champs norvégiens, dans le domaine de porosité réellement observé. Il décrit une association moyenne sur l’échelle logarithmique; il ne représente explicitement ni les valeurs sous la limite de détection, ni la connectivité des pores, ni tous les bassins sédimentaires.
+Notre modèle décrit 34 mesures positives de grès provenant de trois champs norvégiens. Ses conclusions concernent la gamme de porosités observée. Il ne prend pas en compte les perméabilités sous la limite de détection ni la connectivité des pores. On ne peut pas supposer que la même droite décrit les grès de tous les bassins.
 
 ::: {#exr-gres-diagnostic-conclusion .question title="Rédiger une conclusion scientifique complète"}
-Rédigez trois phrases contenant: (1) le résultat quantitatif principal, (2) son interprétation mécanistique prudente, et (3) une limite déterminée par les diagnostics.
+Rédigez trois phrases: (1) donnez le résultat principal avec un nombre, (2) proposez une explication physique sans la présenter comme prouvée, (3) indiquez une limite montrée par les diagnostics.
 
 :::
 
 :::: {.content-visible when-meta="answers"}
 ::: {#sol-gres-diagnostic-conclusion .answer title="Réponse"}
-Dans les 34 mesures positives, un point de pourcentage de porosité supplémentaire est associé à une perméabilité moyenne environ 1.5 fois plus élevée. Cette relation est cohérente avec le rôle de l’espace poreux, mais sa dispersion montre que la connectivité et la géométrie des pores restent importantes. Les diagnostics ne révèlent pas d’échec manifeste de la forme log-linéaire, mais le petit effectif, les différences entre champs et les mesures non détectées limitent sa généralisation.
+Dans les 34 mesures positives, un point de pourcentage de porosité supplémentaire est associé à une perméabilité moyenne environ 1.5 fois plus élevée. Davantage d’espace poreux peut faciliter l’écoulement, mais la porosité seule n’explique pas les différences entre les roches: la connectivité et la géométrie des pores pourraient aussi intervenir. Les résidus ne montrent pas de problème net avec la droite sur l’échelle logarithmique, mais le faible effectif, les différences entre champs et les mesures non détectées limitent la portée du résultat.
 
 Retour à la @exr-gres-diagnostic-conclusion
 :::
@@ -326,16 +404,16 @@ Retour à la @exr-gres-diagnostic-conclusion
 
 ## Questions de recherche supplémentaires {#sec-gres-diagnostic-questions-supplementaires}
 
-1. Une variable décrivant la minéralogie réduit-elle la structure des résidus entre champs?
-2. Comment un modèle pour données censurées modifierait-il l’analyse des quatre perméabilités codées zéro?
-3. La relation log-linéaire conserve-t-elle la même pente dans un jeu de grès provenant d’un autre bassin?
-4. Quelles nouvelles mesures de géométrie des pores permettraient de tester l’interprétation donnée aux résidus?
+1. Ajouter la minéralogie au modèle réduit-il les différences de résidus entre champs?
+2. Comment analyser les quatre perméabilités codées zéro en tenant compte de leur limite de détection?
+3. Retrouve-t-on la même pente dans les grès d’un autre bassin?
+4. Quelles mesures de la géométrie des pores permettraient de vérifier nos explications des résidus?
 
 ## Conclusion
 
-Cette séance a déplacé l’attention du résultat vers les conditions qui le rendent crédible. Les résidus ont permis d’examiner la forme moyenne, la dispersion et les différences entre champs; la distance de Cook a identifié les observations à vérifier; l’analyse de sensibilité a évalué la dépendance de la pente à un seul point.
+Nous avons vérifié ce que la droite décrit bien et ce qu’elle laisse inexpliqué. Les résidus servent à repérer une courbure, une dispersion variable ou des différences entre champs. La distance de Cook signale les points à vérifier. L’analyse de sensibilité montre si un seul point change la conclusion.
 
-Le modèle reste utile précisément parce que ses limites sont explicites. Il résume une relation porosité–perméabilité forte dans le domaine observé, tout en montrant où des variables supplémentaires et de nouvelles données seraient nécessaires. Les [questions supplémentaires des semaines 6 à 8 @sec-gres-correlation-questions-supplementaires] peuvent désormais servir de départ à une analyse plus autonome.
+Le modèle reste utile précisément parce que ses limites sont explicites. Il résume une relation porosité–perméabilité forte dans le domaine observé, tout en montrant où des variables supplémentaires et de nouvelles données seraient nécessaires. Les questions supplémentaires des semaines 6 à 8 (@sec-gres-correlation-questions-supplementaires) peuvent désormais servir de départ à une analyse plus autonome.
 
 ### Aide-mémoire
 
