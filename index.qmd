@@ -81,6 +81,7 @@ Cette recherche devra être accompagnée:
 
 La note sera composée de notes attribuées au notebook et à la présentation à parts égales. Une session de travail dédiée au projet est prévue en **Semaine 9**. Des examples de sources de donnée sont disponibles [ci-dessous](#data-repo)
 
+[{{< fa file-pdf >}} Exemple de présentation](slides/slides_camels_ch.pdf){.btn .btn-download target="_blank"}
 
 ### Support du cours
 
@@ -180,3 +181,5 @@ Nous discuterons volontiers en classe des usages utiles, des limites et des dés
 ### Réutilisation
 
 Sauf indication contraire, le matériel pédagogique original est publié sous licence [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.fr), et les scripts sous licence [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.en.html#license-text). Ces licences ne couvrent pas le matériel référencé, dont la licence appartient aux auteurs.
+
+Pour citer ce cours : Biass, S. (2026). *Outils informatiques appliqués aux géosciences II* [Matériel de cours]. Université de Genève. Zenodo. [https://doi.org/10.5281/zenodo.24978361](https://doi.org/10.5281/zenodo.24978361). Ce DOI renvoie toujours à la version la plus récente ; chaque année est archivée avec son propre DOI.

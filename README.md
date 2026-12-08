@@ -7,9 +7,7 @@
 [![Licence : CC BY-NC-SA 4.0](https://img.shields.io/badge/Licence-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr)
 [![Code : GPL v3 ou ultérieure](https://img.shields.io/badge/Code-GPL--3.0--or--later-blue.svg)](https://www.gnu.org/licenses/gpl-3.0.html)
 [![Réalisé avec Quarto](https://img.shields.io/badge/R%C3%A9alis%C3%A9%20avec-Quarto-75AADB)](https://quarto.org)
-<!-- DOI badge: add once Zenodo has minted the concept DOI
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXXX)
--->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24978361.svg)](https://doi.org/10.5281/zenodo.24978361)
 
 Matériel du cours **Outils informatiques appliqués aux géosciences II**,
 semestre d'automne de 3<sup>e</sup> année du Bachelor en sciences de la Terre du
@@ -78,10 +76,11 @@ git checkout 2026
 
 ## Citer ce cours
 
-> Biass, S. (2026). *Outils informatiques appliqués aux géosciences II* [Matériel de cours]. Université de Genève. Zenodo. <https://doi.org/10.5281/zenodo.XXXXXXXX>
+> Biass, S. (2026). *Outils informatiques appliqués aux géosciences II* [Matériel de cours]. Université de Genève. Zenodo. <https://doi.org/10.5281/zenodo.24978361>
 
 Ce DOI renvoie toujours à la version la plus récente. Chaque année a aussi son
-propre DOI, listé sur la [page Zenodo](https://doi.org/10.5281/zenodo.XXXXXXXX).
+propre DOI (automne 2026 : [10.5281/zenodo.24978362](https://doi.org/10.5281/zenodo.24978362)),
+listé sur la [page Zenodo](https://doi.org/10.5281/zenodo.24978361).
 
 ## Réutilisation et licence
 
