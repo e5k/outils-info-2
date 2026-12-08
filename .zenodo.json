@@ -1,0 +1,24 @@
+{
+  "title": "Outils informatiques appliqués aux géosciences II",
+  "upload_type": "lesson",
+  "description": "<p>Matériel du cours <strong>Outils informatiques appliqués aux géosciences II</strong>, 3<sup>e</sup> année du Bachelor en sciences de la Terre, Université de Genève : livre Quarto, exercices et notebooks Jupyter, slides et données (<a href=\"https://e5k.github.io/outils-info-2/\">https://e5k.github.io/outils-info-2/</a>). Analyse de données géoscientifiques avec Python (pandas, matplotlib, seaborn, SciPy, statsmodels) : statistiques descriptives, inférence, corrélation et régression.</p><p>Matériel de cours sous licence CC BY-NC-SA 4.0 ; extraits de code et logiciels sous licence GPL-3.0-or-later (voir LICENSE et LICENSE-CODE). Le contenu crédité (figures d'articles et de livres, jeux de données) reste soumis aux droits de ses auteurs.</p>",
+  "creators": [
+    {
+      "name": "Biass, Sébastien",
+      "affiliation": "Department of Earth Sciences, University of Geneva",
+      "orcid": "0000-0002-1919-9473"
+    }
+  ],
+  "license": "cc-by-nc-sa-4.0",
+  "access_right": "open",
+  "language": "fra",
+  "keywords": [
+    "Python",
+    "data analysis",
+    "statistics",
+    "geosciences",
+    "teaching",
+    "open educational resources",
+    "University of Geneva"
+  ]
+}

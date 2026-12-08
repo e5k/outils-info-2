@@ -54,3 +54,8 @@ slides/*.pdf
 
 # movies
 *.mov
+
+# Local-only files
+TEMPLATE.md
+README.html
+README_files/

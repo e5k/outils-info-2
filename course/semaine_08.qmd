@@ -1,7 +1,7 @@
 ---
 title: "Diagnostiquer et évaluer un modèle"
 draft: false
-answers: false
+answers: true
 other-links:
   - text: "Notebook Jupyter"
     icon: file-earmark-code
